@@ -113,6 +113,9 @@ To see how Hot Reload in action, here's a video of how well it integrates in .NE
 - Open `BlazorBindings.AvaloniaBindings.sln` in Visual Studio 2022
 - Build solution
 
+### 🤖 AI Coding Agents
+This repository ships vendor-neutral instructions for AI coding agents ([`AGENTS.md`](AGENTS.md) and skills in [`.agents/skills/`](.agents/skills/)) - see [docs/ai-agents.md](docs/ai-agents.md).
+
 ### 🪛 (Re-)Generate Blazor Wrappers
 Just run `BlazorBindings.AvaloniaBindings.ComponentGenerator` - all wrapper classes in `BlazorBindings.AvaloniaBindings` get updated.
 
