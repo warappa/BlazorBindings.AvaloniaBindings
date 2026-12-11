@@ -182,6 +182,10 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         private Avalonia.Controls.Control _parent;
 
+        // Names of the parameters the component was given explicitly; the others fall back to the
+        // attached property's default when attached (a value equal to the CLR default can be intended).
+        private readonly HashSet<string> _setParameters = new();
+
         public object TargetElement => _parent;
 
         public override Task SetParametersAsync(ParameterView parameters)
@@ -189,6 +193,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             foreach (var parameterValue in parameters)
             {
                 var value = parameterValue.Value;
+                _setParameters.Add(parameterValue.Name);
                 switch (parameterValue.Name)
                 {
                     case nameof(BaselineOffset):
@@ -312,12 +317,12 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                BaselineOffset = BaselineOffset != default ? BaselineOffset : Avalonia.Controls.TextBlock.BaselineOffsetProperty.GetDefaultValue(parentType);
-                LineHeight = LineHeight != default ? LineHeight : Avalonia.Controls.TextBlock.LineHeightProperty.GetDefaultValue(parentType);
-                MaxLines = MaxLines != default ? MaxLines : Avalonia.Controls.TextBlock.MaxLinesProperty.GetDefaultValue(parentType);
-                TextAlignment = TextAlignment != default ? TextAlignment : Avalonia.Controls.TextBlock.TextAlignmentProperty.GetDefaultValue(parentType);
-                TextTrimming = TextTrimming != default ? TextTrimming : Avalonia.Controls.TextBlock.TextTrimmingProperty.GetDefaultValue(parentType);
-                TextWrapping = TextWrapping != default ? TextWrapping : Avalonia.Controls.TextBlock.TextWrappingProperty.GetDefaultValue(parentType);
+                BaselineOffset = _setParameters.Contains(nameof(BaselineOffset)) ? BaselineOffset : Avalonia.Controls.TextBlock.BaselineOffsetProperty.GetDefaultValue(parentType);
+                LineHeight = _setParameters.Contains(nameof(LineHeight)) ? LineHeight : Avalonia.Controls.TextBlock.LineHeightProperty.GetDefaultValue(parentType);
+                MaxLines = _setParameters.Contains(nameof(MaxLines)) ? MaxLines : Avalonia.Controls.TextBlock.MaxLinesProperty.GetDefaultValue(parentType);
+                TextAlignment = _setParameters.Contains(nameof(TextAlignment)) ? TextAlignment : Avalonia.Controls.TextBlock.TextAlignmentProperty.GetDefaultValue(parentType);
+                TextTrimming = _setParameters.Contains(nameof(TextTrimming)) ? TextTrimming : Avalonia.Controls.TextBlock.TextTrimmingProperty.GetDefaultValue(parentType);
+                TextWrapping = _setParameters.Contains(nameof(TextWrapping)) ? TextWrapping : Avalonia.Controls.TextBlock.TextWrappingProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }

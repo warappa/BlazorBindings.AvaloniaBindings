@@ -285,6 +285,10 @@ namespace {componentNamespace}
         handleAttachedPopertiesBuilder.AppendLine($$"""
                         private {{lowestHostType}} _parent;
 
+                        // Names of the parameters the component was given explicitly; the others fall back to the
+                        // attached property's default when attached (a value equal to the CLR default can be intended).
+                        private readonly HashSet<string> _setParameters = new();
+
                         public object TargetElement => _parent;
 
                 """);
@@ -295,6 +299,7 @@ namespace {componentNamespace}
                             foreach (var parameterValue in parameters)
                             {
                                 var value = parameterValue.Value;
+                                _setParameters.Add(parameterValue.Name);
                                 switch (parameterValue.Name)
                                 {
                 """);
@@ -358,7 +363,7 @@ namespace {componentNamespace}
                 var avaloniaAttachedPropertyName = $"{fullTypeName}.{attached.ComponentFieldName}Property";
 
                 handleAttachedPopertiesBuilder.AppendLine($$"""
-                                        {{attached.ComponentFieldName}} = {{attached.ComponentFieldName}} != default ? {{attached.ComponentFieldName}} : {{avaloniaAttachedPropertyName}}.GetDefaultValue(parentType);
+                                        {{attached.ComponentFieldName}} = _setParameters.Contains(nameof({{attached.ComponentFieldName}})) ? {{attached.ComponentFieldName}} : {{avaloniaAttachedPropertyName}}.GetDefaultValue(parentType);
                         """);
             }
 
