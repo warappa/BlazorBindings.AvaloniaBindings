@@ -253,7 +253,9 @@ namespace {componentNamespace}
                 """);
         }
 
-        var handleAttachedPoperties = handleAttachedPopertiesBuilder.ToString();
+        var handleAttachedPoperties = handleAttachedPopertiesBuilder.Length == 0
+            ? ""
+            : headerText + Environment.NewLine + handleAttachedPopertiesBuilder.ToString();
 
         return (GetComponentGroup(typeToGenerate), componentName, handleAttachedPoperties);
     }
