@@ -84,9 +84,11 @@ public static class RenderTreeBuilderHelper
         {
             builder.OpenRegion(sequence);
 
-            builder.OpenComponent<DataTemplateItemsComponent<T, IDataTemplate>>(0);
-            builder.AddAttribute(1, nameof(DataTemplateItemsComponent<T, IDataTemplate>.SetDataTemplateAction), setDataTemplateAction);
-            builder.AddAttribute(2, nameof(DataTemplateItemsComponent<T, IDataTemplate>.Template), template);
+            // These templates (ContentTemplate, HeaderTemplate, ...) don't get the item, but the items
+            // component works with item templates: wrap the fragment into one that ignores the item.
+            builder.OpenComponent<DataTemplateItemsComponent<T, object>>(0);
+            builder.AddAttribute(1, nameof(DataTemplateItemsComponent<T, object>.SetDataTemplateAction), setDataTemplateAction);
+            builder.AddAttribute(2, nameof(DataTemplateItemsComponent<T, object>.Template), (RenderFragment<object>)(_ => template));
             builder.CloseComponent();
 
             builder.CloseRegion();

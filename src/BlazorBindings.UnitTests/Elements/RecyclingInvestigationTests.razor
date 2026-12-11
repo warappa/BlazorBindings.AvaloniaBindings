@@ -1,0 +1,390 @@
+@using System.Collections.ObjectModel
+@using Avalonia.VisualTree
+@using Avalonia.LogicalTree
+
+@inherits ElementTestBase
+
+@*
+    Checks whether Avalonia's recycling of item containers / template content gets out of sync with
+    the Blazor components rendered into data templates.
+
+    Invariant used throughout: every template renders a TextBlock tagged with Marker that shows the item
+    Blazor rendered it for. Avalonia gives that TextBlock a DataContext of its own (inherited from the
+    container / presenter it really belongs to). If any visible marker shows something else than its own
+    DataContext, Blazor and Avalonia disagree about which item that piece of UI belongs to.
+*@
+
+@code
+{
+    private const string Marker = "item-text";
+
+    // ---------- ListBox: bound selection + add/remove, like ControlGallery's AddRemovePage ----------
+
+    [AvaloniaTest]
+    public async Task ListBox_BoundSelection_AddAndRemoveSelected()
+    {
+        var items = Enumerable.Range(1, 100).ToList();
+        int selected = 0;
+
+        var listBox = await RenderInWindow<AC.ListBox>(
+            @<ListBox T="int" ItemsSource="items" @bind-SelectedItem="selected">
+                <ItemTemplate>
+                    <TextBlock Text="@context.ToString()" Tag="@Marker" />
+                </ItemTemplate>
+            </ListBox>);
+
+        var rnd = new Random(1);
+        for (int step = 0; step < 80; step++)
+        {
+            var visible = VisibleIndexes(listBox);
+            listBox.SelectedIndex = visible[rnd.Next(visible.Count)];
+            Tick();
+
+            if (step % 3 == 0)
+                items.Add(items.Max() + 1);
+            if (selected != 0)
+                items.Remove(selected);
+            if (step % 7 == 0)
+                listBox.ScrollIntoView(rnd.Next(items.Count));
+
+            StateHasChanged();
+            Tick();
+
+            AssertInSync(listBox);
+            AssertEveryContainerRendered(listBox, items.Cast<object>().ToList());
+        }
+    }
+
+    // ---------- ListBox: random stress on plain and observable sources, stateless and stateful ----------
+
+    [AvaloniaTest]
+    [TestCase(false, false, 1)]
+    [TestCase(false, true, 2)]
+    [TestCase(true, false, 3)]
+    [TestCase(true, true, 4)]
+    [TestCase(false, false, 11)]
+    [TestCase(false, true, 12)]
+    [TestCase(true, false, 13)]
+    [TestCase(true, true, 14)]
+    public async Task ListBox_RandomOperationsStress(bool observable, bool stateful, int seed)
+    {
+        var initial = Enumerable.Range(0, 300).Select(i => $"Item {i}").ToList();
+        IList<string> items = observable ? new ObservableCollection<string>(initial) : initial;
+        var next = 1000;
+
+        var listBox = await RenderInWindow<AC.ListBox>(
+            @<ListBox T="string" ItemsSource="items">
+                <ItemTemplate>
+                    @if (stateful)
+                    {
+                        <StatefulItem Value="@context" />
+                    }
+                    else
+                    {
+                        <TextBlock Text="@context" Tag="@Marker" />
+                    }
+                </ItemTemplate>
+            </ListBox>);
+
+        var rnd = new Random(seed);
+        for (int step = 0; step < 300; step++)
+        {
+            var visible = VisibleIndexes(listBox);
+            int Near() => visible.Count > 0 ? visible[rnd.Next(visible.Count)] : 0;
+
+            switch (rnd.Next(7))
+            {
+                case 0: items.Insert(Near(), $"New {next++}"); break;
+                case 1: if (items.Count > 10) items.RemoveAt(Near()); break;
+                case 2:
+                    {
+                        var from = Near(); var x = items[from];
+                        items.RemoveAt(from);
+                        items.Insert(Math.Min(Near(), items.Count), x);
+                        break;
+                    }
+                case 3: items[Near()] = $"Replaced {next++}"; break;
+                case 4: listBox.ScrollIntoView(rnd.Next(items.Count)); break;
+                case 5: listBox.SelectedIndex = Near(); break;
+                case 6:
+                    for (int i = 0; i < 5; i++) items.Insert(rnd.Next(items.Count), $"Burst {next++}");
+                    break;
+            }
+
+            if (!observable)
+                StateHasChanged();
+            Tick();
+
+            AssertInSync(listBox);
+            AssertEveryContainerRendered(listBox, items.Cast<object>().ToList());
+        }
+
+        if (stateful)
+        {
+            var realized = listBox.GetRealizedContainers().Count();
+            Assert.That(StatefulItem.Alive, Is.LessThanOrEqualTo(realized * 3), "template components leaked");
+        }
+    }
+
+    // ---------- Re-rendering the parent (new ItemTemplate delegate) while scrolled ----------
+
+    [AvaloniaTest]
+    public async Task ListBox_ParentRerendersWithChangedTemplateOutput()
+    {
+        var items = Enumerable.Range(0, 300).Select(i => $"Item {i}").ToList();
+        var suffix = "";
+
+        var listBox = await RenderInWindow<AC.ListBox>(
+            @<ListBox T="string" ItemsSource="items">
+                <ItemTemplate>
+                    <TextBlock Text="@(context + suffix)" Tag="@Marker" />
+                </ItemTemplate>
+            </ListBox>);
+
+        for (int i = 0; i < 10; i++)
+        {
+            listBox.ScrollIntoView(i * 29);
+            Tick();
+            suffix = $" v{i}";
+            StateHasChanged();
+            Tick();
+
+            var texts = Markers(listBox).ToList();
+            Assert.That(texts, Is.Not.Empty);
+            Assert.That(texts.Select(t => t.Text), Has.All.EndsWith(suffix), "a row was not re-rendered after the parent changed");
+            Assert.That(texts.Select(t => t.Text), Is.EqualTo(texts.Select(t => t.DataContext + suffix)));
+        }
+    }
+
+    // ---------- ComboBox: dropdown containers + selection box ----------
+
+    [AvaloniaTest]
+    public async Task ComboBox_SelectionBoxAndDropDownStayInSync()
+    {
+        var items = Enumerable.Range(0, 200).Select(i => $"Item {i}").ToList();
+        string selected = null;
+
+        var comboBox = await RenderInWindow<AC.ComboBox>(
+            @<ComboBox T="string" ItemsSource="items" @bind-SelectedItem="selected" MaxDropDownHeight="150">
+                <ItemTemplate>
+                    <TextBlock Text="@context" Tag="@Marker" />
+                </ItemTemplate>
+            </ComboBox>);
+
+        var rnd = new Random(5);
+        for (int step = 0; step < 40; step++)
+        {
+            switch (step % 4)
+            {
+                case 0: comboBox.IsDropDownOpen = true; break;
+                case 1: comboBox.SelectedIndex = rnd.Next(items.Count); break;
+                case 2: selected = items[rnd.Next(items.Count)]; StateHasChanged(); break;
+                case 3: comboBox.IsDropDownOpen = false; break;
+            }
+            Tick();
+
+            // Selection box (in the window) and the dropdown containers (in the popup).
+            AssertInSync(comboBox);
+            foreach (var container in comboBox.GetRealizedContainers().Where(c => c.IsEffectivelyVisible))
+                AssertInSync(container);
+
+            if (comboBox.SelectedItem is string s)
+            {
+                var shown = Markers(comboBox).Select(t => t.Text).ToList();
+                Assert.That(shown, Is.EqualTo(new[] { s }), "selection box does not show the selected item");
+            }
+        }
+    }
+
+    // ---------- Carousel: virtualizing carousel panel recycles pages ----------
+
+    [AvaloniaTest]
+    public async Task Carousel_PagesStayInSync()
+    {
+        var items = Enumerable.Range(0, 50).Select(i => $"Page {i}").ToList();
+
+        var carousel = await RenderInWindow<AC.Carousel>(
+            @<Carousel T="string" ItemsSource="items">
+                <ItemTemplate>
+                    @if (context.EndsWith('0'))
+                    {
+                        <StatefulItem Value="@context" />
+                    }
+                    else
+                    {
+                        <TextBlock Text="@context" Tag="@Marker" />
+                    }
+                </ItemTemplate>
+            </Carousel>);
+
+        foreach (var index in new[] { 0, 1, 2, 10, 9, 30, 31, 0, 49, 20 })
+        {
+            carousel.SelectedIndex = index;
+            Tick();
+
+            AssertInSync(carousel);
+            var shown = Markers(carousel).Select(t => t.Text).ToList();
+            Assert.That(shown, Does.Contain(items[index]), $"page {index} not shown");
+        }
+    }
+
+    // ---------- TabControl: item headers via ItemTemplate, switching tabs ----------
+
+    [AvaloniaTest]
+    public async Task TabControl_HeadersStayInSync()
+    {
+        var items = new ObservableCollection<string>(Enumerable.Range(0, 8).Select(i => $"Tab {i}"));
+
+        var tabControl = await RenderInWindow<AC.TabControl>(
+            @<TabControl T="string" ItemsSource="items">
+                <ItemTemplate>
+                    <TextBlock Text="@context" Tag="@Marker" />
+                </ItemTemplate>
+            </TabControl>);
+
+        for (int step = 0; step < 20; step++)
+        {
+            tabControl.SelectedIndex = step % items.Count;
+            if (step % 5 == 4) items.Move(0, items.Count - 1);
+            if (step % 6 == 5) items.Insert(2, $"Inserted {step}");
+            Tick();
+
+            AssertInSync(tabControl);
+            AssertEveryContainerRendered(tabControl, items.Cast<object>().ToList());
+        }
+    }
+
+    // ---------- DataGrid: rows are recycled by changing their DataContext ----------
+
+    [AvaloniaTest]
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task DataGrid_RecycledRowDetailsStayInSync(bool stateful)
+    {
+        EnsureDataGridTheme();
+        var items = Enumerable.Range(0, 500).Select(i => new GridRow($"Row {i}")).ToList();
+
+        var dataGrid = await RenderInWindow<AC.DataGrid>(
+            @<DataGrid T="GridRow" ItemsSource="items" AutoGenerateColumns="true" RowDetailsVisibilityMode="AC.DataGridRowDetailsVisibilityMode.Visible">
+                <RowDetailsTemplate>
+                    @if (stateful)
+                    {
+                        <StatefulItem Value="@context.ToString()" />
+                    }
+                    else
+                    {
+                        <TextBlock Text="@context.ToString()" Tag="@Marker" />
+                    }
+                </RowDetailsTemplate>
+            </DataGrid>);
+
+        var rnd = new Random(7);
+        var anyChecked = false;
+        for (int step = 0; step < 40; step++)
+        {
+            dataGrid.ScrollIntoView(items[rnd.Next(items.Count)], null);
+            Tick();
+
+            AssertInSync(dataGrid);
+            anyChecked |= Markers(dataGrid).Any();
+        }
+
+        var types = dataGrid.GetVisualDescendants().GroupBy(v => v.GetType().Name).Select(g => $"{g.Key}:{g.Count()}");
+        var presenters = dataGrid.GetVisualDescendants().OfType<AC.Primitives.DataGridDetailsPresenter>()
+            .Select(p => $"[{p.Children.Count} children, h={p.Bounds.Height}, ctx={p.DataContext}, first={p.Children.FirstOrDefault()?.GetType().Name}/{(p.Children.FirstOrDefault() as AC.ContentControl)?.Content?.GetType().Name}]").Take(3);
+        Assert.That(anyChecked, Is.True, "no row details were rendered. visuals: " + string.Join(", ", types) + " presenters: " + string.Join(" ", presenters)
+            + $" template={dataGrid.RowDetailsTemplate?.GetType().Name} mode={dataGrid.RowDetailsVisibilityMode}"
+            + $" itemsSource={dataGrid.ItemsSource?.GetType().Name}/{dataGrid.ItemsSource?.Cast<object>().Count()} columns={dataGrid.Columns.Count} auto={dataGrid.AutoGenerateColumns}"
+            + $" attached={dataGrid.GetVisualRoot() != null} bounds={dataGrid.Bounds} isVisible={dataGrid.IsEffectivelyVisible} windowContent={((TestApplication)Avalonia.Application.Current).Window.Content?.GetType().Name}");
+    }
+
+    // ---------- ContentControl.ContentTemplate (non-generic RenderFragment) ----------
+
+    [AvaloniaTest]
+    public async Task ContentControl_ContentTemplate_FollowsContent()
+    {
+        var contentControl = await RenderInWindow<AC.ContentControl>(
+            @<ContentControl>
+                <ContentTemplate>
+                    <TextBlock Text="templated" Tag="@Marker" />
+                </ContentTemplate>
+            </ContentControl>);
+
+        foreach (var content in new[] { "B", "C", "A" })
+        {
+            contentControl.Content = content;
+            Tick();
+            Assert.That(Markers(contentControl).Count(), Is.EqualTo(1), $"content '{content}' not templated");
+        }
+    }
+
+    public record GridRow(string Name)
+    {
+        public override string ToString() => Name;
+    }
+
+    // ---------- helpers ----------
+
+    private static IEnumerable<AC.TextBlock> Markers(Avalonia.Visual root) =>
+        root.GetVisualDescendants().OfType<AC.TextBlock>().Where(t => Equals(t.Tag, Marker) && t.IsEffectivelyVisible);
+
+    private static void AssertInSync(Avalonia.Visual root)
+    {
+        var desyncs = Markers(root)
+            .Where(t => t.Text != t.DataContext?.ToString())
+            .Select(t => $"shows '{t.Text}' but belongs to '{t.DataContext}'")
+            .ToList();
+
+        Assert.That(desyncs, Is.Empty, "Blazor content does not match Avalonia's item: " + string.Join("; ", desyncs));
+    }
+
+    private static void AssertEveryContainerRendered(AC.ItemsControl itemsControl, IList<object> items)
+    {
+        foreach (var container in itemsControl.GetRealizedContainers().Where(c => c.IsEffectivelyVisible))
+        {
+            var index = itemsControl.IndexFromContainer(container);
+            if (index < 0)
+                continue;
+
+            var shown = Markers(container).Select(t => t.Text).ToList();
+            Assert.That(shown, Is.EqualTo(new[] { items[index]?.ToString() }),
+                $"container {index} (item '{items[index]}') shows [{string.Join(", ", shown)}]");
+        }
+    }
+
+    private static List<int> VisibleIndexes(AC.ItemsControl itemsControl) =>
+        itemsControl.GetRealizedContainers()
+            .Where(c => c.IsEffectivelyVisible)
+            .Select(itemsControl.IndexFromContainer)
+            .Where(i => i >= 0)
+            .ToList();
+
+    private async Task<T> RenderInWindow<T>(RenderFragment fragment) where T : Avalonia.Visual
+    {
+        StatefulItem.Alive = 0;
+        var app = (TestApplication)Avalonia.Application.Current;
+        app.Window = new AC.Window { Width = 400, Height = 300 };
+        var control = await Render<T>(fragment);
+        app.Window.Show();
+        Tick();
+        return control;
+    }
+
+    private static void EnsureDataGridTheme()
+    {
+        var app = Avalonia.Application.Current;
+        var uri = new Uri("avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml");
+        if (!app.Styles.OfType<Avalonia.Markup.Xaml.Styling.StyleInclude>().Any(s => s.Source == uri))
+            app.Styles.Add(new Avalonia.Markup.Xaml.Styling.StyleInclude(uri) { Source = uri });
+    }
+
+    private static void Tick()
+    {
+        for (int i = 0; i < 5; i++)
+        {
+            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+            ((TestApplication)Avalonia.Application.Current).Window?.UpdateLayout();
+        }
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+    }
+}
