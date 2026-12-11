@@ -10,7 +10,7 @@
 
         timePicker.SelectedTime = new TimeSpan(12, 36, 42);
 
-        Assert.That(bindedTime.ToString(), Is.EqualTo(new TimeOnly(12, 36, 42).ToLongTimeString()));
+        Assert.That(bindedTime, Is.EqualTo(new TimeSpan(12, 36, 42)));
     }
 
     [AvaloniaTest]
