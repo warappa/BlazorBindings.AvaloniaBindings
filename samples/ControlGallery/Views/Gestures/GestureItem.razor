@@ -16,7 +16,9 @@
 
 Border _element;
 string status = "Pending";
+#pragma warning disable CS0169 // used by the commented-out pan gesture handler below
 double _lastX;
+#pragma warning restore CS0169
 
 void OnTap() => status = "Tapped";
 void OnDoubleTap() => status = "Double Tapped";

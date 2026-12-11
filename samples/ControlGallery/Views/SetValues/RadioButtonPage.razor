@@ -33,9 +33,12 @@
 </ContentControl>
 
 @code {
+    // selectedIntValue/selectedStringValue are bound by the RadioButtonGroup markup above, which is commented out until it is ported.
+#pragma warning disable CS0649
     int? selectedIntValue;
     ValueEnum selectedEnumValue = ValueEnum.B;
     string selectedStringValue;
+#pragma warning restore CS0649
 
     void ChangeSelection()
     {

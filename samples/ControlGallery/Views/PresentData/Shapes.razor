@@ -45,7 +45,7 @@
                            RadiusY="10"
                            Width="200"
                            Height="100"
-                           Fill="new RadialGradientBrush() { Radius=0.5, GradientStops = [new GradientStop(Colors.DarkBlue, 0), new GradientStop(Colors.Red, GradientOffset) ] }">
+                           Fill="new RadialGradientBrush() { RadiusX = new Avalonia.RelativeScalar(0.5, Avalonia.RelativeUnit.Relative), RadiusY = new Avalonia.RelativeScalar(0.5, Avalonia.RelativeUnit.Relative), GradientStops = [new GradientStop(Colors.DarkBlue, 0), new GradientStop(Colors.Red, GradientOffset) ] }">
                     @* <Fill>
                         <RadialGradientBrush Radius="0.5">
                             <GradientStop Color="Brushes.DarkBlue" Offset="0" />

@@ -12,8 +12,7 @@
 @using ControlGallery.Views.SetValues
 @using ControlGallery.Views.Shell
 
-<TabControl T="object" TabStripPlacement="AC.Dock.Left" Background="_backgroundColor"
-            Foreground="_foregroundColor">
+<TabControl T="object" TabStripPlacement="AC.Dock.Left">
 
     @*Present data*@
     <TabItem Header="@("BoxView")">
@@ -135,9 +134,3 @@
         <ErrorBoundariesPage />
     </TabItem>
 </TabControl>
-
-@code
-{
-    Brush _backgroundColor;
-    Brush _foregroundColor;
-}
