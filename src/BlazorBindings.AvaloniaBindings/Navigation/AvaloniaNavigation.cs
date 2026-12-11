@@ -50,6 +50,27 @@ public class AvaloniaNavigation : INotifyPropertyChanged
         ModalStack.TryPop(out _);
     }
 
+    /// <summary>
+    /// Goes back one step: closes the topmost modal page, otherwise pops the current page.
+    /// </summary>
+    /// <returns><c>false</c> if there is nothing to go back to (no modal and only the root page).</returns>
+    public bool TryGoBack(bool animated)
+    {
+        if (ModalStack.Count > 0)
+        {
+            _ = PopModalAsync(animated);
+            return true;
+        }
+
+        if (NavigationStack.Count > 1)
+        {
+            _ = PopAsync(animated);
+            return true;
+        }
+
+        return false;
+    }
+
     public async Task PopToRootAsync(bool animated)
     {
         while (NavigationStack.Count > 1)

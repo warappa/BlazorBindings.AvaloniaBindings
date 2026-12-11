@@ -260,6 +260,68 @@ public class NonUriNavigationTests
         Assert.That(isTopDisposed, Is.False);
     }
 
+    [AvaloniaTest]
+    public async Task BackRequested_PopsPage()
+    {
+        var isDisposed = false;
+        await _navigationService.PushAsync<PageContentWithDispose>(animated: false);
+        var component = (PageContentWithDispose)_nativeNavigation.NavigationStack.Last().GetValue(TestProperties.ComponentProperty)!;
+        component.OnDispose += () => isDisposed = true;
+
+        Tick();
+
+        var handled = RaiseBackRequested();
+
+        // Back navigation is animated: the page is detached (and disposed) once the 1 s transition finished.
+        // The headless animation clock follows real time, so wait for it (layout starts the transition).
+        var window = ((TestApplication)Avalonia.Application.Current!).Window!;
+        var stopwatch = System.Diagnostics.Stopwatch.StartNew();
+        while (!isDisposed && stopwatch.Elapsed < TimeSpan.FromSeconds(5))
+        {
+            window.UpdateLayout();
+            Avalonia.Headless.AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+            Tick();
+            System.Threading.Thread.Sleep(10);
+        }
+
+        Assert.That(handled);
+        Assert.That(_nativeNavigation.NavigationStack, Is.EqualTo(new[] { _rootPage }));
+        Assert.That(_nativeNavigation.CurrentPage, Is.EqualTo(_rootPage));
+        Assert.That(isDisposed);
+    }
+
+    [AvaloniaTest]
+    public async Task BackRequested_ClosesTopModalFirst()
+    {
+        await _navigationService.PushAsync<PageContent>(animated: false);
+        await _navigationService.PushModalAsync<PageContent>(animated: false);
+        var lowerModal = _nativeNavigation.ModalStack.Last();
+        await _navigationService.PushModalAsync<PageContentWithParameters>(animated: false);
+
+        var handled = RaiseBackRequested();
+
+        Assert.That(handled);
+        Assert.That(_nativeNavigation.ModalStack, Is.EqualTo(new[] { lowerModal }));
+        Assert.That(_nativeNavigation.NavigationStack, Has.Count.EqualTo(2));
+    }
+
+    [AvaloniaTest]
+    public void BackRequested_AtRoot_IsNotHandled()
+    {
+        var handled = RaiseBackRequested();
+
+        Assert.That(handled, Is.False);
+        Assert.That(_nativeNavigation.NavigationStack, Is.EqualTo(new[] { _rootPage }));
+    }
+
+    private static bool RaiseBackRequested()
+    {
+        var window = ((TestApplication)Avalonia.Application.Current!).Window!;
+        var args = new Avalonia.Interactivity.RoutedEventArgs(AC.TopLevel.BackRequestedEvent);
+        window.RaiseEvent(args);
+        return args.Handled;
+    }
+
     private void Tick()
     {
         Avalonia.Threading.Dispatcher.UIThread.RunJobs(DispatcherPriority.SystemIdle);
