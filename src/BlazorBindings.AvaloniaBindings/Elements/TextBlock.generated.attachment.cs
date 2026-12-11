@@ -27,18 +27,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         Avalonia.Controls.TextBlock.SetBaselineOffset((Avalonia.Controls.Control)element, (double)Convert.ChangeType(value, typeof(double)));
                     }
                 });
-            AttachedPropertyRegistry.RegisterAttachedPropertyHandler("TextBlock.LetterSpacing",
-                (element, value) => 
-                {
-                    if (value?.Equals(AvaloniaProperty.UnsetValue) == true)
-                    {
-                        element.ClearValue(AC.TextBlock.LetterSpacingProperty);
-                    }
-                    else
-                    {
-                        Avalonia.Controls.TextBlock.SetLetterSpacing((Avalonia.Controls.Control)element, (double)Convert.ChangeType(value, typeof(double)));
-                    }
-                });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("TextBlock.LineHeight",
                 (element, value) => 
                 {
@@ -114,15 +102,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             return element;
         }
         /// <summary>
-        /// Defines the <see cref="P:Avalonia.Controls.TextBlock.LetterSpacing" /> property.
-        /// </summary>
-        public static Control TextBlockLetterSpacing(this Control element, double value)
-        {
-            element.AttachedProperties["TextBlock.LetterSpacing"] = value;
-        
-            return element;
-        }
-        /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.TextBlock.LineHeight" /> property.
         /// </summary>
         public static Control TextBlockLineHeight(this Control element, double value)
@@ -177,11 +156,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         [Parameter] public double BaselineOffset { get; set; }
 
         /// <summary>
-        /// Defines the <see cref="P:Avalonia.Controls.TextBlock.LetterSpacing" /> property.
-        /// </summary>
-        [Parameter] public double LetterSpacing { get; set; }
-
-        /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.TextBlock.LineHeight" /> property.
         /// </summary>
         [Parameter] public double LineHeight { get; set; }
@@ -222,14 +196,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     {
                         BaselineOffset = (double)value;
                         //NativeControl.BaselineOffsetProperty = BaselineOffset;
-                    }
-                    break;
-
-                    case nameof(LetterSpacing):
-                    if (!Equals(LetterSpacing, value))
-                    {
-                        LetterSpacing = (double)value;
-                        //NativeControl.LetterSpacingProperty = LetterSpacing;
                     }
                     break;
 
@@ -293,15 +259,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     Avalonia.Controls.TextBlock.SetBaselineOffset((Avalonia.Controls.Control)parentElement, BaselineOffset);
                 }
                 
-                if (LetterSpacing == Avalonia.Controls.TextBlock.LetterSpacingProperty.GetDefaultValue(parentElement.GetType()))
-                {
-                    ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.TextBlock.LetterSpacingProperty);
-                }
-                else
-                {
-                    Avalonia.Controls.TextBlock.SetLetterSpacing((Avalonia.Controls.Control)parentElement, LetterSpacing);
-                }
-                
                 if (LineHeight == Avalonia.Controls.TextBlock.LineHeightProperty.GetDefaultValue(parentElement.GetType()))
                 {
                     ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.TextBlock.LineHeightProperty);
@@ -356,7 +313,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             if (parentType is not null)
             {
                 BaselineOffset = BaselineOffset != default ? BaselineOffset : Avalonia.Controls.TextBlock.BaselineOffsetProperty.GetDefaultValue(parentType);
-                LetterSpacing = LetterSpacing != default ? LetterSpacing : Avalonia.Controls.TextBlock.LetterSpacingProperty.GetDefaultValue(parentType);
                 LineHeight = LineHeight != default ? LineHeight : Avalonia.Controls.TextBlock.LineHeightProperty.GetDefaultValue(parentType);
                 MaxLines = MaxLines != default ? MaxLines : Avalonia.Controls.TextBlock.MaxLinesProperty.GetDefaultValue(parentType);
                 TextAlignment = TextAlignment != default ? TextAlignment : Avalonia.Controls.TextBlock.TextAlignmentProperty.GetDefaultValue(parentType);
@@ -376,7 +332,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             if (parentType is not null)
             {
                 BaselineOffset = Avalonia.Controls.TextBlock.BaselineOffsetProperty.GetDefaultValue(parentType);
-                LetterSpacing = Avalonia.Controls.TextBlock.LetterSpacingProperty.GetDefaultValue(parentType);
                 LineHeight = Avalonia.Controls.TextBlock.LineHeightProperty.GetDefaultValue(parentType);
                 MaxLines = Avalonia.Controls.TextBlock.MaxLinesProperty.GetDefaultValue(parentType);
                 TextAlignment = Avalonia.Controls.TextBlock.TextAlignmentProperty.GetDefaultValue(parentType);

@@ -5,7 +5,7 @@
 //     the code is regenerated.
 // </auto-generated>
 
-
+using System.Globalization;
 
 #pragma warning disable CA2252
 
@@ -53,7 +53,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// Gets or sets a value indicating whether the calendar is displayed in months, years, or decades.
         /// </summary>
         /// <value>
-        /// A value indicating what length of time the <see cref="T:System.Windows.Controls.Calendar" /> should display.
+        /// A value indicating what length of time the <see cref="T:Avalonia.Controls.Calendar" /> should display.
         /// </value>
         [Parameter] public AC.CalendarMode? DisplayMode { get; set; }
         /// <summary>
@@ -72,6 +72,10 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// </value>
         [Parameter] public bool? IsTodayHighlighted { get; set; }
         /// <summary>
+        /// Gets or sets a value indicating whether week numbers are shown in the month view.
+        /// </summary>
+        [Parameter] public bool? IsWeekNumberVisible { get; set; }
+        /// <summary>
         /// Gets or sets the currently selected date.
         /// </summary>
         /// <value>
@@ -82,9 +86,13 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// Gets or sets a value that indicates what kind of selections are allowed.
         /// </summary>
         /// <value>
-        /// A value that indicates the current selection mode. The default is <see cref="F:System.Windows.Controls.CalendarSelectionMode.SingleDate" />.
+        /// A value that indicates the current selection mode. The default is <see cref="F:Avalonia.Controls.CalendarSelectionMode.SingleDate" />.
         /// </value>
         [Parameter] public AC.CalendarSelectionMode? SelectionMode { get; set; }
+        /// <summary>
+        /// Gets or sets the rule used to determine the first week of the year for week number display. The default is taken from the current culture.
+        /// </summary>
+        [Parameter] public CalendarWeekRule? WeekNumberRule { get; set; }
         [Parameter] public EventCallback<AC.SelectionChangedEventArgs> OnSelectedDatesChanged { get; set; }
         [Parameter] public EventCallback<DateTime?> DisplayDateChanged { get; set; }
         [Parameter] public EventCallback<AC.CalendarMode?> DisplayModeChanged { get; set; }
@@ -153,6 +161,13 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         NativeControl.IsTodayHighlighted = IsTodayHighlighted ?? (bool)AC.Calendar.IsTodayHighlightedProperty.GetDefaultValue(AC.Calendar.IsTodayHighlightedProperty.OwnerType);
                     }
                     break;
+                case nameof(IsWeekNumberVisible):
+                    if (!Equals(IsWeekNumberVisible, value))
+                    {
+                        IsWeekNumberVisible = (bool?)value;
+                        NativeControl.IsWeekNumberVisible = IsWeekNumberVisible ?? (bool)AC.Calendar.IsWeekNumberVisibleProperty.GetDefaultValue(AC.Calendar.IsWeekNumberVisibleProperty.OwnerType);
+                    }
+                    break;
                 case nameof(SelectedDate):
                     if (!Equals(SelectedDate, value))
                     {
@@ -165,6 +180,13 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     {
                         SelectionMode = (AC.CalendarSelectionMode?)value;
                         NativeControl.SelectionMode = SelectionMode ?? (AC.CalendarSelectionMode)AC.Calendar.SelectionModeProperty.GetDefaultValue(AC.Calendar.SelectionModeProperty.OwnerType);
+                    }
+                    break;
+                case nameof(WeekNumberRule):
+                    if (!Equals(WeekNumberRule, value))
+                    {
+                        WeekNumberRule = (CalendarWeekRule?)value;
+                        NativeControl.WeekNumberRule = WeekNumberRule ?? (CalendarWeekRule)AC.Calendar.WeekNumberRuleProperty.GetDefaultValue(AC.Calendar.WeekNumberRuleProperty.OwnerType);
                     }
                     break;
                 case nameof(OnSelectedDatesChanged):

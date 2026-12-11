@@ -50,6 +50,10 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// </summary>
         [Parameter] public global::Avalonia.Media.FontStyle? FontStyle { get; set; }
         /// <summary>
+        /// Gets or sets the variable-font axis values (e.g. <c>wght=700</c>) used to draw the control's text. <c>null</c> means the font's design defaults.
+        /// </summary>
+        [Parameter] public global::Avalonia.Media.FontVariationSettings FontVariations { get; set; }
+        /// <summary>
         /// Gets or sets the font weight used to draw the control's text.
         /// </summary>
         [Parameter] public global::Avalonia.Media.FontWeight? FontWeight { get; set; }
@@ -157,6 +161,13 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     {
                         FontStyle = (global::Avalonia.Media.FontStyle?)value;
                         NativeControl.FontStyle = FontStyle ?? (global::Avalonia.Media.FontStyle)AC.TextBlock.FontStyleProperty.GetDefaultValue(AC.TextBlock.FontStyleProperty.OwnerType);
+                    }
+                    break;
+                case nameof(FontVariations):
+                    if (!Equals(FontVariations, value))
+                    {
+                        FontVariations = (global::Avalonia.Media.FontVariationSettings)value;
+                        NativeControl.FontVariations = FontVariations;
                     }
                     break;
                 case nameof(FontWeight):
