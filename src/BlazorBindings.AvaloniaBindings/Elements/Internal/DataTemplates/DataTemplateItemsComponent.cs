@@ -12,6 +12,10 @@ internal class DataTemplateItemsComponent<TControl, TItem> : NativeControlCompon
         foreach (var itemRoot in _itemRoots)
         {
             builder.OpenComponent<InitializedContentView>(1);
+            // Roots are removed from the middle of the list when Avalonia discards them.
+            // The key makes sure Blazor removes exactly that root's components instead of
+            // shifting all following components onto other roots.
+            builder.SetKey(itemRoot);
 
             builder.AddAttribute(2, nameof(InitializedContentView.NativeControl), itemRoot);
             builder.AddAttribute(3, "ChildContent", (RenderFragment)(builder =>
@@ -31,13 +35,54 @@ internal class DataTemplateItemsComponent<TControl, TItem> : NativeControlCompon
     [Parameter] public RenderFragment<TItem> Template { get; set; }
 
     private readonly List<AvaloniaContentView> _itemRoots = [];
+    // Roots that have had a parent at least once. Only those can become orphaned;
+    // a fresh root has no parent until Avalonia attaches it to its presenter.
+    private readonly HashSet<AvaloniaContentView> _attachedRoots = [];
+    private bool _releaseScheduled;
 
     public AvaloniaContentView AddTemplateRoot()
     {
         var templateRoot = new AvaloniaContentView();
+        templateRoot.PropertyChanged += OnTemplateRootPropertyChanged;
         _itemRoots.Add(templateRoot);
         StateHasChanged();
         return templateRoot;
+    }
+
+    private void OnTemplateRootPropertyChanged(object sender, Avalonia.AvaloniaPropertyChangedEventArgs e)
+    {
+        if (e.Property != Avalonia.StyledElement.ParentProperty)
+            return;
+
+        if (e.NewValue is not null)
+        {
+            _attachedRoots.Add((AvaloniaContentView)sender);
+        }
+        else if (!_releaseScheduled)
+        {
+            // The data template is not recycling: once a presenter drops a root, Avalonia never
+            // uses it again. Release it after the current pass, in case it is only being re-parented.
+            _releaseScheduled = true;
+            Avalonia.Threading.Dispatcher.UIThread.Post(ReleaseOrphanedRoots, Avalonia.Threading.DispatcherPriority.Background);
+        }
+    }
+
+    private void ReleaseOrphanedRoots()
+    {
+        _releaseScheduled = false;
+
+        var removed = _itemRoots.RemoveAll(root =>
+        {
+            if (root.Parent is not null || !_attachedRoots.Contains(root))
+                return false;
+
+            root.PropertyChanged -= OnTemplateRootPropertyChanged;
+            _attachedRoots.Remove(root);
+            return true;
+        });
+
+        if (removed > 0)
+            StateHasChanged();
     }
 
     void INonPhysicalChild.SetParent(object parentElement)

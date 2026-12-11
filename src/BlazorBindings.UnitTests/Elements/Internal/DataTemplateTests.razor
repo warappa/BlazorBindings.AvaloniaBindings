@@ -29,6 +29,8 @@
         templateRoot.DataContext = 2;
         StateHasChanged();
 
+        // Content is recreated for a different item, so component state is never carried over.
+        label = templateRoot.GetTemplateContent<AC.Label>();
         Assert.That(label.Content, Is.EqualTo("2 - many"));
     }
 

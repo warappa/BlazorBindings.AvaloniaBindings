@@ -1,0 +1,19 @@
+@* Captures its parameter once, like a component holding a per-item view model. *@
+@implements IDisposable
+<TextBlock Text="@_captured" Tag="@("item-text")" />
+
+@code {
+    public static int Alive;
+
+    [Parameter] public string Value { get; set; }
+
+    private string _captured;
+
+    protected override void OnInitialized()
+    {
+        Alive++;
+        _captured = Value;
+    }
+
+    public void Dispose() => Alive--;
+}
