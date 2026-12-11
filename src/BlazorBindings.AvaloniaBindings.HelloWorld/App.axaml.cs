@@ -20,6 +20,9 @@ public class App : BlazorBindingsApplicationMainPage
     {
         base.OnFrameworkInitializationCompleted();
 
-        this.AttachDevTools();
+#if DEBUG
+        // Connects to the external AvaloniaUI Developer Tools (F12); the package is referenced in Debug only.
+        this.AttachDeveloperTools();
+#endif
     }
 }

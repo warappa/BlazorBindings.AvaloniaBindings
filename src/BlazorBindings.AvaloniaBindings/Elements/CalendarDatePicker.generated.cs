@@ -5,7 +5,7 @@
 //     the code is regenerated.
 // </auto-generated>
 
-
+using System.Globalization;
 
 #pragma warning disable CA2252
 
@@ -21,6 +21,12 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             RegisterAdditionalHandlers();
         }
 
+        /// <summary>
+        /// Gets or sets the custom date format used for display (and/or parsing) the date displayed to the user. Not used unless <see cref="P:Avalonia.Controls.CalendarDatePicker.SelectedDateFormat" /> is <see cref="F:Avalonia.Controls.CalendarDatePickerFormat.Custom" />.
+        /// </summary>
+        /// <value>
+        /// The default is "d".
+        /// </value>
         [Parameter] public string CustomDateFormatString { get; set; }
         /// <summary>
         /// Gets or sets the date to display.
@@ -68,6 +74,9 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// True if the current date is highlighted; otherwise, false. The default is true.
         /// </value>
         [Parameter] public bool? IsTodayHighlighted { get; set; }
+        [Parameter] public bool? IsWeekNumberVisible { get; set; }
+        [Parameter] public global::Avalonia.Media.IBrush PlaceholderForeground { get; set; }
+        [Parameter] public string PlaceholderText { get; set; }
         /// <summary>
         /// Gets or sets the currently selected date.
         /// </summary>
@@ -89,12 +98,16 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// The text displayed by the <see cref="T:Avalonia.Controls.CalendarDatePicker" />.
         /// </value>
         [Parameter] public string Text { get; set; }
-        [Parameter] public bool? UseFloatingWatermark { get; set; }
+        /// <summary>
+        /// Gets or sets the custom bidirectional Text-Value converter for custom date string formatting (e.g. for converting user input formats to DateTime or displaying a DateTime in a custom string format). If set, has priority for formatting over <see cref="P:Avalonia.Controls.CalendarDatePicker.CustomDateFormatString" />. Convert: DateTime -&gt; string ConvertBack: string -&gt; DateTIme
+        /// </summary>
+        [Parameter] public global::Avalonia.Data.Converters.IValueConverter TextConverter { get; set; }
+        [Parameter] public bool? UseFloatingPlaceholder { get; set; }
         /// <summary>
         /// Gets or sets the vertical alignment of the content within the control.
         /// </summary>
         [Parameter] public global::Avalonia.Layout.VerticalAlignment? VerticalContentAlignment { get; set; }
-        [Parameter] public string Watermark { get; set; }
+        [Parameter] public CalendarWeekRule? WeekNumberRule { get; set; }
         [Parameter] public EventCallback OnCalendarClosed { get; set; }
         [Parameter] public EventCallback OnCalendarOpened { get; set; }
         [Parameter] public EventCallback<AC.CalendarDatePickerDateValidationErrorEventArgs> OnDateValidationError { get; set; }
@@ -164,6 +177,27 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         NativeControl.IsTodayHighlighted = IsTodayHighlighted ?? (bool)AC.CalendarDatePicker.IsTodayHighlightedProperty.GetDefaultValue(AC.CalendarDatePicker.IsTodayHighlightedProperty.OwnerType);
                     }
                     break;
+                case nameof(IsWeekNumberVisible):
+                    if (!Equals(IsWeekNumberVisible, value))
+                    {
+                        IsWeekNumberVisible = (bool?)value;
+                        NativeControl.IsWeekNumberVisible = IsWeekNumberVisible ?? (bool)AC.CalendarDatePicker.IsWeekNumberVisibleProperty.GetDefaultValue(AC.CalendarDatePicker.IsWeekNumberVisibleProperty.OwnerType);
+                    }
+                    break;
+                case nameof(PlaceholderForeground):
+                    if (!Equals(PlaceholderForeground, value))
+                    {
+                        PlaceholderForeground = (global::Avalonia.Media.IBrush)value;
+                        NativeControl.PlaceholderForeground = PlaceholderForeground;
+                    }
+                    break;
+                case nameof(PlaceholderText):
+                    if (!Equals(PlaceholderText, value))
+                    {
+                        PlaceholderText = (string)value;
+                        NativeControl.PlaceholderText = PlaceholderText;
+                    }
+                    break;
                 case nameof(SelectedDate):
                     if (!Equals(SelectedDate, value))
                     {
@@ -185,11 +219,18 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         NativeControl.Text = Text;
                     }
                     break;
-                case nameof(UseFloatingWatermark):
-                    if (!Equals(UseFloatingWatermark, value))
+                case nameof(TextConverter):
+                    if (!Equals(TextConverter, value))
                     {
-                        UseFloatingWatermark = (bool?)value;
-                        NativeControl.UseFloatingWatermark = UseFloatingWatermark ?? (bool)AC.CalendarDatePicker.UseFloatingWatermarkProperty.GetDefaultValue(AC.CalendarDatePicker.UseFloatingWatermarkProperty.OwnerType);
+                        TextConverter = (global::Avalonia.Data.Converters.IValueConverter)value;
+                        NativeControl.TextConverter = TextConverter;
+                    }
+                    break;
+                case nameof(UseFloatingPlaceholder):
+                    if (!Equals(UseFloatingPlaceholder, value))
+                    {
+                        UseFloatingPlaceholder = (bool?)value;
+                        NativeControl.UseFloatingPlaceholder = UseFloatingPlaceholder ?? (bool)AC.CalendarDatePicker.UseFloatingPlaceholderProperty.GetDefaultValue(AC.CalendarDatePicker.UseFloatingPlaceholderProperty.OwnerType);
                     }
                     break;
                 case nameof(VerticalContentAlignment):
@@ -199,11 +240,11 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         NativeControl.VerticalContentAlignment = VerticalContentAlignment ?? (global::Avalonia.Layout.VerticalAlignment)AC.CalendarDatePicker.VerticalContentAlignmentProperty.GetDefaultValue(AC.CalendarDatePicker.VerticalContentAlignmentProperty.OwnerType);
                     }
                     break;
-                case nameof(Watermark):
-                    if (!Equals(Watermark, value))
+                case nameof(WeekNumberRule):
+                    if (!Equals(WeekNumberRule, value))
                     {
-                        Watermark = (string)value;
-                        NativeControl.Watermark = Watermark;
+                        WeekNumberRule = (CalendarWeekRule?)value;
+                        NativeControl.WeekNumberRule = WeekNumberRule ?? (CalendarWeekRule)AC.CalendarDatePicker.WeekNumberRuleProperty.GetDefaultValue(AC.CalendarDatePicker.WeekNumberRuleProperty.OwnerType);
                     }
                     break;
                 case nameof(OnCalendarClosed):

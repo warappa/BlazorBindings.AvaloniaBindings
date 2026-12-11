@@ -12,7 +12,7 @@ using A = Avalonia;
 namespace BlazorBindings.AvaloniaBindings.Elements
 {
     /// <summary>
-    /// Extends an <see cref="T:Avalonia.Animation.Animatable" /> with the following features: - An inherited <see cref="P:Avalonia.StyledElement.DataContext" />. - Implements <see cref="T:Avalonia.Styling.IStyleable" /> to allow styling to work on the styled element. - Implements <see cref="T:Avalonia.LogicalTree.ILogical" /> to form part of a logical tree. - A collection of class strings for custom styling.
+    /// Extends an <see cref="T:Avalonia.Animation.Animatable" /> with the following features: - An inherited <see cref="P:Avalonia.StyledElement.DataContext" />. - Implements <see cref="T:Avalonia.LogicalTree.ILogical" /> to form part of a logical tree. - A collection of class strings for custom styling.
     /// </summary>
     public partial class StyledElement : BlazorBindings.AvaloniaBindings.Elements.Animation.Animatable
     {

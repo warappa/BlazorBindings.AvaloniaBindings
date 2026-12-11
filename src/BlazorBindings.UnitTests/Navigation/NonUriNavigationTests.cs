@@ -273,15 +273,11 @@ public class NonUriNavigationTests
         var handled = RaiseBackRequested();
 
         // Back navigation is animated: the page is detached (and disposed) once the 1 s transition finished.
-        // The headless animation clock follows real time, so wait for it (layout starts the transition).
-        var window = ((TestApplication)Avalonia.Application.Current!).Window!;
+        // The animation clock follows real time and is pulsed by the dispatcher, so yield to it while waiting.
         var stopwatch = System.Diagnostics.Stopwatch.StartNew();
         while (!isDisposed && stopwatch.Elapsed < TimeSpan.FromSeconds(5))
         {
-            window.UpdateLayout();
-            Avalonia.Headless.AvaloniaHeadlessPlatform.ForceRenderTimerTick();
-            Tick();
-            System.Threading.Thread.Sleep(10);
+            await Task.Delay(10);
         }
 
         Assert.That(handled);

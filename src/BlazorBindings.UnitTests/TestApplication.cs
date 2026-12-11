@@ -20,6 +20,7 @@ public class TestApplication : BlazorBindingsApplication, IAvaloniaBlazorApplica
 
     public static AppBuilder BuildAvaloniaApp() => AppBuilder.Configure<TestApplication>()
         .UseSkia()
+        .UseHarfBuzz()
         .UseHeadless(new AvaloniaHeadlessPlatformOptions
         {
             UseHeadlessDrawing = false

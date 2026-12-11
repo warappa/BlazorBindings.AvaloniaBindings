@@ -295,7 +295,7 @@
         Assert.That(anyChecked, Is.True, "no row details were rendered. visuals: " + string.Join(", ", types) + " presenters: " + string.Join(" ", presenters)
             + $" template={dataGrid.RowDetailsTemplate?.GetType().Name} mode={dataGrid.RowDetailsVisibilityMode}"
             + $" itemsSource={dataGrid.ItemsSource?.GetType().Name}/{dataGrid.ItemsSource?.Cast<object>().Count()} columns={dataGrid.Columns.Count} auto={dataGrid.AutoGenerateColumns}"
-            + $" attached={dataGrid.GetVisualRoot() is not null} bounds={dataGrid.Bounds} isVisible={dataGrid.IsEffectivelyVisible} windowContent={((TestApplication)Avalonia.Application.Current!).Window?.Content?.GetType().Name}");
+            + $" attached={AC.TopLevel.GetTopLevel(dataGrid) is not null} bounds={dataGrid.Bounds} isVisible={dataGrid.IsEffectivelyVisible} windowContent={((TestApplication)Avalonia.Application.Current!).Window?.Content?.GetType().Name}");
     }
 
     // ---------- ContentControl.ContentTemplate (non-generic RenderFragment) ----------

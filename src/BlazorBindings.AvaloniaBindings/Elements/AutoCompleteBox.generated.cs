@@ -110,6 +110,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// </value>
         [Parameter] public int? MinimumPrefixLength { get; set; }
         /// <summary>
+        /// Gets or sets the brush used for the foreground color of the placeholder text.
+        /// </summary>
+        [Parameter] public global::Avalonia.Media.IBrush PlaceholderForeground { get; set; }
+        /// <summary>
+        /// Gets or sets the placeholder or descriptive text that is displayed even if the text is not yet set.
+        /// </summary>
+        [Parameter] public string PlaceholderText { get; set; }
+        /// <summary>
         /// Gets or sets the selected item in the drop-down.
         /// </summary>
         /// <value>
@@ -138,18 +146,21 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// </value>
         [Parameter] public AC.AutoCompleteSelector<string> TextSelector { get; set; }
         /// <summary>
-        /// Gets or sets the <see cref="T:Avalonia.Data.Binding" /> that is used to get the values for display in the text portion of the <see cref="T:Avalonia.Controls.AutoCompleteBox" /> control.
+        /// Gets or sets a value indicating whether the <see cref="P:Avalonia.Controls.AutoCompleteBox.PlaceholderText" /> will still be shown above the <see cref="P:Avalonia.Controls.AutoCompleteBox.Text" /> even after a text value is set.
         /// </summary>
-        /// <value>
-        /// The <see cref="T:Avalonia.Data.IBinding" /> object used when binding to a collection property.
-        /// </value>
-        [Parameter] public global::Avalonia.Data.IBinding ValueMemberBinding { get; set; }
-        [Parameter] public string Watermark { get; set; }
+        [Parameter] public bool? UseFloatingPlaceholder { get; set; }
         /// <summary>
-        /// Gets or sets the <see cref="T:Avalonia.DataTemplate" /> used to display each item in the drop-down portion of the control.
+        /// Gets or sets the <see cref="T:Avalonia.Data.BindingBase" /> that is used to get the values for display in the text portion of the <see cref="T:Avalonia.Controls.AutoCompleteBox" /> control.
         /// </summary>
         /// <value>
-        /// The <see cref="T:Avalonia.DataTemplate" /> used to display each item in the drop-down. The default is null.
+        /// The <see cref="T:Avalonia.Data.BindingBase" /> object used when binding to a collection property.
+        /// </value>
+        [Parameter] public global::Avalonia.Data.BindingBase ValueMemberBinding { get; set; }
+        /// <summary>
+        /// Gets or sets the <see cref="T:Avalonia.Controls.Templates.IDataTemplate" /> used to display each item in the drop-down portion of the control.
+        /// </summary>
+        /// <value>
+        /// The <see cref="T:Avalonia.Controls.Templates.IDataTemplate" /> used to display each item in the drop-down. The default is null.
         /// </value>
         [Parameter] public RenderFragment ItemTemplate { get; set; }
         [Parameter] public EventCallback<string> TextChanged { get; set; }
@@ -274,6 +285,20 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         NativeControl.MinimumPrefixLength = MinimumPrefixLength ?? (int)AC.AutoCompleteBox.MinimumPrefixLengthProperty.GetDefaultValue(AC.AutoCompleteBox.MinimumPrefixLengthProperty.OwnerType);
                     }
                     break;
+                case nameof(PlaceholderForeground):
+                    if (!Equals(PlaceholderForeground, value))
+                    {
+                        PlaceholderForeground = (global::Avalonia.Media.IBrush)value;
+                        NativeControl.PlaceholderForeground = PlaceholderForeground;
+                    }
+                    break;
+                case nameof(PlaceholderText):
+                    if (!Equals(PlaceholderText, value))
+                    {
+                        PlaceholderText = (string)value;
+                        NativeControl.PlaceholderText = PlaceholderText;
+                    }
+                    break;
                 case nameof(SelectedItem):
                     if (!Equals(SelectedItem, value))
                     {
@@ -302,18 +327,18 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         NativeControl.TextSelector = TextSelector;
                     }
                     break;
+                case nameof(UseFloatingPlaceholder):
+                    if (!Equals(UseFloatingPlaceholder, value))
+                    {
+                        UseFloatingPlaceholder = (bool?)value;
+                        NativeControl.UseFloatingPlaceholder = UseFloatingPlaceholder ?? (bool)AC.AutoCompleteBox.UseFloatingPlaceholderProperty.GetDefaultValue(AC.AutoCompleteBox.UseFloatingPlaceholderProperty.OwnerType);
+                    }
+                    break;
                 case nameof(ValueMemberBinding):
                     if (!Equals(ValueMemberBinding, value))
                     {
-                        ValueMemberBinding = (global::Avalonia.Data.IBinding)value;
+                        ValueMemberBinding = (global::Avalonia.Data.BindingBase)value;
                         NativeControl.ValueMemberBinding = ValueMemberBinding;
-                    }
-                    break;
-                case nameof(Watermark):
-                    if (!Equals(Watermark, value))
-                    {
-                        Watermark = (string)value;
-                        NativeControl.Watermark = Watermark;
                     }
                     break;
                 case nameof(ItemTemplate):

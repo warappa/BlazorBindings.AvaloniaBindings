@@ -19,6 +19,10 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
             RegisterAdditionalHandlers();
         }
 
+        /// <summary>
+        /// Gets or sets whether this Flyout is currently open.
+        /// </summary>
+        [Parameter] public bool? IsOpen { get; set; }
         [Parameter] public EventCallback OnOpened { get; set; }
         [Parameter] public EventCallback OnClosed { get; set; }
 
@@ -29,6 +33,13 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
         {
             switch (name)
             {
+                case nameof(IsOpen):
+                    if (!Equals(IsOpen, value))
+                    {
+                        IsOpen = (bool?)value;
+                        NativeControl.IsOpen = IsOpen ?? (bool)ACP.FlyoutBase.IsOpenProperty.GetDefaultValue(ACP.FlyoutBase.IsOpenProperty.OwnerType);
+                    }
+                    break;
                 case nameof(OnOpened):
                     if (!Equals(OnOpened, value))
                     {
