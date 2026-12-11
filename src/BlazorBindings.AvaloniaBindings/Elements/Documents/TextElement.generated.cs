@@ -47,6 +47,10 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Documents
         /// </summary>
         [Parameter] public global::Avalonia.Media.FontStyle? FontStyle { get; set; }
         /// <summary>
+        /// Gets or sets the variable-font axis values in user space, e.g. <c>wght=700, wdth=85</c>. <c>null</c> means the font's design defaults. Fonts that are not variable ignore the settings; variable fonts clamp each value to their own axis range.
+        /// </summary>
+        [Parameter] public global::Avalonia.Media.FontVariationSettings FontVariations { get; set; }
+        /// <summary>
         /// Gets or sets the font weight.
         /// </summary>
         [Parameter] public global::Avalonia.Media.FontWeight? FontWeight { get; set; }
@@ -54,6 +58,10 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Documents
         /// Gets or sets a brush used to paint the text.
         /// </summary>
         [Parameter] public global::Avalonia.Media.IBrush Foreground { get; set; }
+        /// <summary>
+        /// Gets or sets the letter spacing.
+        /// </summary>
+        [Parameter] public double? LetterSpacing { get; set; }
 
         public new ACD.TextElement NativeControl => (ACD.TextElement)((AvaloniaObject)this).NativeControl;
 
@@ -104,6 +112,13 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Documents
                         NativeControl.FontStyle = FontStyle ?? (global::Avalonia.Media.FontStyle)ACD.TextElement.FontStyleProperty.GetDefaultValue(ACD.TextElement.FontStyleProperty.OwnerType);
                     }
                     break;
+                case nameof(FontVariations):
+                    if (!Equals(FontVariations, value))
+                    {
+                        FontVariations = (global::Avalonia.Media.FontVariationSettings)value;
+                        NativeControl.FontVariations = FontVariations;
+                    }
+                    break;
                 case nameof(FontWeight):
                     if (!Equals(FontWeight, value))
                     {
@@ -116,6 +131,13 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Documents
                     {
                         Foreground = (global::Avalonia.Media.IBrush)value;
                         NativeControl.Foreground = Foreground;
+                    }
+                    break;
+                case nameof(LetterSpacing):
+                    if (!Equals(LetterSpacing, value))
+                    {
+                        LetterSpacing = (double?)value;
+                        NativeControl.LetterSpacing = LetterSpacing ?? (double)ACD.TextElement.LetterSpacingProperty.GetDefaultValue(ACD.TextElement.LetterSpacingProperty.OwnerType);
                     }
                     break;
 

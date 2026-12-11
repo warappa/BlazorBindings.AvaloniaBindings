@@ -26,6 +26,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Media
         /// Gets or sets the opacity of the brush.
         /// </summary>
         [Parameter] public double? Opacity { get; set; }
+        [Parameter] public AM.ITransform RelativeTransform { get; set; }
         /// <summary>
         /// Gets or sets the transform of the brush.
         /// </summary>
@@ -47,6 +48,13 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Media
                     {
                         Opacity = (double?)value;
                         NativeControl.Opacity = Opacity ?? (double)AM.Brush.OpacityProperty.GetDefaultValue(AM.Brush.OpacityProperty.OwnerType);
+                    }
+                    break;
+                case nameof(RelativeTransform):
+                    if (!Equals(RelativeTransform, value))
+                    {
+                        RelativeTransform = (AM.ITransform)value;
+                        NativeControl.RelativeTransform = RelativeTransform;
                     }
                     break;
                 case nameof(Transform):

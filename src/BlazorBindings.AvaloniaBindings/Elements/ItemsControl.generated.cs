@@ -22,9 +22,9 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         }
 
         /// <summary>
-        /// Gets or sets the <see cref="T:Avalonia.Data.IBinding" /> to use for binding to the display member of each item.
+        /// Gets or sets the <see cref="T:Avalonia.Data.BindingBase" /> to use for binding to the display member of each item.
         /// </summary>
-        [Parameter] public global::Avalonia.Data.IBinding DisplayMemberBinding { get; set; }
+        [Parameter] public global::Avalonia.Data.BindingBase DisplayMemberBinding { get; set; }
         /// <summary>
         /// Gets or sets the <see cref="T:Avalonia.Styling.ControlTheme" /> that is applied to the container element generated for each item.
         /// </summary>
@@ -53,7 +53,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 case nameof(DisplayMemberBinding):
                     if (!Equals(DisplayMemberBinding, value))
                     {
-                        DisplayMemberBinding = (global::Avalonia.Data.IBinding)value;
+                        DisplayMemberBinding = (global::Avalonia.Data.BindingBase)value;
                         NativeControl.DisplayMemberBinding = DisplayMemberBinding;
                     }
                     break;

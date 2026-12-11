@@ -3,6 +3,7 @@
 	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 	x:Class="BlazorBindings.AvaloniaBindings.Navigation.NavigationView"
 	xmlns:local="using:BlazorBindings.AvaloniaBindings.Navigation"
+	x:DataType="local:AvaloniaNavigation"
 	>
 	
 	<Panel.Styles>
@@ -36,7 +37,7 @@
 			</Setter>
 
 			<Setter Property="ItemTemplate">
-				<DataTemplate>
+				<DataTemplate x:DataType="Control">
 					<Border>
 						<Border.Effect>
 							<DropShadowEffect Color="#3000" BlurRadius="20" OffsetX="0" OffsetY="0"/>

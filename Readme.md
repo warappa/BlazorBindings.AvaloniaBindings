@@ -27,7 +27,7 @@ And as this library builds on-top of the same foundation as the regular Blazor i
 
 ## 📋 Requirements
 - **.NET 10** (earlier releases targeted .NET 8)
-- **Avalonia 11.3**
+- **Avalonia 12** (for Avalonia 11.3 use the `v0.1` branch)
 
 ## 🔬 Example: Counter Component
 This is an example on how you use the Blazor UI model to create a **component** (aka. "Blazor UI control").

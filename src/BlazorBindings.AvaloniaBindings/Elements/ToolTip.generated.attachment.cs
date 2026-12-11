@@ -87,6 +87,18 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         Avalonia.Controls.ToolTip.SetServiceEnabled((Avalonia.Controls.Control)element, (bool)Convert.ChangeType(value, typeof(bool)));
                     }
                 });
+            AttachedPropertyRegistry.RegisterAttachedPropertyHandler("ToolTip.ShouldUseOverlayLayer",
+                (element, value) => 
+                {
+                    if (value?.Equals(AvaloniaProperty.UnsetValue) == true)
+                    {
+                        element.ClearValue(AC.ToolTip.ShouldUseOverlayLayerProperty);
+                    }
+                    else
+                    {
+                        Avalonia.Controls.ToolTip.SetShouldUseOverlayLayer((Avalonia.Controls.Control)element, (bool)Convert.ChangeType(value, typeof(bool)));
+                    }
+                });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("ToolTip.ShowDelay",
                 (element, value) => 
                 {
@@ -191,6 +203,12 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         
             return element;
         }
+        public static Control ToolTipShouldUseOverlayLayer(this Control element, bool value)
+        {
+            element.AttachedProperties["ToolTip.ShouldUseOverlayLayer"] = value;
+        
+            return element;
+        }
         /// <summary>
         /// Defines the ToolTip.ShowDelay property.
         /// </summary>
@@ -257,6 +275,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// Defines the ToolTip.ServiceEnabled property.
         /// </summary>
         [Parameter] public bool ServiceEnabled { get; set; }
+
+        [Parameter] public bool ShouldUseOverlayLayer { get; set; }
 
         /// <summary>
         /// Defines the ToolTip.ShowDelay property.
@@ -337,6 +357,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     {
                         ServiceEnabled = (bool)value;
                         //NativeControl.ServiceEnabledProperty = ServiceEnabled;
+                    }
+                    break;
+
+                    case nameof(ShouldUseOverlayLayer):
+                    if (!Equals(ShouldUseOverlayLayer, value))
+                    {
+                        ShouldUseOverlayLayer = (bool)value;
+                        //NativeControl.ShouldUseOverlayLayerProperty = ShouldUseOverlayLayer;
                     }
                     break;
 
@@ -437,6 +465,15 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     Avalonia.Controls.ToolTip.SetServiceEnabled((Avalonia.Controls.Control)parentElement, ServiceEnabled);
                 }
                 
+                if (ShouldUseOverlayLayer == Avalonia.Controls.ToolTip.ShouldUseOverlayLayerProperty.GetDefaultValue(parentElement.GetType()))
+                {
+                    ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.ToolTip.ShouldUseOverlayLayerProperty);
+                }
+                else
+                {
+                    Avalonia.Controls.ToolTip.SetShouldUseOverlayLayer((Avalonia.Controls.Control)parentElement, ShouldUseOverlayLayer);
+                }
+                
                 if (ShowDelay == Avalonia.Controls.ToolTip.ShowDelayProperty.GetDefaultValue(parentElement.GetType()))
                 {
                     ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.ToolTip.ShowDelayProperty);
@@ -478,6 +515,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 IsOpen = IsOpen != default ? IsOpen : Avalonia.Controls.ToolTip.IsOpenProperty.GetDefaultValue(parentType);
                 Placement = Placement != default ? Placement : Avalonia.Controls.ToolTip.PlacementProperty.GetDefaultValue(parentType);
                 ServiceEnabled = ServiceEnabled != default ? ServiceEnabled : Avalonia.Controls.ToolTip.ServiceEnabledProperty.GetDefaultValue(parentType);
+                ShouldUseOverlayLayer = ShouldUseOverlayLayer != default ? ShouldUseOverlayLayer : Avalonia.Controls.ToolTip.ShouldUseOverlayLayerProperty.GetDefaultValue(parentType);
                 ShowDelay = ShowDelay != default ? ShowDelay : Avalonia.Controls.ToolTip.ShowDelayProperty.GetDefaultValue(parentType);
                 ShowOnDisabled = ShowOnDisabled != default ? ShowOnDisabled : Avalonia.Controls.ToolTip.ShowOnDisabledProperty.GetDefaultValue(parentType);
                 VerticalOffset = VerticalOffset != default ? VerticalOffset : Avalonia.Controls.ToolTip.VerticalOffsetProperty.GetDefaultValue(parentType);
@@ -505,6 +543,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 IsOpen = Avalonia.Controls.ToolTip.IsOpenProperty.GetDefaultValue(parentType);
                 Placement = Avalonia.Controls.ToolTip.PlacementProperty.GetDefaultValue(parentType);
                 ServiceEnabled = Avalonia.Controls.ToolTip.ServiceEnabledProperty.GetDefaultValue(parentType);
+                ShouldUseOverlayLayer = Avalonia.Controls.ToolTip.ShouldUseOverlayLayerProperty.GetDefaultValue(parentType);
                 ShowDelay = Avalonia.Controls.ToolTip.ShowDelayProperty.GetDefaultValue(parentType);
                 ShowOnDisabled = Avalonia.Controls.ToolTip.ShowOnDisabledProperty.GetDefaultValue(parentType);
                 VerticalOffset = Avalonia.Controls.ToolTip.VerticalOffsetProperty.GetDefaultValue(parentType);
