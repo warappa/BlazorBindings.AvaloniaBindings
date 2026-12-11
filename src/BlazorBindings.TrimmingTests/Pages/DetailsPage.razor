@@ -1,0 +1,7 @@
+@page "/details/{Id:int}"
+@* Reached only by URI navigation (never by typeof), so only route discovery in the (rooted) app assembly keeps it. *@
+<TextBlock Tag="@("details")" Text="@($"Details {Id}")" />
+
+@code {
+    [Parameter] public int Id { get; set; }
+}

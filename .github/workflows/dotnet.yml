@@ -25,6 +25,16 @@ jobs:
       run: dotnet build BlazorBindings.AvaloniaBindings.sln -c Release --no-restore
     - name: Run tests
       run: dotnet test src/BlazorBindings.UnitTests -c Release --no-build --verbosity normal --collect:"XPlat Code Coverage"
+    # Trimming/NativeAOT smoke test: publishing fails on any trim/AOT warning, running fails if trimmed-away
+    # metadata breaks a component feature (exit code 1). See src/BlazorBindings.TrimmingTests.
+    - name: Publish trimming smoke test (trimmed)
+      run: dotnet publish src/BlazorBindings.TrimmingTests -c Release -r win-x64 -o artifacts/trimmed
+    - name: Run trimming smoke test (trimmed)
+      run: ./artifacts/trimmed/BlazorBindings.TrimmingTests.exe
+    - name: Publish trimming smoke test (NativeAOT)
+      run: dotnet publish src/BlazorBindings.TrimmingTests -c Release -r win-x64 -p:PublishAot=true -o artifacts/aot
+    - name: Run trimming smoke test (NativeAOT)
+      run: ./artifacts/aot/BlazorBindings.TrimmingTests.exe
     - name: Pack nugets
       run: dotnet pack BlazorBindings.AvaloniaBindings.sln -o ./packages -c Release --no-build
     - name: Upload a Build Artifact
