@@ -1,8 +1,8 @@
 ﻿using Avalonia;
 using Avalonia.Controls;
+using AwesomeAssertions;
 using BlazorBindings.UnitTests.Components;
 using BlazorBindings.UnitTests.TestUtils;
-using FluentAssertions;
 
 namespace BlazorBindings.UnitTests;
 
