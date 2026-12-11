@@ -2,6 +2,7 @@
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 
 namespace BlazorBindings.AvaloniaBindings.ComponentGenerator;
@@ -24,16 +25,16 @@ public partial class GeneratedPropertyInfo
     public bool IsRenderFragmentProperty => Kind == GeneratedPropertyKind.RenderFragment;
 
     public bool IsPanelTemplate =>
-        _propertyInfo.Type.GetFullName().StartsWith("Avalonia.Controls.ITemplate<Avalonia.Controls.Panel>");
+        PropertyInfo.Type.GetFullName().StartsWith("Avalonia.Controls.ITemplate<Avalonia.Controls.Panel>");
 
     public bool IsControlTemplate => 
-        //_propertyInfo.Type.GetFullName() == "Avalonia.Markup.Xaml.ControlTemplate" ||
-        _propertyInfo.Type.GetFullName() == "Avalonia.Controls.Templates.IControlTemplate" ||
-        _propertyInfo.Type.GetFullName().StartsWith("Avalonia.Controls.ITemplate<");
+        //PropertyInfo.Type.GetFullName() == "Avalonia.Markup.Xaml.ControlTemplate" ||
+        PropertyInfo.Type.GetFullName() == "Avalonia.Controls.Templates.IControlTemplate" ||
+        PropertyInfo.Type.GetFullName().StartsWith("Avalonia.Controls.ITemplate<");
     public bool IsDataTemplate => 
-        _propertyInfo.Type.GetFullName() == "Avalonia.Markup.Xaml.DataTemplate" ||
-        _propertyInfo.Type.GetFullName() == "Avalonia.Controls.Templates.IDataTemplate";
-    public bool ForceContent => ContainingType.Settings.ContentProperties.Contains(_propertyInfo.Name);
+        PropertyInfo.Type.GetFullName() == "Avalonia.Markup.Xaml.DataTemplate" ||
+        PropertyInfo.Type.GetFullName() == "Avalonia.Controls.Templates.IDataTemplate";
+    public bool ForceContent => ContainingType.Settings.ContentProperties.Contains(PropertyInfo.Name);
 
     public string GetHandleContentProperty()
     {
@@ -45,7 +46,7 @@ public partial class GeneratedPropertyInfo
 
     public string RenderContentProperty()
     {
-        var type = (INamedTypeSymbol)_propertyInfo.Type;
+        var type = (INamedTypeSymbol)PropertyInfo.Type;
         var parameterName = "nativeControl";//$"{type.Name[..1].ToLowerInvariant()}{type.Name[1..]}";
 
         if(AvaloniaContainingTypeName.Contains("ItemsControl"))
@@ -55,42 +56,42 @@ public partial class GeneratedPropertyInfo
 
         if (IsPanelTemplate)
         {
-            return $"\r\n            RenderTreeBuilderHelper.AddControlTemplateProperty<{AvaloniaContainingTypeName}, AC.ITemplate<AC.Panel>>(builder, sequence++, {ComponentPropertyName},\r\n                ({parameterName}, nativeTemplate) => {parameterName}.{_propertyInfo.Name} = nativeTemplate);";
+            return $"\r\n            RenderTreeBuilderHelper.AddControlTemplateProperty<{AvaloniaContainingTypeName}, AC.ITemplate<AC.Panel>>(builder, sequence++, {ComponentPropertyName},\r\n                ({parameterName}, nativeTemplate) => {parameterName}.{PropertyInfo.Name} = nativeTemplate);";
         }
 
         if (IsControlTemplate)
         {
             // RenderTreeBuilderHelper.AddControlTemplateProperty<MC.TemplatedView>(builder, sequence++, ControlTemplate, (x, template) => x.ControlTemplate = template);
-            return $"\r\n            RenderTreeBuilderHelper.AddControlTemplateProperty<{AvaloniaContainingTypeName}, {type.GetFullName()}>(builder, sequence++, {ComponentPropertyName},\r\n                ({parameterName}, nativeTemplate) => {parameterName}.{_propertyInfo.Name} = nativeTemplate);";
+            return $"\r\n            RenderTreeBuilderHelper.AddControlTemplateProperty<{AvaloniaContainingTypeName}, {type.GetFullName()}>(builder, sequence++, {ComponentPropertyName},\r\n                ({parameterName}, nativeTemplate) => {parameterName}.{PropertyInfo.Name} = nativeTemplate);";
         }
         else if (IsDataTemplate && !IsGeneric)
         {
             // RenderTreeBuilderHelper.AddDataTemplateProperty<MC.Shell>(builder, sequence++, FlyoutContent, (x, template) => x.FlyoutContentTemplate = template);
-            return $"\r\n            RenderTreeBuilderHelper.AddDataTemplateProperty<{AvaloniaContainingTypeName}>(builder, sequence++, {ComponentPropertyName},\r\n                ({parameterName}, nativeTemplate) => {parameterName}.{_propertyInfo.Name} = nativeTemplate);";
+            return $"\r\n            RenderTreeBuilderHelper.AddDataTemplateProperty<{AvaloniaContainingTypeName}>(builder, sequence++, {ComponentPropertyName},\r\n                ({parameterName}, nativeTemplate) => {parameterName}.{PropertyInfo.Name} = nativeTemplate);";
         }
         else if (IsDataTemplate && IsGeneric)
         {
             // RenderTreeBuilderHelper.AddDataTemplateProperty<MC.ItemsView, T>(builder, sequence++, ItemTemplate, (x, template) => x.ItemTemplate = template);
             var itemTypeName = GenericTypeArgument is null ? "T" : GetTypeNameAndAddNamespace(GenericTypeArgument);
-            return $"\r\n            RenderTreeBuilderHelper.AddDataTemplateProperty<{AvaloniaContainingTypeName}, {itemTypeName}>(builder, sequence++, {ComponentPropertyName},\r\n                ({parameterName}, nativeTemplate) => {parameterName}.{_propertyInfo.Name} = nativeTemplate);";
+            return $"\r\n            RenderTreeBuilderHelper.AddDataTemplateProperty<{AvaloniaContainingTypeName}, {itemTypeName}>(builder, sequence++, {ComponentPropertyName},\r\n                ({parameterName}, nativeTemplate) => {parameterName}.{PropertyInfo.Name} = nativeTemplate);";
         }
         else if (/*!ForceContent &&*/ IsIListGeneric(type, out var itemType))
         {
             // RenderTreeBuilderHelper.AddListContentProperty<MC.Layout, IView>(builder, sequence++, ChildContent, x => x.Children);
             var itemTypeName = GetTypeNameAndAddNamespace(itemType);
-            return $"\r\n            RenderTreeBuilderHelper.AddListContentProperty<{AvaloniaContainingTypeName}, {itemTypeName}>(builder, sequence++, {ComponentPropertyName},\r\n                {parameterName} => {parameterName}.{_propertyInfo.Name});";
+            return $"\r\n            RenderTreeBuilderHelper.AddListContentProperty<{AvaloniaContainingTypeName}, {itemTypeName}>(builder, sequence++, {ComponentPropertyName},\r\n                {parameterName} => {parameterName}.{PropertyInfo.Name});";
         }
         else if (/*!ForceContent &&*/ IsIList(type))
         {
             // RenderTreeBuilderHelper.AddListContentProperty<MC.Layout, IView>(builder, sequence++, ChildContent, x => x.Children);
             var itemTypeName = "object";
-            return $"\r\n            RenderTreeBuilderHelper.AddListContentProperty<{AvaloniaContainingTypeName}, {itemTypeName}>(builder, sequence++, {ComponentPropertyName},\r\n                {parameterName} => {parameterName}.{_propertyInfo.Name});";
+            return $"\r\n            RenderTreeBuilderHelper.AddListContentProperty<{AvaloniaContainingTypeName}, {itemTypeName}>(builder, sequence++, {ComponentPropertyName},\r\n                {parameterName} => {parameterName}.{PropertyInfo.Name});";
         }
         else
         {
             // RenderTreeBuilderHelper.AddContentProperty<MC.ContentPage>(builder, sequence++, ChildContent, (x, value) => x.Content = (MC.View)value);
             var propTypeName = GetTypeNameAndAddNamespace(type);
-            return $"\r\n            RenderTreeBuilderHelper.AddContentProperty<{AvaloniaContainingTypeName}>(builder, sequence++, {ComponentPropertyName},\r\n                ({parameterName}, data) => {parameterName}.{_propertyInfo.Name} = ({propTypeName})data);";
+            return $"\r\n            RenderTreeBuilderHelper.AddContentProperty<{AvaloniaContainingTypeName}>(builder, sequence++, {ComponentPropertyName},\r\n                ({parameterName}, data) => {parameterName}.{PropertyInfo.Name} = ({propTypeName})data);";
         }
     }
 
@@ -140,19 +141,30 @@ public partial class GeneratedPropertyInfo
         {
             var compilation = containingType.Compilation;
             var contentTypeSymbol = compilation.GetTypeByMetadataName(t.TypeName);
+            if (contentTypeSymbol is null)
+                return false; // e.g. an optional Avalonia assembly that isn't referenced
+
             var conversion = compilation.ClassifyConversion(type, contentTypeSymbol);
             return conversion is { IsIdentity: true }
                 || t.AllowDescendantTypes && conversion is { IsReference: true, IsImplicit: true };
         });
     }
 
-    private static bool IsIListGeneric(ITypeSymbol type, out ITypeSymbol itemType)
+    private static bool IsIListGeneric(ITypeSymbol type, [NotNullWhen(true)] out ITypeSymbol? itemType)
     {
-        var isList = TypeEqualsIList(type, out var outItemType) || type.AllInterfaces.Any(i => IsIListGeneric(i, out outItemType));
-        itemType = outItemType;
-        return isList;
+        if (TypeEqualsIList(type, out itemType))
+            return true;
 
-        static bool TypeEqualsIList(ITypeSymbol type, out ITypeSymbol itemType)
+        foreach (var @interface in type.AllInterfaces)
+        {
+            if (IsIListGeneric(@interface, out itemType))
+                return true;
+        }
+
+        itemType = null;
+        return false;
+
+        static bool TypeEqualsIList(ITypeSymbol type, [NotNullWhen(true)] out ITypeSymbol? itemType)
         {
             if (type is INamedTypeSymbol namedType
                 && namedType.IsGenericType
