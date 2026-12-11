@@ -148,7 +148,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         }
     }
 
-    public class TextBlock_Attachment : NativeControlComponentBase, INonPhysicalChild, IContainerElementHandler
+    public partial class TextBlock_Attachment : NativeControlComponentBase, INonPhysicalChild, IContainerElementHandler
     {
         /// <summary>
         /// DependencyProperty for <see cref="P:Avalonia.Controls.TextBlock.BaselineOffset" /> property.

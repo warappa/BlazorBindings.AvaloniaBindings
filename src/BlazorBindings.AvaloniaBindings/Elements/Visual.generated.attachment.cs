@@ -43,7 +43,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         }
     }
 
-    public class Visual_Attachment : NativeControlComponentBase, INonPhysicalChild, IContainerElementHandler
+    public partial class Visual_Attachment : NativeControlComponentBase, INonPhysicalChild, IContainerElementHandler
     {
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Visual.FlowDirection" /> property.

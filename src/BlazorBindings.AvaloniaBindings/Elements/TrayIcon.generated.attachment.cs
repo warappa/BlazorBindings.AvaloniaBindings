@@ -43,7 +43,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         }
     }
 
-    public class TrayIcon_Attachment : NativeControlComponentBase, INonPhysicalChild, IContainerElementHandler
+    public partial class TrayIcon_Attachment : NativeControlComponentBase, INonPhysicalChild, IContainerElementHandler
     {
         /// <summary>
         /// Defines the <see cref="T:Avalonia.Controls.TrayIcons" /> attached property.

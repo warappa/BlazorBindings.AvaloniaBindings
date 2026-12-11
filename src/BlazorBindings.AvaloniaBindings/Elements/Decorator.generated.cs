@@ -22,6 +22,10 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         }
 
         /// <summary>
+        /// Gets or sets the decorated control.
+        /// </summary>
+        [Parameter] public AC.Control Child { get; set; }
+        /// <summary>
         /// Gets or sets the padding to place around the <see cref="P:Avalonia.Controls.Decorator.Child" /> control.
         /// </summary>
         [Parameter] public global::Avalonia.Thickness? Padding { get; set; }
@@ -38,6 +42,13 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             switch (name)
             {
+                case nameof(Child):
+                    if (!Equals(Child, value))
+                    {
+                        Child = (AC.Control)value;
+                        NativeControl.Child = Child;
+                    }
+                    break;
                 case nameof(Padding):
                     if (!Equals(Padding, value))
                     {

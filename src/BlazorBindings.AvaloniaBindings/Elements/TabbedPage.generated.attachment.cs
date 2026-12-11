@@ -43,7 +43,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         }
     }
 
-    public class TabbedPage_Attachment : NativeControlComponentBase, INonPhysicalChild, IContainerElementHandler
+    public partial class TabbedPage_Attachment : NativeControlComponentBase, INonPhysicalChild, IContainerElementHandler
     {
         /// <summary>
         /// Defines the <see cref="F:Avalonia.Controls.TabbedPage.IsTabEnabledProperty" /> attached property.

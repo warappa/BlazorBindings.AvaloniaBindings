@@ -43,7 +43,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         }
     }
 
-    public class DockPanel_Attachment : NativeControlComponentBase, INonPhysicalChild, IContainerElementHandler
+    public partial class DockPanel_Attachment : NativeControlComponentBase, INonPhysicalChild, IContainerElementHandler
     {
         /// <summary>
         /// Defines the Dock attached property.

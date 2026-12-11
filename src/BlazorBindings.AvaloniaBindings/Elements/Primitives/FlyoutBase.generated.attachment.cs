@@ -44,7 +44,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         }
     }
 
-    public class FlyoutBase_Attachment : NativeControlComponentBase, INonPhysicalChild, IContainerElementHandler
+    public partial class FlyoutBase_Attachment : NativeControlComponentBase, INonPhysicalChild, IContainerElementHandler
     {
         /// <summary>
         /// Defines the AttachedFlyout property

@@ -44,7 +44,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         }
     }
 
-    public class TemplatedControl_Attachment : NativeControlComponentBase, INonPhysicalChild, IContainerElementHandler
+    public partial class TemplatedControl_Attachment : NativeControlComponentBase, INonPhysicalChild, IContainerElementHandler
     {
         /// <summary>
         /// Defines the IsTemplateFocusTarget attached property.

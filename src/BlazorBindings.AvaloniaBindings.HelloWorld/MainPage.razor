@@ -31,7 +31,6 @@
                     <ScrollViewer>
                         <StackPanel HorizontalAlignment="HorizontalAlignment.Center"
                                     VerticalAlignment="VerticalAlignment.Center">
-
                             <Button class="bold" OnClick="@(async () => await navigation.NavigateToAsync("/sub", null))">Go to sub page</Button>
                             <Button class="bold" OnClick="@(async () => await navigation.PushModalAsync(GetModalFragment()))">Open Modal</Button>
 
@@ -149,6 +148,14 @@
                                 </RowDetailsTemplate>
 
                             </DataGrid>
+                            
+                            
+                            <Button>Content inside</Button>
+                            <Button Content="@("Content attribute")">
+                                <Grid_Attachment Column="1"></Grid_Attachment>
+                                <ToolTip_Attachment>@("Some tool-tip")</ToolTip_Attachment>
+                            </Button>
+
                         </StackPanel>
                     </ScrollViewer>
                 </ChildContent>

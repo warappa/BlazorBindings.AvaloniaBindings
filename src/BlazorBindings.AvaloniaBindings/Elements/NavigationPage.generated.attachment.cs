@@ -190,7 +190,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         }
     }
 
-    public class NavigationPage_Attachment : NativeControlComponentBase, INonPhysicalChild, IContainerElementHandler
+    public partial class NavigationPage_Attachment : NativeControlComponentBase, INonPhysicalChild, IContainerElementHandler
     {
         /// <summary>
         /// Defines the <see cref="F:Avalonia.Controls.NavigationPage.BackButtonContentProperty" /> attached property.
