@@ -1,0 +1,17 @@
+@* Pushed from NavigationDemoPage: a TabbedPage with its own NavigationPage per tab. INavigation pushes onto the
+   navigation page of the selected tab; back (button, mouse back button, Alt+Left) pops that tab first, and at the
+   tab's root page it leaves this demo. *@
+
+<TabbedPage>
+    <Header><TextBlock Text="Nested navigation" /></Header>
+    <ChildContent>
+        <NavigationPage>
+            <Header><TextBlock Text="Tab A" /></Header>
+            <ChildContent><NestedNavigationLevel Tab="A" Level="1" /></ChildContent>
+        </NavigationPage>
+        <NavigationPage>
+            <Header><TextBlock Text="Tab B" /></Header>
+            <ChildContent><NestedNavigationLevel Tab="B" Level="1" /></ChildContent>
+        </NavigationPage>
+    </ChildContent>
+</TabbedPage>
