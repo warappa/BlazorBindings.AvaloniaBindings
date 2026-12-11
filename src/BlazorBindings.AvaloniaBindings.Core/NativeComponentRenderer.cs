@@ -1,6 +1,7 @@
 ﻿// Copyright (c) Microsoft Corporation.
 // Licensed under the MIT license.
 
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.RenderTree;
 using Microsoft.Extensions.Logging;
@@ -31,7 +32,7 @@ public abstract class NativeComponentRenderer : Renderer
     /// <param name="parent"></param>
     /// <param name="parameters"></param>
     /// <returns></returns>
-    public async Task<TComponent?> AddComponent<TComponent>(IElementHandler parent, Dictionary<string, object?>? parameters = null) where TComponent : IComponent
+    public async Task<TComponent?> AddComponent<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] TComponent>(IElementHandler parent, Dictionary<string, object?>? parameters = null) where TComponent : IComponent
     {
         return (TComponent?)await AddComponent(typeof(TComponent), parent, parameters);
     }
@@ -44,7 +45,7 @@ public abstract class NativeComponentRenderer : Renderer
     /// <param name="parameters"></param>
     /// <returns></returns>
     /// <returns>The component, or <c>null</c> if rendering it failed and <see cref="Renderer.HandleException"/> did not rethrow.</returns>
-    public async Task<IComponent?> AddComponent(Type componentType, IElementHandler parent, Dictionary<string, object?>? parameters = null)
+    public async Task<IComponent?> AddComponent([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] Type componentType, IElementHandler parent, Dictionary<string, object?>? parameters = null)
     {
         try
         {

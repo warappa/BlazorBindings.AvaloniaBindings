@@ -15,3 +15,4 @@ global using AvaloniaContentView = Avalonia.Controls.ContentControl;//Avalonia.C
 global using BlazorBindings.AvaloniaBindings;
 global using BlazorBindings.AvaloniaBindings.Extensions;
 global using AvaloniaControl = Avalonia.Controls.Control;
+global using System.Diagnostics.CodeAnalysis;
