@@ -133,6 +133,27 @@ To see how Hot Reload in action, here's a video of how well it integrates in .NE
 
 <a href="https://www.youtube.com/watch?v=H5vVVyrqdH8">📺 Hot Reload in .NET 6 In 10 Minutes or Less</a>
 
+## ✂️ Trimming & Native AOT
+The library is trim- and Native AOT-compatible (`PublishTrimmed`, `PublishAot`); CI publishes and runs a smoke-test app both ways ([`src/BlazorBindings.TrimmingTests`](src/BlazorBindings.TrimmingTests)).
+
+- **Pages for URI navigation stay.** `NavigateToAsync("/route")` finds `@page` components by reflection over your app assembly, which a trimmed app would otherwise drop. The package therefore roots your app assembly when trimming. Opt out with `<BlazorBindingsTrimmerRootAppAssembly>false</BlazorBindingsTrimmerRootAppAssembly>`.
+- **Expect warnings from Blazor itself.** `Microsoft.AspNetCore.Components` reports a few `IL2072` warnings (`GetType()` on component instances). They are false positives: component types are created through annotated paths, which keep their members. To keep detailed warnings for everything else, collapse just that assembly, as the smoke test's project file does, and suppress its summary warning (`IL2104`; `IL3053` with AOT):
+
+  ```xml
+  <PropertyGroup>
+    <TrimmerSingleWarn>false</TrimmerSingleWarn>
+    <NoWarn>$(NoWarn);IL2104;IL3053</NoWarn>
+  </PropertyGroup>
+  <Target Name="CollapseAspNetCoreComponentsTrimWarnings" AfterTargets="PrepareForILLink">
+    <ItemGroup>
+      <_AspNetCoreComponentsAssembly Include="@(ManagedAssemblyToLink)" Condition="'%(Filename)' == 'Microsoft.AspNetCore.Components'" />
+      <ManagedAssemblyToLink Remove="@(_AspNetCoreComponentsAssembly)" />
+      <ManagedAssemblyToLink Include="@(_AspNetCoreComponentsAssembly)" TrimmerSingleWarn="true" />
+    </ItemGroup>
+  </Target>
+  ```
+- **`DataGrid` is a separate package:** `BlazorBindings.AvaloniaBindings.DataGrid`. Avalonia's `DataGrid` binds columns via reflection and is itself not trim-safe, so only apps that use it should depend on it.
+
 ## 📦 Using This Repository
 ### 🛠️ Building
 - Open `BlazorBindings.AvaloniaBindings.sln` in Visual Studio 2022
@@ -142,7 +163,7 @@ To see how Hot Reload in action, here's a video of how well it integrates in .NE
 This repository ships vendor-neutral instructions for AI coding agents ([`AGENTS.md`](AGENTS.md) and skills in [`.agents/skills/`](.agents/skills/)) - see [docs/ai-agents.md](docs/ai-agents.md).
 
 ### 🪛 (Re-)Generate Blazor Wrappers
-Just run `BlazorBindings.AvaloniaBindings.ComponentGenerator` - all wrapper classes in `BlazorBindings.AvaloniaBindings` get updated.
+Just run `BlazorBindings.AvaloniaBindings.ComponentGenerator` - all wrapper classes in `BlazorBindings.AvaloniaBindings` get updated. Controls from separate Avalonia packages have their own project with its own `Properties/AttributeInfo.cs` (currently `BlazorBindings.AvaloniaBindings.DataGrid`); run the generator for that project too.
 
 #### 🌟 Register A New Avalonia Control With The Generator
 - Open `src/BlazorBindings.AvaloniaBindings/AttributeInfo.cs`

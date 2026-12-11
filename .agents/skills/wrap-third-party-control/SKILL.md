@@ -46,3 +46,6 @@ Built-in Avalonia control instead? Use skill `add-avalonia-control`.
 - Forgetting `!Equals(...)` guards causes re-entrancy or lost two-way bindings.
 - Forgetting to unsubscribe before subscribing causes duplicate event invocations on re-render.
 - Value-type parameters must be nullable so "not set" restores the Avalonia default.
+- Keep wrappers trim/AOT-safe (the library is `IsAotCompatible`): no `dynamic`, and annotate any `Type` parameter
+  that is used to create components with `[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)]`. A
+  wrapper library of your own can set `<IsAotCompatible>true</IsAotCompatible>` to get the same analyzer checks.
