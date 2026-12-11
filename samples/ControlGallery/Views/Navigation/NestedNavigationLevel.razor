@@ -1,0 +1,25 @@
+@inject INavigation Navigation
+
+<ContentPage>
+    <Header><TextBlock Text="@($"Tab {Tab} – level {Level}")" /></Header>
+    <ChildContent>
+        <StackPanel Margin="new(12)" Spacing="8">
+            <TextBlock Text="@($"Tab {Tab}, level {Level}. Switch tabs: each tab keeps its own stack.")" />
+            <Button OnClick="PushLevel">Push level @(Level + 1) onto this tab</Button>
+            <Button OnClick="PopLevel" IsEnabled="Level > 1">Back (pop this tab)</Button>
+        </StackPanel>
+    </ChildContent>
+</ContentPage>
+
+@code {
+    [Parameter] public string Tab { get; set; } = "";
+    [Parameter] public int Level { get; set; }
+
+    Task PushLevel() => Navigation.PushAsync<NestedNavigationLevel>(new()
+    {
+        [nameof(Tab)] = Tab,
+        [nameof(Level)] = Level + 1
+    });
+
+    Task PopLevel() => Navigation.PopAsync();
+}
