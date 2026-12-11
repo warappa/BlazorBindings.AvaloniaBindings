@@ -176,10 +176,10 @@
 
         Assert.That(changes.Select(c => c.Action), Has.All.EqualTo(NotifyCollectionChangedAction.Replace));
 
-        var removedItems = changes.Where(c => c.OldItems != null).SelectMany(c => c.OldItems!.Cast<int>());
+        var removedItems = changes.Where(c => c.OldItems is not null).SelectMany(c => c.OldItems!.Cast<int>());
         Assert.That(removedItems, Is.EqualTo(new[] { 1, 2, 3, 4 }));
 
-        var addedItems = changes.Where(c => c.NewItems != null).SelectMany(c => c.NewItems!.Cast<int>());
+        var addedItems = changes.Where(c => c.NewItems is not null).SelectMany(c => c.NewItems!.Cast<int>());
         Assert.That(addedItems, Is.EqualTo(new[] { 5, 6, 7, 8 }));
     }
 

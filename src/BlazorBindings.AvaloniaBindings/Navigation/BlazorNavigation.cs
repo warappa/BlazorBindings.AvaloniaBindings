@@ -114,7 +114,7 @@ public partial class BlazorNavigation : INavigation
 
     private async Task Navigate(Type componentType, Dictionary<string, object?>? arguments, NavigationTarget target, bool animated)
     {
-        if (_wrapperComponentType != null)
+        if (_wrapperComponentType is not null)
         {
             arguments = new()
             {

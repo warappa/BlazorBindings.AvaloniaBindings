@@ -157,7 +157,7 @@ public abstract class NativeControlComponentBase : IComponent
 
     protected virtual void BuildRenderTree(RenderTreeBuilder builder)
     {
-        if (_eventCallbackException != null)
+        if (_eventCallbackException is not null)
         {
             var oldException = _eventCallbackException;
             _eventCallbackException = null;
@@ -166,7 +166,7 @@ public abstract class NativeControlComponentBase : IComponent
 
         var childContent = GetChildContent();
         var sequence = 0;
-        if (childContent != null)
+        if (childContent is not null)
         {
             builder.AddContent(sequence++, childContent);
         }
@@ -243,7 +243,7 @@ public abstract class NativeControlComponentBase : IComponent
         // Take a look here for the reasoning
         // https://github.com/dotnet/aspnetcore/issues/44920
 
-        if (task.Exception != null)
+        if (task.Exception is not null)
         {
             // Developer experience for async exceptions is not great in Android. Therefore I try to 
             // throw an exception without awaiting if possible.

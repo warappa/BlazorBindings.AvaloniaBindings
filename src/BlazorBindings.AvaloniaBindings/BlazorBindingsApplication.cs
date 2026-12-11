@@ -50,7 +50,7 @@ public class BlazorBindingsApplication : Application, IAvaloniaBlazorApplication
 
     internal void InitializeNavigation()
     {
-        if (WrapperComponentType != null)
+        if (WrapperComponentType is not null)
         {
             var navigation = ServiceProvider.GetService<INavigation>();
             (navigation as BlazorNavigation)?.SetWrapperComponentType(WrapperComponentType);

@@ -32,7 +32,7 @@ namespace BlazorBindings.AvaloniaBindings.ComponentGenerator
                 .CreateSyntaxProvider(
                     predicate: static (s, _) => IsSyntaxTargetForGeneration(s), // Select assembly targeted attributes.
                     transform: static (ctx, _) => GetSemanticTargetForGeneration(ctx))
-                .Where(static m => m != null);
+                .Where(static m => m is not null);
 
             var compilationAndEnums = context.CompilationProvider.Combine(enumDeclarations.Collect());
 

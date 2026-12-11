@@ -60,7 +60,7 @@ internal sealed class NativeComponentAdapter : IDisposable
     /// <summary>
     /// The closest adapter (this one or an ancestor) that has a native element. The root adapter always has one.
     /// </summary>
-    private NativeComponentAdapter PhysicalTarget => _targetElement != null
+    private NativeComponentAdapter PhysicalTarget => _targetElement is not null
         ? this
         : _closestPhysicalParent ?? throw new InvalidOperationException($"Adapter '{Name}' has neither a native element nor a physical parent.");
 
@@ -178,7 +178,7 @@ internal sealed class NativeComponentAdapter : IDisposable
         if (adapter._targetElement is INonPhysicalChild)
             yield break; // Not part of the parent's element list, its position doesn't matter.
 
-        if (adapter._targetElement != null)
+        if (adapter._targetElement is not null)
         {
             yield return adapter;
             yield break;
@@ -195,7 +195,7 @@ internal sealed class NativeComponentAdapter : IDisposable
     // Therefore we store all add/remove actions, and apply them (rearranged) after other edits.
     public void ApplyPendingEdits()
     {
-        if (_pendingEdits == null)
+        if (_pendingEdits is null)
             return;
 
         for (var i = 0; i < _pendingEdits.Count; i++)
@@ -293,7 +293,7 @@ internal sealed class NativeComponentAdapter : IDisposable
 
     private void RemoveChildElementAndDescendants(NativeComponentAdapter? childToRemove, HashSet<NativeComponentAdapter> adaptersWithPendingEdits)
     {
-        if (childToRemove?._targetElement != null)
+        if (childToRemove?._targetElement is not null)
         {
             // This adapter represents a physical element, so by removing it, we implicitly
             // remove all descendants.
@@ -306,7 +306,7 @@ internal sealed class NativeComponentAdapter : IDisposable
                 PhysicalTarget.Parent!.RemoveChildElementAndDescendants(childToRemove, adaptersWithPendingEdits);
             }
         }
-        else if (childToRemove != null)
+        else if (childToRemove is not null)
         {
             // This adapter is just a container for other adapters.
             // ApplyRemoveFrame removes the child from the list, so go from the back.
@@ -434,12 +434,12 @@ internal sealed class NativeComponentAdapter : IDisposable
                 if (child == targetChild)
                     return true;
 
-                if (child._targetElement != null && child._targetElement is not INonPhysicalChild)
+                if (child._targetElement is not null && child._targetElement is not INonPhysicalChild)
                 {
                     index++;
                 }
 
-                if (child._targetElement == null || child._targetElement is INonPhysicalChild { ShouldAddChildrenToParent: true })
+                if (child._targetElement is null || child._targetElement is INonPhysicalChild { ShouldAddChildrenToParent: true })
                 {
                     if (FindChildPhysicalIndexRecursive(child, targetChild, ref index))
                         return true;

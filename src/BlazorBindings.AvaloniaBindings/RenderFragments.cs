@@ -8,7 +8,7 @@ internal static class RenderFragments
         {
             builder.OpenComponent(1, componentType);
 
-            if (parameters != null)
+            if (parameters is not null)
             {
                 // AddMultipleAttributes is annotated with non-null values, but handles null values like AddAttribute does.
                 builder.AddMultipleAttributes(2, parameters!);

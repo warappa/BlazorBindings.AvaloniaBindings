@@ -21,7 +21,7 @@ public static class RenderTreeBuilderHelper
         RenderFragment? content,
         Action<TNativeControl?, object?> setPropertyAction)
     {
-        if (content != null)
+        if (content is not null)
         {
             builder.OpenRegion(sequence);
 
@@ -41,7 +41,7 @@ public static class RenderTreeBuilderHelper
         Func<TControl, IList> listPropertyAccessor)
         where TItem : class
     {
-        if (content != null)
+        if (content is not null)
         {
             builder.OpenRegion(sequence);
 
@@ -60,7 +60,7 @@ public static class RenderTreeBuilderHelper
         RenderFragment<TItem>? template,
         Action<TControl, Avalonia.Controls.Templates.IDataTemplate> setDataTemplateAction)
     {
-        if (template != null)
+        if (template is not null)
         {
             builder.OpenRegion(sequence);
 
@@ -80,7 +80,7 @@ public static class RenderTreeBuilderHelper
         Action<T, AvaloniaDataTemplate> setDataTemplateAction)
         where T : AC.Control
     {
-        if (template != null)
+        if (template is not null)
         {
             builder.OpenRegion(sequence);
 
@@ -103,7 +103,7 @@ public static class RenderTreeBuilderHelper
         Action<TNativeControl, TNativeTemplate> setControlTemplateAction)
         where TNativeControl : TemplatedControl //AvaloniaBindableObject
     {
-        if (template != null)
+        if (template is not null)
         {
             builder.OpenRegion(sequence);
 
@@ -133,7 +133,7 @@ public static class RenderTreeBuilderHelper
         builder.AddAttribute(1, nameof(ItemsSourceComponent<TControl, TItem>.Items), items);
         builder.AddAttribute(2, nameof(ItemsSourceComponent<TControl, TItem>.CollectionSetter), collectionSetter);
 
-        if (keySelector != null)
+        if (keySelector is not null)
             builder.AddAttribute(3, nameof(ItemsSourceComponent<TControl, TItem>.KeySelector), keySelector);
 
         builder.CloseComponent();

@@ -239,7 +239,7 @@ public partial class GeneratedFieldInfo
                 {
                     var propName = prop.Name.Replace("Brush", "") + "Color";
 
-                    if (prop.ContainingType.GetProperty(propName, includeBaseTypes: true) != null)
+                    if (prop.ContainingType.GetProperty(propName, includeBaseTypes: true) is not null)
                     {
                         return null;
                     }
@@ -285,7 +285,7 @@ public partial class GeneratedFieldInfo
             {
                 var propName = prop.Name.Replace("Brush", "") + "Color";
 
-                if (prop.ContainingType.GetField(propName, includeBaseTypes: true) != null)
+                if (prop.ContainingType.GetField(propName, includeBaseTypes: true) is not null)
                 {
                     return null;
                 }
@@ -461,7 +461,7 @@ public partial class GeneratedFieldInfo
     {
         var baseMembers = includeBaseMemberNames
             .Select(member => typeSymbol.GetMember(member, true))
-            .Where(member => member != null);
+            .Where(member => member is not null);
 
         return typeSymbol.GetMembers().Union(baseMembers, SymbolEqualityComparer.Default).OfType<T>();
     }

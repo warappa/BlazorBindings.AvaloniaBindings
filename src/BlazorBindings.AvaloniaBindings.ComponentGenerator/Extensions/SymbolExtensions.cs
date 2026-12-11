@@ -15,11 +15,11 @@ internal static class SymbolExtensions
     {
         var currentType = typeSymbol;
 
-        while (currentType != null)
+        while (currentType is not null)
         {
             var symbol = currentType.GetMembers(memberName).FirstOrDefault();
 
-            if (symbol != null || !includeBaseTypes)
+            if (symbol is not null || !includeBaseTypes)
                 return symbol;
 
             currentType = currentType.BaseType;
@@ -65,7 +65,7 @@ internal static class SymbolExtensions
 
         stack.Push(GetName(namespaceOrType));
 
-        if (namespaceOrType.ContainingType != null)
+        if (namespaceOrType.ContainingType is not null)
         {
             stack.Push(GetName(namespaceOrType.ContainingType));
         }
@@ -100,7 +100,7 @@ internal static class SymbolExtensions
     {
         var currentType = symbol.ContainingType?.BaseType;
 
-        while (currentType != null)
+        while (currentType is not null)
         {
             // is hiding a *publicly* visible member?
             var containsMember = currentType.GetMembers(symbol.Name).Any(s => s.Kind == symbol.Kind && s.DeclaredAccessibility == Accessibility.Public);
