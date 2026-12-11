@@ -10,7 +10,7 @@ Blazor/Razor component model. Blazor components wrap **real Avalonia controls** 
 It is a fork of Dreamescaper's MobileBlazorBindings (MAUI); some MAUI-era names and commented-out code remain
 (e.g. in `samples/ControlGallery`). Status: experimental.
 
-Requirements: **.NET 10 SDK**, **Avalonia 12** (Avalonia 11.3 is maintained on the `v0.1` branch). Package versions are managed centrally in
+Requirements: **.NET 10 SDK**, **Avalonia 12** (Avalonia 11.3 is maintained on the `avalonia-11` branch, last release tag `v0.1`). Package versions are managed centrally in
 `Directory.Packages.props` (never put a `Version=` on a `PackageReference`). Versioning uses Nerdbank.GitVersioning (`version.json`).
 
 ## Layout
