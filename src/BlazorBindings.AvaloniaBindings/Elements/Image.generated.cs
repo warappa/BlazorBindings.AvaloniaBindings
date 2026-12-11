@@ -22,6 +22,10 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         }
 
         /// <summary>
+        /// Gets or sets the blend mode for the image.
+        /// </summary>
+        [Parameter] public global::Avalonia.Media.Imaging.BitmapBlendingMode? BlendMode { get; set; }
+        /// <summary>
         /// Gets or sets the image that will be displayed.
         /// </summary>
         [Parameter] public global::Avalonia.Media.IImage Source { get; set; }
@@ -42,6 +46,13 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             switch (name)
             {
+                case nameof(BlendMode):
+                    if (!Equals(BlendMode, value))
+                    {
+                        BlendMode = (global::Avalonia.Media.Imaging.BitmapBlendingMode?)value;
+                        NativeControl.BlendMode = BlendMode ?? (global::Avalonia.Media.Imaging.BitmapBlendingMode)AC.Image.BlendModeProperty.GetDefaultValue(AC.Image.BlendModeProperty.OwnerType);
+                    }
+                    break;
                 case nameof(Source):
                     if (!Equals(Source, value))
                     {

@@ -26,9 +26,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// </summary>
         [Parameter] public AC.ColumnDefinitions ColumnDefinitions { get; set; }
         /// <summary>
+        /// Gets or sets the size of the spacing to place between grid columns.
+        /// </summary>
+        [Parameter] public double? ColumnSpacing { get; set; }
+        /// <summary>
         /// Returns a RowDefinitions of row definitions.
         /// </summary>
         [Parameter] public AC.RowDefinitions RowDefinitions { get; set; }
+        /// <summary>
+        /// Gets or sets the size of the spacing to place between grid rows.
+        /// </summary>
+        [Parameter] public double? RowSpacing { get; set; }
         /// <summary>
         /// ShowGridLines property.
         /// </summary>
@@ -49,11 +57,25 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         NativeControl.ColumnDefinitions = ColumnDefinitions;
                     }
                     break;
+                case nameof(ColumnSpacing):
+                    if (!Equals(ColumnSpacing, value))
+                    {
+                        ColumnSpacing = (double?)value;
+                        NativeControl.ColumnSpacing = ColumnSpacing ?? (double)AC.Grid.ColumnSpacingProperty.GetDefaultValue(AC.Grid.ColumnSpacingProperty.OwnerType);
+                    }
+                    break;
                 case nameof(RowDefinitions):
                     if (!Equals(RowDefinitions, value))
                     {
                         RowDefinitions = (AC.RowDefinitions)value;
                         NativeControl.RowDefinitions = RowDefinitions;
+                    }
+                    break;
+                case nameof(RowSpacing):
+                    if (!Equals(RowSpacing, value))
+                    {
+                        RowSpacing = (double?)value;
+                        NativeControl.RowSpacing = RowSpacing ?? (double)AC.Grid.RowSpacingProperty.GetDefaultValue(AC.Grid.RowSpacingProperty.OwnerType);
                     }
                     break;
                 case nameof(ShowGridLines):

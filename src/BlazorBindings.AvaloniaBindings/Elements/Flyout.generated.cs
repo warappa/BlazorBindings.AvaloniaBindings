@@ -19,6 +19,10 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         }
 
         /// <summary>
+        /// Gets or sets the data template used to display the content of the flyout.
+        /// </summary>
+        [Parameter] public AC.Templates.IDataTemplate ContentTemplate { get; set; }
+        /// <summary>
         /// Gets or sets the <see cref="T:Avalonia.Styling.ControlTheme" /> that is applied to the container element generated for the flyout presenter.
         /// </summary>
         [Parameter] public global::Avalonia.Styling.ControlTheme FlyoutPresenterTheme { get; set; }
@@ -35,6 +39,13 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             switch (name)
             {
+                case nameof(ContentTemplate):
+                    if (!Equals(ContentTemplate, value))
+                    {
+                        ContentTemplate = (AC.Templates.IDataTemplate)value;
+                        NativeControl.ContentTemplate = ContentTemplate;
+                    }
+                    break;
                 case nameof(FlyoutPresenterTheme):
                     if (!Equals(FlyoutPresenterTheme, value))
                     {
