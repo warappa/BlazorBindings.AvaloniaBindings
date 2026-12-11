@@ -25,6 +25,18 @@
     }
 
     [AvaloniaTest]
+    public void AttachedExceptionIsNotWrapped()
+    {
+        // Attached delegates are invoked via Delegate.DynamicInvoke (trim/AOT-safe): the original exception must
+        // surface, not a TargetInvocationException.
+        Assert.ThrowsAsync<InvalidOperationException>(() => Render<AC.Canvas>(
+            @<Canvas>
+                <Rectangle Attached="@((Action<Rectangle>)(r => throw new InvalidOperationException("from Attached")))" />
+            </Canvas>
+            ));
+    }
+
+    [AvaloniaTest]
     public async Task SetLayoutBoundsAsStringWithAllDimensions()
     {
         var layout = await Render<AC.Canvas>(

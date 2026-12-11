@@ -20,8 +20,10 @@ Requirements: **.NET 10 SDK**, **Avalonia 12** (Avalonia 11.3 is maintained on t
 | `src/BlazorBindings.AvaloniaBindings.Core` | Renderer-agnostic core: `NativeComponentRenderer`, `ElementManager`, element handler interfaces |
 | `src/BlazorBindings.AvaloniaBindings` | The library: `Elements/` (Blazor wrappers of Avalonia controls), renderer, `Navigation/` (`INavigation` on Avalonia's `NavigationPage`) |
 | `src/BlazorBindings.AvaloniaBindings/Properties/AttributeInfo.cs` | `[assembly: GenerateComponent(...)]` list of which Avalonia controls get wrappers |
+| `src/BlazorBindings.AvaloniaBindings.DataGrid` | Separate package: wrapper for `Avalonia.Controls.DataGrid` (own `Properties/AttributeInfo.cs`; keeps that non-trim-safe dependency out of the core package) |
 | `src/BlazorBindings.AvaloniaBindings.ComponentGenerator` | Roslyn-based CLI that (re)generates `Elements/*.generated*.cs` (has its own `AGENTS.md`) |
 | `src/BlazorBindings.AvaloniaBindings.HelloWorld` | Minimal runnable app for quick manual checks |
+| `src/BlazorBindings.TrimmingTests` | Headless smoke-test app, published trimmed and Native AOT in CI; exit code 0 = pass (see skill `build-and-test`) |
 | `src/BlazorBindings.UnitTests` | NUnit + `Avalonia.Headless.NUnit` + AwesomeAssertions (free FluentAssertions fork, same API); element tests are `.razor` files under `Elements/` |
 | `samples/ControlGallery` | Showcase app; one page per control, registered in `AppShell.razor` |
 
@@ -39,6 +41,9 @@ dotnet test src/BlazorBindings.UnitTests -c Release --no-build
 - If the machine only has a **newer** .NET runtime than the target framework (e.g. only .NET 11),
   prefix test/run commands with `DOTNET_ROLL_FORWARD=Major`.
 - A change is done only when the solution builds with **zero warnings** and all tests pass.
+- The libraries are `IsAotCompatible` (trim + AOT analyzers on): no `dynamic`, and a `Type` that reaches component
+  instantiation needs `[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)]` (same on generic `T`).
+  Library changes touching reflection, navigation or component types: also run the trimming smoke test (skill `build-and-test`).
 
 ## Generated code (important)
 

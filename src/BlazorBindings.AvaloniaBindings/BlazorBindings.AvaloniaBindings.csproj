@@ -5,6 +5,9 @@
 		<Title>Avalonia binding for Blazor</Title>
 		<Description>Avalonia Blazor Bindings enables using Blazor syntax in .razor files to build native Avalonia apps.</Description>
 		<PackageTags>blazor;blazorbindings</PackageTags>
+		<!-- Trim- and NativeAOT-safe: enables the trim/AOT analyzers, so a regression is a build warning (and an error in
+		     the trimming smoke test that CI publishes, src/BlazorBindings.TrimmingTests). -->
+		<IsAotCompatible>true</IsAotCompatible>
 
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">10.0</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">13.1</SupportedOSPlatformVersion>
@@ -16,8 +19,6 @@
 
 	<ItemGroup>
 		<PackageReference Include="Avalonia" />
-		<PackageReference Include="Avalonia.Controls.ColorPicker" />
-		<PackageReference Include="Avalonia.Controls.DataGrid" />
 		<!--<PackageReference Include="Avalonia.Controls.ItemsRepeater" />-->
 
 		<PackageReference Include="DotNet.ReproducibleBuilds">
@@ -32,6 +33,11 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\BlazorBindings.AvaloniaBindings.Core\BlazorBindings.AvaloniaBindings.Core.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- Trimming support for consuming apps (keeps @page components for URI navigation), see the file. -->
+		<None Include="buildTransitive\BlazorBindings.AvaloniaBindings.targets" Pack="true" PackagePath="buildTransitive" />
 	</ItemGroup>
 	
 	<ItemGroup>

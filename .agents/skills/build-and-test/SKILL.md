@@ -32,6 +32,23 @@ major version, tests fail with "framework not found". Prefix test/run commands:
 DOTNET_ROLL_FORWARD=Major dotnet test src/BlazorBindings.UnitTests -c Release --no-build
 ```
 
+### Trimming / Native AOT smoke test
+
+CI also publishes `src/BlazorBindings.TrimmingTests` trimmed and Native AOT and runs the binaries. Run it locally
+after library changes that touch reflection, navigation or component types (`linux-x64` here; CI uses `win-x64`):
+
+```sh
+dotnet publish src/BlazorBindings.TrimmingTests -c Release -r linux-x64 -o artifacts/trimmed && artifacts/trimmed/BlazorBindings.TrimmingTests
+dotnet publish src/BlazorBindings.TrimmingTests -c Release -r linux-x64 -p:PublishAot=true -o artifacts/aot && artifacts/aot/BlazorBindings.TrimmingTests
+```
+
+- The publish fails on any trim/AOT warning (`TreatWarningsAsErrors`). The binary prints one `ok`/`FAIL` line per
+  check and `PASS`, exit code 0. A self-contained run needs no installed runtime, so no roll-forward prefix.
+- A check that passes untrimmed (`dotnet run`) but fails published means trimmed-away metadata: find what the
+  feature reflects on and annotate it, don't suppress.
+- New library feature that relies on reflection (route discovery, parameters by name, …)? Add a check in
+  `SmokeTests.cs` for it.
+
 ## 2. Fast inner loop
 
 ```sh

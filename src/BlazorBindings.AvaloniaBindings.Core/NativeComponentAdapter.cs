@@ -25,20 +25,9 @@ internal sealed class NativeComponentAdapter : IDisposable
     /// </summary>
     public string? Name { get; internal set; }
 
-    private string? Text
-    {
-        get
-        {
-            try
-            {
-                return (_targetElement?.TargetElement as dynamic)?.Text;
-            }
-            catch
-            {
-                return null;
-            }
-        }
-    }
+    // Core is renderer-agnostic, so it only knows the native element as object. ToString() keeps this
+    // debugger-only helper free of reflection/'dynamic' (trim- and NativeAOT-safe).
+    private string? Text => _targetElement?.TargetElement?.ToString();
 
     private string DebugName => $"[\"{Text}\" {Name}";
 

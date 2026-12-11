@@ -44,7 +44,14 @@ Options (see `src/BlazorBindings.AvaloniaBindings/ComponentGenerator/GenerateCom
 | `PropertyChangedEvents` | Generate `EventCallback` (enables `@bind-`) for a property based on its changed event |
 | `Aliases` | Rename a parameter: `"AvaloniaName:GeneratedName"` |
 
-Existing entries for `DataGrid`, `ItemsControl`, `ListBox` show the more complex combinations.
+Existing entries for `ItemsControl`, `ListBox` (and `DataGrid` in its own project, see below) show the more complex combinations.
+
+**Control from a separate Avalonia package** (not the `Avalonia` package itself, e.g. `Avalonia.Controls.DataGrid`):
+don't add that package to the core library. It gets its own project like
+`src/BlazorBindings.AvaloniaBindings.DataGrid` (own `Properties/AttributeInfo.cs`, `Usings.cs`, `IsAotCompatible`,
+`PrivateAssets="none"` on the library reference), regenerated with that project and its `Elements` folder as
+arguments. Restore the project before the first generator run, otherwise the generator reports
+`Avalonia.Visual not found`.
 
 ## 3. Regenerate
 

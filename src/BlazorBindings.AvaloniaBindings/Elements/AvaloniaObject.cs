@@ -2,7 +2,9 @@
 // Licensed under the MIT license.
 
 using Microsoft.AspNetCore.Components.Rendering;
+using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Runtime.ExceptionServices;
 
 namespace BlazorBindings.AvaloniaBindings.Elements;
 
@@ -48,19 +50,25 @@ public abstract class AvaloniaObject : NativeControlComponentBase, IElementHandl
     [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Delegate")]
     public static extern ref MulticastDelegate? GetDelegate<T>(EventCallback<T> component);
 
-    internal EventCallback AsUntypedEx(dynamic value)
-    {
-        return new EventCallback(GetReceiver(value) ?? GetDelegate(value)?.Target as IHandleEvent, GetDelegate(value));
-    }
-
     protected virtual void HandleParameter(string name, object? value)
     {
         if (name == "Attached")
         {
             var last = AttachedProperties;
             AttachedProperties = new Dictionary<string, object?>();
-            if (value is not null)
-                ((dynamic)value).Invoke((dynamic)this);
+            if (value is Delegate attached)
+            {
+                // The delegate is typed for the concrete component (e.g. Action<Label>), so it is invoked
+                // dynamically. DynamicInvoke (unlike 'dynamic') is trim- and NativeAOT-safe.
+                try
+                {
+                    attached.DynamicInvoke(this);
+                }
+                catch (TargetInvocationException ex) when (ex.InnerException is not null)
+                {
+                    ExceptionDispatchInfo.Throw(ex.InnerException);
+                }
+            }
 
             var toReset = last?.Keys.Except(AttachedProperties.Keys) ?? Array.Empty<string>();
             foreach (var reset in toReset)
