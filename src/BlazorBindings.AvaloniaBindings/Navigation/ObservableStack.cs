@@ -2,6 +2,7 @@
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 
 namespace BlazorBindings.AvaloniaBindings.Navigation;
 
@@ -49,7 +50,7 @@ public class ObservableStack<T> : ObservableCollection<T>//, INotifyCollectionCh
         return item;
     }
 
-    public virtual bool TryPop(out T item)
+    public virtual bool TryPop([MaybeNullWhen(false)] out T item)
     {
         if (Count == 0)
         {
@@ -57,7 +58,7 @@ public class ObservableStack<T> : ObservableCollection<T>//, INotifyCollectionCh
             return false;
         }
 
-        item = this.LastOrDefault();
+        item = this.Last();
 
         Remove(item);
 
@@ -66,7 +67,7 @@ public class ObservableStack<T> : ObservableCollection<T>//, INotifyCollectionCh
         return true;
     }
 
-    public virtual bool TryPeek(out T item)
+    public virtual bool TryPeek([MaybeNullWhen(false)] out T item)
     {
         if (Count == 0)
         {
@@ -74,7 +75,7 @@ public class ObservableStack<T> : ObservableCollection<T>//, INotifyCollectionCh
             return false;
         }
 
-        item = this.LastOrDefault();
+        item = this.Last();
 
         //OnCollectionChanged(NotifyCollectionChangedAction.Remove, item);
 

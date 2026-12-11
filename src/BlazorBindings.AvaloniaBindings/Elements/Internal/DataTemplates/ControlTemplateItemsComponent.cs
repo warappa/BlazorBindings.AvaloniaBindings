@@ -26,12 +26,14 @@ internal class ControlTemplateItemsComponent<TControl, TTemplate> : NativeContro
             {
                 RenderTreeBuilderHelper.AddContentProperty<TControl>(builder, sequence++, Template, (x, value) =>
                 {
+                    var control = (AvaloniaControl?)value;
                     var controlTemplate = new ItemsPanelTemplate()
                     {
-                        Content = (Func<IServiceProvider, object>)((serviceProvider) => new TemplateResult<AvaloniaControl>((AvaloniaControl)value, null))
+                        Content = (Func<IServiceProvider, object?>)((serviceProvider) =>
+                            control is null ? null : new TemplateResult<AvaloniaControl>(control, new NameScope()))
                     };
 
-                    SetControlTemplateAction(_parent, (TTemplate)(object)controlTemplate);
+                    SetControlTemplateAction(Parent, (TTemplate)(object)controlTemplate);
                 });
             }
             else if (typeof(TTemplate).IsAssignableTo(typeof(IControlTemplate)))
@@ -42,8 +44,10 @@ internal class ControlTemplateItemsComponent<TControl, TTemplate> : NativeContro
                     {
                         Content = (Func<IServiceProvider, object>)((serviceProvider) =>
                         {
-                            var renderer = ((BlazorBindingsApplication)Avalonia.Application.Current).ServiceProvider.GetRequiredService<AvaloniaBlazorBindingsRenderer>();
-                            var elementTask = renderer.GetElementFromRenderedComponent(typeof(RootContainerComponent), new Dictionary<string, object>
+                            var application = Avalonia.Application.Current as IAvaloniaBlazorApplication
+                                ?? throw new InvalidOperationException($"The current Avalonia application must implement {nameof(IAvaloniaBlazorApplication)}.");
+                            var renderer = application.ServiceProvider.GetRequiredService<AvaloniaBlazorBindingsRenderer>();
+                            var elementTask = renderer.GetElementFromRenderedComponent(typeof(RootContainerComponent), new Dictionary<string, object?>
                             {
                                 [nameof(RootContainerComponent.ChildContent)] = Template,
                                 //[nameof(RootContainerComponent.OnElementAdded)] = EventCallback.Factory.Create<object>(this, OnElementAdded)
@@ -51,11 +55,11 @@ internal class ControlTemplateItemsComponent<TControl, TTemplate> : NativeContro
 
                             AwaitVoid(elementTask);
 
-                            return new TemplateResult<AvaloniaControl>((AvaloniaControl)elementTask.Result.Element, null);
+                            return new TemplateResult<AvaloniaControl>((AvaloniaControl)elementTask.Result.Element, new NameScope());
                         })
                     };
 
-                    SetControlTemplateAction(_parent, (TTemplate)(object)controlTemplate);
+                    SetControlTemplateAction(Parent, (TTemplate)(object)controlTemplate);
 
                 });
             }
@@ -70,24 +74,21 @@ internal class ControlTemplateItemsComponent<TControl, TTemplate> : NativeContro
 
     static async void AwaitVoid(Task task) => await task;
 
-    private T RenderDetached<T>()
-    {
-        return default;
-    }
+    [Parameter] public Action<TControl, TTemplate> SetControlTemplateAction { get; set; } = default!;
 
-    [Parameter] public Action<TControl, TTemplate> SetControlTemplateAction { get; set; }
+    [Parameter] public RenderFragment? Template { get; set; }
 
-    [Parameter] public RenderFragment Template { get; set; }
+    private TControl? _parent;
 
-    private TControl _parent;
+    private TControl Parent => _parent ?? throw new InvalidOperationException($"{GetType().Name} requires a parent element of type {typeof(TControl).Name}.");
 
-    void INonPhysicalChild.SetParent(object parentElement)
+    void INonPhysicalChild.SetParent(object? parentElement)
     {
         _parent = parentElement as TControl;
     }
 
-    void INonPhysicalChild.RemoveFromParent(object parentElement) { }
-    void IContainerElementHandler.AddChild(object child, int physicalSiblingIndex) { }
-    void IContainerElementHandler.RemoveChild(object child, int physicalSiblingIndex) { }
-    object IElementHandler.TargetElement => null;
+    void INonPhysicalChild.RemoveFromParent(object? parentElement) { }
+    void IContainerElementHandler.AddChild(object? child, int physicalSiblingIndex) { }
+    void IContainerElementHandler.RemoveChild(object? child, int physicalSiblingIndex) { }
+    object? IElementHandler.TargetElement => null;
 }

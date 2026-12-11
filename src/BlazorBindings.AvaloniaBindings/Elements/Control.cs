@@ -15,7 +15,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         
 
 
-        protected override bool HandleAdditionalParameter(string name, object value)
+        protected override bool HandleAdditionalParameter(string name, object? value)
         {
             //if (name == nameof(ToolTip_Tip))
             //{

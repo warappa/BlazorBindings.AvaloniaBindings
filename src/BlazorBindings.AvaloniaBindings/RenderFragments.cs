@@ -2,7 +2,7 @@
 
 internal static class RenderFragments
 {
-    public static RenderFragment FromComponentType(Type componentType, Dictionary<string, object> parameters = null)
+    public static RenderFragment FromComponentType(Type componentType, Dictionary<string, object?>? parameters = null)
     {
         return builder =>
         {
@@ -10,7 +10,8 @@ internal static class RenderFragments
 
             if (parameters != null)
             {
-                builder.AddMultipleAttributes(2, parameters);
+                // AddMultipleAttributes is annotated with non-null values, but handles null values like AddAttribute does.
+                builder.AddMultipleAttributes(2, parameters!);
             }
 
             builder.CloseComponent();

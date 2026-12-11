@@ -4,40 +4,44 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Internal;
 
 internal class ContentPropertyComponent<TControl> : NativeControlComponentBase, IContainerElementHandler, INonPhysicalChild, IHandleChildContentText
 {
-    private TControl _parent;
-    private TextSpanContainer _textSpanContainer;
+    private TControl? _parent;
+    private TextSpanContainer? _textSpanContainer;
 
-    [Parameter] public Action<TControl, object> SetPropertyAction { get; set; }
-    [Parameter] public RenderFragment ChildContent { get; set; }
+    /// <summary>
+    /// Sets the content on the parent element. The parent is <c>null</c> when this component sits below a
+    /// non-physical element (e.g. a control template), whose action then captures its own target.
+    /// </summary>
+    [Parameter] public Action<TControl?, object?> SetPropertyAction { get; set; } = default!;
+    [Parameter] public RenderFragment? ChildContent { get; set; }
 
-    protected override RenderFragment GetChildContent() => ChildContent;
+    protected override RenderFragment? GetChildContent() => ChildContent;
 
-    public void SetParent(object parentElement)
+    public void SetParent(object? parentElement)
     {
         _parent = parentElement.Cast<TControl>();
     }
 
-    public void RemoveFromParent(object parentElement)
+    public void RemoveFromParent(object? parentElement)
     {
         // Because this Handler is used internally only, this method is no-op.
     }
 
-    void IContainerElementHandler.AddChild(object child, int physicalSiblingIndex)
+    void IContainerElementHandler.AddChild(object? child, int physicalSiblingIndex)
     {
         SetPropertyAction(_parent, child);
     }
 
-    void IContainerElementHandler.RemoveChild(object child, int physicalSiblingIndex)
+    void IContainerElementHandler.RemoveChild(object? child, int physicalSiblingIndex)
     {
         SetPropertyAction(_parent, null);
     }
 
-    void IContainerElementHandler.ReplaceChild(int physicalSiblingIndex, object oldChild, object newChild)
+    void IContainerElementHandler.ReplaceChild(int physicalSiblingIndex, object? oldChild, object? newChild)
     {
         SetPropertyAction(_parent, newChild);
     }
 
-    public void HandleText(bool isAdd, int index, string text)
+    public void HandleText(bool isAdd, int index, string? text)
     {
         if (_parent is AvaloniaContentView handle)
         {
@@ -45,5 +49,5 @@ internal class ContentPropertyComponent<TControl> : NativeControlComponentBase, 
         }
     }
 
-    object IElementHandler.TargetElement => _parent;
+    object? IElementHandler.TargetElement => _parent;
 }

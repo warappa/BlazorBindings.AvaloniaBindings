@@ -11,7 +11,7 @@ internal class ApplicationHandler : IContainerElementHandler
         _application = application;
     }
 
-    public void AddChild(object child, int physicalSiblingIndex)
+    public void AddChild(object? child, int physicalSiblingIndex)
     {
         if (_application.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime classic)
         {
@@ -33,7 +33,8 @@ internal class ApplicationHandler : IContainerElementHandler
         }
         else if (_application is ITestApplication testApplication)
         {
-            testApplication.Window.Content = child;
+            var window = testApplication.Window ?? throw new InvalidOperationException("The test application has no window.");
+            window.Content = child;
         }
         else
         {
@@ -41,7 +42,7 @@ internal class ApplicationHandler : IContainerElementHandler
         }
     }
 
-    public void RemoveChild(object child, int physicalSiblingIndex)
+    public void RemoveChild(object? child, int physicalSiblingIndex)
     {
         // It is not allowed to have no MainPage.
     }

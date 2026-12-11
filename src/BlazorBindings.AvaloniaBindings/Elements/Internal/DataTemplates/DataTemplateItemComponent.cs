@@ -9,12 +9,12 @@ namespace BlazorBindings.AvaloniaBindings.Elements.DataTemplates;
 internal class DataTemplateItemComponent<TItem> : ComponentBase, IDisposable
 #pragma warning restore CA1812 // Avoid uninstantiated internal classes
 {
-    private object _item;
+    private object? _item;
     private bool _shouldRender = true;
 
-    [Parameter] public RenderFragment<TItem> Template { get; set; }
+    [Parameter] public RenderFragment<TItem> Template { get; set; } = default!;
 
-    [Parameter] public AvaloniaContentView ContentView { get; set; }
+    [Parameter] public AvaloniaContentView? ContentView { get; set; }
 
     [Parameter] public int ParentRenderVersion { get; set; }
 
@@ -40,9 +40,10 @@ internal class DataTemplateItemComponent<TItem> : ComponentBase, IDisposable
                 case nameof(ContentView):
                     if (ContentView == null)
                     {
-                        ContentView = (AvaloniaContentView)parValue.Value;
-                        _item = ContentView.DataContext;
-                        ContentView.DataContextChanged += OnDataContextChanged;
+                        var contentView = (AvaloniaContentView)parValue.Value;
+                        ContentView = contentView;
+                        _item = contentView.DataContext;
+                        contentView.DataContextChanged += OnDataContextChanged;
                     }
                     else if (ContentView != parValue.Value)
                     {
@@ -74,9 +75,9 @@ internal class DataTemplateItemComponent<TItem> : ComponentBase, IDisposable
         }
     }
 
-    private void OnDataContextChanged(object sender, EventArgs e)
+    private void OnDataContextChanged(object? sender, EventArgs e)
     {
-        var newItem = ContentView.DataContext;
+        var newItem = ContentView?.DataContext;
 
         // A detached root loses its inherited DataContext; keep showing the last item.
         if (newItem != null && !Equals(newItem, _item))
@@ -95,7 +96,7 @@ internal class DataTemplateItemComponent<TItem> : ComponentBase, IDisposable
 
     private sealed class TemplateContent : ComponentBase
     {
-        [Parameter] public RenderFragment ChildContent { get; set; }
+        [Parameter] public RenderFragment? ChildContent { get; set; }
 
         protected override void BuildRenderTree(RenderTreeBuilder builder) => builder.AddContent(0, ChildContent);
     }

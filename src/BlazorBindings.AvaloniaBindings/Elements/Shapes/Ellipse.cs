@@ -4,13 +4,13 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Shapes
 {
     public partial class Ellipse : Shape
     {
-        protected override RenderFragment GetChildContent()
+        protected override RenderFragment? GetChildContent()
         {
             return ChildContent;
         }
-        [Parameter] public RenderFragment ChildContent { get; set; }
+        [Parameter] public RenderFragment? ChildContent { get; set; }
 
-        protected override bool HandleAdditionalParameter(string name, object value)
+        protected override bool HandleAdditionalParameter(string name, object? value)
         {
             if (name == "ChildContent")
             {
