@@ -76,6 +76,18 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         Avalonia.Controls.Documents.TextElement.SetFontStyle((Avalonia.Controls.Control)element, (global::Avalonia.Media.FontStyle)Convert.ChangeType(value, typeof(global::Avalonia.Media.FontStyle)));
                     }
                 });
+            AttachedPropertyRegistry.RegisterAttachedPropertyHandler("TextElement.FontVariations",
+                (element, value) => 
+                {
+                    if (value?.Equals(AvaloniaProperty.UnsetValue) == true)
+                    {
+                        element.ClearValue(ACD.TextElement.FontVariationsProperty);
+                    }
+                    else
+                    {
+                        Avalonia.Controls.Documents.TextElement.SetFontVariations((Avalonia.Controls.Control)element, (global::Avalonia.Media.FontVariationSettings)Convert.ChangeType(value, typeof(global::Avalonia.Media.FontVariationSettings)));
+                    }
+                });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("TextElement.FontWeight",
                 (element, value) => 
                 {
@@ -98,6 +110,18 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     else
                     {
                         Avalonia.Controls.Documents.TextElement.SetForeground((Avalonia.Controls.Control)element, (global::Avalonia.Media.IBrush)Convert.ChangeType(value, typeof(global::Avalonia.Media.IBrush)));
+                    }
+                });
+            AttachedPropertyRegistry.RegisterAttachedPropertyHandler("TextElement.LetterSpacing",
+                (element, value) => 
+                {
+                    if (value?.Equals(AvaloniaProperty.UnsetValue) == true)
+                    {
+                        element.ClearValue(ACD.TextElement.LetterSpacingProperty);
+                    }
+                    else
+                    {
+                        Avalonia.Controls.Documents.TextElement.SetLetterSpacing((Avalonia.Controls.Control)element, (double)Convert.ChangeType(value, typeof(double)));
                     }
                 });
         }
@@ -151,6 +175,15 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             return element;
         }
         /// <summary>
+        /// Defines the <see cref="P:Avalonia.Controls.Documents.TextElement.FontVariations" /> property.
+        /// </summary>
+        public static Control TextElementFontVariations(this Control element, global::Avalonia.Media.FontVariationSettings value)
+        {
+            element.AttachedProperties["TextElement.FontVariations"] = value;
+        
+            return element;
+        }
+        /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.Documents.TextElement.FontWeight" /> property.
         /// </summary>
         public static Control TextElementFontWeight(this Control element, global::Avalonia.Media.FontWeight value)
@@ -165,6 +198,15 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         public static Control TextElementForeground(this Control element, global::Avalonia.Media.IBrush value)
         {
             element.AttachedProperties["TextElement.Foreground"] = value;
+        
+            return element;
+        }
+        /// <summary>
+        /// Defines the <see cref="P:Avalonia.Controls.Documents.TextElement.LetterSpacing" /> property.
+        /// </summary>
+        public static Control TextElementLetterSpacing(this Control element, double value)
+        {
+            element.AttachedProperties["TextElement.LetterSpacing"] = value;
         
             return element;
         }
@@ -198,6 +240,11 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         [Parameter] public global::Avalonia.Media.FontStyle FontStyle { get; set; }
 
         /// <summary>
+        /// Defines the <see cref="P:Avalonia.Controls.Documents.TextElement.FontVariations" /> property.
+        /// </summary>
+        [Parameter] public global::Avalonia.Media.FontVariationSettings FontVariations { get; set; }
+
+        /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.Documents.TextElement.FontWeight" /> property.
         /// </summary>
         [Parameter] public global::Avalonia.Media.FontWeight FontWeight { get; set; }
@@ -206,6 +253,11 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// Defines the <see cref="P:Avalonia.Controls.Documents.TextElement.Foreground" /> property.
         /// </summary>
         [Parameter] public global::Avalonia.Media.IBrush Foreground { get; set; }
+
+        /// <summary>
+        /// Defines the <see cref="P:Avalonia.Controls.Documents.TextElement.LetterSpacing" /> property.
+        /// </summary>
+        [Parameter] public double LetterSpacing { get; set; }
 
         private Avalonia.Controls.Control _parent;
 
@@ -258,6 +310,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
 
+                    case nameof(FontVariations):
+                    if (!Equals(FontVariations, value))
+                    {
+                        FontVariations = (global::Avalonia.Media.FontVariationSettings)value;
+                        //NativeControl.FontVariationsProperty = FontVariations;
+                    }
+                    break;
+
                     case nameof(FontWeight):
                     if (!Equals(FontWeight, value))
                     {
@@ -271,6 +331,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     {
                         Foreground = (global::Avalonia.Media.IBrush)value;
                         //NativeControl.ForegroundProperty = Foreground;
+                    }
+                    break;
+
+                    case nameof(LetterSpacing):
+                    if (!Equals(LetterSpacing, value))
+                    {
+                        LetterSpacing = (double)value;
+                        //NativeControl.LetterSpacingProperty = LetterSpacing;
                     }
                     break;
 
@@ -330,6 +398,15 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     Avalonia.Controls.Documents.TextElement.SetFontStyle((Avalonia.Controls.Control)parentElement, FontStyle);
                 }
                 
+                if (FontVariations == Avalonia.Controls.Documents.TextElement.FontVariationsProperty.GetDefaultValue(parentElement.GetType()))
+                {
+                    ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.Documents.TextElement.FontVariationsProperty);
+                }
+                else
+                {
+                    Avalonia.Controls.Documents.TextElement.SetFontVariations((Avalonia.Controls.Control)parentElement, FontVariations);
+                }
+                
                 if (FontWeight == Avalonia.Controls.Documents.TextElement.FontWeightProperty.GetDefaultValue(parentElement.GetType()))
                 {
                     ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.Documents.TextElement.FontWeightProperty);
@@ -348,6 +425,15 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     Avalonia.Controls.Documents.TextElement.SetForeground((Avalonia.Controls.Control)parentElement, Foreground);
                 }
                 
+                if (LetterSpacing == Avalonia.Controls.Documents.TextElement.LetterSpacingProperty.GetDefaultValue(parentElement.GetType()))
+                {
+                    ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.Documents.TextElement.LetterSpacingProperty);
+                }
+                else
+                {
+                    Avalonia.Controls.Documents.TextElement.SetLetterSpacing((Avalonia.Controls.Control)parentElement, LetterSpacing);
+                }
+                
             }
         }
     
@@ -361,8 +447,10 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 FontSize = FontSize != default ? FontSize : Avalonia.Controls.Documents.TextElement.FontSizeProperty.GetDefaultValue(parentType);
                 FontStretch = FontStretch != default ? FontStretch : Avalonia.Controls.Documents.TextElement.FontStretchProperty.GetDefaultValue(parentType);
                 FontStyle = FontStyle != default ? FontStyle : Avalonia.Controls.Documents.TextElement.FontStyleProperty.GetDefaultValue(parentType);
+                FontVariations = FontVariations != default ? FontVariations : Avalonia.Controls.Documents.TextElement.FontVariationsProperty.GetDefaultValue(parentType);
                 FontWeight = FontWeight != default ? FontWeight : Avalonia.Controls.Documents.TextElement.FontWeightProperty.GetDefaultValue(parentType);
                 Foreground = Foreground != default ? Foreground : Avalonia.Controls.Documents.TextElement.ForegroundProperty.GetDefaultValue(parentType);
+                LetterSpacing = LetterSpacing != default ? LetterSpacing : Avalonia.Controls.Documents.TextElement.LetterSpacingProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }
@@ -381,8 +469,10 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 FontSize = Avalonia.Controls.Documents.TextElement.FontSizeProperty.GetDefaultValue(parentType);
                 FontStretch = Avalonia.Controls.Documents.TextElement.FontStretchProperty.GetDefaultValue(parentType);
                 FontStyle = Avalonia.Controls.Documents.TextElement.FontStyleProperty.GetDefaultValue(parentType);
+                FontVariations = Avalonia.Controls.Documents.TextElement.FontVariationsProperty.GetDefaultValue(parentType);
                 FontWeight = Avalonia.Controls.Documents.TextElement.FontWeightProperty.GetDefaultValue(parentType);
                 Foreground = Avalonia.Controls.Documents.TextElement.ForegroundProperty.GetDefaultValue(parentType);
+                LetterSpacing = Avalonia.Controls.Documents.TextElement.LetterSpacingProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }

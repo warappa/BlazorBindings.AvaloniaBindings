@@ -22,6 +22,22 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         }
 
         /// <summary>
+        /// Gets or sets the effect that is applied to what is drawn behind this visual.
+        /// </summary>
+        [Parameter] public A.Media.IEffect BackdropEffect { get; set; }
+        /// <summary>
+        /// Gets or sets which bounds of this visual the backdrop effect is limited to.
+        /// </summary>
+        [Parameter] public A.Media.BackdropEffectBoundsSource? BackdropEffectBoundsSource { get; set; }
+        /// <summary>
+        /// Gets or sets whether the backdrop effect keeps a snapshot of what is behind this visual, or reads it again on every draw. When null, the compositor chooses.
+        /// </summary>
+        [Parameter] public A.Media.BackdropEffectCache BackdropEffectCache { get; set; }
+        /// <summary>
+        /// Gets or sets the cache mode of the visual.
+        /// </summary>
+        [Parameter] public A.Media.CacheMode CacheMode { get; set; }
+        /// <summary>
         /// Gets or sets the geometry clip for this visual.
         /// </summary>
         [Parameter] public A.Media.Geometry Clip { get; set; }
@@ -70,6 +86,34 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             switch (name)
             {
+                case nameof(BackdropEffect):
+                    if (!Equals(BackdropEffect, value))
+                    {
+                        BackdropEffect = (A.Media.IEffect)value;
+                        NativeControl.BackdropEffect = BackdropEffect;
+                    }
+                    break;
+                case nameof(BackdropEffectBoundsSource):
+                    if (!Equals(BackdropEffectBoundsSource, value))
+                    {
+                        BackdropEffectBoundsSource = (A.Media.BackdropEffectBoundsSource?)value;
+                        NativeControl.BackdropEffectBoundsSource = BackdropEffectBoundsSource ?? (A.Media.BackdropEffectBoundsSource)A.Visual.BackdropEffectBoundsSourceProperty.GetDefaultValue(A.Visual.BackdropEffectBoundsSourceProperty.OwnerType);
+                    }
+                    break;
+                case nameof(BackdropEffectCache):
+                    if (!Equals(BackdropEffectCache, value))
+                    {
+                        BackdropEffectCache = (A.Media.BackdropEffectCache)value;
+                        NativeControl.BackdropEffectCache = BackdropEffectCache;
+                    }
+                    break;
+                case nameof(CacheMode):
+                    if (!Equals(CacheMode, value))
+                    {
+                        CacheMode = (A.Media.CacheMode)value;
+                        NativeControl.CacheMode = CacheMode;
+                    }
+                    break;
                 case nameof(Clip):
                     if (!Equals(Clip, value))
                     {

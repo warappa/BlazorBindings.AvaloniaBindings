@@ -10,7 +10,7 @@ Blazor/Razor component model. Blazor components wrap **real Avalonia controls** 
 It is a fork of Dreamescaper's MobileBlazorBindings (MAUI); some MAUI-era names and commented-out code remain
 (e.g. in `samples/ControlGallery`). Status: experimental.
 
-Requirements: **.NET 10 SDK**, **Avalonia 11.3**. Package versions are managed centrally in
+Requirements: **.NET 10 SDK**, **Avalonia 12** (Avalonia 11.3 is maintained on the `v0.1` branch). Package versions are managed centrally in
 `Directory.Packages.props` (never put a `Version=` on a `PackageReference`). Versioning uses Nerdbank.GitVersioning (`version.json`).
 
 ## Layout
@@ -51,6 +51,8 @@ dotnet test src/BlazorBindings.UnitTests -c Release --no-build
 
 ## Code style
 
+- Avalonia 12 compiles XAML `{Binding}`s by default: every binding in `.axaml` needs an `x:DataType`. Verify with
+  `--no-incremental` builds; an incremental build can hide XAML compile errors (they show up as "No precompiled XAML found").
 - Follow `.editorconfig` (prefers file-scoped namespaces for new files; don't convert existing files just for style).
 - Nullable reference types are enabled everywhere and nullable warnings are errors. Annotate honestly: `?` where
   null is possible, plus a null check. In the library, use `= null!` only for `[Inject]`/lifecycle-initialized

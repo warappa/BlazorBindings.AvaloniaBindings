@@ -10,6 +10,7 @@
   <ItemGroup>
     <!--<PackageReference Include="bunit" />-->
     <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.HarfBuzz" />
     <PackageReference Include="Avalonia.Headless.NUnit" />
     <PackageReference Include="Avalonia.Themes.Fluent" />
     <PackageReference Include="coverlet.collector">
