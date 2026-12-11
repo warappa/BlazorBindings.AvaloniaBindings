@@ -16,7 +16,8 @@ public class AvaloniaBlazorBindingsRenderer : NativeComponentRenderer
 
     public override Dispatcher Dispatcher { get; } = new AvaloniaDispatcher();
 
-    public Task<IComponent> AddComponent(Type componentType, AvaloniaApplication parent, Dictionary<string, object> parameters = null)
+    /// <returns>The component, or <c>null</c> if rendering failed and <see cref="HandleException"/> did not rethrow.</returns>
+    public Task<IComponent?> AddComponent(Type componentType, AvaloniaApplication parent, Dictionary<string, object?>? parameters = null)
     {
         var handler = new ApplicationHandler(parent);
         var addComponentTask = AddComponent(componentType, handler, parameters);
@@ -24,7 +25,7 @@ public class AvaloniaBlazorBindingsRenderer : NativeComponentRenderer
         if (addComponentTask.Exception != null)
         {
             // If exception was thrown during the sync execution - throw it straight away.
-            ExceptionDispatchInfo.Throw(addComponentTask.Exception.InnerException);
+            ExceptionDispatchInfo.Throw(addComponentTask.Exception.InnerException ?? addComponentTask.Exception);
         }
 
         if (!addComponentTask.IsCompleted && parent is AvaloniaApplication app)
@@ -37,12 +38,12 @@ public class AvaloniaBlazorBindingsRenderer : NativeComponentRenderer
         return addComponentTask;
     }
 
-    public async Task<T> AddComponent<T>(AvaloniaApplication parent, Dictionary<string, object> parameters = null)
+    public async Task<T?> AddComponent<T>(AvaloniaApplication parent, Dictionary<string, object?>? parameters = null)
         where T : IComponent
     {
         var result = await AddComponent(typeof(T), parent, parameters);
 
-        return (T)result;
+        return (T?)result;
     }
 
     protected override void HandleException(Exception exception)
@@ -51,7 +52,7 @@ public class AvaloniaBlazorBindingsRenderer : NativeComponentRenderer
     }
 
     // It tries to return the Element as soon as it is available, therefore Component task might still be in progress.
-    internal async Task<(object Element, Task<IComponent> Component)> GetElementFromRenderedComponent(Type componentType, Dictionary<string, object> parameters = null)
+    internal async Task<(object Element, Task<IComponent?> Component)> GetElementFromRenderedComponent(Type componentType, Dictionary<string, object?>? parameters = null)
     {
         var (elements, addComponentTask) = await GetElementsFromRenderedComponent(componentType, parameters);
 
@@ -63,7 +64,7 @@ public class AvaloniaBlazorBindingsRenderer : NativeComponentRenderer
         return (elements[0], addComponentTask);
     }
 
-    internal async Task<(T Component, int ComponentId)> AddRootComponent<T>(Dictionary<string, object> initialParameters)
+    internal async Task<(T Component, int ComponentId)> AddRootComponent<T>(Dictionary<string, object?> initialParameters)
         where T : IComponent
     {
         var component = (T)InstantiateComponent(typeof(T));
@@ -72,7 +73,7 @@ public class AvaloniaBlazorBindingsRenderer : NativeComponentRenderer
         return (component, componentId);
     }
 
-    private async Task<(List<object> Elements, Task<IComponent> Component)> GetElementsFromRenderedComponent(Type componentType, Dictionary<string, object> parameters)
+    private async Task<(List<object> Elements, Task<IComponent?> Component)> GetElementsFromRenderedComponent(Type componentType, Dictionary<string, object?>? parameters)
     {
         var container = new RootContainerHandler();
 
@@ -83,7 +84,7 @@ public class AvaloniaBlazorBindingsRenderer : NativeComponentRenderer
 
         if (addComponentTask.Exception != null)
         {
-            var exception = addComponentTask.Exception.InnerException;
+            var exception = addComponentTask.Exception.InnerException ?? addComponentTask.Exception;
             ExceptionDispatchInfo.Throw(exception);
         }
 

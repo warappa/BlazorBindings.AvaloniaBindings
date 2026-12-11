@@ -14,19 +14,19 @@ internal class ItemsSourceComponent<TControl, TItem> : NativeControlComponentBas
     private readonly ObservableCollection<TItem> _observableCollection = new();
 
     [Parameter]
-    public IEnumerable<TItem> Items { get; set; }
+    public IEnumerable<TItem> Items { get; set; } = default!;
 
     [Parameter]
-    public Action<TControl, ObservableCollection<TItem>> CollectionSetter { get; set; }
+    public Action<TControl, ObservableCollection<TItem>> CollectionSetter { get; set; } = default!;
 
     [Parameter]
-    public Func<TItem, object> KeySelector { get; set; }
+    public Func<TItem, object>? KeySelector { get; set; }
 
 
-    private TControl _parent;
-    public object TargetElement => _parent;
+    private TControl? _parent;
+    public object? TargetElement => _parent;
 
-    private HashSet<object> _keys;
+    private HashSet<object?>? _keys;
 
     protected override RenderFragment GetChildContent() => builder =>
     {
@@ -36,7 +36,7 @@ internal class ItemsSourceComponent<TControl, TItem> : NativeControlComponentBas
         int index = 0;
         foreach (var item in Items)
         {
-            var key = KeySelector == null ? item : KeySelector(item);
+            object? key = KeySelector == null ? item : KeySelector(item);
             if (KeySelector == null)
             {
                 // Blazor doesn't allow duplicate keys. Therefore we add keys until the first duplicate.
@@ -62,41 +62,46 @@ internal class ItemsSourceComponent<TControl, TItem> : NativeControlComponentBas
         }
     };
 
-    void IContainerElementHandler.AddChild(object child, int physicalSiblingIndex)
+    // Children are ItemHolderComponent.Item values: null only where TItem itself allows null.
+    void IContainerElementHandler.AddChild(object? child, int physicalSiblingIndex)
     {
-        _observableCollection.Insert(physicalSiblingIndex, (TItem)child);
+        _observableCollection.Insert(physicalSiblingIndex, (TItem)child!);
     }
 
-    void IContainerElementHandler.RemoveChild(object child, int physicalSiblingIndex)
+    void IContainerElementHandler.RemoveChild(object? child, int physicalSiblingIndex)
     {
         Debug.Assert(Equals(_observableCollection[physicalSiblingIndex], child));
         _observableCollection.RemoveAt(physicalSiblingIndex);
     }
 
-    void IContainerElementHandler.ReplaceChild(int physicalSiblingIndex, object oldChild, object newChild)
+    void IContainerElementHandler.ReplaceChild(int physicalSiblingIndex, object? oldChild, object? newChild)
     {
         Debug.Assert(Equals(_observableCollection[physicalSiblingIndex], oldChild));
         if (!Equals(_observableCollection[physicalSiblingIndex], newChild))
-            _observableCollection[physicalSiblingIndex] = (TItem)newChild;
+            _observableCollection[physicalSiblingIndex] = (TItem)newChild!;
     }
 
-    public void RemoveFromParent(object parentElement)
+    public void RemoveFromParent(object? parentElement)
     {
     }
 
-    public void SetParent(object parentElement)
+    public void SetParent(object? parentElement)
     {
-        _parent = (TControl)parentElement;
-        CollectionSetter(_parent, _observableCollection);
+        if (parentElement is not TControl parent)
+            throw new InvalidOperationException($"{GetType().Name} requires a parent element of type {typeof(TControl).Name}.");
+
+        _parent = parent;
+        CollectionSetter(parent, _observableCollection);
     }
 
     private class ItemHolderComponent : NativeControlComponentBase, IElementHandler
     {
+        // Items come from the user's collection and may be null; TItem carries that nullability.
         [Parameter]
-        public TItem Item { get; set; }
+        public TItem Item { get; set; } = default!;
 
         [Parameter]
-        public ObservableCollection<TItem> ObservableCollection { get; set; }
+        public ObservableCollection<TItem> ObservableCollection { get; set; } = default!;
 
         [Parameter]
         public int? Index { get; set; }
@@ -104,7 +109,7 @@ internal class ItemsSourceComponent<TControl, TItem> : NativeControlComponentBas
         [Parameter]
         public bool HasKey { get; set; }
 
-        public object TargetElement => Item;
+        public object? TargetElement => Item;
 
         public override Task SetParametersAsync(ParameterView parameters)
         {

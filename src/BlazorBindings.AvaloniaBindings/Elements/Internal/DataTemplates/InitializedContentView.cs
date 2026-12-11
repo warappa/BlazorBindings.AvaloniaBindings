@@ -5,15 +5,16 @@ namespace BlazorBindings.AvaloniaBindings.Elements.DataTemplates;
 
 internal class InitializedContentView : ContentControl//Control
 {
-    [Parameter] public new AvaloniaContentView NativeControl { get; set; }
+    [Parameter] public new AvaloniaContentView? NativeControl { get; set; }
     
-    protected override AvaloniaContentView CreateNativeElement() => NativeControl;
+    protected override AvaloniaContentView CreateNativeElement() => NativeControl
+        ?? throw new InvalidOperationException($"{nameof(NativeControl)} must be set before the element is created.");
 
-    protected override void HandleParameter(string name, object value)
+    protected override void HandleParameter(string name, object? value)
     {
         if (name == nameof(NativeControl))
         {
-            NativeControl = (AvaloniaContentView)value;
+            NativeControl = (AvaloniaContentView?)value;
         }
         else
         {

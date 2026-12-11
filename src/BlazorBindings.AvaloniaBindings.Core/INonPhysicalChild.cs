@@ -17,14 +17,14 @@ public interface INonPhysicalChild
     /// parent component for any children it might have (that is, delegate parenting of its children to
     /// its parent).
     /// </summary>
-    /// <param name="parentElement"></param>
-    void SetParent(object parentElement);
+    /// <param name="parentElement">The parent's native element; <c>null</c> if the parent has none (e.g. a fake root container).</param>
+    void SetParent(object? parentElement);
 
     /// <summary>
     /// This is called when this component would otherwise be removed from a parent container.
     /// This is useful so that this component can unapply its effects from parent element.
     /// </summary>
-    void RemoveFromParent(object parentElement);
+    void RemoveFromParent(object? parentElement);
 
     /// <summary>
     /// If this property is true, then renderer will pass children of this component to parent.

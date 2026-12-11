@@ -11,7 +11,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Handlers;
 [RequiresPreviewFeatures]
 public class RootContainerHandler : IContainerElementHandler, INonPhysicalChild
 {
-    private TaskCompletionSource<object> _taskCompletionSource;
+    private TaskCompletionSource<object>? _taskCompletionSource;
 
     public List<object> Elements { get; } = new();
 
@@ -26,21 +26,23 @@ public class RootContainerHandler : IContainerElementHandler, INonPhysicalChild
         return _taskCompletionSource.Task;
     }
 
-    void IContainerElementHandler.AddChild(object child, int physicalSiblingIndex)
+    void IContainerElementHandler.AddChild(object? child, int physicalSiblingIndex)
     {
+        ArgumentNullException.ThrowIfNull(child);
         var index = Math.Min(physicalSiblingIndex, Elements.Count);
         Elements.Insert(index, child);
         _taskCompletionSource?.TrySetResult(child);
     }
 
-    void IContainerElementHandler.RemoveChild(object child, int physicalSiblingIndex)
+    void IContainerElementHandler.RemoveChild(object? child, int physicalSiblingIndex)
     {
-        Elements.Remove(child);
+        if (child is not null)
+            Elements.Remove(child);
     }
 
     // Because this is a 'fake' container element, all matters related to physical trees
     // should be no-ops.
-    object IElementHandler.TargetElement => null;
-    void INonPhysicalChild.SetParent(object parentElement) { }
-    void INonPhysicalChild.RemoveFromParent(object parentElement) { }
+    object? IElementHandler.TargetElement => null;
+    void INonPhysicalChild.SetParent(object? parentElement) { }
+    void INonPhysicalChild.RemoveFromParent(object? parentElement) { }
 }

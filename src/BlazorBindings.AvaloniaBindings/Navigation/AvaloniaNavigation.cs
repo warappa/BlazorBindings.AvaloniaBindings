@@ -6,7 +6,7 @@ namespace BlazorBindings.AvaloniaBindings.Navigation;
 
 public class AvaloniaNavigation : INotifyPropertyChanged
 {
-    private Control _currentPage;
+    private Control? _currentPage;
     private readonly NavigationView navigationView;
     private bool _shouldAnimate;
     private bool _reverseAnimate;
@@ -14,7 +14,7 @@ public class AvaloniaNavigation : INotifyPropertyChanged
     public ObservableStack<Control> ModalStack { get; internal set; } = new ObservableStack<Control>();
     public ObservableStack<Control> NavigationStack { get; internal set; } = new ObservableStack<Control>();
 
-    public event PropertyChangedEventHandler PropertyChanged;
+    public event PropertyChangedEventHandler? PropertyChanged;
 
     public AvaloniaNavigation(NavigationView navigationView)
     {
@@ -22,13 +22,13 @@ public class AvaloniaNavigation : INotifyPropertyChanged
         this.navigationView.DataContext = this;
     }
 
-    public Control CurrentPage { get => _currentPage; private set => Raise(ref _currentPage, value); }
+    public Control? CurrentPage { get => _currentPage; private set => Raise(ref _currentPage, value); }
 
     public bool ShouldAnimate { get => _shouldAnimate; private set => Raise(ref _shouldAnimate, value); }
 
     public bool ReverseAnimate { get => _reverseAnimate; private set => Raise(ref _reverseAnimate, value); }
 
-    private void Raise<T>(ref T target, T value, [CallerMemberName] string propertyName = null)
+    private void Raise<T>(ref T target, T value, [CallerMemberName] string? propertyName = null)
     {
         if (target?.Equals(value) != true)
         {

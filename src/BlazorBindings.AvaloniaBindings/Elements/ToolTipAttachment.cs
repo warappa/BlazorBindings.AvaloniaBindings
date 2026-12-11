@@ -6,11 +6,11 @@ public class ToolTipAttachment : NativeControlComponentBase, INonPhysicalChild, 
 {
     [Parameter] public AC.PlacementMode Placement { get; set; }
 
-    [Parameter] public RenderFragment ChildContent { get; set; }
-    public object TargetElement => _parent;
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    public object? TargetElement => _parent;
 
     private readonly List<AC.Control> _children = new();
-    private AC.Control _parent;
+    private AC.Control? _parent;
 
     public override Task SetParametersAsync(ParameterView parameters)
     {
@@ -30,7 +30,7 @@ public class ToolTipAttachment : NativeControlComponentBase, INonPhysicalChild, 
                     break;
                 case nameof(ChildContent):
                     {
-                        ChildContent = (RenderFragment)parameterValue.Value;
+                        ChildContent = (RenderFragment?)parameterValue.Value;
                         handledChildContent = true;
                         break;
                     }
@@ -46,11 +46,11 @@ public class ToolTipAttachment : NativeControlComponentBase, INonPhysicalChild, 
         return base.SetParametersAsync(ParameterView.Empty);
     }
 
-    protected override RenderFragment GetChildContent() => ChildContent;
+    protected override RenderFragment? GetChildContent() => ChildContent;
 
-    void INonPhysicalChild.SetParent(object parentElement)
+    void INonPhysicalChild.SetParent(object? parentElement)
     {
-        _parent = (AC.Control)parentElement;
+        _parent = (AC.Control?)parentElement;
         TryUpdateParent();
     }
 
@@ -62,7 +62,7 @@ public class ToolTipAttachment : NativeControlComponentBase, INonPhysicalChild, 
         }
     }
 
-    public void RemoveFromParent(object parentElement)
+    public void RemoveFromParent(object? parentElement)
     {
         foreach (var child in _children)
         {
@@ -70,21 +70,22 @@ public class ToolTipAttachment : NativeControlComponentBase, INonPhysicalChild, 
         }
         _children.Clear();
 
-        AC.ToolTip.SetTip(_parent, null);
+        if (_parent is not null)
+            AC.ToolTip.SetTip(_parent, null);
 
         _parent = null;
     }
 
-    public void AddChild(object child, int physicalSiblingIndex)
+    public void AddChild(object? child, int physicalSiblingIndex)
     {
-        var childView = child.Cast<AC.Control>();
-
-        _children.Add(childView);
+        if (child.Cast<AC.Control>() is { } childView)
+            _children.Add(childView);
     }
 
-    public void RemoveChild(object child, int physicalSiblingIndex)
+    public void RemoveChild(object? child, int physicalSiblingIndex)
     {
-        _children.Remove((AC.Control)child);
+        if (child.Cast<AC.Control>() is { } childView)
+            _children.Remove(childView);
     }
 
     protected override void RenderAdditionalElementContent(RenderTreeBuilder builder, ref int sequence)
@@ -92,6 +93,10 @@ public class ToolTipAttachment : NativeControlComponentBase, INonPhysicalChild, 
         base.RenderAdditionalElementContent(builder, ref sequence);
 
         RenderTreeBuilderHelper.AddContentProperty<AC.Shapes.Ellipse>(builder, sequence++, ChildContent,
-            (nativeControl, value) => AC.ToolTip.SetTip(_parent, value));
+            (nativeControl, value) =>
+            {
+                if (_parent is not null)
+                    AC.ToolTip.SetTip(_parent, value);
+            });
     }
 }

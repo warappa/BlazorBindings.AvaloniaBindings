@@ -7,41 +7,45 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Internal;
 internal class ListContentPropertyComponent<TControl, TItem> : NativeControlComponentBase, IContainerElementHandler, INonPhysicalChild
     where TItem : class
 {
-    private TControl _parent;
-    private IList _propertyItems;
+    private TControl? _parent;
+    private IList? _propertyItems;
 
-    [Parameter] public Func<TControl, IList> ListPropertyAccessor { get; set; }
-    [Parameter] public RenderFragment ChildContent { get; set; }
+    [Parameter] public Func<TControl, IList> ListPropertyAccessor { get; set; } = default!;
+    [Parameter] public RenderFragment? ChildContent { get; set; }
 
-    protected override RenderFragment GetChildContent() => ChildContent;
+    private IList PropertyItems => _propertyItems ?? throw new InvalidOperationException($"{GetType().Name} is not attached to a parent element.");
 
-    public void SetParent(object parentElement)
+    protected override RenderFragment? GetChildContent() => ChildContent;
+
+    public void SetParent(object? parentElement)
     {
-        _parent = parentElement.Cast<TControl>();
-        _propertyItems = ListPropertyAccessor(_parent);
+        var parent = parentElement.Cast<TControl>()
+            ?? throw new InvalidOperationException($"{GetType().Name} requires a parent element of type {typeof(TControl).Name}.");
+        _parent = parent;
+        _propertyItems = ListPropertyAccessor(parent);
     }
 
-    public void RemoveFromParent(object parentElement)
+    public void RemoveFromParent(object? parentElement)
     {
         // Because this Handler is used internally only, this method is no-op.
     }
 
-    object IElementHandler.TargetElement => _parent;
+    object? IElementHandler.TargetElement => _parent;
 
-    void IContainerElementHandler.AddChild(object child, int physicalSiblingIndex)
+    void IContainerElementHandler.AddChild(object? child, int physicalSiblingIndex)
     {
-        _propertyItems.Insert(physicalSiblingIndex, child.Cast<TItem>());
+        PropertyItems.Insert(physicalSiblingIndex, child.Cast<TItem>());
     }
 
-    void IContainerElementHandler.RemoveChild(object child, int physicalSiblingIndex)
+    void IContainerElementHandler.RemoveChild(object? child, int physicalSiblingIndex)
     {
-        Debug.Assert(_propertyItems[physicalSiblingIndex] == child);
-        _propertyItems.Remove(child.Cast<TItem>());
+        Debug.Assert(PropertyItems[physicalSiblingIndex] == child);
+        PropertyItems.Remove(child.Cast<TItem>());
     }
 
-    void IContainerElementHandler.ReplaceChild(int physicalSiblingIndex, object oldChild, object newChild)
+    void IContainerElementHandler.ReplaceChild(int physicalSiblingIndex, object? oldChild, object? newChild)
     {
-        Debug.Assert(_propertyItems[physicalSiblingIndex] == oldChild);
-        _propertyItems[physicalSiblingIndex] = newChild.Cast<TItem>();
+        Debug.Assert(PropertyItems[physicalSiblingIndex] == oldChild);
+        PropertyItems[physicalSiblingIndex] = newChild.Cast<TItem>();
     }
 }

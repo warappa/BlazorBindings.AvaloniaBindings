@@ -9,20 +9,20 @@ namespace BlazorBindings.AvaloniaBindings.Elements
     /// </summary>
     public partial class TextBlock : IHandleChildContentText
     {
-        private TextSpanContainer _textSpanContainer;
+        private TextSpanContainer? _textSpanContainer;
 
-        [Parameter] public RenderFragment ChildContent { get; set; }
+        [Parameter] public RenderFragment? ChildContent { get; set; }
 
-        protected override RenderFragment GetChildContent()
+        protected override RenderFragment? GetChildContent()
         {
             return ChildContent;
         }
 
-        protected override bool HandleAdditionalParameter(string name, object value)
+        protected override bool HandleAdditionalParameter(string name, object? value)
         {
             if (name == "ChildContent")
             {
-                ChildContent = (RenderFragment)value;
+                ChildContent = (RenderFragment?)value;
                 return true;
             }
 
@@ -34,7 +34,11 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             base.RenderAdditionalPartialElementContent(builder, ref sequence);
 
             RenderTreeBuilderHelper.AddContentProperty<AC.TextBlock>(builder, sequence++, ChildContent,
-                (nativeControl, value) => nativeControl.Text = (string)value);
+                (nativeControl, value) =>
+                {
+                    if (nativeControl is not null)
+                        nativeControl.Text = (string?)value;
+                });
         }
 
         protected override void RenderAdditionalElementContent(RenderTreeBuilder builder, ref int sequence)
@@ -44,7 +48,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         }
 
-        public void HandleText(bool isAdd, int index, string text)
+        public void HandleText(bool isAdd, int index, string? text)
         {
             NativeControl.Text = (_textSpanContainer ??= new()).GetUpdatedText(isAdd, index, text);
         }

@@ -18,8 +18,8 @@ public static class RenderTreeBuilderHelper
     public static void AddContentProperty<TNativeControl>(
         RenderTreeBuilder builder,
         int sequence,
-        RenderFragment content,
-        Action<TNativeControl, object> setPropertyAction)
+        RenderFragment? content,
+        Action<TNativeControl?, object?> setPropertyAction)
     {
         if (content != null)
         {
@@ -37,7 +37,7 @@ public static class RenderTreeBuilderHelper
     public static void AddListContentProperty<TControl, TItem>(
         RenderTreeBuilder builder,
         int sequence,
-        RenderFragment content,
+        RenderFragment? content,
         Func<TControl, IList> listPropertyAccessor)
         where TItem : class
     {
@@ -57,7 +57,7 @@ public static class RenderTreeBuilderHelper
     public static void AddDataTemplateProperty<TControl, TItem>(
         RenderTreeBuilder builder,
         int sequence,
-        RenderFragment<TItem> template,
+        RenderFragment<TItem>? template,
         Action<TControl, Avalonia.Controls.Templates.IDataTemplate> setDataTemplateAction)
     {
         if (template != null)
@@ -76,7 +76,7 @@ public static class RenderTreeBuilderHelper
     public static void AddDataTemplateProperty<T>(
         RenderTreeBuilder builder,
         int sequence,
-        RenderFragment template,
+        RenderFragment? template,
         Action<T, AvaloniaDataTemplate> setDataTemplateAction)
         where T : AC.Control
     {
@@ -98,7 +98,7 @@ public static class RenderTreeBuilderHelper
     public static void AddControlTemplateProperty<TNativeControl, TNativeTemplate>(
         RenderTreeBuilder builder,
         int sequence,
-        RenderFragment template,
+        RenderFragment? template,
         //Action<T, Avalonia.Controls.ITemplate<T>> setControlTemplateAction)
         Action<TNativeControl, TNativeTemplate> setControlTemplateAction)
         where TNativeControl : TemplatedControl //AvaloniaBindableObject
@@ -120,8 +120,8 @@ public static class RenderTreeBuilderHelper
     internal static void AddItemsSourceProperty<TControl, TItem>(
         RenderTreeBuilder builder,
         int sequence,
-        IEnumerable<TItem> items,
-        Func<TItem, object> keySelector,
+        IEnumerable<TItem>? items,
+        Func<TItem, object>? keySelector,
         Action<TControl, ICollection<TItem>> collectionSetter)
     {
         if (items is null)

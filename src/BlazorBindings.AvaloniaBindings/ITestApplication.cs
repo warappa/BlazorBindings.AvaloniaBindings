@@ -2,5 +2,5 @@
 
 internal interface ITestApplication
 {
-    AC.Window Window { get; set; }
+    AC.Window? Window { get; set; }
 }
