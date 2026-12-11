@@ -2,8 +2,15 @@
 
 public interface INavigation
 {
-    public IReadOnlyList<RenderFragment> ModalStack { get; }
-    public IReadOnlyList<RenderFragment> NavigationStack { get; }
+    /// <summary>
+    /// Snapshot of the native pages currently shown as modals, bottom first.
+    /// </summary>
+    public IReadOnlyList<AC.Control> ModalStack { get; }
+
+    /// <summary>
+    /// Snapshot of the native pages on the navigation stack, root first.
+    /// </summary>
+    public IReadOnlyList<AC.Control> NavigationStack { get; }
 
     /// <summary>
     /// Performs URI-based Shell navigation. This method is only available for Shell-based applications.
