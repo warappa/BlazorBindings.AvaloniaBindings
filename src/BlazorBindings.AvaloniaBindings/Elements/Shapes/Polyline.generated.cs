@@ -20,6 +20,10 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Shapes
             RegisterAdditionalHandlers();
         }
 
+        /// <summary>
+        /// Gets or sets how the interior of the polyline is determined when a <see cref="P:Avalonia.Controls.Shapes.Shape.Fill" /> is applied.
+        /// </summary>
+        [Parameter] public global::Avalonia.Media.FillRule? FillRule { get; set; }
         [Parameter] public IList<global::Avalonia.Point> Points { get; set; }
 
         public new ACS.Polyline NativeControl => (ACS.Polyline)((AvaloniaObject)this).NativeControl;
@@ -30,6 +34,13 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Shapes
         {
             switch (name)
             {
+                case nameof(FillRule):
+                    if (!Equals(FillRule, value))
+                    {
+                        FillRule = (global::Avalonia.Media.FillRule?)value;
+                        NativeControl.FillRule = FillRule ?? (global::Avalonia.Media.FillRule)ACS.Polyline.FillRuleProperty.GetDefaultValue(ACS.Polyline.FillRuleProperty.OwnerType);
+                    }
+                    break;
                 case nameof(Points):
                     if (!Equals(Points, value))
                     {
