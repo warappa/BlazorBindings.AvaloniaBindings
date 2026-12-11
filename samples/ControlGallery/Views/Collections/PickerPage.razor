@@ -22,6 +22,7 @@
                     PlaceholderText="Select a model"
                     
                     VerticalContentAlignment="VerticalAlignment.Bottom"
+                    T="PickerModel"
                     @bind-SelectedItem="SelectedModel">
                     <ItemTemplate>
                         <Label>
@@ -48,7 +49,7 @@
             <Border Height="2" Background="Brushes.Gray" HorizontalAlignment="HorizontalAlignment.Stretch" />
 
             <Label Attached="(Label l) => l.TextElementFontWeight(FontWeight.Bold)">Picker with models and default item selected</Label>
-            <ComboBox @bind-SelectedItem="SelectedModelDefault"
+            <ComboBox T="PickerModel" @bind-SelectedItem="SelectedModelDefault"
                     PlaceholderText="Select a model"
                     
                     ItemsSource="ModelsWithDefault">
@@ -81,7 +82,7 @@
 
 @code
 {
-    public PickerModel SelectedModel { get; set; }
+    public PickerModel? SelectedModel { get; set; }
 
     public int SelectedIndex { get; set; } = -1;
 
@@ -92,7 +93,7 @@
         new PickerModel { Name = "Model 3" },
     ];
 
-    public string SelectedString { get; set; }
+    public string? SelectedString { get; set; }
 
     public List<string> Strings { get; set; } =
     [
@@ -102,7 +103,7 @@
     ];
 
     static PickerModel defaultModel = new PickerModel { Name = "Default Model" };
-    public PickerModel SelectedModelDefault { get; set; } = defaultModel;
+    public PickerModel? SelectedModelDefault { get; set; } = defaultModel;
 
     public List<PickerModel> ModelsWithDefault { get; set; } =
     [

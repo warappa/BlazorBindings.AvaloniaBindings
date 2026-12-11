@@ -39,9 +39,9 @@
     [Parameter] public bool ShowNavigation { get; set; } = true;
     [Parameter] public bool IsModal { get; set; } = false;
 
-    [Inject] INavigation Navigation { get; set; }
+    [Inject] INavigation Navigation { get; set; } = null!;
 
-    ErrorBoundary errorBoundary;
+    ErrorBoundary errorBoundary = null!;
 
     void Recover()
     {

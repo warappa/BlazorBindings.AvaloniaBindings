@@ -25,11 +25,11 @@
 </CascadingValue>
 
 @code {
-    [Parameter] public RenderFragment ChildContent { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
 
-    ErrorBoundary _errorBoundary;
+    ErrorBoundary _errorBoundary = null!;
     
-    AvaloniaNavigation Navigation => ((ControlGalleryApplication)Avalonia.Application.Current).Navigation;
+    AvaloniaNavigation Navigation => ((ControlGalleryApplication)Avalonia.Application.Current!).Navigation;
 
     private bool AnyOpenPages => Navigation.NavigationStack.Count > 1 || Navigation.ModalStack.Count > 0;
 

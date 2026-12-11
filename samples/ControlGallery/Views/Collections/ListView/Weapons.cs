@@ -1,6 +1,6 @@
 ﻿namespace ControlGallery.Views.Collections.ListView;
 
-public record Weapon(string Name, string Type, string Image);
+public record Weapon(string Name, string Type, string? Image);
 
 public static class Weapons
 {
