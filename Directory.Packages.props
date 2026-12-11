@@ -1,7 +1,6 @@
 <Project>
   <ItemGroup>
     <PackageVersion Include="Avalonia" Version="12.2.1" />
-    <PackageVersion Include="Avalonia.Controls.ColorPicker" Version="12.2.1" />
     <PackageVersion Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
     <!--<PackageVersion Include="Avalonia.Controls.ItemsRepeater" Version="11.3.23" />-->
     <PackageVersion Include="Avalonia.Desktop" Version="12.2.1" />
