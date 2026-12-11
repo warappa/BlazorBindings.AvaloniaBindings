@@ -14,7 +14,7 @@
 [Parameter] public int Item { get; set; }
 [Parameter] public EventCallback<int> OnRemoving { get; set; }
 
-Border _element;
+Border _element = null!;
 string status = "Pending";
 #pragma warning disable CS0169 // used by the commented-out pan gesture handler below
 double _lastX;

@@ -9,12 +9,12 @@ namespace BlazorBindings.AvaloniaBindings.Elements.DataTemplates;
 internal class DataTemplateItemComponent<TItem> : ComponentBase, IDisposable
 #pragma warning restore CA1812 // Avoid uninstantiated internal classes
 {
-    private object _item;
+    private object? _item;
     private bool _shouldRender = true;
 
-    [Parameter] public RenderFragment<TItem> Template { get; set; }
+    [Parameter] public RenderFragment<TItem> Template { get; set; } = default!;
 
-    [Parameter] public AvaloniaContentView ContentView { get; set; }
+    [Parameter] public AvaloniaContentView? ContentView { get; set; }
 
     [Parameter] public int ParentRenderVersion { get; set; }
 
@@ -38,11 +38,12 @@ internal class DataTemplateItemComponent<TItem> : ComponentBase, IDisposable
                     break;
 
                 case nameof(ContentView):
-                    if (ContentView == null)
+                    if (ContentView is null)
                     {
-                        ContentView = (AvaloniaContentView)parValue.Value;
-                        _item = ContentView.DataContext;
-                        ContentView.DataContextChanged += OnDataContextChanged;
+                        var contentView = (AvaloniaContentView)parValue.Value;
+                        ContentView = contentView;
+                        _item = contentView.DataContext;
+                        contentView.DataContextChanged += OnDataContextChanged;
                     }
                     else if (ContentView != parValue.Value)
                     {
@@ -63,7 +64,7 @@ internal class DataTemplateItemComponent<TItem> : ComponentBase, IDisposable
     {
         _shouldRender = false;
 
-        if (_item != null)
+        if (_item is not null)
         {
             // Keyed by the item: if this root is reused for another item, the template's components
             // are recreated instead of keeping state (fields, view models) from the previous item.
@@ -74,12 +75,12 @@ internal class DataTemplateItemComponent<TItem> : ComponentBase, IDisposable
         }
     }
 
-    private void OnDataContextChanged(object sender, EventArgs e)
+    private void OnDataContextChanged(object? sender, EventArgs e)
     {
-        var newItem = ContentView.DataContext;
+        var newItem = ContentView?.DataContext;
 
         // A detached root loses its inherited DataContext; keep showing the last item.
-        if (newItem != null && !Equals(newItem, _item))
+        if (newItem is not null && !Equals(newItem, _item))
         {
             _item = newItem;
             _shouldRender = true;
@@ -89,13 +90,13 @@ internal class DataTemplateItemComponent<TItem> : ComponentBase, IDisposable
 
     public void Dispose()
     {
-        if (ContentView != null)
+        if (ContentView is not null)
             ContentView.DataContextChanged -= OnDataContextChanged;
     }
 
     private sealed class TemplateContent : ComponentBase
     {
-        [Parameter] public RenderFragment ChildContent { get; set; }
+        [Parameter] public RenderFragment? ChildContent { get; set; }
 
         protected override void BuildRenderTree(RenderTreeBuilder builder) => builder.AddContent(0, ChildContent);
     }

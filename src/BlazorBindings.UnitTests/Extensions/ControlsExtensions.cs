@@ -23,13 +23,13 @@ public static class ControlsExtensions
     public static TemplateResult<Control> CreateContent(this Avalonia.Controls.Templates.IControlTemplate controlTemplate)
     {
         var button = new Avalonia.Controls.Button();
-        var result = controlTemplate.Build(button);
+        var result = controlTemplate.Build(button)!;
         return result;
     }
 
     public static T GetTemplateContent<T>(this ContentControl contentControl)
     {
-        return (T)contentControl.Content;
+        return (T)contentControl.Content!;
     }
 
     public static T GetTemplateContent<T>(this TemplateResult<Control> templateResult)
@@ -40,9 +40,9 @@ public static class ControlsExtensions
 
     public static void RaiseEvent<T>(this Avalonia.AvaloniaObject bindableObject, string eventName, T args)
     {
-        var declaringType = bindableObject.GetType().GetEvent(eventName).DeclaringType;
-        var backingField = declaringType.GetField(eventName, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.FlattenHierarchy);
-        var delegateInstance = (EventHandler<T>)backingField.GetValue(bindableObject);
+        var declaringType = bindableObject.GetType().GetEvent(eventName)!.DeclaringType!;
+        var backingField = declaringType.GetField(eventName, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.FlattenHierarchy)!;
+        var delegateInstance = (EventHandler<T>?)backingField.GetValue(bindableObject);
         delegateInstance?.Invoke(null, args);
     }
 }

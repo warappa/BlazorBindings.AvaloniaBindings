@@ -13,7 +13,7 @@ public class ErrorBoundary : ErrorBoundaryBase
 
     protected override void BuildRenderTree(RenderTreeBuilder builder)
     {
-        if (CurrentException != null)
+        if (CurrentException is not null)
         {
             ErrorContent?.Invoke(CurrentException).Invoke(builder);
         }

@@ -19,15 +19,15 @@
 
 @code
 {
-    ContentControl _page;
+    ContentControl _page = null!;
 
-    [Parameter] public string Title { get; set; }
+    [Parameter] public string? Title { get; set; }
     [Parameter] public int I { get; set; }
     [Parameter] public long? L { get; set; }
     [Parameter] public DateTime? Dt { get; set; }
     [Parameter] public string[] AdditionalText { get; set; } = Array.Empty<string>();
 
-    public event Action OnDispose;
+    public event Action? OnDispose;
 
     protected override void OnAfterRender(bool firstRender)
     {
@@ -44,12 +44,12 @@
         OnDispose = null;
     }
 
-    public static void ValidateContent(Avalonia.Visual content, int i = 0, long? l = null, DateTime? dt = null, string[] additionalLines = null)
+    public static void ValidateContent(Avalonia.Visual content, int i = 0, long? l = null, DateTime? dt = null, string[]? additionalLines = null)
     {
         var contentControl = content as Avalonia.Controls.ContentControl;
         Assert.That(contentControl, Is.Not.Null);
 
-        var layout = (Avalonia.Controls.StackPanel)contentControl.Content;
+        var layout = (Avalonia.Controls.StackPanel)contentControl!.Content!;
         var labelI = (Avalonia.Controls.Label)layout.Children[0];
         var labelL = (Avalonia.Controls.Label)layout.Children[1];
         var labelDt = (Avalonia.Controls.Label)layout.Children[2];
@@ -59,7 +59,7 @@
         Assert.That(labelL.Content, Is.EqualTo(l?.ToString() ?? ""));
         Assert.That(labelDt.Content, Is.EqualTo(dt?.ToString() ?? ""));
 
-        if (additionalLines != null)
+        if (additionalLines is not null)
             Assert.That(labelAdditional.Content, Is.EqualTo(string.Concat(additionalLines)));
 
         var nonPageContent = layout.Children[4];

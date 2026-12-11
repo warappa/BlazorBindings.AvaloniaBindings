@@ -9,7 +9,13 @@ namespace BlazorBindings.AvaloniaBindings.ComponentGenerator;
 
 public partial class GeneratedPropertyInfo
 {
-    private readonly IPropertySymbol _propertyInfo;
+    private readonly IPropertySymbol? _propertyInfo;
+
+    /// <summary>
+    /// The wrapped CLR property. Only property-based infos (value and RenderFragment parameters) have one.
+    /// </summary>
+    private IPropertySymbol PropertyInfo => _propertyInfo
+        ?? throw new InvalidOperationException($"'{ComponentPropertyName}' is not based on a CLR property.");
     private Lazy<string> _componentPropertyNameLazy;
     private Lazy<string> _componentTypeLazy;
 
@@ -20,7 +26,7 @@ public partial class GeneratedPropertyInfo
     public string ComponentName { get; }
     public Compilation Compilation { get; }
     public bool IsGeneric { get; }
-    public INamedTypeSymbol GenericTypeArgument { get; }
+    public INamedTypeSymbol? GenericTypeArgument { get; }
     public string ComponentPropertyName
     {
         get => _componentPropertyNameLazy.Value;
@@ -69,22 +75,22 @@ public partial class GeneratedPropertyInfo
         GenericTypeArgument = genericTypeArgument;
         AvaloniaContainingTypeName = GetTypeNameAndAddNamespace(propertyInfo.ContainingType);
 
-        ComponentName = ComponentWrapperGenerator.GetIdentifierName(_propertyInfo.ContainingType.Name);
+        ComponentName = ComponentWrapperGenerator.GetIdentifierName(propertyInfo.ContainingType.Name);
         _componentPropertyNameLazy = new Lazy<string>(GetComponentPropertyName);
-        _componentTypeLazy = new Lazy<string>(() => GetComponentPropertyTypeName(_propertyInfo, typeInfo, IsRenderFragmentProperty, makeNullable: true));
+        _componentTypeLazy = new Lazy<string>(() => GetComponentPropertyTypeName(propertyInfo, typeInfo, IsRenderFragmentProperty, makeNullable: true));
 
         string GetComponentPropertyName()
         {
             if (ContainingType.Settings.Aliases.TryGetValue(AvaloniaPropertyName, out var aliasName))
                 return aliasName;
 
-            if (IsRenderFragmentProperty && _propertyInfo.GetAttributes().Any(a
-                => a.AttributeClass.Name == "ContentAttribute"))
+            if (IsRenderFragmentProperty && propertyInfo.GetAttributes().Any(a
+                => a.AttributeClass?.Name == "ContentAttribute"))
             {
                 return "ChildContent";
             }
 
-            return ComponentWrapperGenerator.GetIdentifierName(_propertyInfo.Name);
+            return ComponentWrapperGenerator.GetIdentifierName(propertyInfo.Name);
         }
     }
 
@@ -112,7 +118,7 @@ public partial class GeneratedPropertyInfo
                     if (!Equals({propName}, value))
                     {{
                         {propName} = ({ComponentType})value;
-                        NativeControl.{AvaloniaPropertyName} = {GetConvertedProperty(_propertyInfo.Type, propName)};
+                        NativeControl.{AvaloniaPropertyName} = {GetConvertedProperty(PropertyInfo.Type, propName)};
                     }}
                     break;
 ";
@@ -130,7 +136,7 @@ public partial class GeneratedPropertyInfo
 
                 if (namedType.IsValueType && !namedType.IsNullableStruct())
                 {
-                    var hasBindingProperty = !_propertyInfo.ContainingType.GetMembers($"{propName}Property").IsEmpty;
+                    var hasBindingProperty = !PropertyInfo.ContainingType.GetMembers($"{propName}Property").IsEmpty;
                     var defaultValue = hasBindingProperty
                         ? $"({GetTypeNameAndAddNamespace(propertyType)}){AvaloniaContainingTypeName}.{propName}Property.GetDefaultValue({AvaloniaContainingTypeName}.{propName}Property.OwnerType)"
                         : "default";
@@ -166,13 +172,13 @@ public partial class GeneratedPropertyInfo
             .Where(prop => prop.Type.GetFullName() == "Avalonia.Media.Brush" || !IsRenderFragmentPropertySymbol(generatedType, prop))
             .OrderBy(prop => prop.Name, StringComparer.OrdinalIgnoreCase);
 
-        return props.Select(prop =>
+        return props.Select(GeneratedPropertyInfo? (prop) =>
             {
                 if (prop.Type.GetFullName() == "Avalonia.Media.Brush")
                 {
                     var propName = prop.Name.Replace("Brush", "") + "Color";
 
-                    if (prop.ContainingType.GetProperty(propName, includeBaseTypes: true) != null)
+                    if (prop.ContainingType.GetProperty(propName, includeBaseTypes: true) is not null)
                     {
                         return null;
                     }
@@ -188,7 +194,7 @@ public partial class GeneratedPropertyInfo
                     return new GeneratedPropertyInfo(generatedType, prop, GeneratedPropertyKind.Value);
                 }
             })
-            .Where(p => p != null)
+            .OfType<GeneratedPropertyInfo>()
             .ToArray();
     }
 
@@ -257,7 +263,7 @@ public partial class GeneratedPropertyInfo
     private static bool IsBrowsable(ISymbol propInfo)
     {
         // [EditorBrowsable(EditorBrowsableState.Never)]
-        return !propInfo.GetAttributes().Any(a => a.AttributeClass.Name == nameof(EditorBrowsableAttribute)
+        return !propInfo.GetAttributes().Any(a => a.AttributeClass?.Name == nameof(EditorBrowsableAttribute)
             && a.ConstructorArguments.FirstOrDefault().Value?.Equals((int)EditorBrowsableState.Never) == true);
     }
 
@@ -268,7 +274,7 @@ public partial class GeneratedPropertyInfo
 
     private static bool IsObsolete(ISymbol symbol)
     {
-        return symbol.GetAttributes().Any(a => a.AttributeClass.Name == nameof(ObsoleteAttribute));
+        return symbol.GetAttributes().Any(a => a.AttributeClass?.Name == nameof(ObsoleteAttribute));
     }
 
     private static readonly List<string> DisallowedComponentTypes = new()
@@ -314,7 +320,7 @@ public partial class GeneratedPropertyInfo
     {
         var baseMembers = includeBaseMemberNames
             .Select(member => typeSymbol.GetMember(member, true))
-            .Where(member => member != null);
+            .Where(member => member is not null);
 
         return typeSymbol.GetMembers().Union(baseMembers, SymbolEqualityComparer.Default).OfType<T>();
     }

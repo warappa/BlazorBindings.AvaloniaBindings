@@ -62,8 +62,8 @@
 @code {
 double? _value = 10;
 
-string PolylinePoint => (100 + 5 * _value.Value).ToString(CultureInfo.InvariantCulture);
-float GradientOffset => (float)(0.5 + _value / 10);
+string PolylinePoint => (100 + 5 * (_value ?? 0)).ToString(CultureInfo.InvariantCulture);
+float GradientOffset => (float)(0.5 + (_value ?? 0) / 10);
 double? PolygonThickness => 3 + _value;
 double? LineX1 => 40 + 5 * _value;
 double? CircleThickness => 4 + _value / 5;

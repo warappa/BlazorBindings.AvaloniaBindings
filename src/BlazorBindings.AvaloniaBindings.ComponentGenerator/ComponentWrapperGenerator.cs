@@ -253,7 +253,9 @@ namespace {componentNamespace}
                 """);
         }
 
-        var handleAttachedPoperties = handleAttachedPopertiesBuilder.ToString();
+        var handleAttachedPoperties = handleAttachedPopertiesBuilder.Length == 0
+            ? ""
+            : headerText + Environment.NewLine + handleAttachedPopertiesBuilder.ToString();
 
         return (GetComponentGroup(typeToGenerate), componentName, handleAttachedPoperties);
     }
@@ -525,7 +527,7 @@ namespace {componentNamespace}
 
         if (string.IsNullOrEmpty(xmlDocString))
         {
-            return null;
+            return string.Empty;
         }
 
         var xmlDoc = new XmlDocument();
@@ -550,19 +552,19 @@ namespace {componentNamespace}
         //     <remarks />
         // </member>
 
-        var summaryText = GetXmlDocText(xmlDocNode["summary"]);
-        var valueText = GetXmlDocText(xmlDocNode["value"]);
+        var summaryText = GetXmlDocText(xmlDocNode?["summary"]);
+        var valueText = GetXmlDocText(xmlDocNode?["value"]);
 
-        if (summaryText != null || valueText != null)
+        if (summaryText is not null || valueText is not null)
         {
             var xmlDocContentBuilder = new StringBuilder();
-            if (summaryText != null)
+            if (summaryText is not null)
             {
                 xmlDocContentBuilder.AppendLine($"{indent}/// <summary>");
                 xmlDocContentBuilder.AppendLine($"{indent}/// {summaryText}");
                 xmlDocContentBuilder.AppendLine($"{indent}/// </summary>");
             }
-            if (valueText != null)
+            if (valueText is not null)
             {
                 xmlDocContentBuilder.AppendLine($"{indent}/// <value>");
                 xmlDocContentBuilder.AppendLine($"{indent}/// {valueText}");
@@ -572,7 +574,7 @@ namespace {componentNamespace}
         }
         return xmlDocContents;
 
-        static string GetXmlDocText(XmlElement xmlDocElement)
+        static string? GetXmlDocText(XmlElement? xmlDocElement)
         {
             var allText = xmlDocElement?.InnerXml;
             allText = allText?.Replace("To be added.", "").Replace("This is a bindable property.", "");
@@ -590,17 +592,11 @@ namespace {componentNamespace}
     /// <returns></returns>
     private static INamedTypeSymbol GetBaseTypeOfInterest(INamedTypeSymbol type)
     {
-        do
-        {
-            type = type.BaseType;
-            if (!type.IsGenericType)
-            {
-                return type;
-            }
-        }
-        while (type != null);
+        var baseType = type.BaseType;
+        while (baseType is { IsGenericType: true })
+            baseType = baseType.BaseType;
 
-        return null;
+        return baseType ?? throw new InvalidOperationException($"'{type.Name}' has no non-generic base type.");
     }
 
     public static string GetIdentifierName(string possibleIdentifier)

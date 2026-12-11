@@ -6,7 +6,7 @@
     [AvaloniaTest]
     public async Task BindedValueIsUpdatedWhenTextChanged()
     {
-        string text = null;
+        string? text = null;
         var entry = await Render<AC.TextBox>(@<TextBox @bind-Text="text" />);
 
         entry.Text = "test123";
@@ -19,7 +19,7 @@
     [AvaloniaTest]
     public async Task TextIsUpdatedWhenBindedValueChanged()
     {
-        string text = null;
+        string? text = null;
         var entry = await Render<AC.TextBox>(@<TextBox @bind-Text="text" />);
 
         text = "test123";

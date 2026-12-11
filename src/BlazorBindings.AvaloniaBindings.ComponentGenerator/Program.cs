@@ -31,18 +31,13 @@ public class Program
             .ParseArguments<Options>(args)
             .WithParsedAsync(async o =>
             {
-                if (o.ProjectPath is null)
-                {
-                    o.ProjectPath = Directory.GetFiles(Directory.GetCurrentDirectory()).FirstOrDefault(f
+                var projectPath = o.ProjectPath
+                    ?? Directory.GetFiles(Directory.GetCurrentDirectory()).FirstOrDefault(f
                         => f.EndsWith(".csproj", StringComparison.OrdinalIgnoreCase))
-                        ?? throw new Exception("Cannot find any csproj files.");
-                }
-                if (o.OutPath is null)
-                {
-                    o.OutPath = Path.Combine(o.ProjectPath, "..", "Elements");
-                }
+                    ?? throw new Exception("Cannot find any csproj files.");
+                var outPath = o.OutPath ?? Path.Combine(projectPath, "..", "Elements");
 
-                var compilation = await CreateComplitation(o);
+                var compilation = await CreateComplitation(projectPath);
 
                 var typesToGenerate = GetTypesToGenerate(compilation);
 
@@ -59,14 +54,14 @@ public class Program
                     var fileNameAttachment = $"{name}.generated.attachment.cs";
 
                     var path = string.IsNullOrEmpty(groupName)
-                        ? Path.Combine(o.OutPath, fileName)
-                        : Path.Combine(o.OutPath, groupName, fileName);
+                        ? Path.Combine(outPath, fileName)
+                        : Path.Combine(outPath, groupName, fileName);
 
                     var pathAttachment = string.IsNullOrEmpty(groupName)
-                        ? Path.Combine(o.OutPath, fileNameAttachment)
-                        : Path.Combine(o.OutPath, groupName, fileNameAttachment);
+                        ? Path.Combine(outPath, fileNameAttachment)
+                        : Path.Combine(outPath, groupName, fileNameAttachment);
 
-                    Directory.GetParent(path).Create();
+                    Directory.CreateDirectory(Path.GetDirectoryName(path)!); // path always contains outPath
 
                     File.WriteAllText(path, source);
                     if(attachmentSource != "")
@@ -82,14 +77,16 @@ public class Program
     {
         Console.WriteLine("Finding types to generate.");
 
-        var elementType = compilation.GetTypeByMetadataName("Avalonia.Visual");
+        var elementType = compilation.GetTypeByMetadataName("Avalonia.Visual")
+            ?? throw new InvalidOperationException("Avalonia.Visual not found - does the project reference Avalonia?");
 
         var attributes = compilation.Assembly.GetAttributes();
         var typesToGenerate = attributes
             .Where(a => a.AttributeClass?.ToDisplayString() == "BlazorBindings.AvaloniaBindings.ComponentGenerator.GenerateComponentAttribute")
             .Select(a =>
             {
-                var typeSymbol = a.ConstructorArguments.FirstOrDefault().Value as INamedTypeSymbol;
+                if (a.ConstructorArguments.FirstOrDefault().Value is not INamedTypeSymbol typeSymbol)
+                    return null;
 
                 var propertiesAliases = GetNamedArgumentValues(a, "Aliases")
                     .Select(v => v.Split(':'))
@@ -108,19 +105,21 @@ public class Program
                     ContentProperties = GetNamedArgumentValues(a, "ContentProperties").ToHashSet(),
                     PropertyChangedEvents = GetNamedArgumentValues(a, "PropertyChangedEvents"),
                     GenericProperties = GetNamedArgumentValues(a, "GenericProperties").Select(v => v.Split(':')).ToDictionary(v => v[0],
-                        v => v.ElementAtOrDefault(1) is string genericArgName ? compilation.GetTypeByMetadataName(genericArgName) : null),
+                        INamedTypeSymbol? (v) => v.ElementAtOrDefault(1) is string genericArgName ? compilation.GetTypeByMetadataName(genericArgName) : null),
                     Aliases = propertiesAliases,
                     IsGeneric = (a.NamedArguments.FirstOrDefault(a => a.Key == "IsGeneric").Value.Value as bool?) ?? false
                 };
             })
-            .Where(type => type.TypeSymbol != null)
+            .OfType<GenerateComponentSettings>()
             .ToList();
 
         var typesByAssembly = attributes
             .Where(a => a.AttributeClass?.ToDisplayString() == "BlazorBindings.AvaloniaBindings.ComponentGenerator.GenerateComponentsFromAssemblyAttribute")
             .SelectMany(a =>
             {
-                var containingTypeSymbol = a.ConstructorArguments.FirstOrDefault().Value as INamedTypeSymbol;
+                if (a.ConstructorArguments.FirstOrDefault().Value is not INamedTypeSymbol containingTypeSymbol)
+                    return [];
+
                 var typeNamePrefix = a.NamedArguments.FirstOrDefault(a => a.Key == "TypeNamePrefix").Value.Value as string;
 
                 var typesInAssembly = containingTypeSymbol.ContainingAssembly
@@ -130,7 +129,7 @@ public class Program
                     .Where(t => compilation.ClassifyCommonConversion(t, elementType) is { IsReference: true, IsImplicit: true });
 
                 return typesInAssembly
-                    .Where(typeSymbol => typesToGenerate.Any(t => !SymbolEqualityComparer.Default.Equals(t.TypeSymbol, typeSymbol)))
+                    .Where(typeSymbol => !typesToGenerate.Any(t => SymbolEqualityComparer.Default.Equals(t.TypeSymbol, typeSymbol)))
                     .Select(typeSymbol => new GenerateComponentSettings
                     {
                         FileHeader = FileHeader,
@@ -143,7 +142,7 @@ public class Program
 
         foreach (var info in typesToGenerate)
         {
-            var baseTypeInfo = typesToGenerate.FirstOrDefault(t => SymbolEqualityComparer.Default.Equals(t.TypeSymbol, info.TypeSymbol?.BaseType));
+            var baseTypeInfo = typesToGenerate.FirstOrDefault(t => SymbolEqualityComparer.Default.Equals(t.TypeSymbol, info.TypeSymbol.BaseType));
             info.BaseTypeInfo = baseTypeInfo;
         }
 
@@ -162,16 +161,17 @@ public class Program
         if (values.IsDefaultOrEmpty)
             return Array.Empty<string>();
 
-        return values.Select(a => a.Value as string).Where(v => v is not null).ToArray();
+        return values.Select(a => a.Value as string).OfType<string>().ToArray();
     }
 
-    private static async Task<Compilation> CreateComplitation(Options o)
+    private static async Task<Compilation> CreateComplitation(string projectPath)
     {
         Console.WriteLine("Creating project compilation.");
 
         var workspace = MSBuildWorkspace.Create();
-        var project = await workspace.OpenProjectAsync(o.ProjectPath);
-        var compilation = await project.GetCompilationAsync();
+        var project = await workspace.OpenProjectAsync(projectPath);
+        var compilation = await project.GetCompilationAsync()
+            ?? throw new InvalidOperationException($"Project '{projectPath}' does not support compilation.");
 
         return compilation;
     }
@@ -206,9 +206,9 @@ public class Program
     private class Options
     {
         [Value(0, HelpText = "Project file path to run generator.")]
-        public string ProjectPath { get; set; }
+        public string? ProjectPath { get; set; }
 
         [Option('o', "out-path", HelpText = "Out path for generated files.")]
-        public string OutPath { get; set; }
+        public string? OutPath { get; set; }
     }
 }

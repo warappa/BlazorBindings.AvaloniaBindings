@@ -1,5 +1,4 @@
-﻿#nullable enable annotations
-using Avalonia.Controls;
+﻿using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using BlazorBindings.AvaloniaBindings.Navigation;
 using Microsoft.AspNetCore.Components.RenderTree;
@@ -9,21 +8,26 @@ namespace BlazorBindings.AvaloniaBindings;
 
 public class BlazorBindingsApplication : Application, IAvaloniaBlazorApplication
 {
-    private IServiceProvider _serviceProvider = null;
-    private NavigationView _navigationView;
-    private AvaloniaNavigation _avaloniaNavigation = null;
+    private IServiceProvider? _serviceProvider;
+    private NavigationView? _navigationView;
+    private AvaloniaNavigation? _avaloniaNavigation;
 
     public BlazorBindingsApplication()
     {
     }
 
-    public IServiceProvider ServiceProvider => _serviceProvider;
+    /// <exception cref="InvalidOperationException">The application has not been initialized yet.</exception>
+    public IServiceProvider ServiceProvider => _serviceProvider ?? throw NotInitialized();
 
-    public AvaloniaNavigation Navigation => _avaloniaNavigation;
+    /// <exception cref="InvalidOperationException">The application has not been initialized yet.</exception>
+    public AvaloniaNavigation Navigation => _avaloniaNavigation ?? throw NotInitialized();
 
-    public Type ComponentType { get; set; }
+    public Type? ComponentType { get; set; }
 
-    public Type WrapperComponentType { get; set; }
+    public Type? WrapperComponentType { get; set; }
+
+    private static InvalidOperationException NotInitialized() => new(
+        $"The application is not initialized yet. Call {nameof(AvaloniaAppBuilderExtensions.UseAvaloniaBlazorBindings)}() on the AppBuilder.");
 
     public virtual void Initialize(IServiceProvider serviceProvider)
     {
@@ -46,9 +50,9 @@ public class BlazorBindingsApplication : Application, IAvaloniaBlazorApplication
 
     internal void InitializeNavigation()
     {
-        if (WrapperComponentType != null)
+        if (WrapperComponentType is not null)
         {
-            var navigation = _serviceProvider.GetService<INavigation>();
+            var navigation = ServiceProvider.GetService<INavigation>();
             (navigation as BlazorNavigation)?.SetWrapperComponentType(WrapperComponentType);
         }
 
@@ -56,8 +60,11 @@ public class BlazorBindingsApplication : Application, IAvaloniaBlazorApplication
 
 
         Task? pushTask = null;
+        var navigationView = _navigationView ?? throw NotInitialized();
+        var currentApplication = Avalonia.Application.Current
+            ?? throw new InvalidOperationException("There is no current Avalonia application.");
 
-        if (Avalonia.Application.Current.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime classic)
+        if (currentApplication.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime classic)
         {
             if (classic.MainWindow is null)
             {
@@ -66,12 +73,12 @@ public class BlazorBindingsApplication : Application, IAvaloniaBlazorApplication
 
             if(classic.MainWindow.Content is not null)
             {
-                pushTask = _avaloniaNavigation.PushAsync((Control)classic.MainWindow.Content, false);
+                pushTask = Navigation.PushAsync((Control)classic.MainWindow.Content, false);
             }
 
-            classic.MainWindow.Content = _navigationView;
+            classic.MainWindow.Content = navigationView;
         }
-        else if (Avalonia.Application.Current.ApplicationLifetime is ISingleViewApplicationLifetime single)
+        else if (currentApplication.ApplicationLifetime is ISingleViewApplicationLifetime single)
         {
             if (single.MainView is null)
             {
@@ -80,12 +87,12 @@ public class BlazorBindingsApplication : Application, IAvaloniaBlazorApplication
 
             if (single.MainView is not null)
             {
-                pushTask = _avaloniaNavigation.PushAsync((Control)single.MainView, false);
+                pushTask = Navigation.PushAsync(single.MainView, false);
             }
 
-            single.MainView = _navigationView;
+            single.MainView = navigationView;
         }
-        else if (Avalonia.Application.Current is ITestApplication testApplication)
+        else if (currentApplication is ITestApplication testApplication)
         {
             if (testApplication.Window is null)
             {
@@ -95,14 +102,14 @@ public class BlazorBindingsApplication : Application, IAvaloniaBlazorApplication
 
             if (testApplication.Window.Content is not null)
             {
-                pushTask = _avaloniaNavigation.PushAsync((Control)testApplication.Window.Content, false);
+                pushTask = Navigation.PushAsync((Control)testApplication.Window.Content, false);
             }
 
-            testApplication.Window.Content = _navigationView;
+            testApplication.Window.Content = navigationView;
         }
         else
         {
-            throw new NotSupportedException($"Unsupported application lifetime '{Avalonia.Application.Current.ApplicationLifetime.GetType().FullName}'");
+            throw new NotSupportedException($"Unsupported application lifetime '{currentApplication.ApplicationLifetime?.GetType().FullName ?? "<none>"}'");
         }
 
         if (pushTask is not null)
@@ -164,7 +171,7 @@ public class BlazorBindingsApplication : Application, IAvaloniaBlazorApplication
     /// </summary>
     protected virtual void Configure() { }
 
-    protected virtual (Type ComponentType, Dictionary<string, object> Parameters) GetComponentToRender()
+    protected virtual (Type? ComponentType, Dictionary<string, object?>? Parameters) GetComponentToRender()
     {
         if (WrapperComponentType is null)
         {
@@ -172,7 +179,10 @@ public class BlazorBindingsApplication : Application, IAvaloniaBlazorApplication
         }
         else
         {
-            var parameters = new Dictionary<string, object>
+            if (ComponentType is null)
+                throw new InvalidOperationException($"{nameof(WrapperComponentType)} is set, but {nameof(ComponentType)} is not.");
+
+            var parameters = new Dictionary<string, object?>
             {
                 ["ChildContent"] = RenderFragments.FromComponentType(ComponentType)
             };

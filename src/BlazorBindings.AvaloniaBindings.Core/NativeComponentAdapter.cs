@@ -12,7 +12,7 @@ namespace BlazorBindings.Core;
 [DebuggerDisplay("{DebugName}")]
 internal sealed class NativeComponentAdapter : IDisposable
 {
-    public NativeComponentAdapter(NativeComponentRenderer renderer, NativeComponentAdapter closestPhysicalParent, IElementHandler knownTargetElement = null)
+    public NativeComponentAdapter(NativeComponentRenderer renderer, NativeComponentAdapter? closestPhysicalParent, IElementHandler? knownTargetElement = null)
     {
         Renderer = renderer ?? throw new ArgumentNullException(nameof(renderer));
         _closestPhysicalParent = closestPhysicalParent;
@@ -23,9 +23,9 @@ internal sealed class NativeComponentAdapter : IDisposable
     /// <summary>
     /// Used for debugging purposes.
     /// </summary>
-    public string Name { get; internal set; }
+    public string? Name { get; internal set; }
 
-    private string Text
+    private string? Text
     {
         get
         {
@@ -44,17 +44,34 @@ internal sealed class NativeComponentAdapter : IDisposable
 
     public int DeepLevel { get; init; }
 
-    public NativeComponentAdapter Parent { get; private set; }
-    public List<NativeComponentAdapter> Children { get; } = new();
+    /// <summary>
+    /// The adapter this one was created for. Only the root adapter has none.
+    /// </summary>
+    public NativeComponentAdapter? Parent { get; private set; }
 
-    private readonly NativeComponentAdapter _closestPhysicalParent;
-    private IElementHandler _targetElement;
+    /// <summary>
+    /// Child adapters by sibling index. Text and markup frames have no adapter but occupy a position, so they are <c>null</c>.
+    /// </summary>
+    public List<NativeComponentAdapter?> Children { get; } = new();
 
-    private NativeComponentAdapter PhysicalTarget => _targetElement != null ? this : _closestPhysicalParent;
+    private readonly NativeComponentAdapter? _closestPhysicalParent;
+    private IElementHandler? _targetElement;
+
+    /// <summary>
+    /// The closest adapter (this one or an ancestor) that has a native element. The root adapter always has one.
+    /// </summary>
+    private NativeComponentAdapter PhysicalTarget => _targetElement is not null
+        ? this
+        : _closestPhysicalParent ?? throw new InvalidOperationException($"Adapter '{Name}' has neither a native element nor a physical parent.");
+
+    /// <summary>
+    /// The native element of an adapter that is known to be physical (see <see cref="PhysicalTarget"/>).
+    /// </summary>
+    private IElementHandler PhysicalElement => _targetElement ?? throw new InvalidOperationException($"Adapter '{Name}' has no native element.");
 
     public NativeComponentRenderer Renderer { get; }
 
-    private List<PendingEdit> _pendingEdits;
+    private List<PendingEdit>? _pendingEdits;
 
     internal void ApplyEdits(
         int componentId,
@@ -109,8 +126,11 @@ internal sealed class NativeComponentAdapter : IDisposable
                     (_pendingPermutation ??= new()).Add((edit.SiblingIndex, edit.MoveToSiblingIndex));
                     break;
                 case RenderTreeEditType.PermutationListEnd:
-                    ApplyPermutation(_pendingPermutation, adaptersWithPendingEdits);
-                    _pendingPermutation.Clear();
+                    if (_pendingPermutation is { } permutation)
+                    {
+                        ApplyPermutation(permutation, adaptersWithPendingEdits);
+                        permutation.Clear();
+                    }
                     break;
                 default:
                     throw new NotImplementedException($"Not supported edit type: {edit.Type}");
@@ -118,7 +138,7 @@ internal sealed class NativeComponentAdapter : IDisposable
         }
     }
 
-    private List<(int From, int To)> _pendingPermutation;
+    private List<(int From, int To)>? _pendingPermutation;
 
     /// <summary>
     /// Blazor emits a permutation when keyed children change their order. All entries refer to positions
@@ -143,14 +163,14 @@ internal sealed class NativeComponentAdapter : IDisposable
             Children.Insert(to, adapter);
 
             foreach (var physical in GetTopmostPhysicalAdapters(adapter))
-                physical.Parent.AddElementAsChildElement(physical, adaptersWithPendingEdits);
+                physical.Parent!.AddElementAsChildElement(physical, adaptersWithPendingEdits);
         }
     }
 
     /// <summary>
     /// The adapters whose native elements are added to the closest physical parent of <paramref name="adapter"/>.
     /// </summary>
-    private static IEnumerable<NativeComponentAdapter> GetTopmostPhysicalAdapters(NativeComponentAdapter adapter)
+    private static IEnumerable<NativeComponentAdapter> GetTopmostPhysicalAdapters(NativeComponentAdapter? adapter)
     {
         if (adapter is null)
             yield break;
@@ -158,7 +178,7 @@ internal sealed class NativeComponentAdapter : IDisposable
         if (adapter._targetElement is INonPhysicalChild)
             yield break; // Not part of the parent's element list, its position doesn't matter.
 
-        if (adapter._targetElement != null)
+        if (adapter._targetElement is not null)
         {
             yield return adapter;
             yield break;
@@ -175,7 +195,7 @@ internal sealed class NativeComponentAdapter : IDisposable
     // Therefore we store all add/remove actions, and apply them (rearranged) after other edits.
     public void ApplyPendingEdits()
     {
-        if (_pendingEdits == null)
+        if (_pendingEdits is null)
             return;
 
         for (var i = 0; i < _pendingEdits.Count; i++)
@@ -190,16 +210,16 @@ internal sealed class NativeComponentAdapter : IDisposable
                 && edit is { Type: EditType.Remove, Element._targetElement: not INonPhysicalChild }
                 && nextEdit is { Type: EditType.Add, Element._targetElement: not INonPhysicalChild })
             {
-                Renderer.ElementManager.ReplaceChildElement(_targetElement, edit.Element._targetElement, nextEdit.Element._targetElement, edit.Index);
+                Renderer.ElementManager.ReplaceChildElement(PhysicalElement, edit.Element.PhysicalElement, nextEdit.Element.PhysicalElement, edit.Index);
                 i++;
             }
             else if (edit.Type == EditType.Remove)
             {
-                Renderer.ElementManager.RemoveChildElement(_targetElement, edit.Element._targetElement, edit.Index);
+                Renderer.ElementManager.RemoveChildElement(PhysicalElement, edit.Element.PhysicalElement, edit.Index);
             }
             else if (edit.Type == EditType.Add)
             {
-                Renderer.ElementManager.AddChildElement(_targetElement, edit.Element._targetElement, edit.Index);
+                Renderer.ElementManager.AddChildElement(PhysicalElement, edit.Element.PhysicalElement, edit.Index);
             }
         }
 
@@ -271,9 +291,9 @@ internal sealed class NativeComponentAdapter : IDisposable
         }
     }
 
-    private void RemoveChildElementAndDescendants(NativeComponentAdapter childToRemove, HashSet<NativeComponentAdapter> adaptersWithPendingEdits)
+    private void RemoveChildElementAndDescendants(NativeComponentAdapter? childToRemove, HashSet<NativeComponentAdapter> adaptersWithPendingEdits)
     {
-        if (childToRemove?._targetElement != null)
+        if (childToRemove?._targetElement is not null)
         {
             // This adapter represents a physical element, so by removing it, we implicitly
             // remove all descendants.
@@ -283,10 +303,10 @@ internal sealed class NativeComponentAdapter : IDisposable
             if (PhysicalTarget._targetElement is INonPhysicalChild { ShouldAddChildrenToParent: true })
             {
                 // Since element was added to parent previously, we have to remove it from there.
-                PhysicalTarget.Parent.RemoveChildElementAndDescendants(childToRemove, adaptersWithPendingEdits);
+                PhysicalTarget.Parent!.RemoveChildElementAndDescendants(childToRemove, adaptersWithPendingEdits);
             }
         }
-        else if (childToRemove != null)
+        else if (childToRemove is not null)
         {
             // This adapter is just a container for other adapters.
             // ApplyRemoveFrame removes the child from the list, so go from the back.
@@ -367,7 +387,7 @@ internal sealed class NativeComponentAdapter : IDisposable
         // However, INonPhysicalChild elements are not real elements, but apply to parent instead, therefore should be added as child before any properties are set.
         if (childAdapter._targetElement is INonPhysicalChild)
         {
-            Renderer.ElementManager.AddChildElement(PhysicalTarget._targetElement, childAdapter._targetElement, elementIndex);
+            Renderer.ElementManager.AddChildElement(PhysicalTarget.PhysicalElement, childAdapter._targetElement, elementIndex);
         }
         else
         {
@@ -376,7 +396,7 @@ internal sealed class NativeComponentAdapter : IDisposable
 
         if (PhysicalTarget._targetElement is INonPhysicalChild { ShouldAddChildrenToParent: true })
         {
-            PhysicalTarget.Parent.AddElementAsChildElement(childAdapter, adaptersWithPendingEdits);
+            PhysicalTarget.Parent!.AddElementAsChildElement(childAdapter, adaptersWithPendingEdits);
         }
     }
 
@@ -414,12 +434,12 @@ internal sealed class NativeComponentAdapter : IDisposable
                 if (child == targetChild)
                     return true;
 
-                if (child._targetElement != null && child._targetElement is not INonPhysicalChild)
+                if (child._targetElement is not null && child._targetElement is not INonPhysicalChild)
                 {
                     index++;
                 }
 
-                if (child._targetElement == null || child._targetElement is INonPhysicalChild { ShouldAddChildrenToParent: true })
+                if (child._targetElement is null || child._targetElement is INonPhysicalChild { ShouldAddChildrenToParent: true })
                 {
                     if (FindChildPhysicalIndexRecursive(child, targetChild, ref index))
                         return true;

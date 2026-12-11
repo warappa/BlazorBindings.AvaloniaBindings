@@ -12,7 +12,7 @@ public abstract class NativeControlComponentBase : IComponent
     private readonly RenderFragment _renderFragment;
     private bool _hasPendingQueuedRender;
     private RenderHandle _renderHandle;
-    private Exception _eventCallbackException;
+    private Exception? _eventCallbackException;
     private bool _initialized;
 
     public NativeControlComponentBase()
@@ -157,7 +157,7 @@ public abstract class NativeControlComponentBase : IComponent
 
     protected virtual void BuildRenderTree(RenderTreeBuilder builder)
     {
-        if (_eventCallbackException != null)
+        if (_eventCallbackException is not null)
         {
             var oldException = _eventCallbackException;
             _eventCallbackException = null;
@@ -166,7 +166,7 @@ public abstract class NativeControlComponentBase : IComponent
 
         var childContent = GetChildContent();
         var sequence = 0;
-        if (childContent != null)
+        if (childContent is not null)
         {
             builder.AddContent(sequence++, childContent);
         }
@@ -236,19 +236,19 @@ public abstract class NativeControlComponentBase : IComponent
         }
     }
 
-    protected virtual RenderFragment GetChildContent() => null;
+    protected virtual RenderFragment? GetChildContent() => null;
 
     private async Task HandleExceptionAsync(Task task)
     {
         // Take a look here for the reasoning
         // https://github.com/dotnet/aspnetcore/issues/44920
 
-        if (task.Exception != null)
+        if (task.Exception is not null)
         {
             // Developer experience for async exceptions is not great in Android. Therefore I try to 
             // throw an exception without awaiting if possible.
             // https://developercommunity.visualstudio.com/t/VS-doesnt-break-properly-on-async-excep/10263624
-            HandleException(task.Exception.InnerException);
+            HandleException(task.Exception.InnerException ?? task.Exception);
         }
         else
         {

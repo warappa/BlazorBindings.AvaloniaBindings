@@ -31,9 +31,9 @@ internal class DataTemplateItemsComponent<TControl, TItem> : NativeControlCompon
         }
     };
 
-    [Parameter] public Action<TControl, AvaloniaDataTemplate> SetDataTemplateAction { get; set; }
+    [Parameter] public Action<TControl, AvaloniaDataTemplate> SetDataTemplateAction { get; set; } = default!;
 
-    [Parameter] public RenderFragment<TItem> Template { get; set; }
+    [Parameter] public RenderFragment<TItem> Template { get; set; } = default!;
 
     // Incremented whenever the parent passes parameters, i.e. whenever the parent re-rendered.
     // Item components re-render on a new version (the template may capture changed state even if the
@@ -61,14 +61,14 @@ internal class DataTemplateItemsComponent<TControl, TItem> : NativeControlCompon
         return templateRoot;
     }
 
-    private void OnTemplateRootPropertyChanged(object sender, Avalonia.AvaloniaPropertyChangedEventArgs e)
+    private void OnTemplateRootPropertyChanged(object? sender, Avalonia.AvaloniaPropertyChangedEventArgs e)
     {
-        if (e.Property != Avalonia.StyledElement.ParentProperty)
+        if (e.Property != Avalonia.StyledElement.ParentProperty || sender is not AvaloniaContentView root)
             return;
 
         if (e.NewValue is not null)
         {
-            _attachedRoots.Add((AvaloniaContentView)sender);
+            _attachedRoots.Add(root);
         }
         else if (!_releaseScheduled)
         {
@@ -97,16 +97,18 @@ internal class DataTemplateItemsComponent<TControl, TItem> : NativeControlCompon
             StateHasChanged();
     }
 
-    void INonPhysicalChild.SetParent(object parentElement)
+    void INonPhysicalChild.SetParent(object? parentElement)
     {
-        var parent = (TControl)parentElement;
+        if (parentElement is not TControl parent)
+            throw new InvalidOperationException($"{GetType().Name} requires a parent element of type {typeof(TControl).Name}.");
+
         var dataTemplate = new AC.Templates.FuncDataTemplate(typeof(TItem),
             (item, namescope) => (AC.Control)AddTemplateRoot());
         SetDataTemplateAction(parent, dataTemplate);
     }
 
-    void INonPhysicalChild.RemoveFromParent(object parentElement) { }
-    object IElementHandler.TargetElement => null;
-    void IContainerElementHandler.AddChild(object child, int physicalSiblingIndex) { }
-    void IContainerElementHandler.RemoveChild(object child, int physicalSiblingIndex) { }
+    void INonPhysicalChild.RemoveFromParent(object? parentElement) { }
+    object? IElementHandler.TargetElement => null;
+    void IContainerElementHandler.AddChild(object? child, int physicalSiblingIndex) { }
+    void IContainerElementHandler.RemoveChild(object? child, int physicalSiblingIndex) { }
 }

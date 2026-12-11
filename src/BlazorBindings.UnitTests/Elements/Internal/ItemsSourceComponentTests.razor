@@ -150,7 +150,7 @@
         var change = changes.Single();
         Assert.That(change.Action, Is.EqualTo(NotifyCollectionChangedAction.Remove));
         Assert.That(change.OldStartingIndex, Is.EqualTo(2));
-        Assert.That(change.OldItems, Is.EqualTo(new string[] { null }));
+        Assert.That(change.OldItems, Is.EqualTo(new string?[] { null }));
     }
 
     [AvaloniaTest]
@@ -160,7 +160,7 @@
 
         var changes = await GetChanges(source, () => source.Clear());
 
-        Assert.That(changes.SelectMany(c => c.OldItems.Cast<string>()), Is.EqualTo(new[] { "A", "B", null, "C", null }));
+        Assert.That(changes.SelectMany(c => c.OldItems!.Cast<string>()), Is.EqualTo(new[] { "A", "B", null, "C", null }));
     }
 
     [AvaloniaTest]
@@ -176,10 +176,10 @@
 
         Assert.That(changes.Select(c => c.Action), Has.All.EqualTo(NotifyCollectionChangedAction.Replace));
 
-        var removedItems = changes.Where(c => c.OldItems != null).SelectMany(c => c.OldItems.Cast<int>());
+        var removedItems = changes.Where(c => c.OldItems is not null).SelectMany(c => c.OldItems!.Cast<int>());
         Assert.That(removedItems, Is.EqualTo(new[] { 1, 2, 3, 4 }));
 
-        var addedItems = changes.Where(c => c.NewItems != null).SelectMany(c => c.NewItems.Cast<int>());
+        var addedItems = changes.Where(c => c.NewItems is not null).SelectMany(c => c.NewItems!.Cast<int>());
         Assert.That(addedItems, Is.EqualTo(new[] { 5, 6, 7, 8 }));
     }
 
@@ -201,7 +201,7 @@
 
         Assert.That(changes.Select(c => c.Action), Has.All.EqualTo(NotifyCollectionChangedAction.Replace));
 
-        var replacedItems = changes.Select(c => (OldItem: ((TestClass)c.OldItems[0]).Value, NewItem: ((TestClass)c.NewItems[0]).Value));
+        var replacedItems = changes.Select(c => (OldItem: ((TestClass)c.OldItems![0]!).Value, NewItem: ((TestClass)c.NewItems![0]!).Value));
         Assert.That(replacedItems, Is.EqualTo(new[] { (1, 1), (2, 2), (3, 3) }));
     }
 
@@ -230,18 +230,18 @@
 
         var replacedItems = changes
             .Where(c => c.Action == NotifyCollectionChangedAction.Replace)
-            .Select(c => (OldItem: ((TestClass)c.OldItems[0]).Value, NewItem: ((TestClass)c.NewItems[0]).Value));
+            .Select(c => (OldItem: ((TestClass)c.OldItems![0]!).Value, NewItem: ((TestClass)c.NewItems![0]!).Value));
         Assert.That(replacedItems, Is.EqualTo(new[] { (1, 1), (2, 2) }));
 
         var addedItems = changes
             .Where(c => c.Action == NotifyCollectionChangedAction.Add)
-            .SelectMany(c => c.NewItems.Cast<TestClass>())
+            .SelectMany(c => c.NewItems!.Cast<TestClass>())
             .Select(c => c.Value);
         Assert.That(addedItems, Is.EqualTo(new[] { 9 }));
 
         var removedItems = changes
             .Where(c => c.Action == NotifyCollectionChangedAction.Remove)
-            .SelectMany(c => c.OldItems.Cast<TestClass>())
+            .SelectMany(c => c.OldItems!.Cast<TestClass>())
             .Select(c => c.Value);
         Assert.That(removedItems, Is.EqualTo(new[] { 3 }));
     }
@@ -270,10 +270,10 @@
         public int Value { get; set; }
     }
 
-    private async Task<ObservableCollection<T>> CreateObservableCollection<T>(Func<IEnumerable<T>> source, Func<T, object> keySelector = null)
+    private async Task<ObservableCollection<T>> CreateObservableCollection<T>(Func<IEnumerable<T>> source, Func<T, object>? keySelector = null)
     {
         var collectionView = await Render<AC.ItemsControl>(@<ItemsControl ItemsSource="source()" ItemKeySelector="keySelector" />);
-        var observableCollection = (ObservableCollection<T>)collectionView.ItemsSource;
+        var observableCollection = (ObservableCollection<T>)collectionView.ItemsSource!;
 
         Assert.That(observableCollection, Is.EqualTo(source()));
 
@@ -283,7 +283,7 @@
     private Task<List<NotifyCollectionChangedEventArgs>> GetChanges<T>(IEnumerable<T> source, Action changeAction)
         => GetChanges(() => source, null, changeAction);
 
-    private async Task<List<NotifyCollectionChangedEventArgs>> GetChanges<T>(Func<IEnumerable<T>> source, Func<T, object> keySelector, Action changeAction)
+    private async Task<List<NotifyCollectionChangedEventArgs>> GetChanges<T>(Func<IEnumerable<T>> source, Func<T, object>? keySelector, Action changeAction)
     {
         var observableCollection = await CreateObservableCollection(source, keySelector);
 

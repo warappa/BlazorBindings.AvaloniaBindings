@@ -42,7 +42,6 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<InternalsVisibleTo Include="BlazorBindings.UnitT3ests" />
 	</ItemGroup>
 	
 </Project>

@@ -11,7 +11,7 @@ public interface INavigation
     /// <param name="uri">URI to navigate to.</param>
     /// <param name="parameters">Additional parameters to set for component.</param>
     /// <param name="animated">Whether to animate the navigation.</param>
-    Task NavigateToAsync(string uri, Dictionary<string, object> parameters = null, bool animated = true);
+    Task NavigateToAsync(string uri, Dictionary<string, object?>? parameters = null, bool animated = true);
 
     Task PopAsync(bool animated = true);
     
@@ -28,7 +28,7 @@ public interface INavigation
     /// <summary>
     /// Push page component <typeparamref name="T"/> to the Navigation Stack.
     /// </summary>
-    Task PushAsync<T>(Dictionary<string, object> arguments = null, bool animated = true) where T : IComponent;
+    Task PushAsync<T>(Dictionary<string, object?>? arguments = null, bool animated = true) where T : IComponent;
 
     /// <summary>
     /// Push page component from the <paramref name="renderFragment"/> to the Modal Stack.
@@ -39,5 +39,5 @@ public interface INavigation
     /// <summary>
     /// Push page component <typeparamref name="T"/> to the Modal Stack.
     /// </summary>
-    Task PushModalAsync<T>(Dictionary<string, object> arguments = null, bool animated = true) where T : IComponent;
+    Task PushModalAsync<T>(Dictionary<string, object?>? arguments = null, bool animated = true) where T : IComponent;
 }

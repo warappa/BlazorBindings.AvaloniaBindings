@@ -8,7 +8,7 @@ public partial class BlazorNavigation : INavigation
 {
     private readonly AvaloniaBlazorBindingsRenderer _renderer;
     private readonly NavigationManager _navigationManager;
-    private Type _wrapperComponentType;
+    private Type? _wrapperComponentType;
 
     internal BlazorNavigation(IServiceProvider serviceProvider)
     {
@@ -21,7 +21,8 @@ public partial class BlazorNavigation : INavigation
         _wrapperComponentType = wrapperComponentType;
     }
 
-    protected AvaloniaNavigation AvaloniaNavigation => Application.Current.Cast<IAvaloniaBlazorApplication>().Navigation; //((IClassicDesktopStyleApplicationLifetime)Application.Current.ApplicationLifetime).MainWindow.MainWindow.Navigation;
+    protected AvaloniaNavigation AvaloniaNavigation => (Application.Current ?? throw new InvalidOperationException("There is no current Avalonia application."))
+        .Cast<IAvaloniaBlazorApplication>().Navigation; //((IClassicDesktopStyleApplicationLifetime)Application.Current.ApplicationLifetime).MainWindow.MainWindow.Navigation;
 
     public IReadOnlyList<RenderFragment> ModalStack => ModalStack.ToList().AsReadOnly();
 
@@ -30,7 +31,7 @@ public partial class BlazorNavigation : INavigation
     /// <summary>
     /// Push page component <typeparamref name="T"/> to the Navigation Stack.
     /// </summary>
-    public Task PushAsync<T>(Dictionary<string, object> arguments = null, bool animated = true) where T : IComponent
+    public Task PushAsync<T>(Dictionary<string, object?>? arguments = null, bool animated = true) where T : IComponent
     {
         return Navigate(typeof(T), arguments, NavigationTarget.Navigation, animated);
     }
@@ -38,7 +39,7 @@ public partial class BlazorNavigation : INavigation
     /// <summary>
     /// Push page component <typeparamref name="T"/> to the Modal Stack.
     /// </summary>
-    public Task PushModalAsync<T>(Dictionary<string, object> arguments = null, bool animated = true) where T : IComponent
+    public Task PushModalAsync<T>(Dictionary<string, object?>? arguments = null, bool animated = true) where T : IComponent
     {
         return Navigate(typeof(T), arguments, NavigationTarget.Modal, animated);
     }
@@ -80,7 +81,7 @@ public partial class BlazorNavigation : INavigation
     /// </summary>
     /// <remarks>Experimental API, subject to change.</remarks>
     [RequiresPreviewFeatures]
-    public async Task<T> BuildElement<T>(Type componentType, Dictionary<string, object> arguments)
+    public async Task<T> BuildElement<T>(Type componentType, Dictionary<string, object?>? arguments)
         where T : AvaloniaControl
     {
         var (bindableObject, componentTask) = await _renderer.GetElementFromRenderedComponent(componentType, arguments);
@@ -90,14 +91,15 @@ public partial class BlazorNavigation : INavigation
         return element as T
             ?? throw new InvalidOperationException($"The target component of a navigation must derive from the {typeof(T).Name} component.");
 
-        async void DisposeScopeWhenParentRemoved(object _, EventArgs __)
+        async void DisposeScopeWhenParentRemoved(object? _, EventArgs __)
         {
             if (element.Parent is null)
             {
                 element.DetachedFromLogicalTree -= DisposeScopeWhenParentRemoved;
 
                 var component = await componentTask;
-                _renderer.RemoveRootComponent(component);
+                if (component is not null)
+                    _renderer.RemoveRootComponent(component);
             }
         }
     }
@@ -110,9 +112,9 @@ public partial class BlazorNavigation : INavigation
         }, target, animated);
     }
 
-    private async Task Navigate(Type componentType, Dictionary<string, object> arguments, NavigationTarget target, bool animated)
+    private async Task Navigate(Type componentType, Dictionary<string, object?>? arguments, NavigationTarget target, bool animated)
     {
-        if (_wrapperComponentType != null)
+        if (_wrapperComponentType is not null)
         {
             arguments = new()
             {
@@ -128,7 +130,9 @@ public partial class BlazorNavigation : INavigation
 
             navigationHandler.PageClosed += async () =>
             {
-                _renderer.RemoveRootComponent(await renderTask);
+                var component = await renderTask;
+                if (component is not null)
+                    _renderer.RemoveRootComponent(component);
             };
 
             return Task.WhenAny(renderTask, navigationHandler.WaitForNavigation());
@@ -157,7 +161,7 @@ public partial class BlazorNavigation : INavigation
 
     private class RenderFragmentComponent : ComponentBase
     {
-        [Parameter] public RenderFragment RenderFragment { get; set; }
+        [Parameter] public RenderFragment RenderFragment { get; set; } = default!;
 
         protected override void BuildRenderTree(RenderTreeBuilder builder)
         {

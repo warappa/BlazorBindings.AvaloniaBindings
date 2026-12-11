@@ -25,12 +25,12 @@
 @code {
     [CascadingParameter(Name = "test")] public int Test { get; set; }
 
-    [Parameter] public NavigationParameterModel Item { get; set; }
+    [Parameter] public NavigationParameterModel? Item { get; set; }
     [Parameter] public EventCallback<NavigationParameterModel> ItemChanged { get; set; }
     [Parameter] public EventCallback EventHappened { get; set; }
 
-    string name;
-    string value;
+    string? name;
+    string? value;
 
     protected override void OnInitialized()
     {

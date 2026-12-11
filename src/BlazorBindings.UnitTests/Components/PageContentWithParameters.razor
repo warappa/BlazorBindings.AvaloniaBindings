@@ -8,19 +8,19 @@
 
 @code
 {
-    [Parameter] public string Par1 { get; set; }
+    [Parameter] public string Par1 { get; set; } = default!;
     [Parameter] public int Par2 { get; set; }
 
     public static void ValidateContent(Avalonia.StyledElement content, string par1, int par2)
     {
         var contentPage = content as AC.ContentControl;
         Assert.That(contentPage, Is.Not.Null);
-        Assert.That(contentPage.Tag, Is.EqualTo("Test"));
+        Assert.That(contentPage!.Tag, Is.EqualTo("Test"));
 
         var stack = contentPage.Content as AC.StackPanel;
         Assert.That(stack, Is.Not.Null);
 
-        var label1 = (stack.Children[0] as AC.Label)?.Content;
+        var label1 = (stack!.Children[0] as AC.Label)?.Content;
         Assert.That(label1, Is.EqualTo(par1));
 
         var label2 = (stack.Children[1] as AC.Label)?.Content;
