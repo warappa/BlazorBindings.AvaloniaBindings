@@ -19,7 +19,6 @@
 
 	<ItemGroup>
 		<PackageReference Include="Avalonia" />
-		<PackageReference Include="Avalonia.Controls.DataGrid" />
 		<!--<PackageReference Include="Avalonia.Controls.ItemsRepeater" />-->
 
 		<PackageReference Include="DotNet.ReproducibleBuilds">

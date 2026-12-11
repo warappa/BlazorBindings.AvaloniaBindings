@@ -55,17 +55,6 @@ using Avalonia.Controls.Primitives;
     {
         nameof(Decorator.Child)
     })]
-[assembly: GenerateComponent(typeof(DataGrid),
-    ContentProperties = new[]
-    {
-        nameof(DataGrid.DropLocationIndicatorTemplate),
-        nameof(DataGrid.RowDetailsTemplate)
-    },
-    GenericProperties = new[]
-    {
-        nameof(DataGrid.ItemsSource),
-        nameof(DataGrid.RowDetailsTemplate)
-    })]
 [assembly: GenerateComponent(typeof(DatePicker))]
 [assembly: GenerateComponent(typeof(DockPanel))]
 [assembly: GenerateComponent(typeof(Expander))]
