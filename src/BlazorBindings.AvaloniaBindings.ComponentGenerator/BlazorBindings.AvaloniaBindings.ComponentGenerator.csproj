@@ -15,6 +15,9 @@
 
 	<ItemGroup>
 		<PackageReference Include="CommandLineParser" />
+		<!-- Compile-only: MSBuild assemblies must be loaded from the SDK found by MSBuildLocator at run time. -->
+		<PackageReference Include="Microsoft.Build.Framework" ExcludeAssets="runtime" PrivateAssets="all" />
+		<PackageReference Include="Microsoft.NET.StringTools" ExcludeAssets="runtime" PrivateAssets="all" />
 		<PackageReference Include="Microsoft.Build.Locator" />
 		<PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" />
 		<PackageReference Include="Microsoft.CodeAnalysis.Workspaces.MSBuild" />
