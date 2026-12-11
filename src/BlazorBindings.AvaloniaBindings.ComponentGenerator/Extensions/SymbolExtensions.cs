@@ -6,12 +6,12 @@ namespace BlazorBindings.AvaloniaBindings.ComponentGenerator.Extensions;
 
 internal static class SymbolExtensions
 {
-    public static IMethodSymbol GetMethod(this ITypeSymbol typeSymbol, string method)
+    public static IMethodSymbol? GetMethod(this ITypeSymbol typeSymbol, string method)
     {
         return typeSymbol.GetMembers(method).FirstOrDefault() as IMethodSymbol;
     }
 
-    public static ISymbol GetMember(this ITypeSymbol typeSymbol, string memberName, bool includeBaseTypes)
+    public static ISymbol? GetMember(this ITypeSymbol typeSymbol, string memberName, bool includeBaseTypes)
     {
         var currentType = typeSymbol;
 
@@ -29,17 +29,17 @@ internal static class SymbolExtensions
         return null;
     }
 
-    public static IEventSymbol GetEvent(this ITypeSymbol typeSymbol, string eventName, bool includeBaseTypes)
+    public static IEventSymbol? GetEvent(this ITypeSymbol typeSymbol, string eventName, bool includeBaseTypes)
     {
         return GetMember(typeSymbol, eventName, includeBaseTypes) as IEventSymbol;
     }
 
-    public static IPropertySymbol GetProperty(this ITypeSymbol typeSymbol, string propName, bool includeBaseTypes = false)
+    public static IPropertySymbol? GetProperty(this ITypeSymbol typeSymbol, string propName, bool includeBaseTypes = false)
     {
         return GetMember(typeSymbol, propName, includeBaseTypes) as IPropertySymbol;
     }
 
-    public static IFieldSymbol GetField(this ITypeSymbol typeSymbol, string fieldName, bool includeBaseTypes = false)
+    public static IFieldSymbol? GetField(this ITypeSymbol typeSymbol, string fieldName, bool includeBaseTypes = false)
     {
         return GetMember(typeSymbol, fieldName, includeBaseTypes) as IFieldSymbol;
     }
@@ -138,7 +138,7 @@ internal static class SymbolExtensions
         { SpecialType.System_String, "string" },
     };
 
-    public static string GetCSharpTypeName(this ITypeSymbol typeSymbol)
+    public static string? GetCSharpTypeName(this ITypeSymbol typeSymbol)
     {
         return TypeToCSharpName.TryGetValue(typeSymbol.SpecialType, out var typeName) ? typeName : null;
     }

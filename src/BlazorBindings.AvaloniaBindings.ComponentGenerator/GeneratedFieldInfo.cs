@@ -29,7 +29,7 @@ public partial class GeneratedFieldInfo
     public string ComponentName { get; }
     public Compilation Compilation { get; }
     public bool IsGeneric { get; }
-    public INamedTypeSymbol GenericTypeArgument { get; }
+    public INamedTypeSymbol? GenericTypeArgument { get; }
     public string ComponentFieldName
     {
         get => _componentFieldNameLazy.Value;
@@ -44,23 +44,6 @@ public partial class GeneratedFieldInfo
     //    get => _componentTypeLazy.Value;
     //    set => _componentTypeLazy = new Lazy<string>(value);
     //}
-
-    private GeneratedFieldInfo(GeneratedTypeInfo typeInfo,
-                                  string avaloniaFieldName,
-                                  string avaloniaContainingTypeName,
-                                  string componentFieldName,
-                                  string componentType,
-                                  GeneratedFieldKind kind)
-    {
-        ContainingType = typeInfo;
-        Compilation = typeInfo.Compilation;
-        ComponentName = typeInfo.TypeName;
-        Kind = kind;
-        AvaloniaFieldName = avaloniaFieldName;
-        AvaloniaContainingTypeName = avaloniaContainingTypeName;
-        //_componentTypeLazy = new Lazy<string>(componentType);
-        _componentFieldNameLazy = new Lazy<string>(componentFieldName);
-    }
 
     private GeneratedFieldInfo(GeneratedTypeInfo typeInfo, IFieldSymbol fieldInfo, GeneratedFieldKind kind)
     {
@@ -82,8 +65,8 @@ public partial class GeneratedFieldInfo
         GenericTypeArgument = genericTypeArgument;
         AvaloniaContainingTypeName = GetTypeNameAndAddNamespace(fieldInfo.ContainingType);
 
-        HostType = fieldInfo.ContainingType.GetMethod("Get" + fieldInfo.Name[..^8])?
-            .Parameters[0].Type;
+        HostType = fieldInfo.ContainingType.GetMethod("Get" + fieldInfo.Name[..^8])?.Parameters[0].Type
+            ?? throw new InvalidOperationException($"Attached property {fieldInfo.ContainingType.Name}.{fieldInfo.Name} has no static Get accessor.");
 
         ComponentName = ComponentWrapperGenerator.GetIdentifierName(_fieldInfo.ContainingType.Name);
         _componentFieldNameLazy = new Lazy<string>(GetComponentFieldName);
@@ -250,7 +233,7 @@ public partial class GeneratedFieldInfo
             .Where(prop => prop.Type.GetFullName() == "Avalonia.Media.Brush")
             .OrderBy(prop => prop.Name, StringComparer.OrdinalIgnoreCase);
 
-        return props.Select(prop =>
+        return props.Select(GeneratedFieldInfo? (prop) =>
             {
                 if (prop.Type.GetFullName() == "Avalonia.Media.Brush")
                 {
@@ -272,7 +255,7 @@ public partial class GeneratedFieldInfo
                     return new GeneratedFieldInfo(generatedType, prop, GeneratedFieldKind.AttachedProperty);
                 }
             })
-            .Where(p => p != null)
+            .OfType<GeneratedFieldInfo>()
             .ToArray();
     }
 
@@ -295,7 +278,7 @@ public partial class GeneratedFieldInfo
             .OrderBy(prop => prop.Name, StringComparer.OrdinalIgnoreCase)
             .ToList();
 
-        return props.Select(prop =>
+        return props.Select(GeneratedFieldInfo? (prop) =>
         {
 
             if (prop.Type.GetFullName() == "Avalonia.Media.Brush")
@@ -319,7 +302,7 @@ public partial class GeneratedFieldInfo
                 return new GeneratedFieldInfo(generatedType, prop, isContent ? GeneratedFieldKind.RenderFragment : GeneratedFieldKind.AttachedProperty);
             }
         })
-            .Where(p => p != null)
+            .OfType<GeneratedFieldInfo>()
             .ToArray();
     }
 
@@ -426,13 +409,13 @@ public partial class GeneratedFieldInfo
     private static bool IsBrowsable(ISymbol propInfo)
     {
         // [EditorBrowsable(EditorBrowsableState.Never)]
-        return !propInfo.GetAttributes().Any(a => a.AttributeClass.Name == nameof(EditorBrowsableAttribute)
+        return !propInfo.GetAttributes().Any(a => a.AttributeClass?.Name == nameof(EditorBrowsableAttribute)
             && a.ConstructorArguments.FirstOrDefault().Value?.Equals((int)EditorBrowsableState.Never) == true);
     }
 
     private static bool IsObsolete(ISymbol symbol)
     {
-        return symbol.GetAttributes().Any(a => a.AttributeClass.Name == nameof(ObsoleteAttribute));
+        return symbol.GetAttributes().Any(a => a.AttributeClass?.Name == nameof(ObsoleteAttribute));
     }
 
     private static readonly List<string> DisallowedComponentTypes = new()
