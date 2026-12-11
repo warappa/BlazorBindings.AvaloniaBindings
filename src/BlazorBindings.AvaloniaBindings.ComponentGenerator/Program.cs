@@ -25,7 +25,7 @@ public class Program
 
     public static async Task Main(string[] args)
     {
-        MSBuildLocator.RegisterInstance(MSBuildLocator.QueryVisualStudioInstances().MaxBy(instance => instance.Version));
+        RegisterMSBuild();
 
         await Parser.Default
             .ParseArguments<Options>(args)
@@ -174,6 +174,33 @@ public class Program
         var compilation = await project.GetCompilationAsync();
 
         return compilation;
+    }
+
+    /// <summary>
+    /// Registers the newest MSBuild that can be loaded into the current runtime.
+    /// An SDK's MSBuild can only be loaded by a runtime of at least the same major version,
+    /// which is why the project uses RollForward=LatestMajor.
+    /// </summary>
+    private static void RegisterMSBuild()
+    {
+        var instance = MSBuildLocator.QueryVisualStudioInstances().MaxBy(instance => instance.Version);
+        if (instance is null)
+        {
+            var allSdks = MSBuildLocator.QueryVisualStudioInstances(new VisualStudioInstanceQueryOptions
+            {
+                DiscoveryTypes = DiscoveryType.DotNetSdk,
+                AllowAllRuntimeVersions = true
+            }).Select(i => i.Version.ToString()).Distinct().ToArray();
+
+            throw new InvalidOperationException(
+                $"No .NET SDK usable from runtime {Environment.Version} found. " +
+                $"Installed SDKs: {(allSdks.Length > 0 ? string.Join(", ", allSdks) : "none")}. " +
+                "Run the generator on a runtime at least as new as the newest SDK (e.g. DOTNET_ROLL_FORWARD=LatestMajor), " +
+                "or install an SDK matching the current runtime.");
+        }
+
+        Console.WriteLine($"Using MSBuild from .NET SDK {instance.Version} ({instance.MSBuildPath}).");
+        MSBuildLocator.RegisterInstance(instance);
     }
 
     private class Options

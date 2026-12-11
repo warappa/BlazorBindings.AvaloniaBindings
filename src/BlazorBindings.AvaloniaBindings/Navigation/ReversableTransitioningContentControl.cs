@@ -1,4 +1,5 @@
-﻿using Avalonia.Animation;
+﻿#nullable enable annotations
+using Avalonia.Animation;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Presenters;
@@ -7,7 +8,7 @@ using System.Threading;
 namespace BlazorBindings.AvaloniaBindings.Navigation;
 
 /// <summary>
-/// Displays <see cref="ContentControl.Content"/> according to an <see cref="IDataTemplate"/>,
+/// Displays <see cref="ContentControl.Content"/> according to an <see cref="Avalonia.Controls.Templates.IDataTemplate"/>,
 /// using a <see cref="PageTransition"/> to move between the old and new content. <br/>
 /// <br/>
 /// Note:<br/>

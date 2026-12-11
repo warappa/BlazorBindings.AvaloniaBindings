@@ -7,8 +7,8 @@ Tool setup and conventions: see [`docs/ai-agents.md`](docs/ai-agents.md).
 
 **BlazorBindings.AvaloniaBindings** lets you build native [Avalonia](https://avaloniaui.net/) apps with the
 Blazor/Razor component model. Blazor components wrap **real Avalonia controls** (no HTML/hybrid rendering).
-It is a fork of Dreamescaper's MobileBlazorBindings (MAUI); the `BlazorBindings.Maui*` projects are legacy
-lineage. Leave them alone unless the task is explicitly about them. Status: experimental.
+It is a fork of Dreamescaper's MobileBlazorBindings (MAUI); some MAUI-era names and commented-out code remain
+(e.g. in `samples/ControlGallery`). Status: experimental.
 
 Requirements: **.NET 10 SDK**, **Avalonia 11.3**. Package versions are managed centrally in
 `Directory.Packages.props` (never put a `Version=` on a `PackageReference`). Versioning uses Nerdbank.GitVersioning (`version.json`).
@@ -17,13 +17,13 @@ Requirements: **.NET 10 SDK**, **Avalonia 11.3**. Package versions are managed c
 
 | Path | What |
 |---|---|
-| `src/BlazorBindings.Core` | Renderer-agnostic Blazor bindings core (element management, renderer base) |
+| `src/BlazorBindings.AvaloniaBindings.Core` | Renderer-agnostic core: `NativeComponentRenderer`, `ElementManager`, element handler interfaces |
 | `src/BlazorBindings.AvaloniaBindings` | The library: `Elements/` (Blazor wrappers of Avalonia controls), renderer, navigation |
 | `src/BlazorBindings.AvaloniaBindings/Properties/AttributeInfo.cs` | `[assembly: GenerateComponent(...)]` list of which Avalonia controls get wrappers |
-| `src/BlazorBindings.AvaloniaBindings.ComponentGenerator` | Roslyn-based CLI that (re)generates `Elements/*.generated*.cs` |
-| `src/BlazorBindings.UnitTests` | NUnit + `Avalonia.Headless.NUnit` + FluentAssertions; element tests are `.razor` files under `Elements/` |
+| `src/BlazorBindings.AvaloniaBindings.ComponentGenerator` | Roslyn-based CLI that (re)generates `Elements/*.generated*.cs` (has its own `AGENTS.md`) |
+| `src/BlazorBindings.AvaloniaBindings.HelloWorld` | Minimal runnable app for quick manual checks |
+| `src/BlazorBindings.UnitTests` | NUnit + `Avalonia.Headless.NUnit` + AwesomeAssertions (free FluentAssertions fork, same API); element tests are `.razor` files under `Elements/` |
 | `samples/ControlGallery` | Showcase app; one page per control, registered in `AppShell.razor` |
-| `samples/*` | Other sample apps |
 
 ## Commands
 
@@ -38,7 +38,7 @@ dotnet test src/BlazorBindings.UnitTests -c Release --no-build
 - Filter tests: `dotnet test src/BlazorBindings.UnitTests --filter "FullyQualifiedName~ButtonTests"`.
 - If the machine only has a **newer** .NET runtime than the target framework (e.g. only .NET 11),
   prefix test/run commands with `DOTNET_ROLL_FORWARD=Major`.
-- A change is done only when the solution builds without new warnings and all tests pass.
+- A change is done only when the solution builds with **zero warnings** and all tests pass.
 
 ## Generated code (important)
 

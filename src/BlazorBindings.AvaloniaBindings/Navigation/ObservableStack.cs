@@ -89,7 +89,7 @@ public class ObservableStack<T> : ObservableCollection<T>//, INotifyCollectionCh
         //OnCollectionChanged(NotifyCollectionChangedAction.Add, item);
     }
 
-    public virtual void Clear()
+    public new virtual void Clear()
     {
         base.Clear();
         //OnCollectionChanged(NotifyCollectionChangedAction.Reset, default);

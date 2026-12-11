@@ -31,6 +31,10 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// </summary>
         [Parameter] public int? CaretIndex { get; set; }
         /// <summary>
+        /// Gets or sets a value that determines whether the <see cref="T:Avalonia.Controls.AutoCompleteBox" /> clears its selection after it loses focus.
+        /// </summary>
+        [Parameter] public bool? ClearSelectionOnLostFocus { get; set; }
+        /// <summary>
         /// Gets or sets how the text in the text box is used to filter items specified by the <see cref="P:Avalonia.Controls.AutoCompleteBox.ItemsSource" /> property for display in the drop-down.
         /// </summary>
         /// <value>
@@ -177,6 +181,13 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     {
                         CaretIndex = (int?)value;
                         NativeControl.CaretIndex = CaretIndex ?? (int)AC.AutoCompleteBox.CaretIndexProperty.GetDefaultValue(AC.AutoCompleteBox.CaretIndexProperty.OwnerType);
+                    }
+                    break;
+                case nameof(ClearSelectionOnLostFocus):
+                    if (!Equals(ClearSelectionOnLostFocus, value))
+                    {
+                        ClearSelectionOnLostFocus = (bool?)value;
+                        NativeControl.ClearSelectionOnLostFocus = ClearSelectionOnLostFocus ?? (bool)AC.AutoCompleteBox.ClearSelectionOnLostFocusProperty.GetDefaultValue(AC.AutoCompleteBox.ClearSelectionOnLostFocusProperty.OwnerType);
                     }
                     break;
                 case nameof(FilterMode):

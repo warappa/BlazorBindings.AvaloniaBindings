@@ -3,6 +3,9 @@
 	<PropertyGroup>
 		<OutputType>Exe</OutputType>
 		<TargetFrameworks>net10.0</TargetFrameworks>
+		<!-- MSBuildLocator can only load an SDK's MSBuild into a runtime of the same or newer major version.
+		     Run on the newest installed runtime so the newest SDK is always usable. -->
+		<RollForward>LatestMajor</RollForward>
 
 		<Description>Dotnet tool which generate BlazorBindings.Avalonia components for Avalonia elements.</Description>
 		<PackAsTool>true</PackAsTool>
@@ -12,6 +15,9 @@
 
 	<ItemGroup>
 		<PackageReference Include="CommandLineParser" />
+		<!-- Compile-only: MSBuild assemblies must be loaded from the SDK found by MSBuildLocator at run time. -->
+		<PackageReference Include="Microsoft.Build.Framework" ExcludeAssets="runtime" PrivateAssets="all" />
+		<PackageReference Include="Microsoft.NET.StringTools" ExcludeAssets="runtime" PrivateAssets="all" />
 		<PackageReference Include="Microsoft.Build.Locator" />
 		<PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" />
 		<PackageReference Include="Microsoft.CodeAnalysis.Workspaces.MSBuild" />
