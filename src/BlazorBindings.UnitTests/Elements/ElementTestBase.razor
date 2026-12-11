@@ -25,7 +25,9 @@
             ["RenderFragment"] = renderFragment
         }))!;
 
-        return (T)_application.Window!.Content!;
+        // Root pages are hosted in a PageNavigationHost (see ApplicationHandler).
+        var content = _application.Window!.Content!;
+        return (T)(content is AC.PageNavigationHost host ? host.Page! : content);
     }
 
     protected new void StateHasChanged()

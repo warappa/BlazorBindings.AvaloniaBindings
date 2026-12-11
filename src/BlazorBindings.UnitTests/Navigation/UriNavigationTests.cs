@@ -1,6 +1,7 @@
 ﻿using Avalonia.Threading;
 using BlazorBindings.AvaloniaBindings;
 using BlazorBindings.AvaloniaBindings.Navigation;
+using static BlazorBindings.UnitTests.Navigation.NavigationTestHost;
 using BlazorBindings.UnitTests.Components;
 using BlazorBindings.UnitTests.TestUtils;
 
@@ -9,7 +10,7 @@ namespace BlazorBindings.UnitTests.Navigation;
 public class UriNavigationTests
 {
     private BlazorNavigation _navigationService = null!;
-    private AvaloniaNavigation _nativeNavigation = null!;
+    private AC.NavigationPage _nativeNavigation = null!;
 
     [SetUp]
     public async Task SetupAsync()
@@ -18,9 +19,7 @@ public class UriNavigationTests
         var serviceProvider = app.ServiceProvider;
 
         _navigationService = (BlazorNavigation)serviceProvider.GetRequiredService<INavigation>();
-        _nativeNavigation = app.Navigation;
-
-        await _nativeNavigation.PushAsync(new AC.ContentControl(), false);
+        _nativeNavigation = await NavigationTestHost.CreateAsync();
     }
 
     //[AvaloniaTest]
@@ -33,7 +32,7 @@ public class UriNavigationTests
 
         await _navigationService.NavigateToAsync(uri);
 
-        var nativePage = _nativeNavigation.NavigationStack.Last();
+        var nativePage = Unwrap(_nativeNavigation.NavigationStack.Last());
         Assert.That(nativePage.Tag, Is.EqualTo("TestTitle123"));
         PageWithUrl.ValidateContent(nativePage);
     }
@@ -43,7 +42,7 @@ public class UriNavigationTests
     {
         await _navigationService.NavigateToAsync("/test/int-route/42/subpath");
 
-        var nativePage = _nativeNavigation.NavigationStack.Last();
+        var nativePage = Unwrap(_nativeNavigation.NavigationStack.Last());
         PageWithUrl.ValidateContent(nativePage, i: 42);
     }
 
@@ -56,7 +55,7 @@ public class UriNavigationTests
 
         await _navigationService.NavigateToAsync(uri);
 
-        var nativePage = _nativeNavigation.NavigationStack.Last();
+        var nativePage = Unwrap(_nativeNavigation.NavigationStack.Last());
         PageWithUrl.ValidateContent(nativePage, l: expectedValue);
     }
 
@@ -65,7 +64,7 @@ public class UriNavigationTests
     {
         await _navigationService.NavigateToAsync("/test/datetime/03-29-2023/without-constraint");
 
-        var nativePage = _nativeNavigation.NavigationStack.Last();
+        var nativePage = Unwrap(_nativeNavigation.NavigationStack.Last());
         PageWithUrl.ValidateContent(nativePage, dt: new DateTime(2023, 03, 29));
     }
 
@@ -80,7 +79,7 @@ public class UriNavigationTests
 
         Tick();
 
-        var nativePage = _nativeNavigation.NavigationStack.Last();
+        var nativePage = Unwrap(_nativeNavigation.NavigationStack.Last());
         PageWithUrl.ValidateContent(nativePage, additionalLines: lines);
     }
 
@@ -102,7 +101,7 @@ public class UriNavigationTests
     public async Task ComponentShouldBeDisposedOnPopAsync()
     {
         await _navigationService.NavigateToAsync($"/test/path/DisposeTest");
-        var nativePage = _nativeNavigation.NavigationStack.Last();
+        var nativePage = Unwrap(_nativeNavigation.NavigationStack.Last());
         var component = (PageWithUrl)nativePage.GetValue(TestProperties.ComponentProperty)!;
 
         var isDisposed = false;
@@ -110,7 +109,7 @@ public class UriNavigationTests
 
         Tick();
 
-        await _nativeNavigation.PopAsync(false);
+        await _nativeNavigation.PopAsync(null);
 
         Tick();
 
@@ -121,21 +120,21 @@ public class UriNavigationTests
     public async Task NavigatedComponentShouldBeAbleToReplacePage()
     {
         await _navigationService.NavigateToAsync("/switchable-pages");
-        var navigatedPage = _nativeNavigation.NavigationStack.Last();
+        var navigatedPage = Unwrap(_nativeNavigation.NavigationStack.Last());
 
         Assert.That(_nativeNavigation.NavigationStack.Count, Is.EqualTo(2));
         Assert.That(navigatedPage.Tag, Is.EqualTo("Page1"));
 
         var switchButton = (AC.Button)((AC.ContentControl)navigatedPage).Content!;
         switchButton.ClickTrigger();
-        navigatedPage = _nativeNavigation.NavigationStack.Last();
+        navigatedPage = Unwrap(_nativeNavigation.NavigationStack.Last());
 
         Assert.That(_nativeNavigation.NavigationStack.Count, Is.EqualTo(2));
         Assert.That(navigatedPage.Tag, Is.EqualTo("Page2"));
 
         switchButton = (AC.Button)((AC.ContentControl)navigatedPage).Content!;
         switchButton.ClickTrigger();
-        navigatedPage = _nativeNavigation.NavigationStack.Last();
+        navigatedPage = Unwrap(_nativeNavigation.NavigationStack.Last());
 
         Assert.That(_nativeNavigation.NavigationStack.Count, Is.EqualTo(2));
         Assert.That(navigatedPage.Tag, Is.EqualTo("Page1"));
@@ -147,7 +146,7 @@ public class UriNavigationTests
         _navigationService.SetWrapperComponentType(typeof(WrapperWithCascadingValue));
 
         await _navigationService.NavigateToAsync("/page-with-cascading-param");
-        var navigatedPage = _nativeNavigation.NavigationStack.Last();
+        var navigatedPage = Unwrap(_nativeNavigation.NavigationStack.Last());
 
         PageContentWithCascadingParameter.ValidateContent(navigatedPage, WrapperWithCascadingValue.Value);
     }

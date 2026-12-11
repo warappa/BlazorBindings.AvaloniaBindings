@@ -13,6 +13,13 @@ internal class ApplicationHandler : IContainerElementHandler
 
     public void AddChild(object? child, int physicalSiblingIndex)
     {
+        // A root page is hosted like Avalonia does it: the host forwards the system back button into the page tree
+        // (e.g. to the innermost active NavigationPage) and applies safe-area insets.
+        if (child is AC.Page page)
+        {
+            child = new AC.PageNavigationHost { Page = page };
+        }
+
         if (_application.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime classic)
         {
             if (child is AC.Window w)
@@ -21,10 +28,8 @@ internal class ApplicationHandler : IContainerElementHandler
             }
             else
             {
-                classic.MainWindow = new AC.Window()
-                {
-                    Content = child
-                };
+                classic.MainWindow ??= new AC.Window();
+                classic.MainWindow.Content = child;
             }
         }
         else if (_application.ApplicationLifetime is ISingleViewApplicationLifetime single)
