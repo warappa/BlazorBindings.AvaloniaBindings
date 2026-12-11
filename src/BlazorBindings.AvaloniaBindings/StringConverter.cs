@@ -1,4 +1,5 @@
-﻿using System.Globalization;
+﻿using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 
 namespace BlazorBindings.AvaloniaBindings;
 
@@ -14,7 +15,7 @@ internal static class StringConverter
     /// <param name="cultureInfo"></param>
     /// <param name="result">The parsed object of the type specified. This will be null if conversion failed.</param>
     /// <returns>True if s was converted successfully, otherwise false</returns>
-    internal static bool TryParse(Type type, string s, CultureInfo cultureInfo, out object result)
+    internal static bool TryParse(Type type, string s, CultureInfo cultureInfo, [NotNullWhen(true)] out object? result)
     {
         if (type == typeof(string))
         {
@@ -77,14 +78,8 @@ internal static class StringConverter
         }
         else if (type.IsEnum)
         {
-            success = Enum.TryParse(type, s, ignoreCase: true, out var parsed);
+            success = Enum.TryParse(type, s, ignoreCase: true, out var parsed) && Enum.IsDefined(type, parsed);
             result = parsed;
-
-            if (success && !Enum.IsDefined(type, result))
-            {
-                success = false;
-                result = null;
-            }
         }
         else
         {

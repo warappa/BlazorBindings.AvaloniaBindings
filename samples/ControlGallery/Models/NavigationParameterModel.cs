@@ -3,4 +3,4 @@
 
 namespace ControlGallery.Models;
 
-public record NavigationParameterModel(string Name, string Value);
+public record NavigationParameterModel(string? Name, string? Value);

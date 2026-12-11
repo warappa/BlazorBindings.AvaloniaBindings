@@ -5,8 +5,8 @@
 <ContentControl Tag="@("Navigation modal")">
     <ScrollViewer>
         <StackPanel Margin="new(6)" Spacing="6">
-            <Label>Name: @Item.Name</Label>
-            <Label>Value: @Item.Value</Label>
+            <Label>Name: @Item?.Name</Label>
+            <Label>Value: @Item?.Value</Label>
 
             <Button OnClick="Close">Close</Button>
         </StackPanel>
@@ -14,7 +14,7 @@
 </ContentControl>
 
 @code {
-[Parameter] public NavigationParameterModel Item { get; set; }
+[Parameter] public NavigationParameterModel? Item { get; set; }
 
 async Task Close()
 {

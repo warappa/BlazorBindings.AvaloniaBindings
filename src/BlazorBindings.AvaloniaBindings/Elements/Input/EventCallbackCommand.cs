@@ -7,26 +7,26 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Input;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public class EventCallbackCommand : ICommand
 {
-    private readonly Action<object> _eventCallbackAction;
+    private readonly Action<object?> _eventCallbackAction;
 
     public EventCallbackCommand(Action eventCallbackAction)
     {
         _eventCallbackAction = _ => eventCallbackAction();
     }
 
-    public EventCallbackCommand(Action<object> eventCallbackAction)
+    public EventCallbackCommand(Action<object?> eventCallbackAction)
     {
         _eventCallbackAction = eventCallbackAction;
     }
 
-    public bool CanExecute(object parameter) => true;
+    public bool CanExecute(object? parameter) => true;
 
-    public void Execute(object parameter)
+    public void Execute(object? parameter)
     {
         _eventCallbackAction(parameter);
     }
 
-    event EventHandler ICommand.CanExecuteChanged
+    event EventHandler? ICommand.CanExecuteChanged
     {
         add { }
         remove { }

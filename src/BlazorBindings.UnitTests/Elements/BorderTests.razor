@@ -21,6 +21,6 @@
 
         var childLabel = border.Child as AC.Label;
         Assert.That(childLabel, Is.Not.Null);
-        Assert.That(childLabel.Content, Is.EqualTo("BorderTest"));
+        Assert.That(childLabel!.Content, Is.EqualTo("BorderTest"));
     }
 }

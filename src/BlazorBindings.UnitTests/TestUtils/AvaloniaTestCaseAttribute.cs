@@ -12,7 +12,7 @@ public sealed class AvaloniaTestCaseAttribute : TestCaseAttribute, IWrapSetUpTea
     /// This constructor is not CLS-Compliant
     /// </summary>
     /// <param name="arguments"></param>
-    public AvaloniaTestCaseAttribute(params object[] arguments)
+    public AvaloniaTestCaseAttribute(params object?[] arguments)
         : base(arguments)
     {
     }
@@ -21,7 +21,7 @@ public sealed class AvaloniaTestCaseAttribute : TestCaseAttribute, IWrapSetUpTea
     /// Construct a AvaloniaTestCaseAttribute with a single argument
     /// </summary>
     /// <param name="arg"></param>
-    public AvaloniaTestCaseAttribute(object arg)
+    public AvaloniaTestCaseAttribute(object? arg)
         : base(arg)
     {
     }
@@ -31,7 +31,7 @@ public sealed class AvaloniaTestCaseAttribute : TestCaseAttribute, IWrapSetUpTea
     /// </summary>
     /// <param name="arg1"></param>
     /// <param name="arg2"></param>
-    public AvaloniaTestCaseAttribute(object arg1, object arg2)
+    public AvaloniaTestCaseAttribute(object? arg1, object? arg2)
         : base(arg1, arg2)
     {
     }
@@ -42,7 +42,7 @@ public sealed class AvaloniaTestCaseAttribute : TestCaseAttribute, IWrapSetUpTea
     /// <param name="arg1"></param>
     /// <param name="arg2"></param>
     /// <param name="arg3"></param>
-    public AvaloniaTestCaseAttribute(object arg1, object arg2, object arg3)
+    public AvaloniaTestCaseAttribute(object? arg1, object? arg2, object? arg3)
         : base(arg1, arg2, arg3)
     {
     }
@@ -52,8 +52,8 @@ public sealed class AvaloniaTestCaseAttribute : TestCaseAttribute, IWrapSetUpTea
         var session = HeadlessUnitTestSession.GetOrStartForAssembly(command.Test.Method?.MethodInfo.DeclaringType?.Assembly);
 
         var type = Type.GetType("Avalonia.Headless.NUnit.AvaloniaTestMethodCommand", assemblyName => typeof(AvaloniaTestAttribute).Assembly, (assembly, typeName, caseInsensitive) => typeof(AvaloniaTestAttribute).Assembly.GetType(typeName));
-        var method = type.GetMethod("ProcessCommand", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.InvokeMethod, [typeof(HeadlessUnitTestSession), typeof(TestCommand)]);
+        var method = type!.GetMethod("ProcessCommand", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.InvokeMethod, [typeof(HeadlessUnitTestSession), typeof(TestCommand)]);
         //return AvaloniaTestMethodCommand.ProcessCommand(session, command);
-        return (TestCommand)method.Invoke(null, [session, command]);
+        return (TestCommand)method!.Invoke(null, [session, command])!;
     }
 }

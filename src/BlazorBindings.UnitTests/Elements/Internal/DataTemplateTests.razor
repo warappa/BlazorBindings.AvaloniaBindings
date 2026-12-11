@@ -42,7 +42,7 @@
 
     private AC.ContentControl CreateTemplateRoot(AC.Templates.IDataTemplate template, object item)
     {
-        var content = (AC.ContentControl)template.Build(item);
+        var content = (AC.ContentControl)template.Build(item)!;
         content.DataContext = item;
         return content;
     }
@@ -51,6 +51,6 @@
         where T : Avalonia.StyledElement
     {
         var templateRoot = CreateTemplateRoot(templateSelector, value);
-        return (T)templateRoot.Content;
+        return (T)templateRoot.Content!;
     }
 }

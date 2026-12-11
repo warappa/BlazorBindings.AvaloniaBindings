@@ -2,6 +2,7 @@
 // Licensed under the MIT license.
 
 using System.Collections;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Runtime.CompilerServices;
 
@@ -66,7 +67,8 @@ public static partial class AttributeHelper
     /// </summary>
     /// <param name="attributeValue"></param>
     /// <returns></returns>
-    public static IList<string> GetStringList(string attributeValue)
+    [return: NotNullIfNotNull(nameof(attributeValue))]
+    public static IList<string>? GetStringList(string? attributeValue)
     {
         return attributeValue?.Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(s => s.Trim()).ToList();
     }

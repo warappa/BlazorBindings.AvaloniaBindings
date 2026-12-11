@@ -42,7 +42,7 @@
     {
         var photo = await MediaPicker.PickPhotoAsync();
 
-        if (photo != null)
+        if (photo is not null)
             items.Insert(0, new ImageItemModel(ImageSource.FromFile(photo.FullPath)));
     }
 
@@ -50,7 +50,7 @@
     {
         var photo = await MediaPicker.CapturePhotoAsync();
 
-        if (photo != null)
+        if (photo is not null)
             items.Insert(0, new ImageItemModel(ImageSource.FromFile(photo.FullPath)));
     }
 

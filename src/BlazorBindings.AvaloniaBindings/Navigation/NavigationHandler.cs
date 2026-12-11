@@ -8,7 +8,7 @@ internal class NavigationHandler : IContainerElementHandler
     private readonly AvaloniaNavigation _navigation;
     private readonly bool _animated;
     private readonly TaskCompletionSource _taskCompletionSource = new();
-    private AvaloniaPage _currentPage;
+    private AvaloniaPage? _currentPage;
     private bool _firstAdd = true;
 
     public NavigationHandler(AvaloniaNavigation navigation, NavigationTarget target, bool animated)
@@ -19,7 +19,7 @@ internal class NavigationHandler : IContainerElementHandler
     }
 
     public Task WaitForNavigation() => _taskCompletionSource.Task;
-    public event Action PageClosed;
+    public event Action? PageClosed;
 
     public async Task AddChildAsync(AvaloniaPage child)
     {
@@ -57,24 +57,24 @@ internal class NavigationHandler : IContainerElementHandler
         }
     }
 
-    private void DetachedFromVisualTreeHandler(object sender, EventArgs e)
+    private void DetachedFromVisualTreeHandler(object? sender, EventArgs e)
     {
-        var page = sender as AvaloniaPage;
-        page.DetachedFromVisualTree -= DetachedFromVisualTreeHandler;
+        if (sender is AvaloniaPage page)
+            page.DetachedFromVisualTree -= DetachedFromVisualTreeHandler;
 
         // Notify that the page is closed so that rootComponent could be removed from Blazor tree.
         PageClosed?.Invoke();
     }
 
-    public async void RemoveChild(object child, int physicalSiblingIndex)
+    public async void RemoveChild(object? child, int physicalSiblingIndex)
     {
-        await RemoveChildAsync((AvaloniaPage)child);
+        await RemoveChildAsync((AvaloniaPage?)child ?? throw new ArgumentNullException(nameof(child)));
     }
 
-    public async void AddChild(object child, int physicalSiblingIndex)
+    public async void AddChild(object? child, int physicalSiblingIndex)
     {
-        await AddChildAsync((AvaloniaPage)child);
+        await AddChildAsync((AvaloniaPage?)child ?? throw new ArgumentNullException(nameof(child)));
     }
 
-    public object TargetElement => null;
+    public object? TargetElement => null;
 }

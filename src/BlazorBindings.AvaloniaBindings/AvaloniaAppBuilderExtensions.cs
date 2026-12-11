@@ -18,20 +18,21 @@ public static class AvaloniaAppBuilderExtensions
         // Use factories for performance.
         builder.AfterSetup(b =>
         {
-            IServiceProvider serviceProvider = null;
-
             var services = new ServiceCollection();
 
             configureServices?.Invoke(services);
             
             RegisterBlazorServices(services);
 
-            serviceProvider = services.BuildServiceProvider();
+            var serviceProvider = services.BuildServiceProvider();
 
             b.With(serviceProvider);
 
 
-            ((IAvaloniaBlazorApplication)b.Instance).Initialize(serviceProvider);
+            if (b.Instance is not IAvaloniaBlazorApplication app)
+                throw new InvalidOperationException($"The Avalonia application must implement {nameof(IAvaloniaBlazorApplication)} (e.g. derive from {nameof(BlazorBindingsApplication)}).");
+
+            app.Initialize(serviceProvider);
         });
 
         return builder;

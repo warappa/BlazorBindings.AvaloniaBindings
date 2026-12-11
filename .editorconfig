@@ -56,7 +56,7 @@ dotnet_style_prefer_conditional_expression_over_assignment = true:silent
 dotnet_style_prefer_conditional_expression_over_return = true:silent
 dotnet_style_prefer_inferred_anonymous_type_member_names = true:suggestion
 dotnet_style_prefer_inferred_tuple_names = true:suggestion
-dotnet_style_prefer_is_null_check_over_reference_equality_method = true:suggestion
+dotnet_style_prefer_is_null_check_over_reference_equality_method = true:warning
 
 # Field preferences
 dotnet_style_readonly_field = true:suggestion
@@ -82,7 +82,7 @@ csharp_style_expression_bodied_operators = false:silent
 csharp_style_expression_bodied_properties = true:silent
 
 # Pattern matching preferences
-csharp_style_pattern_matching_over_as_with_null_check = true:suggestion
+csharp_style_pattern_matching_over_as_with_null_check = true:warning
 csharp_style_pattern_matching_over_is_with_cast_check = true:suggestion
 csharp_style_prefer_switch_expression = true:suggestion
 
@@ -204,7 +204,12 @@ dotnet_diagnostic.BL0006.severity = none
 # CA1724: The type name conflicts in whole or in part with the namespace name. Change either name to eliminate the conflict.
 dotnet_diagnostic.CA1724.severity = none
 
-[*.generated.attachment.cs]
-# CA2255: ModuleInitializer in libraries. Intentional: generated attachment files register
-# attached-property handlers at module load.
-dotnet_diagnostic.CA2255.severity = none
+# Null checks: use patterns ('x is null' / 'x is not null').
+# Note: no built-in rule flags 'x == null' / 'x != null' themselves; that part is a convention (see AGENTS.md).
+# IDE0041: Use 'is null' check (flags ReferenceEquals(x, null))
+dotnet_diagnostic.IDE0041.severity = warning
+# IDE0019: Use pattern matching to avoid 'as' followed by a null check
+dotnet_diagnostic.IDE0019.severity = warning
+# IDE0260: Use pattern matching to avoid 'as' followed by a null-conditional access
+# (same option as IDE0019: csharp_style_pattern_matching_over_as_with_null_check)
+dotnet_diagnostic.IDE0260.severity = warning

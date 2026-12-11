@@ -26,7 +26,7 @@ public class TextSpanContainer
     /// <param name="index">the index of the string within a group of text strings.</param>
     /// <param name="text">The text to handle. This text may contain whitespace at the start and end of the string.</param>
     /// <returns></returns>
-    public string GetUpdatedText(bool isAdd, int index, string text)
+    public string GetUpdatedText(bool isAdd, int index, string? text)
     {
         if (index < 0)
         {

@@ -1,5 +1,4 @@
-﻿#nullable enable annotations
-// Copyright (c) Microsoft Corporation.
+﻿// Copyright (c) Microsoft Corporation.
 // Licensed under the MIT license.
 
 using Microsoft.AspNetCore.Components.Rendering;
@@ -9,14 +8,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements;
 
 public abstract class AvaloniaObject : NativeControlComponentBase, IElementHandler
 {
-    [Parameter] public Delegate Attached { get; set; }
+    [Parameter] public Delegate? Attached { get; set; }
 
-    public Dictionary<string, object> AttachedProperties { get; set; } = new Dictionary<string, object>();
+    public Dictionary<string, object?> AttachedProperties { get; set; } = new Dictionary<string, object?>();
 
     [Parameter(CaptureUnmatchedValues = true)]
-    public Dictionary<string, object> AdditionalProperties { get; set; } = new Dictionary<string, object>();
+    public Dictionary<string, object?> AdditionalProperties { get; set; } = new Dictionary<string, object?>();
 
-    private AvaloniaBindableObject _nativeControl;
+    private AvaloniaBindableObject? _nativeControl;
 
     public AvaloniaBindableObject NativeControl => _nativeControl ??= CreateNativeElement();
 
@@ -54,13 +53,14 @@ public abstract class AvaloniaObject : NativeControlComponentBase, IElementHandl
         return new EventCallback(GetReceiver(value) ?? GetDelegate(value)?.Target as IHandleEvent, GetDelegate(value));
     }
 
-    protected virtual void HandleParameter(string name, object value)
+    protected virtual void HandleParameter(string name, object? value)
     {
         if (name == "Attached")
         {
             var last = AttachedProperties;
-            AttachedProperties = new Dictionary<string, object>();
-            ((dynamic)value).Invoke((dynamic)this);
+            AttachedProperties = new Dictionary<string, object?>();
+            if (value is not null)
+                ((dynamic)value).Invoke((dynamic)this);
 
             var toReset = last?.Keys.Except(AttachedProperties.Keys) ?? Array.Empty<string>();
             foreach (var reset in toReset)
@@ -91,7 +91,7 @@ public abstract class AvaloniaObject : NativeControlComponentBase, IElementHandl
     [RequiresPreviewFeatures]
     protected virtual void RenderAdditionalPartialElementContent(RenderTreeBuilder builder, ref int sequence) { }
 
-    protected virtual bool HandleAdditionalParameter(string name, object value) => false;
+    protected virtual bool HandleAdditionalParameter(string name, object? value) => false;
 
     protected abstract AvaloniaBindableObject CreateNativeElement();
 

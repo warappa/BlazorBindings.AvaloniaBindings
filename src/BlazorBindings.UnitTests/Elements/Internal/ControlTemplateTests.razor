@@ -40,6 +40,6 @@
     private async Task<AC.Templates.IControlTemplate> RenderTemplate(RenderFragment fragment)
     {
         var contentView = await Render<AC.ContentControl>(@<ContentControl Template="fragment" />);
-        return contentView.Template;
+        return contentView.Template!;
     }
 }

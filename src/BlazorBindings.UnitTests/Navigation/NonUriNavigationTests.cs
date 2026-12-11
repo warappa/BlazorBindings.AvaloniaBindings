@@ -8,14 +8,14 @@ namespace BlazorBindings.UnitTests.Navigation;
 
 public class NonUriNavigationTests
 {
-    private BlazorNavigation _navigationService;
-    private AvaloniaNavigation _nativeNavigation;
-    private AC.Control _rootPage;
+    private BlazorNavigation _navigationService = null!;
+    private AvaloniaNavigation _nativeNavigation = null!;
+    private AC.Control _rootPage = null!;
 
     [SetUp]
     public async Task SetupAsync()
     {
-        var app = (TestApplication)Avalonia.Application.Current;
+        var app = (TestApplication)Avalonia.Application.Current!;
         var serviceProvider = app.ServiceProvider;
 
         _navigationService = (BlazorNavigation)serviceProvider.GetRequiredService<INavigation>();
@@ -129,7 +129,7 @@ public class NonUriNavigationTests
         var isDisposed = false;
         await _navigationService.PushAsync<PageContentWithDispose>(animated: false);
         var nativePage = _nativeNavigation.NavigationStack.Last();
-        var component = (PageContentWithDispose)nativePage.GetValue(TestProperties.ComponentProperty);
+        var component = (PageContentWithDispose)nativePage.GetValue(TestProperties.ComponentProperty)!;
         component.OnDispose += () => isDisposed = true;
 
         Tick();
@@ -152,14 +152,14 @@ public class NonUriNavigationTests
         Assert.That(_nativeNavigation.NavigationStack.Count, Is.EqualTo(2));
         Assert.That(navigatedPage.Tag, Is.EqualTo("Page1"));
 
-        var switchButton = (AC.Button)((AC.ContentControl)navigatedPage).Content;
+        var switchButton = (AC.Button)((AC.ContentControl)navigatedPage).Content!;
         switchButton.ClickTrigger();
         navigatedPage = _nativeNavigation.NavigationStack.Last();
 
         Assert.That(_nativeNavigation.NavigationStack.Count, Is.EqualTo(2));
         Assert.That(navigatedPage.Tag, Is.EqualTo("Page2"));
 
-        switchButton = (AC.Button)((AC.ContentControl)navigatedPage).Content;
+        switchButton = (AC.Button)((AC.ContentControl)navigatedPage).Content!;
         switchButton.ClickTrigger();
         navigatedPage = _nativeNavigation.NavigationStack.Last();
 
@@ -176,14 +176,14 @@ public class NonUriNavigationTests
         Assert.That(_nativeNavigation.ModalStack.Count, Is.EqualTo(1));
         Assert.That(navigatedPage.Tag, Is.EqualTo("Page1"));
 
-        var switchButton = (AC.Button)((AC.ContentControl)navigatedPage).Content;
+        var switchButton = (AC.Button)((AC.ContentControl)navigatedPage).Content!;
         switchButton.ClickTrigger();
         navigatedPage = _nativeNavigation.ModalStack.Last();
 
         Assert.That(_nativeNavigation.ModalStack.Count, Is.EqualTo(1));
         Assert.That(navigatedPage.Tag, Is.EqualTo("Page2"));
 
-        switchButton = (AC.Button)((AC.ContentControl)navigatedPage).Content;
+        switchButton = (AC.Button)((AC.ContentControl)navigatedPage).Content!;
         switchButton.ClickTrigger();
         navigatedPage = _nativeNavigation.ModalStack.Last();
 

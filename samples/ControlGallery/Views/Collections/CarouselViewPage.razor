@@ -3,7 +3,7 @@
 <ContentControl Tag="@("CarouselView")">
     <Grid RowDefinitions="@(new("*,Auto"))">
 
-        <Carousel Grid.Row="0"
+        <Carousel T="Item" Grid.Row="0"
             ItemsSource="items"
             @bind-SelectedItem="currentItem"
             @bind-SelectedIndex="currentPosition"
@@ -39,7 +39,7 @@
     ];
 
     // IndicatorView indicatorView;
-    Item currentItem;
+    Item? currentItem;
     int currentPosition;
 
     record Item(string Name, string Image);

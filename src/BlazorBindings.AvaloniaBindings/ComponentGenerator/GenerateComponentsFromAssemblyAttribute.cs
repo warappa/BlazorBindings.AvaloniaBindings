@@ -5,5 +5,5 @@ public class GenerateComponentsFromAssemblyAttribute : Attribute
 {
     public GenerateComponentsFromAssemblyAttribute(Type containingType) { }
 
-    public string TypeNamePrefix { get; set; }
+    public string? TypeNamePrefix { get; set; }
 }

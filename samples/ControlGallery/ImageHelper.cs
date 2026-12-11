@@ -1,5 +1,4 @@
-﻿#nullable enable annotations
-using Avalonia.Media.Imaging;
+﻿using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using System.Reflection;
 
@@ -14,7 +13,7 @@ public static class ImageHelper
 
     public static Bitmap LoadFromResource(string resourceUri)
     {
-        return LoadFromResource(new Uri($"avares://{Assembly.GetEntryAssembly().GetName().Name}/Resources/Images/{resourceUri}", UriKind.Absolute));
+        return LoadFromResource(new Uri($"avares://{Assembly.GetEntryAssembly()!.GetName().Name}/Resources/Images/{resourceUri}", UriKind.Absolute));
     }
 
     private static readonly Dictionary<string, Bitmap> _resourceCache = new();
@@ -45,7 +44,7 @@ public static class ImageHelper
             var response = httpClient.GetAsync(url).GetAwaiter().GetResult();
             if (!response.IsSuccessStatusCode)
             {
-                var content = response.Content?.ReadAsStringAsync().GetAwaiter().GetResult();
+                var content = response.Content.ReadAsStringAsync().GetAwaiter().GetResult();
                 response.EnsureSuccessStatusCode();
             }
 
@@ -67,7 +66,7 @@ public static class ImageHelper
             var response = await httpClient.GetAsync(url);
             if (!response.IsSuccessStatusCode)
             {
-                var content = response.Content?.ReadAsStringAsync().GetAwaiter().GetResult();
+                var content = response.Content.ReadAsStringAsync().GetAwaiter().GetResult();
                 response.EnsureSuccessStatusCode();
             }
             var data = await response.Content.ReadAsByteArrayAsync();

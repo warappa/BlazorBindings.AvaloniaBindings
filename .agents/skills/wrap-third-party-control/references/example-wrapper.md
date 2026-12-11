@@ -23,7 +23,7 @@ public partial class Button : ContentControl          // Blazor wrapper of the n
     [Parameter] public AC.ClickMode? ClickMode { get; set; }
 
     // Template/content property
-    [Parameter] public RenderFragment Flyout { get; set; }
+    [Parameter] public RenderFragment? Flyout { get; set; }
 
     // Events
     [Parameter] public EventCallback<global::Avalonia.Interactivity.RoutedEventArgs> OnClick { get; set; }
@@ -32,7 +32,7 @@ public partial class Button : ContentControl          // Blazor wrapper of the n
 
     protected override AC.Button CreateNativeElement() => new();
 
-    protected override void HandleParameter(string name, object value)
+    protected override void HandleParameter(string name, object? value)
     {
         switch (name)
         {
@@ -46,16 +46,16 @@ public partial class Button : ContentControl          // Blazor wrapper of the n
                 break;
 
             case nameof(Flyout):
-                Flyout = (RenderFragment)value;
+                Flyout = (RenderFragment?)value;
                 break;
 
             case nameof(OnClick):
                 if (!Equals(OnClick, value))
                 {
-                    void NativeControlClick(object sender, global::Avalonia.Interactivity.RoutedEventArgs e)
+                    void NativeControlClick(object? sender, global::Avalonia.Interactivity.RoutedEventArgs e)
                         => InvokeEventCallback(OnClick, e);
 
-                    OnClick = (EventCallback<global::Avalonia.Interactivity.RoutedEventArgs>)value;
+                    OnClick = (EventCallback<global::Avalonia.Interactivity.RoutedEventArgs>)value!; // struct: never null
                     NativeControl.Click -= NativeControlClick;
                     NativeControl.Click += NativeControlClick;
                 }
@@ -73,7 +73,12 @@ public partial class Button : ContentControl          // Blazor wrapper of the n
 
         // Hook RenderFragment parameters into the native control
         RenderTreeBuilderHelper.AddContentProperty<AC.Button>(builder, sequence++, Flyout,
-            (nativeControl, data) => nativeControl.Flyout = (AC.Primitives.FlyoutBase)data);
+            (nativeControl, data) =>
+            {
+                // nativeControl is null when the content sits below a non-physical element
+                if (nativeControl is not null)
+                    nativeControl.Flyout = (AC.Primitives.FlyoutBase?)data;
+            });
     }
 
     static partial void RegisterAdditionalHandlers();
