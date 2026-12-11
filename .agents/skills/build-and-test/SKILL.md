@@ -86,3 +86,5 @@ Results land in `src/BlazorBindings.UnitTests/TestResults/<guid>/coverage.cobert
 | `You must install or update .NET to run this application` | Missing net10 runtime, see roll-forward above |
 | Compile errors in `*.generated.cs` after editing `AttributeInfo.cs` | Wrappers not regenerated, see skill `add-avalonia-control` |
 | Flaky UI assertions | Missing `StateHasChanged()` or `Dispatcher.UIThread.RunJobs()` after state changes |
+| `No precompiled XAML found for ...` | XAML compile error (e.g. AVLN2100: `{Binding}` without `x:DataType`); incremental builds may hide it, rebuild with `--no-incremental` |
+| Animation/transition never completes in a test | A blocking wait loop starves the animation clock; `await Task.Delay(...)` in an `async` `[AvaloniaTest]` instead |
