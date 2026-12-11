@@ -2,23 +2,28 @@
 
 @inject INavigation Navigation
 
-@* A modal page as Avalonia shows it: it covers the whole navigation page and has no navigation bar, so it brings
-   its own title and way to close it (the system back button closes it as well). *@
-<ContentPage Tag="@("Navigation modal")">
-    <TopCommandBar>
-        <StackPanel Orientation="Avalonia.Layout.Orientation.Horizontal" Spacing="6" Margin="new(6)">
-            <Button OnClick="Close">Close</Button>
-            <TextBlock Text="Modal page" VerticalAlignment="Avalonia.Layout.VerticalAlignment.Center" />
-        </StackPanel>
-    </TopCommandBar>
-    <ChildContent>
-        <ScrollViewer>
-            <StackPanel Margin="new(6)" Spacing="6">
+@* A modal page shown as a dialog: the "dialog" styles in App.axaml make the modal presenter transparent, dim the page
+   behind and center the card. The system back button closes it as well. *@
+<ContentPage class="dialog" Tag="@("Navigation modal")">
+    <Border class="dialog-card">
+        <StackPanel Spacing="12">
+            <Grid ColumnDefinitions="@(new("*,Auto"))">
+                <TextBlock Text="Modal dialog" FontSize="18" FontWeight="Avalonia.Media.FontWeight.SemiBold"
+                           VerticalAlignment="Avalonia.Layout.VerticalAlignment.Center" />
+                <Button OnClick="Close" Content="@("×")">
+                    <Grid_Attachment Column="1" />
+                    <ToolTip_Attachment Tip="@("Close")" />
+                </Button>
+            </Grid>
+
+            <StackPanel Spacing="6">
                 <Label>Name: @Item?.Name</Label>
                 <Label>Value: @Item?.Value</Label>
             </StackPanel>
-        </ScrollViewer>
-    </ChildContent>
+
+            <Button OnClick="Close" HorizontalAlignment="Avalonia.Layout.HorizontalAlignment.Right">Close</Button>
+        </StackPanel>
+    </Border>
 </ContentPage>
 
 @code {
