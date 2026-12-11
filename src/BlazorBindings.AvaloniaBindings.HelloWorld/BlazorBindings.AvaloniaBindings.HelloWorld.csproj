@@ -1,6 +1,5 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
   <PropertyGroup>
-    <Nullable>disable</Nullable><!-- TEMP-NULLABLE -->
     <OutputType>WinExe</OutputType>
     <IsPackable>false</IsPackable>
     <TargetFramework>net10.0</TargetFramework>

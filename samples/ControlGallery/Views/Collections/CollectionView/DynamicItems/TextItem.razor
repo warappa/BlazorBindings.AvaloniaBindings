@@ -8,5 +8,5 @@
 </Border>
 
 @code {
-    [Parameter] public TextItemModel Item { get; set; }
+    [Parameter, EditorRequired] public TextItemModel Item { get; set; } = default!;
 }

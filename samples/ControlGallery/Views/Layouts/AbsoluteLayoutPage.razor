@@ -33,7 +33,7 @@
                         Attached="(Border b) => b.CanvasAll(_blueX, _blueY, 16, 16)" />
             </Canvas>
 
-            <Slider Minimum="0" Maximum="200" ValueChanged="e => SliderValueChanged(e.Value)" />
+            <Slider Minimum="0" Maximum="200" ValueChanged="e => SliderValueChanged(e ?? 0)" />
 
         </StackPanel>
     </ScrollViewer>

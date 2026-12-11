@@ -37,7 +37,7 @@
     async Task NavigateWithNullableGuid() => await NavigationManager.NavigateToAsync($"/nullable-guid/{Guid.NewGuid()}");
     async Task NavigateWithBool() => await NavigationManager.NavigateToAsync("/bool/true");
 
-    async Task NavigateWithAdditionalParameters() => await NavigationManager.NavigateToAsync("/target", new Dictionary<string, object>
+    async Task NavigateWithAdditionalParameters() => await NavigationManager.NavigateToAsync("/target", new Dictionary<string, object?>
         {
             ["Query1"] = new NavigationParameterModel("Q1", "V1"),
             ["Query2"] = new NavigationParameterModel("Q2", null)
