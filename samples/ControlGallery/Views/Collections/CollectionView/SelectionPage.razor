@@ -9,7 +9,7 @@
             Select Random
         </Button>
 
-        <Label Grid.Row="1">Selected Items: @(_selectedItems == null ? "" : string.Join(", ", _selectedItems.OfType<object>()))</Label>
+        <Label Grid.Row="1">Selected Items: @(_selectedItems is null ? "" : string.Join(", ", _selectedItems.OfType<object>()))</Label>
 
         <ListBox ItemsSource="_intItems"
             SelectionMode="AC.SelectionMode.Multiple"

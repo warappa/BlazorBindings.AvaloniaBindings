@@ -38,7 +38,7 @@ internal class DataTemplateItemComponent<TItem> : ComponentBase, IDisposable
                     break;
 
                 case nameof(ContentView):
-                    if (ContentView == null)
+                    if (ContentView is null)
                     {
                         var contentView = (AvaloniaContentView)parValue.Value;
                         ContentView = contentView;
@@ -64,7 +64,7 @@ internal class DataTemplateItemComponent<TItem> : ComponentBase, IDisposable
     {
         _shouldRender = false;
 
-        if (_item != null)
+        if (_item is not null)
         {
             // Keyed by the item: if this root is reused for another item, the template's components
             // are recreated instead of keeping state (fields, view models) from the previous item.
@@ -80,7 +80,7 @@ internal class DataTemplateItemComponent<TItem> : ComponentBase, IDisposable
         var newItem = ContentView?.DataContext;
 
         // A detached root loses its inherited DataContext; keep showing the last item.
-        if (newItem != null && !Equals(newItem, _item))
+        if (newItem is not null && !Equals(newItem, _item))
         {
             _item = newItem;
             _shouldRender = true;
@@ -90,7 +90,7 @@ internal class DataTemplateItemComponent<TItem> : ComponentBase, IDisposable
 
     public void Dispose()
     {
-        if (ContentView != null)
+        if (ContentView is not null)
             ContentView.DataContextChanged -= OnDataContextChanged;
     }
 

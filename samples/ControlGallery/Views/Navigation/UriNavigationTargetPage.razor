@@ -15,7 +15,7 @@
 <ContentControl>
     <StackPanel>
         <Label>Successfully navigated using Uri navigation</Label>
-        @if (Name != null)
+        @if (Name is not null)
         {
             <Label>Name = @Name</Label>
         }

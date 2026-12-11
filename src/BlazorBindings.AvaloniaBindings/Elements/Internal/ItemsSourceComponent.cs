@@ -36,8 +36,8 @@ internal class ItemsSourceComponent<TControl, TItem> : NativeControlComponentBas
         int index = 0;
         foreach (var item in Items)
         {
-            object? key = KeySelector == null ? item : KeySelector(item);
-            if (KeySelector == null)
+            object? key = KeySelector is null ? item : KeySelector(item);
+            if (KeySelector is null)
             {
                 // Blazor doesn't allow duplicate keys. Therefore we add keys until the first duplicate.
                 // In case KeySelector is provided, we don't check for that here, since it's user's responsibility now.
@@ -53,7 +53,7 @@ internal class ItemsSourceComponent<TControl, TItem> : NativeControlComponentBas
             builder.AddAttribute(3, nameof(ItemHolderComponent.Index), index);
             builder.AddAttribute(4, nameof(ItemHolderComponent.ObservableCollection), _observableCollection);
 
-            if (key != null)
+            if (key is not null)
                 builder.AddAttribute(5, nameof(ItemHolderComponent.HasKey), true);
 
             builder.CloseComponent();
@@ -119,7 +119,7 @@ internal class ItemsSourceComponent<TControl, TItem> : NativeControlComponentBas
             // Task should be completed immediately
             var task = base.SetParametersAsync(parameters);
 
-            if (previousIndex == null)
+            if (previousIndex is null)
                 return task;
 
             if (previousIndex == Index && Equals(previousItem, Item))

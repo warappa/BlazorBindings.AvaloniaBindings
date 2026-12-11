@@ -33,20 +33,20 @@ public class GeneratedTypeInfo
         // Therefore, we only add usings for commonly used namespaces.
 
         var @using = Usings.FirstOrDefault(u => u.Namespace == @namespace);
-        if (@using == null && (@namespace.StartsWith("System.") || @namespace.StartsWith("Microsoft.")))
+        if (@using is null && (@namespace.StartsWith("System.") || @namespace.StartsWith("Microsoft.")))
         {
             @using = new UsingStatement { Namespace = @namespace, IsUsed = true };
             Usings.Add(@using);
         }
 
-        if (@using != null)
+        if (@using is not null)
         {
             @using.IsUsed = true;
-            return @using.Alias == null ? typeName : $"{@using.Alias}.{typeName}";
+            return @using.Alias is null ? typeName : $"{@using.Alias}.{typeName}";
         }
 
-        var partialAliasUsing = Usings.FirstOrDefault(u => u.Alias != null && @namespace.StartsWith(u.Namespace + "."));
-        if (partialAliasUsing != null)
+        var partialAliasUsing = Usings.FirstOrDefault(u => u.Alias is not null && @namespace.StartsWith(u.Namespace + "."));
+        if (partialAliasUsing is not null)
         {
             partialAliasUsing.IsUsed = true;
             var aliasedNs = @namespace.Replace(partialAliasUsing.Namespace, partialAliasUsing.Alias);
@@ -59,7 +59,7 @@ public class GeneratedTypeInfo
     public string GetTypeNameAndAddNamespace(ITypeSymbol type)
     {
         var typeName = type.GetCSharpTypeName();
-        if (typeName != null)
+        if (typeName is not null)
         {
             return typeName;
         }
@@ -67,7 +67,7 @@ public class GeneratedTypeInfo
         if (type is not INamedTypeSymbol namedType)
             return type.Name;
 
-        if (type.ContainingType != null)
+        if (type.ContainingType is not null)
         {
             return $"{GetTypeNameAndAddNamespace(type.ContainingType)}.{FormatTypeName(namedType)}";
         }

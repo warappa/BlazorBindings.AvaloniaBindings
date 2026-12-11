@@ -31,7 +31,7 @@ public partial class BlazorNavigation
         _navigationManager.NavigateTo(uri);
         var route = await routeTask;
 
-        if (route != null)
+        if (route is not null)
         {
             var pars = GetParameters(route, parameters);
             await Navigate(route.PageType, pars, NavigationTarget.Navigation, animated);
@@ -49,7 +49,7 @@ public partial class BlazorNavigation
 
         var result = new Dictionary<string, object?>();
 
-        if (routeData.RouteValues != null)
+        if (routeData.RouteValues is not null)
         {
             foreach (var (key, value) in ConvertParameters(routeData.PageType, routeData.RouteValues))
             {
@@ -57,11 +57,11 @@ public partial class BlazorNavigation
             }
         }
 
-        if (additionalParameters != null)
+        if (additionalParameters is not null)
         {
             foreach (var (key, value) in additionalParameters)
             {
-                if (value != null)
+                if (value is not null)
                     result.Add(key, value);
             }
         }

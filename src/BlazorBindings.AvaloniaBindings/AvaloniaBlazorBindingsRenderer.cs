@@ -22,7 +22,7 @@ public class AvaloniaBlazorBindingsRenderer : NativeComponentRenderer
         var handler = new ApplicationHandler(parent);
         var addComponentTask = AddComponent(componentType, handler, parameters);
 
-        if (addComponentTask.Exception != null)
+        if (addComponentTask.Exception is not null)
         {
             // If exception was thrown during the sync execution - throw it straight away.
             ExceptionDispatchInfo.Throw(addComponentTask.Exception.InnerException ?? addComponentTask.Exception);
@@ -82,7 +82,7 @@ public class AvaloniaBlazorBindingsRenderer : NativeComponentRenderer
 
         await Task.WhenAny(addComponentTask, elementAddedTask);
 
-        if (addComponentTask.Exception != null)
+        if (addComponentTask.Exception is not null)
         {
             var exception = addComponentTask.Exception.InnerException ?? addComponentTask.Exception;
             ExceptionDispatchInfo.Throw(exception);

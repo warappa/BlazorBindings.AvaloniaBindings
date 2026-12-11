@@ -59,7 +59,7 @@
         Assert.That(labelL.Content, Is.EqualTo(l?.ToString() ?? ""));
         Assert.That(labelDt.Content, Is.EqualTo(dt?.ToString() ?? ""));
 
-        if (additionalLines != null)
+        if (additionalLines is not null)
             Assert.That(labelAdditional.Content, Is.EqualTo(string.Concat(additionalLines)));
 
         var nonPageContent = layout.Children[4];

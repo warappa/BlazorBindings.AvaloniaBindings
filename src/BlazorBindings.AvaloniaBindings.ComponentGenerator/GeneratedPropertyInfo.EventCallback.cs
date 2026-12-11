@@ -63,7 +63,7 @@ public partial class GeneratedPropertyInfo
     {
         string argument;
 
-        if (_bindedProperty != null)
+        if (_bindedProperty is not null)
         {
             var componentPropertyTypeNullable = GetComponentPropertyTypeName(_bindedProperty, ContainingType, makeNullable: true);
             var componentPropertyType = GetComponentPropertyTypeName(_bindedProperty, ContainingType, makeNullable: false);
@@ -78,7 +78,7 @@ public partial class GeneratedPropertyInfo
             argument = GetEventArgType(EventHandlerType).Name != nameof(EventArgs) ? "e" : "";
         }
 
-        if (_bindedProperty != null && IsPropertyChangedEvent)
+        if (_bindedProperty is not null && IsPropertyChangedEvent)
         {
             return $@"
                         {{
@@ -91,7 +91,7 @@ public partial class GeneratedPropertyInfo
                         }}";
         }
 
-        if (_bindedProperty != null)
+        if (_bindedProperty is not null)
         {
             return $@"
                         {{
@@ -166,7 +166,7 @@ public partial class GeneratedPropertyInfo
 
     private static string GetEventCallbackType(GeneratedTypeInfo containingType, IEventSymbol? eventInfo, IPropertySymbol? bindedProperty)
     {
-        if (bindedProperty != null)
+        if (bindedProperty is not null)
         {
             var typeName = GetComponentPropertyTypeName(bindedProperty, containingType, makeNullable: true);
             return $"EventCallback<{typeName}>";
@@ -209,7 +209,7 @@ public partial class GeneratedPropertyInfo
             || $"Is{eventSymbol.Name}" == $"{p.Name}Changed"  // e.g. IsSelected - SelectedChanged
             || $"Is{eventSymbol.Name}" == $"{p.Name}");  // e.g. IsToggled - Toggled
 
-        return property != null;
+        return property is not null;
     }
 
     private static ITypeSymbol GetEventArgType(ITypeSymbol eventHandlerType)

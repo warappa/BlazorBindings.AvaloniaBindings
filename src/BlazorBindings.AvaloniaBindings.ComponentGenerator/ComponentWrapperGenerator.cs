@@ -555,16 +555,16 @@ namespace {componentNamespace}
         var summaryText = GetXmlDocText(xmlDocNode?["summary"]);
         var valueText = GetXmlDocText(xmlDocNode?["value"]);
 
-        if (summaryText != null || valueText != null)
+        if (summaryText is not null || valueText is not null)
         {
             var xmlDocContentBuilder = new StringBuilder();
-            if (summaryText != null)
+            if (summaryText is not null)
             {
                 xmlDocContentBuilder.AppendLine($"{indent}/// <summary>");
                 xmlDocContentBuilder.AppendLine($"{indent}/// {summaryText}");
                 xmlDocContentBuilder.AppendLine($"{indent}/// </summary>");
             }
-            if (valueText != null)
+            if (valueText is not null)
             {
                 xmlDocContentBuilder.AppendLine($"{indent}/// <value>");
                 xmlDocContentBuilder.AppendLine($"{indent}/// {valueText}");

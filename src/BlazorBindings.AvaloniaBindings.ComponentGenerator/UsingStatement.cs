@@ -12,5 +12,5 @@ public sealed class UsingStatement
 
     public string ComparableString => Alias?.ToUpperInvariant() ?? Namespace.ToUpperInvariant();
 
-    public string UsingText => $"using {(Alias != null ? Alias + " = " : "")}{Namespace};";
+    public string UsingText => $"using {(Alias is not null ? Alias + " = " : "")}{Namespace};";
 }

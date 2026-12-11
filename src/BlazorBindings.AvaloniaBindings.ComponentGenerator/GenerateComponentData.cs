@@ -26,7 +26,7 @@ public class GenerateComponentSettings
 
     public bool IsGeneric
     {
-        get => _isForcedGeneric || GenericProperties.Any(p => p.Value == null) || IsBaseTypeGeneric;
+        get => _isForcedGeneric || GenericProperties.Any(p => p.Value is null) || IsBaseTypeGeneric;
         set => _isForcedGeneric = value;
     }
 
