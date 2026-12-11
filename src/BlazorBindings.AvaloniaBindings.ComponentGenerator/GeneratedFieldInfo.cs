@@ -117,6 +117,12 @@ public partial class GeneratedFieldInfo
 
         var effectiveAvaloniaFieldName = AvaloniaFieldName[..^8];
 
+        // Convert.ChangeType can't target Nullable<T>: convert to T and keep null as null.
+        var originalType = GetOriginalAttachedPropertyType();
+        var convertedValue = _fieldInfo is { Type: INamedTypeSymbol { TypeArguments: [INamedTypeSymbol valueType] } } && valueType.IsNullableStruct()
+            ? $"value is null ? null : ({originalType})Convert.ChangeType(value, typeof({GetTypeNameAndAddNamespace(valueType.TypeArguments[0])}))"
+            : $"({originalType})Convert.ChangeType(value, typeof({originalType}))";
+
         return $$"""
             {{indent}}    AttachedPropertyRegistry.RegisterAttachedPropertyHandler("{{ComponentName}}.{{ComponentFieldName}}",
             {{indent}}        (element, value) => 
@@ -127,7 +133,7 @@ public partial class GeneratedFieldInfo
             {{indent}}            }
             {{indent}}            else
             {{indent}}            {
-            {{indent}}                {{_typeInfo.AvaloniaType.GetFullName()}}.Set{{effectiveAvaloniaFieldName}}(({{effectiveBindingHostType}})element, ({{GetOriginalAttachedPropertyType()}})Convert.ChangeType(value, typeof({{GetOriginalAttachedPropertyType()}})));
+            {{indent}}                {{_typeInfo.AvaloniaType.GetFullName()}}.Set{{effectiveAvaloniaFieldName}}(({{effectiveBindingHostType}})element, {{convertedValue}});
             {{indent}}            }
             {{indent}}        });
             """;
