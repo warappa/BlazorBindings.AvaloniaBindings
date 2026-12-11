@@ -12,36 +12,35 @@ jobs:
     runs-on: windows-2022
 
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v4
       with:
-        fetch-depth: 0        
+        fetch-depth: 0
     - name: Install .NET
-      uses: actions/setup-dotnet@v3
+      uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: '8.0.x'
-    - name: Install MAUI
-      run: dotnet workload install maui
+        dotnet-version: '10.0.x'
     - name: Restore dependencies
-      run: dotnet restore BlazorBindings.Maui.sln
+      run: dotnet restore BlazorBindings.AvaloniaBindings.sln
+    - name: Build
+      run: dotnet build BlazorBindings.AvaloniaBindings.sln -c Release --no-restore
     - name: Run tests
-      run: dotnet test src/BlazorBindings.UnitTests --no-restore --verbosity normal --collect:"XPlat Code Coverage"
-    - name: Build templates
-      run: |
-        cd templates
-        dotnet build -c Release --no-restore
-        cd ..
+      run: dotnet test src/BlazorBindings.UnitTests -c Release --no-build --verbosity normal --collect:"XPlat Code Coverage"
     - name: Pack nugets
-      run: dotnet pack -o ./packages -c Release --no-restore
+      run: dotnet pack BlazorBindings.AvaloniaBindings.sln -o ./packages -c Release --no-build
     - name: Upload a Build Artifact
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
+        name: packages
         path: packages
 
   publish-to-myget:
     runs-on: windows-2022
     needs: [build]
     steps:
-    - uses: actions/download-artifact@v3
-    
+    - uses: actions/download-artifact@v4
+      with:
+        name: packages
+        path: packages
+
     - name: Publish to Myget
-      run: dotnet nuget push */*.nupkg -k ${{ secrets.MYGET_TOKEN }} -s https://www.myget.org/F/blazorbindings/api/v2/package
+      run: dotnet nuget push packages/*.nupkg -k ${{ secrets.MYGET_TOKEN }} -s https://www.myget.org/F/blazorbindings/api/v2/package
