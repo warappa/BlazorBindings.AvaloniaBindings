@@ -16,6 +16,8 @@ internal class DataTemplateItemComponent<TItem> : ComponentBase, IDisposable
 
     [Parameter] public AvaloniaContentView ContentView { get; set; }
 
+    [Parameter] public int ParentRenderVersion { get; set; }
+
     public override Task SetParametersAsync(ParameterView parameters)
     {
         foreach (var parValue in parameters)
@@ -23,10 +25,14 @@ internal class DataTemplateItemComponent<TItem> : ComponentBase, IDisposable
             switch (parValue.Name)
             {
                 case nameof(Template):
-                    var template = (RenderFragment<TItem>)parValue.Value;
-                    if (!ReferenceEquals(template, Template))
+                    Template = (RenderFragment<TItem>)parValue.Value;
+                    break;
+
+                case nameof(ParentRenderVersion):
+                    var version = (int)parValue.Value;
+                    if (version != ParentRenderVersion)
                     {
-                        Template = template;
+                        ParentRenderVersion = version;
                         _shouldRender = true;
                     }
                     break;
@@ -49,8 +55,8 @@ internal class DataTemplateItemComponent<TItem> : ComponentBase, IDisposable
         return base.SetParametersAsync(ParameterView.Empty);
     }
 
-    // The parent re-renders all item components whenever a template root is added or released.
-    // Only re-render when this item's data or the template itself changed.
+    // The items component re-renders all item components whenever a template root is added or released.
+    // Only re-render when this item's data changed or the owner of the template re-rendered.
     protected override bool ShouldRender() => _shouldRender;
 
     protected override void BuildRenderTree(RenderTreeBuilder builder)
