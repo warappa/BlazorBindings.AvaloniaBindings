@@ -1,6 +1,5 @@
 ﻿using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
-using BlazorBindings.AvaloniaBindings.Navigation;
 using Microsoft.AspNetCore.Components.RenderTree;
 using System.Threading.Tasks;
 
@@ -9,8 +8,6 @@ namespace BlazorBindings.AvaloniaBindings;
 public class BlazorBindingsApplication : Application, IAvaloniaBlazorApplication
 {
     private IServiceProvider? _serviceProvider;
-    private NavigationView? _navigationView;
-    private AvaloniaNavigation? _avaloniaNavigation;
 
     public BlazorBindingsApplication()
     {
@@ -18,9 +15,6 @@ public class BlazorBindingsApplication : Application, IAvaloniaBlazorApplication
 
     /// <exception cref="InvalidOperationException">The application has not been initialized yet.</exception>
     public IServiceProvider ServiceProvider => _serviceProvider ?? throw NotInitialized();
-
-    /// <exception cref="InvalidOperationException">The application has not been initialized yet.</exception>
-    public AvaloniaNavigation Navigation => _avaloniaNavigation ?? throw NotInitialized();
 
     public Type? ComponentType { get; set; }
 
@@ -34,21 +28,22 @@ public class BlazorBindingsApplication : Application, IAvaloniaBlazorApplication
         _serviceProvider = serviceProvider ?? (new ServiceCollection().BuildServiceProvider());
 
         Configure();
-
-        _navigationView = new NavigationView();
-        _avaloniaNavigation = new AvaloniaNavigation(_navigationView);
-
-        //var renderer = serviceProvider.GetRequiredService<AvaloniaBlazorBindingsRenderer>();
     }
 
     public override void OnFrameworkInitializationCompleted()
     {
-        InitializeNavigation();
+        InitializeRoot();
 
         base.OnFrameworkInitializationCompleted();
     }
 
-    internal void InitializeNavigation()
+    /// <summary>
+    /// Renders the root component (<see cref="ComponentType"/>) into the main window / main view.
+    /// </summary>
+    /// <remarks>
+    /// Navigation needs a <c>NavigationPage</c> in the rendered component tree, e.g. as the root component.
+    /// </remarks>
+    internal void InitializeRoot()
     {
         if (WrapperComponentType is not null)
         {
@@ -56,66 +51,13 @@ public class BlazorBindingsApplication : Application, IAvaloniaBlazorApplication
             (navigation as BlazorNavigation)?.SetWrapperComponentType(WrapperComponentType);
         }
 
+        if (this is ITestApplication { Window: null } testApplication)
+        {
+            testApplication.Window = new Window();
+            testApplication.Window.Show();
+        }
+
         RenderComponent(false);
-
-
-        Task? pushTask = null;
-        var navigationView = _navigationView ?? throw NotInitialized();
-        var currentApplication = Avalonia.Application.Current
-            ?? throw new InvalidOperationException("There is no current Avalonia application.");
-
-        if (currentApplication.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime classic)
-        {
-            if (classic.MainWindow is null)
-            {
-                classic.MainWindow = new Window();
-            }
-
-            if(classic.MainWindow.Content is not null)
-            {
-                pushTask = Navigation.PushAsync((Control)classic.MainWindow.Content, false);
-            }
-
-            classic.MainWindow.Content = navigationView;
-        }
-        else if (currentApplication.ApplicationLifetime is ISingleViewApplicationLifetime single)
-        {
-            if (single.MainView is null)
-            {
-                single.MainView = new ContentControl();
-            }
-
-            if (single.MainView is not null)
-            {
-                pushTask = Navigation.PushAsync(single.MainView, false);
-            }
-
-            single.MainView = navigationView;
-        }
-        else if (currentApplication is ITestApplication testApplication)
-        {
-            if (testApplication.Window is null)
-            {
-                testApplication.Window = new Window();
-                testApplication.Window.Show();
-            }
-
-            if (testApplication.Window.Content is not null)
-            {
-                pushTask = Navigation.PushAsync((Control)testApplication.Window.Content, false);
-            }
-
-            testApplication.Window.Content = navigationView;
-        }
-        else
-        {
-            throw new NotSupportedException($"Unsupported application lifetime '{currentApplication.ApplicationLifetime?.GetType().FullName ?? "<none>"}'");
-        }
-
-        if (pushTask is not null)
-        {
-            AwaitVoid(pushTask);
-        }
     }
 
     static async void AwaitVoid(Task task) => await task;

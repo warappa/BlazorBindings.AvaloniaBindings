@@ -329,6 +329,12 @@ using Avalonia.Controls.Primitives;
         nameof(TabbedPage.IndicatorTemplate)
     })]
 [assembly: GenerateComponent(typeof(CarouselPage))]
+// Hosts a root page: forwards the system back button into the page tree. The page is its child content.
+[assembly: GenerateComponent(typeof(PageNavigationHost),
+    Exclude = new[]
+    {
+        nameof(PageNavigationHost.Page)
+    })]
 [assembly: GenerateComponent(typeof(DrawerPage),
     ContentProperties = new[]
     {

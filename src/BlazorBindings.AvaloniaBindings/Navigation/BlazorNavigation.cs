@@ -21,12 +21,20 @@ public partial class BlazorNavigation : INavigation
         _wrapperComponentType = wrapperComponentType;
     }
 
-    protected AvaloniaNavigation AvaloniaNavigation => (Application.Current ?? throw new InvalidOperationException("There is no current Avalonia application."))
-        .Cast<IAvaloniaBlazorApplication>().Navigation; //((IClassicDesktopStyleApplicationLifetime)Application.Current.ApplicationLifetime).MainWindow.MainWindow.Navigation;
+    /// <summary>
+    /// The navigation page that navigation applies to: the innermost active <see cref="AC.NavigationPage"/>, see
+    /// <see cref="ActiveNavigationPageFinder"/>.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">The application contains no active navigation page.</exception>
+    protected AC.NavigationPage NavigationPage => ActiveNavigationPageFinder.Find()
+        ?? throw new InvalidOperationException(
+            "There is no active NavigationPage to navigate in. Place a <NavigationPage> in your application, e.g. as its root component.");
 
-    public IReadOnlyList<AC.Control> ModalStack => AvaloniaNavigation.ModalStack.ToList().AsReadOnly();
+    public IReadOnlyList<AC.Page> ModalStack => ActiveNavigationPageFinder.Find()?.ModalStack.ToList().AsReadOnly() ?? EmptyStack;
 
-    public IReadOnlyList<AC.Control> NavigationStack => AvaloniaNavigation.NavigationStack.ToList().AsReadOnly();
+    public IReadOnlyList<AC.Page> NavigationStack => ActiveNavigationPageFinder.Find()?.NavigationStack.ToList().AsReadOnly() ?? EmptyStack;
+
+    private static readonly IReadOnlyList<AC.Page> EmptyStack = Array.Empty<AC.Page>();
 
     /// <summary>
     /// Push page component <typeparamref name="T"/> to the Navigation Stack.
@@ -62,17 +70,20 @@ public partial class BlazorNavigation : INavigation
 
     public async Task PopModalAsync(bool animated = true)
     {
-        await NavigationAction(() => AvaloniaNavigation.PopModalAsync(animated));
+        var navigationPage = NavigationPage;
+        await NavigationAction(() => animated ? navigationPage.PopModalAsync() : navigationPage.PopModalAsync(null));
     }
 
     public async Task PopAsync(bool animated = true)
     {
-        await NavigationAction(() => AvaloniaNavigation.PopAsync(animated));
+        var navigationPage = NavigationPage;
+        await NavigationAction(() => animated ? navigationPage.PopAsync() : navigationPage.PopAsync(null));
     }
 
     public async Task PopToRootAsync(bool animated = true)
     {
-        await NavigationAction(() => AvaloniaNavigation.PopToRootAsync(animated));
+        var navigationPage = NavigationPage;
+        await NavigationAction(() => animated ? navigationPage.PopToRootAsync() : navigationPage.PopToRootAsync(null));
     }
 
     /// <summary>
@@ -123,9 +134,10 @@ public partial class BlazorNavigation : INavigation
             componentType = _wrapperComponentType;
         }
 
+        var navigationPage = NavigationPage;
         await NavigationAction(() =>
         {
-            var navigationHandler = new NavigationHandler(AvaloniaNavigation, target, animated);
+            var navigationHandler = new NavigationHandler(navigationPage, target, animated);
             var renderTask = _renderer.AddComponent(componentType, navigationHandler, arguments);
 
             navigationHandler.PageClosed += async () =>
@@ -135,8 +147,16 @@ public partial class BlazorNavigation : INavigation
                     _renderer.RemoveRootComponent(component);
             };
 
-            return Task.WhenAny(renderTask, navigationHandler.WaitForNavigation());
+            return WaitForRenderAndPush(renderTask, navigationHandler);
         });
+    }
+
+    private static async Task WaitForRenderAndPush(Task renderTask, NavigationHandler navigationHandler)
+    {
+        // Wait for the push (including its transition), not only for the rendering: NavigationPage ignores
+        // navigation requests while a transition is running. A component that renders nothing pushes nothing.
+        await renderTask;
+        await navigationHandler.WaitForPushIfStarted();
     }
 
     static bool _navigationInProgress;
