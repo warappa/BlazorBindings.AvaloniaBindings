@@ -213,6 +213,53 @@ public class NonUriNavigationTests
         PageContentWithCascadingParameter.ValidateContent(navigatedPage, WrapperWithCascadingValue.Value);
     }
 
+    [AvaloniaTest]
+    public async Task StacksExposeNativePages()
+    {
+        await _navigationService.PushAsync<PageContent>(animated: false);
+        await _navigationService.PushModalAsync<PageContentWithParameters>(animated: false);
+
+        Assert.That(_navigationService.NavigationStack, Is.EqualTo(_nativeNavigation.NavigationStack));
+        Assert.That(_navigationService.NavigationStack, Has.Count.EqualTo(2));
+        Assert.That(_navigationService.ModalStack, Is.EqualTo(_nativeNavigation.ModalStack));
+        Assert.That(_navigationService.ModalStack, Has.Count.EqualTo(1));
+    }
+
+    [AvaloniaTest]
+    public async Task RemovePage_BelowTop_KeepsPagesAbove()
+    {
+        await _navigationService.PushAsync<PageContent>(animated: false);
+        var middlePage = _nativeNavigation.NavigationStack.Last();
+        await _navigationService.PushAsync<PageContentWithParameters>(animated: false);
+        var topPage = _nativeNavigation.NavigationStack.Last();
+
+        _nativeNavigation.RemovePage(middlePage);
+
+        Assert.That(_nativeNavigation.NavigationStack, Is.EqualTo(new[] { _rootPage, topPage }));
+        Assert.That(_nativeNavigation.CurrentPage, Is.EqualTo(topPage));
+    }
+
+    [AvaloniaTest]
+    public async Task RemovePage_BelowTopModal_DoesNotDisposeModalsAbove()
+    {
+        var isTopDisposed = false;
+        await _navigationService.PushModalAsync<PageContent>(animated: false);
+        var lowerModal = _nativeNavigation.ModalStack.Last();
+        await _navigationService.PushModalAsync<PageContentWithDispose>(animated: false);
+        var topModal = _nativeNavigation.ModalStack.Last();
+        var topComponent = (PageContentWithDispose)topModal.GetValue(TestProperties.ComponentProperty)!;
+        topComponent.OnDispose += () => isTopDisposed = true;
+
+        Tick();
+
+        _nativeNavigation.RemovePage(lowerModal);
+
+        Tick();
+
+        Assert.That(_nativeNavigation.ModalStack, Is.EqualTo(new[] { topModal }));
+        Assert.That(isTopDisposed, Is.False);
+    }
+
     private void Tick()
     {
         Avalonia.Threading.Dispatcher.UIThread.RunJobs(DispatcherPriority.SystemIdle);
