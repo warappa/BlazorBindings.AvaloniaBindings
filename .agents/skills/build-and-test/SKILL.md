@@ -18,7 +18,8 @@ dotnet build BlazorBindings.AvaloniaBindings.sln -c Release --no-restore
 dotnet test src/BlazorBindings.UnitTests -c Release --no-build
 ```
 
-Expect `0 Warning(s)`, `0 Error(s)` and `Failed: 0`. The solution builds warning-free, so keep it that way: fix new
+Expect `0 Warning(s)`, `0 Error(s)` and `Failed: 0`. Nullable warnings (CS86xx) are configured as errors
+(`Directory.Build.props`): fix them with honest annotations, see `AGENTS.md`. The solution builds warning-free, so keep it that way: fix new
 warnings instead of suppressing them. If a suppression is truly justified, scope it narrowly (file-level
 `.editorconfig` section or `#pragma` with a comment explaining why).
 
