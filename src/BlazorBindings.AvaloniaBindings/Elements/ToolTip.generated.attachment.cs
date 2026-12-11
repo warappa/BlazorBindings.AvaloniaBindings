@@ -303,6 +303,10 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         private Avalonia.Controls.Control _parent;
 
+        // Names of the parameters the component was given explicitly; the others fall back to the
+        // attached property's default when attached (a value equal to the CLR default can be intended).
+        private readonly HashSet<string> _setParameters = new();
+
         public object TargetElement => _parent;
 
         public override Task SetParametersAsync(ParameterView parameters)
@@ -310,6 +314,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             foreach (var parameterValue in parameters)
             {
                 var value = parameterValue.Value;
+                _setParameters.Add(parameterValue.Name);
                 switch (parameterValue.Name)
                 {
                     case nameof(BetweenShowDelay):
@@ -509,16 +514,16 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                BetweenShowDelay = BetweenShowDelay != default ? BetweenShowDelay : Avalonia.Controls.ToolTip.BetweenShowDelayProperty.GetDefaultValue(parentType);
-                CustomPopupPlacementCallback = CustomPopupPlacementCallback != default ? CustomPopupPlacementCallback : Avalonia.Controls.ToolTip.CustomPopupPlacementCallbackProperty.GetDefaultValue(parentType);
-                HorizontalOffset = HorizontalOffset != default ? HorizontalOffset : Avalonia.Controls.ToolTip.HorizontalOffsetProperty.GetDefaultValue(parentType);
-                IsOpen = IsOpen != default ? IsOpen : Avalonia.Controls.ToolTip.IsOpenProperty.GetDefaultValue(parentType);
-                Placement = Placement != default ? Placement : Avalonia.Controls.ToolTip.PlacementProperty.GetDefaultValue(parentType);
-                ServiceEnabled = ServiceEnabled != default ? ServiceEnabled : Avalonia.Controls.ToolTip.ServiceEnabledProperty.GetDefaultValue(parentType);
-                ShouldUseOverlayLayer = ShouldUseOverlayLayer != default ? ShouldUseOverlayLayer : Avalonia.Controls.ToolTip.ShouldUseOverlayLayerProperty.GetDefaultValue(parentType);
-                ShowDelay = ShowDelay != default ? ShowDelay : Avalonia.Controls.ToolTip.ShowDelayProperty.GetDefaultValue(parentType);
-                ShowOnDisabled = ShowOnDisabled != default ? ShowOnDisabled : Avalonia.Controls.ToolTip.ShowOnDisabledProperty.GetDefaultValue(parentType);
-                VerticalOffset = VerticalOffset != default ? VerticalOffset : Avalonia.Controls.ToolTip.VerticalOffsetProperty.GetDefaultValue(parentType);
+                BetweenShowDelay = _setParameters.Contains(nameof(BetweenShowDelay)) ? BetweenShowDelay : Avalonia.Controls.ToolTip.BetweenShowDelayProperty.GetDefaultValue(parentType);
+                CustomPopupPlacementCallback = _setParameters.Contains(nameof(CustomPopupPlacementCallback)) ? CustomPopupPlacementCallback : Avalonia.Controls.ToolTip.CustomPopupPlacementCallbackProperty.GetDefaultValue(parentType);
+                HorizontalOffset = _setParameters.Contains(nameof(HorizontalOffset)) ? HorizontalOffset : Avalonia.Controls.ToolTip.HorizontalOffsetProperty.GetDefaultValue(parentType);
+                IsOpen = _setParameters.Contains(nameof(IsOpen)) ? IsOpen : Avalonia.Controls.ToolTip.IsOpenProperty.GetDefaultValue(parentType);
+                Placement = _setParameters.Contains(nameof(Placement)) ? Placement : Avalonia.Controls.ToolTip.PlacementProperty.GetDefaultValue(parentType);
+                ServiceEnabled = _setParameters.Contains(nameof(ServiceEnabled)) ? ServiceEnabled : Avalonia.Controls.ToolTip.ServiceEnabledProperty.GetDefaultValue(parentType);
+                ShouldUseOverlayLayer = _setParameters.Contains(nameof(ShouldUseOverlayLayer)) ? ShouldUseOverlayLayer : Avalonia.Controls.ToolTip.ShouldUseOverlayLayerProperty.GetDefaultValue(parentType);
+                ShowDelay = _setParameters.Contains(nameof(ShowDelay)) ? ShowDelay : Avalonia.Controls.ToolTip.ShowDelayProperty.GetDefaultValue(parentType);
+                ShowOnDisabled = _setParameters.Contains(nameof(ShowOnDisabled)) ? ShowOnDisabled : Avalonia.Controls.ToolTip.ShowOnDisabledProperty.GetDefaultValue(parentType);
+                VerticalOffset = _setParameters.Contains(nameof(VerticalOffset)) ? VerticalOffset : Avalonia.Controls.ToolTip.VerticalOffsetProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }

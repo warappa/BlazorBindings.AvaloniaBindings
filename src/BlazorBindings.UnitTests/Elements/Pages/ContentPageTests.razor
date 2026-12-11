@@ -1,0 +1,30 @@
+@inherits ElementTestBase
+
+@code
+{
+    [AvaloniaTest]
+    public async Task ContentAndHeader()
+    {
+        var page = await Render<AC.ContentPage>(
+            @<ContentPage>
+                <Header><TextBlock Text="Title" /></Header>
+                <ChildContent><Label>Body</Label></ChildContent>
+            </ContentPage>);
+
+        Assert.That(page.Content, Is.TypeOf<AC.Label>());
+        Assert.That(((AC.TextBlock)page.Header!).Text, Is.EqualTo("Title"));
+    }
+
+    [AvaloniaTest]
+    public async Task CommandBars()
+    {
+        var page = await Render<AC.ContentPage>(
+            @<ContentPage>
+                <TopCommandBar><Button>Top</Button></TopCommandBar>
+                <BottomCommandBar><Button>Bottom</Button></BottomCommandBar>
+            </ContentPage>);
+
+        Assert.That(page.TopCommandBar, Is.TypeOf<AC.Button>());
+        Assert.That(page.BottomCommandBar, Is.TypeOf<AC.Button>());
+    }
+}

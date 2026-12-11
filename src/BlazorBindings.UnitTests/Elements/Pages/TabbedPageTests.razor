@@ -1,0 +1,58 @@
+@inherits ElementTestBase
+
+@code
+{
+    [AvaloniaTest]
+    public async Task ChildrenBecomeTabs()
+    {
+        var tabbedPage = await Render<AC.TabbedPage>(
+            @<TabbedPage>
+                <ContentPage><Header>A</Header><ChildContent><Label>A</Label></ChildContent></ContentPage>
+                <Label>B</Label>
+            </TabbedPage>);
+
+        var pages = tabbedPage.Pages!.ToList();
+        Assert.That(pages, Has.Count.EqualTo(2));
+        Assert.That(pages[0], Is.TypeOf<AC.ContentPage>());
+        Assert.That(((AC.ContentPage)pages[1]).Content, Is.TypeOf<AC.Label>());
+    }
+
+    [AvaloniaTest]
+    public async Task TabsCanBeAddedAndRemoved()
+    {
+        var showSecond = false;
+        var tabbedPage = await Render<AC.TabbedPage>(
+            @<TabbedPage>
+                <Label>First</Label>
+                @if (showSecond)
+                {
+                    <Label>Second</Label>
+                }
+                <Label>Third</Label>
+            </TabbedPage>);
+
+        Assert.That(tabbedPage.Pages!.Count(), Is.EqualTo(2));
+
+        showSecond = true;
+        StateHasChanged();
+        var contents = tabbedPage.Pages!.Select(p => ((AC.Label)((AC.ContentPage)p).Content!).Content).ToList();
+        Assert.That(contents, Is.EqualTo(new[] { "First", "Second", "Third" }));
+
+        showSecond = false;
+        StateHasChanged();
+        Assert.That(tabbedPage.Pages!.Count(), Is.EqualTo(2));
+    }
+
+    [AvaloniaTest]
+    public async Task NestedNavigationPagePerTab()
+    {
+        var tabbedPage = await Render<AC.TabbedPage>(
+            @<TabbedPage>
+                <NavigationPage><Label>Tab 1</Label></NavigationPage>
+                <NavigationPage><Label>Tab 2</Label></NavigationPage>
+            </TabbedPage>);
+
+        Assert.That(tabbedPage.Pages!.OfType<AC.NavigationPage>().Count(), Is.EqualTo(2));
+        Assert.That(tabbedPage.Pages!.OfType<AC.NavigationPage>().All(n => n.NavigationStack.Count == 1));
+    }
+}

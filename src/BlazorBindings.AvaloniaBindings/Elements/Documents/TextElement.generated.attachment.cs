@@ -261,6 +261,10 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         private Avalonia.Controls.Control _parent;
 
+        // Names of the parameters the component was given explicitly; the others fall back to the
+        // attached property's default when attached (a value equal to the CLR default can be intended).
+        private readonly HashSet<string> _setParameters = new();
+
         public object TargetElement => _parent;
 
         public override Task SetParametersAsync(ParameterView parameters)
@@ -268,6 +272,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             foreach (var parameterValue in parameters)
             {
                 var value = parameterValue.Value;
+                _setParameters.Add(parameterValue.Name);
                 switch (parameterValue.Name)
                 {
                     case nameof(FontFamily):
@@ -442,15 +447,15 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                FontFamily = FontFamily != default ? FontFamily : Avalonia.Controls.Documents.TextElement.FontFamilyProperty.GetDefaultValue(parentType);
-                FontFeatures = FontFeatures != default ? FontFeatures : Avalonia.Controls.Documents.TextElement.FontFeaturesProperty.GetDefaultValue(parentType);
-                FontSize = FontSize != default ? FontSize : Avalonia.Controls.Documents.TextElement.FontSizeProperty.GetDefaultValue(parentType);
-                FontStretch = FontStretch != default ? FontStretch : Avalonia.Controls.Documents.TextElement.FontStretchProperty.GetDefaultValue(parentType);
-                FontStyle = FontStyle != default ? FontStyle : Avalonia.Controls.Documents.TextElement.FontStyleProperty.GetDefaultValue(parentType);
-                FontVariations = FontVariations != default ? FontVariations : Avalonia.Controls.Documents.TextElement.FontVariationsProperty.GetDefaultValue(parentType);
-                FontWeight = FontWeight != default ? FontWeight : Avalonia.Controls.Documents.TextElement.FontWeightProperty.GetDefaultValue(parentType);
-                Foreground = Foreground != default ? Foreground : Avalonia.Controls.Documents.TextElement.ForegroundProperty.GetDefaultValue(parentType);
-                LetterSpacing = LetterSpacing != default ? LetterSpacing : Avalonia.Controls.Documents.TextElement.LetterSpacingProperty.GetDefaultValue(parentType);
+                FontFamily = _setParameters.Contains(nameof(FontFamily)) ? FontFamily : Avalonia.Controls.Documents.TextElement.FontFamilyProperty.GetDefaultValue(parentType);
+                FontFeatures = _setParameters.Contains(nameof(FontFeatures)) ? FontFeatures : Avalonia.Controls.Documents.TextElement.FontFeaturesProperty.GetDefaultValue(parentType);
+                FontSize = _setParameters.Contains(nameof(FontSize)) ? FontSize : Avalonia.Controls.Documents.TextElement.FontSizeProperty.GetDefaultValue(parentType);
+                FontStretch = _setParameters.Contains(nameof(FontStretch)) ? FontStretch : Avalonia.Controls.Documents.TextElement.FontStretchProperty.GetDefaultValue(parentType);
+                FontStyle = _setParameters.Contains(nameof(FontStyle)) ? FontStyle : Avalonia.Controls.Documents.TextElement.FontStyleProperty.GetDefaultValue(parentType);
+                FontVariations = _setParameters.Contains(nameof(FontVariations)) ? FontVariations : Avalonia.Controls.Documents.TextElement.FontVariationsProperty.GetDefaultValue(parentType);
+                FontWeight = _setParameters.Contains(nameof(FontWeight)) ? FontWeight : Avalonia.Controls.Documents.TextElement.FontWeightProperty.GetDefaultValue(parentType);
+                Foreground = _setParameters.Contains(nameof(Foreground)) ? Foreground : Avalonia.Controls.Documents.TextElement.ForegroundProperty.GetDefaultValue(parentType);
+                LetterSpacing = _setParameters.Contains(nameof(LetterSpacing)) ? LetterSpacing : Avalonia.Controls.Documents.TextElement.LetterSpacingProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }

@@ -138,6 +138,7 @@ public partial class GeneratedPropertyInfo
         var inferredEvents = GetMembers<IEventSymbol>(componentInfo.TypeSymbol, containingType.Settings.Include)
             .Where(e => !componentInfo.Exclude.Contains(e.Name))
             .Where(e => e.DeclaredAccessibility == Accessibility.Public && IsBrowsable(e) && !IsObsolete(e))
+            .Where(e => IsSenderArgsEventHandler(e.Type))
             .Select(GeneratedPropertyInfo? (eventInfo) =>
             {
                 var bindedProperty = IsBindEvent(eventInfo, out var property) ? property : null;
@@ -210,6 +211,15 @@ public partial class GeneratedPropertyInfo
             || $"Is{eventSymbol.Name}" == $"{p.Name}");  // e.g. IsToggled - Toggled
 
         return property is not null;
+    }
+
+    /// <summary>
+    /// Only <c>void (object? sender, TEventArgs e)</c> delegates can be mapped to an <c>EventCallback</c>; other events
+    /// (e.g. async <c>Func&lt;TArgs, Task&gt;</c> events like <c>Page.Navigating</c>) are skipped.
+    /// </summary>
+    private static bool IsSenderArgsEventHandler(ITypeSymbol eventHandlerType)
+    {
+        return eventHandlerType.GetMethod("Invoke") is { ReturnsVoid: true, Parameters.Length: 2 };
     }
 
     private static ITypeSymbol GetEventArgType(ITypeSymbol eventHandlerType)

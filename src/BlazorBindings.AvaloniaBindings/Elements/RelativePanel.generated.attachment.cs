@@ -442,6 +442,10 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         private Avalonia.AvaloniaObject _parent;
 
+        // Names of the parameters the component was given explicitly; the others fall back to the
+        // attached property's default when attached (a value equal to the CLR default can be intended).
+        private readonly HashSet<string> _setParameters = new();
+
         public object TargetElement => _parent;
 
         public override Task SetParametersAsync(ParameterView parameters)
@@ -449,6 +453,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             foreach (var parameterValue in parameters)
             {
                 var value = parameterValue.Value;
+                _setParameters.Add(parameterValue.Name);
                 switch (parameterValue.Name)
                 {
                     case nameof(Above):
@@ -742,22 +747,22 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                Above = Above != default ? Above : Avalonia.Controls.RelativePanel.AboveProperty.GetDefaultValue(parentType);
-                AlignBottomWithPanel = AlignBottomWithPanel != default ? AlignBottomWithPanel : Avalonia.Controls.RelativePanel.AlignBottomWithPanelProperty.GetDefaultValue(parentType);
-                AlignBottomWith = AlignBottomWith != default ? AlignBottomWith : Avalonia.Controls.RelativePanel.AlignBottomWithProperty.GetDefaultValue(parentType);
-                AlignHorizontalCenterWithPanel = AlignHorizontalCenterWithPanel != default ? AlignHorizontalCenterWithPanel : Avalonia.Controls.RelativePanel.AlignHorizontalCenterWithPanelProperty.GetDefaultValue(parentType);
-                AlignHorizontalCenterWith = AlignHorizontalCenterWith != default ? AlignHorizontalCenterWith : Avalonia.Controls.RelativePanel.AlignHorizontalCenterWithProperty.GetDefaultValue(parentType);
-                AlignLeftWithPanel = AlignLeftWithPanel != default ? AlignLeftWithPanel : Avalonia.Controls.RelativePanel.AlignLeftWithPanelProperty.GetDefaultValue(parentType);
-                AlignLeftWith = AlignLeftWith != default ? AlignLeftWith : Avalonia.Controls.RelativePanel.AlignLeftWithProperty.GetDefaultValue(parentType);
-                AlignRightWithPanel = AlignRightWithPanel != default ? AlignRightWithPanel : Avalonia.Controls.RelativePanel.AlignRightWithPanelProperty.GetDefaultValue(parentType);
-                AlignRightWith = AlignRightWith != default ? AlignRightWith : Avalonia.Controls.RelativePanel.AlignRightWithProperty.GetDefaultValue(parentType);
-                AlignTopWithPanel = AlignTopWithPanel != default ? AlignTopWithPanel : Avalonia.Controls.RelativePanel.AlignTopWithPanelProperty.GetDefaultValue(parentType);
-                AlignTopWith = AlignTopWith != default ? AlignTopWith : Avalonia.Controls.RelativePanel.AlignTopWithProperty.GetDefaultValue(parentType);
-                AlignVerticalCenterWithPanel = AlignVerticalCenterWithPanel != default ? AlignVerticalCenterWithPanel : Avalonia.Controls.RelativePanel.AlignVerticalCenterWithPanelProperty.GetDefaultValue(parentType);
-                AlignVerticalCenterWith = AlignVerticalCenterWith != default ? AlignVerticalCenterWith : Avalonia.Controls.RelativePanel.AlignVerticalCenterWithProperty.GetDefaultValue(parentType);
-                Below = Below != default ? Below : Avalonia.Controls.RelativePanel.BelowProperty.GetDefaultValue(parentType);
-                LeftOf = LeftOf != default ? LeftOf : Avalonia.Controls.RelativePanel.LeftOfProperty.GetDefaultValue(parentType);
-                RightOf = RightOf != default ? RightOf : Avalonia.Controls.RelativePanel.RightOfProperty.GetDefaultValue(parentType);
+                Above = _setParameters.Contains(nameof(Above)) ? Above : Avalonia.Controls.RelativePanel.AboveProperty.GetDefaultValue(parentType);
+                AlignBottomWithPanel = _setParameters.Contains(nameof(AlignBottomWithPanel)) ? AlignBottomWithPanel : Avalonia.Controls.RelativePanel.AlignBottomWithPanelProperty.GetDefaultValue(parentType);
+                AlignBottomWith = _setParameters.Contains(nameof(AlignBottomWith)) ? AlignBottomWith : Avalonia.Controls.RelativePanel.AlignBottomWithProperty.GetDefaultValue(parentType);
+                AlignHorizontalCenterWithPanel = _setParameters.Contains(nameof(AlignHorizontalCenterWithPanel)) ? AlignHorizontalCenterWithPanel : Avalonia.Controls.RelativePanel.AlignHorizontalCenterWithPanelProperty.GetDefaultValue(parentType);
+                AlignHorizontalCenterWith = _setParameters.Contains(nameof(AlignHorizontalCenterWith)) ? AlignHorizontalCenterWith : Avalonia.Controls.RelativePanel.AlignHorizontalCenterWithProperty.GetDefaultValue(parentType);
+                AlignLeftWithPanel = _setParameters.Contains(nameof(AlignLeftWithPanel)) ? AlignLeftWithPanel : Avalonia.Controls.RelativePanel.AlignLeftWithPanelProperty.GetDefaultValue(parentType);
+                AlignLeftWith = _setParameters.Contains(nameof(AlignLeftWith)) ? AlignLeftWith : Avalonia.Controls.RelativePanel.AlignLeftWithProperty.GetDefaultValue(parentType);
+                AlignRightWithPanel = _setParameters.Contains(nameof(AlignRightWithPanel)) ? AlignRightWithPanel : Avalonia.Controls.RelativePanel.AlignRightWithPanelProperty.GetDefaultValue(parentType);
+                AlignRightWith = _setParameters.Contains(nameof(AlignRightWith)) ? AlignRightWith : Avalonia.Controls.RelativePanel.AlignRightWithProperty.GetDefaultValue(parentType);
+                AlignTopWithPanel = _setParameters.Contains(nameof(AlignTopWithPanel)) ? AlignTopWithPanel : Avalonia.Controls.RelativePanel.AlignTopWithPanelProperty.GetDefaultValue(parentType);
+                AlignTopWith = _setParameters.Contains(nameof(AlignTopWith)) ? AlignTopWith : Avalonia.Controls.RelativePanel.AlignTopWithProperty.GetDefaultValue(parentType);
+                AlignVerticalCenterWithPanel = _setParameters.Contains(nameof(AlignVerticalCenterWithPanel)) ? AlignVerticalCenterWithPanel : Avalonia.Controls.RelativePanel.AlignVerticalCenterWithPanelProperty.GetDefaultValue(parentType);
+                AlignVerticalCenterWith = _setParameters.Contains(nameof(AlignVerticalCenterWith)) ? AlignVerticalCenterWith : Avalonia.Controls.RelativePanel.AlignVerticalCenterWithProperty.GetDefaultValue(parentType);
+                Below = _setParameters.Contains(nameof(Below)) ? Below : Avalonia.Controls.RelativePanel.BelowProperty.GetDefaultValue(parentType);
+                LeftOf = _setParameters.Contains(nameof(LeftOf)) ? LeftOf : Avalonia.Controls.RelativePanel.LeftOfProperty.GetDefaultValue(parentType);
+                RightOf = _setParameters.Contains(nameof(RightOf)) ? RightOf : Avalonia.Controls.RelativePanel.RightOfProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }
