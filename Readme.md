@@ -25,6 +25,10 @@ As Avalonia is **cross-platform**, this
 
 And as this library builds on-top of the same foundation as the regular Blazor implementation, **Visual Studio's  🪄 IntelliSense works out-of-the-box**!
 
+## 📋 Requirements
+- **.NET 10** (earlier releases targeted .NET 8)
+- **Avalonia 11.3**
+
 ## 🔬 Example: Counter Component
 This is an example on how you use the Blazor UI model to create a **component** (aka. "Blazor UI control").
 
