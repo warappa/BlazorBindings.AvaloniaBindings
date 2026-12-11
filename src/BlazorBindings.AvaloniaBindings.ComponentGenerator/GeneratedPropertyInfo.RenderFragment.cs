@@ -108,6 +108,30 @@ public partial class GeneratedPropertyInfo
         return propInfos.Select(prop => new GeneratedPropertyInfo(containingType, prop, GeneratedPropertyKind.RenderFragment)).ToArray();
     }
 
+    /// <summary>
+    /// A single-value content property that is the control's <c>[Content]</c> property (e.g. <c>ContentControl.Content</c>).
+    /// Its markup goes into <c>ChildContent</c>, so its own name is free for a value parameter as well: then
+    /// <c>&lt;Button Content="@value" /&gt;</c> works like <c>&lt;Button&gt;@value&lt;/Button&gt;</c>, as in XAML.
+    /// Templates and lists are excluded: their value is not a plain object.
+    /// </summary>
+    private static bool IsChildContentValueProperty(GeneratedTypeInfo containingType, IPropertySymbol prop)
+    {
+        if (!containingType.Settings.ContentProperties.Contains(prop.Name)
+            || containingType.Settings.Aliases.ContainsKey(prop.Name)
+            || !prop.GetAttributes().Any(a => a.AttributeClass?.Name == "ContentAttribute"))
+        {
+            return false;
+        }
+
+        var typeName = prop.Type.GetFullName();
+        var isTemplate = typeName is "Avalonia.Markup.Xaml.DataTemplate"
+                or "Avalonia.Controls.Templates.IDataTemplate"
+                or "Avalonia.Controls.Templates.IControlTemplate"
+            || typeName.StartsWith("Avalonia.Controls.ITemplate<");
+
+        return !isTemplate && !IsIListGeneric(prop.Type, out _) && !IsIList(prop.Type);
+    }
+
     private static bool IsReferenceProperty(GeneratedTypeInfo containingType, IPropertySymbol prop)
     {
         if (containingType.Settings.ContentProperties.Contains(prop.Name))

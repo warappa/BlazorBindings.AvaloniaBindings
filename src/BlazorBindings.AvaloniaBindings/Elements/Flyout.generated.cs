@@ -19,6 +19,10 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         }
 
         /// <summary>
+        /// Gets or sets the content to display in this flyout
+        /// </summary>
+        [Parameter] public object Content { get; set; }
+        /// <summary>
         /// Gets or sets the data template used to display the content of the flyout.
         /// </summary>
         [Parameter] public AC.Templates.IDataTemplate ContentTemplate { get; set; }
@@ -39,6 +43,13 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             switch (name)
             {
+                case nameof(Content):
+                    if (!Equals(Content, value))
+                    {
+                        Content = (object)value;
+                        NativeControl.Content = Content;
+                    }
+                    break;
                 case nameof(ContentTemplate):
                     if (!Equals(ContentTemplate, value))
                     {

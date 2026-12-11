@@ -127,7 +127,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         }
     }
 
-    public class Grid_Attachment : NativeControlComponentBase, INonPhysicalChild, IContainerElementHandler
+    public partial class Grid_Attachment : NativeControlComponentBase, INonPhysicalChild, IContainerElementHandler
     {
         /// <summary>
         /// Column property. This is an attached property. Grid defines Column property, so that it can be set on any element treated as a cell. Column property specifies child's position with respect to columns.

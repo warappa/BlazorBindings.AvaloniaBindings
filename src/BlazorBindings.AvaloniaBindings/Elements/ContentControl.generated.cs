@@ -22,6 +22,10 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         }
 
         /// <summary>
+        /// Gets or sets the content to display.
+        /// </summary>
+        [Parameter] public object Content { get; set; }
+        /// <summary>
         /// Gets or sets the horizontal alignment of the content within the control.
         /// </summary>
         [Parameter] public global::Avalonia.Layout.HorizontalAlignment? HorizontalContentAlignment { get; set; }
@@ -46,6 +50,13 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             switch (name)
             {
+                case nameof(Content):
+                    if (!Equals(Content, value))
+                    {
+                        Content = (object)value;
+                        NativeControl.Content = Content;
+                    }
+                    break;
                 case nameof(HorizontalContentAlignment):
                     if (!Equals(HorizontalContentAlignment, value))
                     {

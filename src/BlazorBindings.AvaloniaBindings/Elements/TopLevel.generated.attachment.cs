@@ -64,7 +64,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         }
     }
 
-    public class TopLevel_Attachment : NativeControlComponentBase, INonPhysicalChild, IContainerElementHandler
+    public partial class TopLevel_Attachment : NativeControlComponentBase, INonPhysicalChild, IContainerElementHandler
     {
         /// <summary>
         /// Defines the AutoSafeAreaPadding attached property.

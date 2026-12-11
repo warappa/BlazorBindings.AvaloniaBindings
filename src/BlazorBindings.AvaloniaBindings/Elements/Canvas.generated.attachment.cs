@@ -106,7 +106,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         }
     }
 
-    public class Canvas_Attachment : NativeControlComponentBase, INonPhysicalChild, IContainerElementHandler
+    public partial class Canvas_Attachment : NativeControlComponentBase, INonPhysicalChild, IContainerElementHandler
     {
         /// <summary>
         /// Defines the Bottom attached property.

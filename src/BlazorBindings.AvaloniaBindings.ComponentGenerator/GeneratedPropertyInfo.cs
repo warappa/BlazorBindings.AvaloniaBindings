@@ -165,11 +165,13 @@ public partial class GeneratedPropertyInfo
 
         var props = GetMembers<IPropertySymbol>(componentInfo.TypeSymbol, generatedType.Settings.Include)
             .Where(p => !componentInfo.Exclude.Contains(p.Name))
-            .Where(p => !componentInfo.ContentProperties.Contains(p.Name))
+            .Where(p => !componentInfo.ContentProperties.Contains(p.Name) || IsChildContentValueProperty(generatedType, p))
             .Where(IsPublicProperty)
             .Where(HasPublicSetter)
             .Where(prop => IsExplicitlyAllowed(prop, generatedType) || !DisallowedComponentTypes.Contains(prop.Type.GetFullName()))
-            .Where(prop => prop.Type.GetFullName() == "Avalonia.Media.Brush" || !IsRenderFragmentPropertySymbol(generatedType, prop))
+            .Where(prop => prop.Type.GetFullName() == "Avalonia.Media.Brush"
+                || !IsRenderFragmentPropertySymbol(generatedType, prop)
+                || IsChildContentValueProperty(generatedType, prop))
             .OrderBy(prop => prop.Name, StringComparer.OrdinalIgnoreCase);
 
         return props.Select(GeneratedPropertyInfo? (prop) =>

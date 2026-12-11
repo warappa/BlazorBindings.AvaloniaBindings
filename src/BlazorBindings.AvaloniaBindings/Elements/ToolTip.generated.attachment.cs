@@ -247,7 +247,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         }
     }
 
-    public class ToolTip_Attachment : NativeControlComponentBase, INonPhysicalChild, IContainerElementHandler
+    public partial class ToolTip_Attachment : NativeControlComponentBase, INonPhysicalChild, IContainerElementHandler
     {
         /// <summary>
         /// Defines the ToolTip.BetweenShowDelay property.
@@ -297,9 +297,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// Defines the ToolTip.VerticalOffset property.
         /// </summary>
         [Parameter] public double VerticalOffset { get; set; }
-
-
-        protected override RenderFragment GetChildContent() => ChildContent;
 
         private Avalonia.Controls.Control _parent;
 

@@ -65,7 +65,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         }
     }
 
-    public class InputElement_Attachment : NativeControlComponentBase, INonPhysicalChild, IContainerElementHandler
+    public partial class InputElement_Attachment : NativeControlComponentBase, INonPhysicalChild, IContainerElementHandler
     {
         /// <summary>
         /// Defines the IsHoldingEnabled attached property.

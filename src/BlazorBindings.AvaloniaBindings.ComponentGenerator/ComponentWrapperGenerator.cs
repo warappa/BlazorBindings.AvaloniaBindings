@@ -264,7 +264,7 @@ namespace {componentNamespace}
     {
         handleAttachedPopertiesBuilder.AppendLine($$"""
 
-                public class {{typeToGenerate.Name}}_Attachment : NativeControlComponentBase{{(true ? ", INonPhysicalChild, IContainerElementHandler" : "")}}
+                public partial class {{typeToGenerate.Name}}_Attachment : NativeControlComponentBase{{(true ? ", INonPhysicalChild, IContainerElementHandler" : "")}}
                 {
             """);
 
@@ -273,14 +273,9 @@ namespace {componentNamespace}
             handleAttachedPopertiesBuilder.AppendLine(attached.GetFieldDeclaration());
         }
 
-        if (containsContent)
-        {
-            handleAttachedPopertiesBuilder.AppendLine($$"""
-
-                            protected override RenderFragment GetChildContent() => ChildContent;
-
-                    """);
-        }
+        // Content properties are rendered by RenderAdditionalElementContent (via ContentPropertyComponent, which sets
+        // the attached property). Don't return ChildContent from GetChildContent as well: it would be rendered twice,
+        // and its text would reach this attachment's parent element instead of the attached property.
 
         handleAttachedPopertiesBuilder.AppendLine($$"""
                         private {{lowestHostType}} _parent;

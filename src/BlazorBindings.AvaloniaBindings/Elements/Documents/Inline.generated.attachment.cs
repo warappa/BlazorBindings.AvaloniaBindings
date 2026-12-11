@@ -44,7 +44,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         }
     }
 
-    public class Inline_Attachment : NativeControlComponentBase, INonPhysicalChild, IContainerElementHandler
+    public partial class Inline_Attachment : NativeControlComponentBase, INonPhysicalChild, IContainerElementHandler
     {
         /// <summary>
         /// AvaloniaProperty for <see cref="P:Avalonia.Controls.Documents.Inline.TextDecorations" /> property.

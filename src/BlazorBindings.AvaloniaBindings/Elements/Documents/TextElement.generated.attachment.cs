@@ -212,7 +212,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         }
     }
 
-    public class TextElement_Attachment : NativeControlComponentBase, INonPhysicalChild, IContainerElementHandler
+    public partial class TextElement_Attachment : NativeControlComponentBase, INonPhysicalChild, IContainerElementHandler
     {
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.Documents.TextElement.FontFamily" /> property.

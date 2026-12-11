@@ -30,6 +30,10 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// </summary>
         [Parameter] public double? CompactDrawerLength { get; set; }
         /// <summary>
+        /// Gets or sets the main content.
+        /// </summary>
+        [Parameter] public object Content { get; set; }
+        /// <summary>
         /// Gets or sets the <see cref="T:Avalonia.Controls.SplitViewDisplayMode" />.
         /// </summary>
         [Parameter] public AC.SplitViewDisplayMode? DisplayMode { get; set; }
@@ -153,6 +157,13 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     {
                         CompactDrawerLength = (double?)value;
                         NativeControl.CompactDrawerLength = CompactDrawerLength ?? (double)AC.DrawerPage.CompactDrawerLengthProperty.GetDefaultValue(AC.DrawerPage.CompactDrawerLengthProperty.OwnerType);
+                    }
+                    break;
+                case nameof(Content):
+                    if (!Equals(Content, value))
+                    {
+                        Content = (object)value;
+                        NativeControl.Content = Content;
                     }
                     break;
                 case nameof(DisplayMode):

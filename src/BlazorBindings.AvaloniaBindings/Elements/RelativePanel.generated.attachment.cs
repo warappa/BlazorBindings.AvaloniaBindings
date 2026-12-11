@@ -358,7 +358,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         }
     }
 
-    public class RelativePanel_Attachment : NativeControlComponentBase, INonPhysicalChild, IContainerElementHandler
+    public partial class RelativePanel_Attachment : NativeControlComponentBase, INonPhysicalChild, IContainerElementHandler
     {
         /// <summary>
         /// Identifies the <see cref="F:Avalonia.Controls.RelativePanel.AboveProperty" /> XAML attached property.

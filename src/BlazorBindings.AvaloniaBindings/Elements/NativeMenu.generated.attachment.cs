@@ -40,7 +40,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         }
     }
 
-    public class NativeMenu_Attachment : NativeControlComponentBase, INonPhysicalChild, IContainerElementHandler
+    public partial class NativeMenu_Attachment : NativeControlComponentBase, INonPhysicalChild, IContainerElementHandler
     {
         [Parameter] public AC.NativeMenu Menu { get; set; }
 
