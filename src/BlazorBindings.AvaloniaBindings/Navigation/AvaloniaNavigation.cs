@@ -74,45 +74,11 @@ public class AvaloniaNavigation : INotifyPropertyChanged
 
     public void RemovePage(AvaloniaPage child)
     {
-        if (NavigationStack.Contains(child))
+        // Remove in place: popping and re-pushing the pages above would detach them from the
+        // visual tree, which NavigationHandler treats as "page closed" and disposes them.
+        if (!NavigationStack.Remove(child))
         {
-            var list = new List<Control>();
-            while (NavigationStack.TryPop(out var page))
-            {
-                if (page == child)
-                {
-                    break;
-                }
-                else
-                {
-                    list.Add(page);
-                }
-            }
-
-            for (var i = list.Count - 1; i >= 0; i++)
-            {
-                NavigationStack.Push(list[i]);
-            }
-        }
-        else if (ModalStack.Contains(child))
-        {
-            var list = new List<Control>();
-            while (ModalStack.TryPop(out var page))
-            {
-                if (page == child)
-                {
-                    break;
-                }
-                else
-                {
-                    list.Add(page);
-                }
-            }
-
-            for (var i = list.Count - 1; i >= 0; i++)
-            {
-                ModalStack.Push(list[i]);
-            }
+            ModalStack.Remove(child);
         }
 
         UpdateCurrentPage(false, true);
