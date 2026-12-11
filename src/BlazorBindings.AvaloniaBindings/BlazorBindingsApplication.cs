@@ -1,4 +1,5 @@
-﻿using Avalonia.Controls;
+﻿#nullable enable annotations
+using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using BlazorBindings.AvaloniaBindings.Navigation;
 using Microsoft.AspNetCore.Components.RenderTree;

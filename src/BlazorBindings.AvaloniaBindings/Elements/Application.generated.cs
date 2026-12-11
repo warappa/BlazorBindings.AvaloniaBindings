@@ -39,7 +39,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// </summary>
         [Parameter] public AC.IResourceDictionary Resources { get; set; }
         [Parameter] public EventCallback<AC.IResourceDictionary> ResourcesChanged { get; set; }
-        [Parameter] public EventCallback<A.UrlOpenedEventArgs> OnUrlsOpened { get; set; }
         [Parameter] public EventCallback OnActualThemeVariantChanged { get; set; }
 
         public new A.Application NativeControl => (A.Application)((AvaloniaObject)this).NativeControl;
@@ -98,16 +97,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         ResourcesChanged = (EventCallback<AC.IResourceDictionary>)value;
                         NativeControl.ResourcesChanged -= NativeControlResourcesChanged;
                         NativeControl.ResourcesChanged += NativeControlResourcesChanged;
-                    }
-                    break;
-                case nameof(OnUrlsOpened):
-                    if (!Equals(OnUrlsOpened, value))
-                    {
-                        void NativeControlUrlsOpened(object sender, A.UrlOpenedEventArgs e) => InvokeEventCallback(OnUrlsOpened, e);
-
-                        OnUrlsOpened = (EventCallback<A.UrlOpenedEventArgs>)value;
-                        NativeControl.UrlsOpened -= NativeControlUrlsOpened;
-                        NativeControl.UrlsOpened += NativeControlUrlsOpened;
                     }
                     break;
                 case nameof(OnActualThemeVariantChanged):

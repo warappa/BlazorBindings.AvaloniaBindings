@@ -39,6 +39,10 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// </summary>
         [Parameter] public int? CaretIndex { get; set; }
         /// <summary>
+        /// Gets or sets a value that determines whether the TextBox clears its selection after it loses focus.
+        /// </summary>
+        [Parameter] public bool? ClearSelectionOnLostFocus { get; set; }
+        /// <summary>
         /// Gets or sets the horizontal alignment of the content within the control.
         /// </summary>
         [Parameter] public global::Avalonia.Layout.HorizontalAlignment? HorizontalContentAlignment { get; set; }
@@ -50,6 +54,10 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// Gets or sets custom content that is positioned on the right side of the text layout box
         /// </summary>
         [Parameter] public object InnerRightContent { get; set; }
+        /// <summary>
+        /// Gets or sets a value that determines whether the TextBox shows a selection highlight when it is not focused.
+        /// </summary>
+        [Parameter] public bool? IsInactiveSelectionHighlightEnabled { get; set; }
         /// <summary>
         /// Gets or sets a value whether this TextBox is read-only
         /// </summary>
@@ -187,6 +195,13 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         NativeControl.CaretIndex = CaretIndex ?? (int)AC.TextBox.CaretIndexProperty.GetDefaultValue(AC.TextBox.CaretIndexProperty.OwnerType);
                     }
                     break;
+                case nameof(ClearSelectionOnLostFocus):
+                    if (!Equals(ClearSelectionOnLostFocus, value))
+                    {
+                        ClearSelectionOnLostFocus = (bool?)value;
+                        NativeControl.ClearSelectionOnLostFocus = ClearSelectionOnLostFocus ?? (bool)AC.TextBox.ClearSelectionOnLostFocusProperty.GetDefaultValue(AC.TextBox.ClearSelectionOnLostFocusProperty.OwnerType);
+                    }
+                    break;
                 case nameof(HorizontalContentAlignment):
                     if (!Equals(HorizontalContentAlignment, value))
                     {
@@ -206,6 +221,13 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     {
                         InnerRightContent = (object)value;
                         NativeControl.InnerRightContent = InnerRightContent;
+                    }
+                    break;
+                case nameof(IsInactiveSelectionHighlightEnabled):
+                    if (!Equals(IsInactiveSelectionHighlightEnabled, value))
+                    {
+                        IsInactiveSelectionHighlightEnabled = (bool?)value;
+                        NativeControl.IsInactiveSelectionHighlightEnabled = IsInactiveSelectionHighlightEnabled ?? (bool)AC.TextBox.IsInactiveSelectionHighlightEnabledProperty.GetDefaultValue(AC.TextBox.IsInactiveSelectionHighlightEnabledProperty.OwnerType);
                     }
                     break;
                 case nameof(IsReadOnly):

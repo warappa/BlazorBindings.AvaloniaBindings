@@ -1,7 +1,7 @@
 ﻿@page "/controls/refreshviews"
 
 <ContentControl Tag="@("RefreshView")">
-    <RefreshContainer OnRefreshRequested="Refresh" HorizontalAlignment="HorizontalAlignment.Center">
+    <RefreshContainer @ref="_refreshContainer" OnRefreshRequested="Refresh" HorizontalAlignment="HorizontalAlignment.Center">
         <ScrollViewer>
             <StackPanel>
                 <Label>Last refresh time: @_refreshTime</Label>
@@ -13,8 +13,8 @@
 </ContentControl>
 
 @code {
+RefreshContainer _refreshContainer;
 DateTime _refreshTime;
-bool _isRefreshing = true;
 int _refreshCount = 0;
 
 public async Task Refresh()
@@ -26,6 +26,6 @@ public async Task Refresh()
 
 public void TriggerRefresh()
 {
-    _isRefreshing = true;
+    _refreshContainer.NativeControl.RequestRefresh();
 }
 }

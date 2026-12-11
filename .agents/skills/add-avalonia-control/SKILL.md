@@ -58,9 +58,11 @@ dotnet run --project src/BlazorBindings.AvaloniaBindings.ComponentGenerator --no
 
 (The bundled `launchSettings.json` profile is for Visual Studio on Windows, so skip it with `--no-launch-profile`.)
 
-- **Needs a .NET 10 SDK.** `Microsoft.Build.Locator` must find a matching SDK. If it fails with
-  `ArgumentNullException ... MSBuildLocator.RegisterInstance`, no suitable SDK was found. Install the .NET 10
-  SDK. Don't work around it by hand-writing generated files. Stop and tell the user.
+- It prints `Using MSBuild from .NET SDK x.y.z` first. The project uses `RollForward=LatestMajor` so it runs on the
+  newest installed runtime and can load the newest SDK's MSBuild. If it reports that no usable SDK was found,
+  stop and tell the user. Don't work around it by hand-writing generated files.
+- A run on an unchanged tree must produce **no diff** (ignoring line endings). If it does, the committed wrappers
+  had drifted from the Avalonia version. Commit that regeneration separately from your feature.
 - Grouped controls are written to sub-folders (e.g. `Elements/Shapes/`). New files may appear there.
 
 ## 4. Review the diff

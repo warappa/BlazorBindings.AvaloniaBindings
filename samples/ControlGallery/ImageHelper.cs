@@ -1,4 +1,5 @@
-﻿using Avalonia.Media.Imaging;
+﻿#nullable enable annotations
+using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using System.Reflection;
 

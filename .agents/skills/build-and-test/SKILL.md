@@ -18,9 +18,9 @@ dotnet build BlazorBindings.AvaloniaBindings.sln -c Release --no-restore
 dotnet test src/BlazorBindings.UnitTests -c Release --no-build
 ```
 
-Expect `Failed: 0`. The build already has existing warnings (mostly in `samples/` and the `BlazorBindings.Maui*`
-projects). Leave those alone, but **don't add new ones**. To see only warnings in files you touched, compare
-`dotnet build ... 2>&1 | grep warning` before and after your change.
+Expect `0 Warning(s)`, `0 Error(s)` and `Failed: 0`. The solution builds warning-free, so keep it that way: fix new
+warnings instead of suppressing them. If a suppression is truly justified, scope it narrowly (file-level
+`.editorconfig` section or `#pragma` with a comment explaining why).
 
 ### Only a newer .NET installed?
 

@@ -5,7 +5,6 @@
     [AvaloniaTest]
     public async Task AddLabelWithChildContentProperty()
     {
-        AC.Label l;
         var someText = "123";
         var label = await Render<AC.Label>(@<Label ChildContent="b => b.AddContent(0, someText)" />);
 
