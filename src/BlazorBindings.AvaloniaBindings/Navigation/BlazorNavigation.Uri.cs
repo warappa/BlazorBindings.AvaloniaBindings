@@ -101,13 +101,14 @@ public partial class BlazorNavigation
 
     private async Task<Router> RenderRouter()
     {
-        RenderFragment notFound = _ => _waitForRouteSource?.TrySetResult(null);
-        RenderFragment<RouteData> found = data => _ => _waitForRouteSource?.TrySetResult(data);
+        // An unmatched route renders Found with the NotFoundPage type: map it back to "not found".
+        RenderFragment<RouteData> found = data => _ => _waitForRouteSource?.TrySetResult(
+            data.PageType == typeof(NotFoundMarker) ? null : data);
 
         (var router, _) = await _renderer.AddRootComponent<Router>(new()
         {
             [nameof(Router.AppAssembly)] = GetDefaultAssembly(),
-            [nameof(Router.NotFound)] = notFound,
+            [nameof(Router.NotFoundPage)] = typeof(NotFoundMarker),
             [nameof(Router.Found)] = found
         });
 
@@ -121,6 +122,18 @@ public partial class BlazorNavigation
         var routeData = await waitForRouteSource.Task;
         _waitForRouteSource = null;
         return routeData;
+    }
+
+    /// <summary>
+    /// Marks an unmatched route. Router requires the NotFoundPage type to have a route; it lives in this
+    /// library's assembly, which is not part of the app's route table, so it can never be navigated to.
+    /// It is never rendered either: the Found callback only reports it.
+    /// </summary>
+    [Route("/__blazorbindings/not-found")]
+    private sealed class NotFoundMarker : IComponent
+    {
+        public void Attach(RenderHandle renderHandle) { }
+        public Task SetParametersAsync(ParameterView parameters) => Task.CompletedTask;
     }
 
     private static Assembly GetDefaultAssembly()
