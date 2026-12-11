@@ -63,7 +63,13 @@ public class Program
 
                     Directory.CreateDirectory(Path.GetDirectoryName(path)!); // path always contains outPath
 
-                    File.WriteAllText(path, source);
+                    // A static class (e.g. AutomationProperties) only owns attached properties: there is no control
+                    // to wrap, so it gets just the attachment file.
+                    if (!generatedType.TypeSymbol.IsStatic)
+                    {
+                        File.WriteAllText(path, source);
+                    }
+
                     if(attachmentSource != "")
                     {
                         File.WriteAllText(pathAttachment, attachmentSource);
