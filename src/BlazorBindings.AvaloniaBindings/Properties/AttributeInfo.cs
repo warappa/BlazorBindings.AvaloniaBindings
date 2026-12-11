@@ -17,7 +17,7 @@ using Avalonia.Controls.Primitives;
 
 [assembly: GenerateComponent(typeof(Application))]
 [assembly: GenerateComponent(typeof(Animatable))]
-[assembly: GenerateComponent(typeof(AttachedLayout))]
+//[assembly: GenerateComponent(typeof(AttachedLayout))]
 [assembly: GenerateComponent(typeof(AutoCompleteBox),
     ContentProperties = new[]
     {
@@ -69,7 +69,11 @@ using Avalonia.Controls.Primitives;
 [assembly: GenerateComponent(typeof(DatePicker))]
 [assembly: GenerateComponent(typeof(DockPanel))]
 [assembly: GenerateComponent(typeof(Expander))]
-[assembly: GenerateComponent(typeof(Flyout))]
+[assembly: GenerateComponent(typeof(Flyout),
+    ContentProperties =
+    [
+        nameof(Flyout.Content)
+    ])]
 [assembly: GenerateComponent(typeof(FlyoutBase))]
 [assembly: GenerateComponent(typeof(GradientBrush))]
 [assembly: GenerateComponent(typeof(GradientStop))]
@@ -111,6 +115,7 @@ using Avalonia.Controls.Primitives;
     {
         //nameof(ItemsControl.ItemsPanel),
         nameof(ItemsControl.ItemsSource),
+        nameof(ItemsControl.ItemTemplate)
     },
     GenericProperties = new string[]
     {
@@ -123,11 +128,11 @@ using Avalonia.Controls.Primitives;
         //nameof(ListView.GroupShortNameBinding)
         }
     )]
-[assembly: GenerateComponent(typeof(ItemsRepeater),
-    ContentProperties = new[]
-    {
-        nameof(ItemsRepeater.ItemTemplate)
-    })]
+//[assembly: GenerateComponent(typeof(ItemsRepeater),
+//    ContentProperties = new[]
+//    {
+//        nameof(ItemsRepeater.ItemTemplate)
+//    })]
 [assembly: GenerateComponent(typeof(Label))]
 [assembly: GenerateComponent(typeof(Layoutable))]
 [assembly: GenerateComponent(typeof(LayoutTransformControl))]
@@ -178,6 +183,8 @@ using Avalonia.Controls.Primitives;
 [assembly: GenerateComponent(typeof(RelativePanel))]
 [assembly: GenerateComponent(typeof(RadialGradientBrush))]
 [assembly: GenerateComponent(typeof(RadioButton))]
+[assembly: GenerateComponent(typeof(RefreshContainer))]
+[assembly: GenerateComponent(typeof(RefreshVisualizer))]
 [assembly: GenerateComponent(typeof(RangeBase))]
 [assembly: GenerateComponent(typeof(ScrollBar))]
 [assembly: GenerateComponent(typeof(ScrollViewer))]
@@ -200,7 +207,7 @@ using Avalonia.Controls.Primitives;
 [assembly: GenerateComponent(typeof(Span))]
 [assembly: GenerateComponent(typeof(SplitButton))]
 [assembly: GenerateComponent(typeof(StackPanel))]
-[assembly: GenerateComponent(typeof(StackLayout))]
+//[assembly: GenerateComponent(typeof(StackLayout))]
 [assembly: GenerateComponent(typeof(StyledElement),
     Exclude = new[]
     {
@@ -249,7 +256,7 @@ using Avalonia.Controls.Primitives;
 [assembly: GenerateComponent(typeof(TransitioningContentControl))]
 [assembly: GenerateComponent(typeof(UserControl))]
 [assembly: GenerateComponent(typeof(Viewbox))]
-[assembly: GenerateComponent(typeof(VirtualizingLayout))]
+//[assembly: GenerateComponent(typeof(VirtualizingLayout))]
 
 [assembly: GenerateComponent(typeof(Visual),
 

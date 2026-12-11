@@ -1,29 +1,29 @@
 ﻿@page "/controls/labels"
 
-<ContentPage Title="Labels">
-    <ScrollView>
-        <VerticalStackLayout Padding="10" Spacing="20">
+<ContentControl Tag="@("Labels")">
+    <ScrollViewer>
+        <StackPanel Margin="new(10)" Spacing="20">
 
-            <Label Text="Static label with Text property" />
+            <Label ChildContent="@(b => b.AddContent(0, "Static label with Text property"))" />
 
             <Label>Static label with child content</Label>
 
-            <Label Text=@($"Dynamic - {RandomText} - label with Text property") />
+            <Label ChildContent=@(b => b.AddContent(0, $"Dynamic - {RandomText} - label with Text property")) />
 
             <Label>Dynamic - @RandomText - label with child content</Label>
 
-            <Label>
+            @* <Label>
                 <Span Text="Label with spans " />
                 <Span TextColor="Colors.Red">with color, </Span>
                 <Span TextDecorations="TextDecorations.Strikethrough" Text="text decorations" />
                 <Span FontAttributes="FontAttributes.Bold" Text=" and font attributes." />
-            </Label>
+            </Label> *@
 
-            <Label Text="Label with bigger font size" FontSize="24" />
+            <Label FontSize="24">Label with bigger font size</Label>
 
-        </VerticalStackLayout>
-    </ScrollView>
-</ContentPage>
+        </StackPanel>
+    </ScrollViewer>
+</ContentControl>
 
 @code {
 Random _random = new();

@@ -1,12 +1,12 @@
-﻿<Frame BackgroundColor="Colors.Gray"
-       CornerRadius="5"
-       Margin="5" 
-       MinimumHeightRequest="24"
-       MinimumWidthRequest="24"
-       HorizontalOptions="LayoutOptions.Center">
+﻿<Border Background="Brushes.Gray"
+       CornerRadius="new(5)"
+       Margin="new(5)" 
+       MinHeight="24"
+       MinWidth="24"
+       HorizontalAlignment="HorizontalAlignment.Center">
 
-    <Label Text="@Value.ToString()" />
-</Frame>
+    <Label>@Value</Label>
+</Border>
 
 @code {
 [Parameter] public int Value { get; set; }

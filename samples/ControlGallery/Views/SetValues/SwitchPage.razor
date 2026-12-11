@@ -1,16 +1,16 @@
-﻿<ContentPage Title="Switch">
-    <VerticalStackLayout Margin="20">
+﻿<ContentControl Tag="@("Switch")">
+    <StackPanel Margin="new(20)">
 
-        <Grid ColumnDefinitions="*,Auto">
-            <Label VerticalOptions="LayoutOptions.Center" Grid.Column="0">Toggle Title</Label>
-            <Switch @bind-IsToggled="_isToggled" Grid.Column="1" />
+        <Grid ColumnDefinitions="@new("*,Auto")">
+            <Label VerticalAlignment="VerticalAlignment.Center" Grid.Column="0">Toggle Title</Label>
+            <ToggleSwitch @bind-IsChecked="_isToggled" Grid.Column="1" />
         </Grid>
 
-        <Label>Switch is turned @(_isToggled ? "on" : "off")!</Label>
-    </VerticalStackLayout>
-</ContentPage>
+        <Label>Switch is turned @(_isToggled == true ? "on" : "off")!</Label>
+    </StackPanel>
+</ContentControl>
 
 @code
 {
-    private bool _isToggled;
+    private bool? _isToggled;
 }

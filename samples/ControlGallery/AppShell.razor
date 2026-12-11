@@ -12,80 +12,132 @@
 @using ControlGallery.Views.SetValues
 @using ControlGallery.Views.Shell
 
-<Shell BackgroundColor="_backgroundColor"
-       ForegroundColor="_foregroundColor"
-       UnselectedColor="_unselectedColor"
-       TabBarTitleColor="_tabBarTitleColor">
+<TabControl T="object" TabStripPlacement="AC.Dock.Left" Background="_backgroundColor"
+            Foreground="_foregroundColor">
 
     @*Present data*@
-    <BoxViewPage />
-    <LabelPage />
-    <Shapes />
+    <TabItem Header="@("BoxView")">
+        <BoxViewPage />
+    </TabItem>
+    <TabItem Header="@("LabelPage")">
+        <LabelPage />
+    </TabItem>
+    <TabItem Header="@("Shapes")">
+        <Shapes />
+    </TabItem>
 
     @*Initiate commands*@
-    <ButtonPage />
-    <RefreshViewPage />
-    <SearchBarPage />
-    <SwipeViewPage />
+    <TabItem Header="@("Button")">
+        <ButtonPage />
+    </TabItem>
+    <TabItem Header="@("Refresh")">
+        <RefreshViewPage />
+    </TabItem>
+    @* <TabItem>
+        <SearchBarPage />
+    </TabItem> *@
+    @* <TabItem>
+        <SwipeViewPage />
+    </TabItem> *@
 
     @*Set values*@
-    <SliderPage />
-    <CheckboxPage />
-    <SwitchPage />
-    <RadioButtonPage />
-    <DatePickerPage />
-    <TimePickerPage />
+    <TabItem Header="@("Slider")">
+        <SliderPage />
+    </TabItem>
+    <TabItem Header="@("Checkbox")">
+        <CheckboxPage />
+    </TabItem>
+    <TabItem Header="@("Switch")">
+        <SwitchPage />
+    </TabItem>
+    <TabItem Header="@("RadioButtion")">
+        <RadioButtonPage />
+    </TabItem>
+    <TabItem Header="@("DatePicker")">
+        <DatePickerPage />
+    </TabItem>
+    <TabItem Header="@("TimePicker")">
+        <TimePickerPage />
+    </TabItem>
 
     @*Edit text*@
-    <EntryPage />
-    <EditorPage />
+    @* <TabItem>
+        <EntryPage />
+    </TabItem> *@
+    <TabItem Header="@("Editor")">
+        <EditorPage />
+    </TabItem>
 
     @*Display collections*@
-    <CarouselViewPage />
-    <ShellSection Title="CollectionView">
+    <TabItem Header="@("Carousel")">
+        <CarouselViewPage />
+    </TabItem>
+    <TabItem Header="@("Add Remove")">
         <AddRemovePage />
+    </TabItem>
+    @* <TabItem>
         <GridLayoutPage />
+    </TabItem> *@
+    <TabItem Header="@("Selection")">
         <SelectionPage />
+    </TabItem>
+    @* <TabItem>
         <InfiniteScrollPage />
+    </TabItem> *@
+    <TabItem Header="@("DynamicItems")">
         <DynamicItemsPage />
-    </ShellSection>
-    <PickerPage />
-    <TableViewPage />
-    <ListViewPage />
+    </TabItem>
+    <TabItem Header="@("Picker")">
+        <PickerPage />
+    </TabItem>
+    <TabItem Header="@("Table")">
+        <TableViewPage />
+    </TabItem>
+    <TabItem Header="@("List")">
+        <ListViewPage />
+    </TabItem>
 
     @*Layouts*@
-    <AbsoluteLayoutPage />
-    <GridPage />
-    <FlexLayoutPage />
+    <TabItem Header="@("Canvas")">
+        <AbsoluteLayoutPage />
+    </TabItem>
+    <TabItem Header="@("Grid")">
+        <GridPage />
+    </TabItem>
+    @* <TabItem>
+        <FlexLayoutPage />
+    </TabItem> *@
 
     @*Shell*@
-    <ShellContent Title="Shell Properties">
-        <ContentTemplate>
-            <ShellPropertiesPage @bind-ShellBackgroundColor="_backgroundColor"
-                                 @bind-ShellForegroundColor="_foregroundColor"
-                                 @bind-ShellUnselectedColor="_unselectedColor"
-                                 @bind-ShellTabBarTitleColor="_tabBarTitleColor" />
-        </ContentTemplate>
-    </ShellContent>
 
-    <ShellItemsPage />
-
+    @* <TabItem>
+        <ShellItemsPage />
+    </TabItem> *@
     @*Navigation*@
-    <ShellSection Title="Navigation">
+    <TabItem Header="@("Navigation")">
         <NavigationPage />
+    </TabItem>
+    <TabItem Header="@("Uri Navigation")">
         <UriNavigationPage />
-    </ShellSection>
+    </TabItem>
 
     @*Other*@
-    <ShadowsPage />
-    <GestureEvents />
-    <GestureRecognizersPage />
-    <ErrorBoundariesPage />
-</Shell>
+    @* <TabItem>
+        <ShadowsPage />
+    </TabItem> *@
+    <TabItem Header="@("Gesture")">
+        <GestureEvents />
+    </TabItem>
+    <TabItem Header="@("Gesture Recognizer")">
+        <GestureRecognizersPage />
+    </TabItem>
+    <TabItem Header="@("Error Boundaries")">
+        <ErrorBoundariesPage />
+    </TabItem>
+</TabControl>
 
-@code {
-    Color _backgroundColor;
-    Color _foregroundColor;
-    Color _unselectedColor;
-    Color _tabBarTitleColor;
+@code
+{
+    Brush _backgroundColor;
+    Brush _foregroundColor;
 }

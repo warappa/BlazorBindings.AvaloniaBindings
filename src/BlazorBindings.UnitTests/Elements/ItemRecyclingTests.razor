@@ -1,0 +1,164 @@
+@using Avalonia.Controls
+
+@using Avalonia.VisualTree
+@using Avalonia.LogicalTree
+
+@inherits ElementTestBase
+
+@code
+{
+    private const string Marker = "item-text";
+
+    // Scrolls a virtualized ListBox back and forth; containers get recycled.
+    // Every realized container must display the item it's bound to.
+    [AvaloniaTest]
+    public async Task RecycledContainersShowTheirOwnItem()
+    {
+        var items = Enumerable.Range(0, 500).Select(i => $"Item {i}").ToList();
+
+        var listBox = await RenderInWindow(
+            @<ListBox T="string" ItemsSource="items">
+                <ItemTemplate>
+                    <TextBlock Text="@context" Tag="@Marker" />
+                </ItemTemplate>
+            </ListBox>);
+
+        foreach (var index in new[] { 0, 120, 30, 480, 250, 5, 499, 0 })
+        {
+            listBox.ScrollIntoView(index);
+            Tick();
+            AssertRealizedContainersMatch(listBox, items);
+        }
+    }
+
+    // Same, but the item template contains a component that initializes state from its parameter.
+    [AvaloniaTest]
+    public async Task RecycledContainersDoNotReuseComponentState()
+    {
+        var items = Enumerable.Range(0, 500).Select(i => $"Item {i}").ToList();
+
+        var listBox = await RenderInWindow(
+            @<ListBox T="string" ItemsSource="items">
+                <ItemTemplate>
+                    <StatefulItem Value="@context" />
+                </ItemTemplate>
+            </ListBox>);
+
+        foreach (var index in new[] { 0, 120, 30, 480, 250, 5, 499, 0 })
+        {
+            listBox.ScrollIntoView(index);
+            Tick();
+            AssertRealizedContainersMatch(listBox, items);
+        }
+    }
+
+    [AvaloniaTest]
+    [TestCase(false, false)]
+    [TestCase(false, true)]
+    [TestCase(true, false)]
+    [TestCase(true, true)]
+    public async Task MutatingTheSourceKeepsContainersInSync(bool observable, bool stateful)
+    {
+        var initial = Enumerable.Range(0, 200).Select(i => $"Item {i}").ToList();
+        IList<string> items = observable ? new System.Collections.ObjectModel.ObservableCollection<string>(initial) : initial;
+        var next = 1000;
+
+        var listBox = await RenderInWindow(
+            @<ListBox T="string" ItemsSource="items">
+                <ItemTemplate>
+                    @if (stateful)
+                    {
+                        <StatefulItem Value="@context" />
+                    }
+                    else
+                    {
+                        <TextBlock Text="@context" Tag="@Marker" />
+                    }
+                </ItemTemplate>
+            </ListBox>);
+
+        var rnd = new Random(42);
+        for (int step = 0; step < 60; step++)
+        {
+            switch (step % 5)
+            {
+                case 0: items.Insert(0, $"New {next++}"); break;
+                case 1: items.RemoveAt(rnd.Next(0, 6)); break;
+                case 2: { var i = rnd.Next(0, 6); var x = items[i]; items.RemoveAt(i); items.Insert(rnd.Next(0, 6), x); break; }
+                case 3: items[rnd.Next(0, 6)] = $"Replaced {next++}"; break;
+                case 4: listBox.ScrollIntoView(rnd.Next(0, items.Count)); break;
+            }
+            if (!observable)
+                StateHasChanged();
+            Tick();
+            AssertRealizedContainersMatch(listBox, items);
+        }
+    }
+
+    // Template roots that are no longer used by Avalonia must be released.
+    [AvaloniaTest]
+    public async Task TemplateItemComponentsAreNotLeaked()
+    {
+        var items = Enumerable.Range(0, 2000).Select(i => $"Item {i}").ToList();
+        StatefulItem.Alive = 0;
+
+        var listBox = await RenderInWindow(
+            @<ListBox T="string" ItemsSource="items">
+                <ItemTemplate>
+                    <StatefulItem Value="@context" />
+                </ItemTemplate>
+            </ListBox>);
+
+        for (var i = 0; i < 2000; i += 37)
+        {
+            listBox.ScrollIntoView(i);
+            Tick();
+        }
+
+        var realized = listBox.GetRealizedContainers().Count();
+        Assert.That(StatefulItem.Alive, Is.LessThanOrEqualTo(realized * 3),
+            $"{StatefulItem.Alive} template item components alive for {realized} realized containers");
+    }
+
+    private async Task<AC.ListBox> RenderInWindow(RenderFragment fragment)
+    {
+        var app = (TestApplication)Avalonia.Application.Current;
+        app.Window = new AC.Window { Width = 300, Height = 300 };
+        var listBox = await Render<AC.ListBox>(fragment);
+        app.Window.Show();
+        Tick();
+        return listBox;
+    }
+
+    private static void AssertRealizedContainersMatch(AC.ListBox listBox, IList<string> items)
+    {
+        var containers = listBox.GetRealizedContainers().Where(c => c.IsVisible).ToList();
+        Assert.That(containers, Is.Not.Empty);
+
+        foreach (var container in containers)
+        {
+            var index = listBox.IndexFromContainer(container);
+            if (index < 0)
+                continue; // recycled, not in use
+
+            var expected = items[index];
+            var texts = container.GetVisualDescendants().OfType<AC.TextBlock>()
+                .Where(t => Equals(t.Tag, Marker))
+                .Select(t => t.Text)
+                .ToList();
+
+            Assert.That(texts, Is.EqualTo(new[] { expected }),
+                $"Container at index {index} (DataContext '{container.DataContext}') shows [{string.Join(", ", texts)}]");
+        }
+    }
+
+    private static void Tick()
+    {
+        for (int i = 0; i < 5; i++)
+        {
+            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+            ((TestApplication)Avalonia.Application.Current).Window?.UpdateLayout();
+        }
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+    }
+}

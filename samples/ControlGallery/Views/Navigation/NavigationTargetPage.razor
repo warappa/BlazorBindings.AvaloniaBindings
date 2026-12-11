@@ -1,25 +1,26 @@
 ﻿@using ControlGallery.Models
+@inject INavigation navigation;
 
-<ContentPage Title="Navigation target">
-    <ScrollView>
-        <VerticalStackLayout Padding="6" Spacing="6">
+<ContentControl Tag="@("Navigation target")">
+    <ScrollViewer>
+        <StackPanel Margin="new(6)" Spacing="6">
 
             <Label>@Test</Label>
 
-            <Label Text="Target page" />
+            <Label>Target page</Label>
 
-            <Label Text="Name:" />
-            <Entry @bind-Text="name" />
+            <Label>Name:</Label>
+            <TextBox @bind-Text="@name" />
 
-            <Label Text="Value:" />
-            <Entry @bind-Text="value" />
+            <Label>Value:</Label>
+            <TextBox @bind-Text="@value" />
 
-            <Button Text="Save" OnClick="Save" />
+            <Button OnClick="Save">Save</Button>
 
-            <Button Text="Notify about event" OnClick="Notify" />
-        </VerticalStackLayout>
-    </ScrollView>
-</ContentPage>
+            <Button OnClick="Notify">Notify about event</Button>
+        </StackPanel>
+    </ScrollViewer>
+</ContentControl>
 
 @code {
     [CascadingParameter(Name = "test")] public int Test { get; set; }
@@ -40,6 +41,7 @@
     async Task Save()
     {
         await ItemChanged.InvokeAsync(new NavigationParameterModel(name, value));
+        await navigation.PopAsync();
     }
 
     async Task Notify()

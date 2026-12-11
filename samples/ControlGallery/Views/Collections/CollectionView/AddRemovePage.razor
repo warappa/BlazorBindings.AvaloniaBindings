@@ -2,28 +2,27 @@
 
 @page "/collectionviewplayground/add-remove"
 
-<ContentPage Title="Add/Remove">
-    <Grid RowDefinitions="Auto,*">
-        <VerticalStackLayout Grid.Row="0">
-            <Button Text="Add" OnClick="Add" />
-            <Button Text="Remove selected" OnClick="Remove" />
-            <Button Text="Remove all" OnClick="RemoveAll" />
-        </VerticalStackLayout>
+<ContentControl Tag="@("Add/Remove")">
+    <Grid RowDefinitions="@(new("Auto,*"))">
+        <StackPanel Grid.Row="0">
+            <Button OnClick="Add">Add</Button>
+            <Button OnClick="Remove">Remove selected</Button>
+            <Button OnClick="RemoveAll">Remove all</Button>
+        </StackPanel>
 
-        <CollectionView ItemsSource="_intItems"
-                        SelectionMode="SelectionMode.Single"
-                        @bind-SelectedItem="_selectedItem"
-                        Grid.Row="1">
-            <EmptyView>
+        <ListBox ItemsSource="_intItems"
+            @bind-SelectedItem="_selectedItem"
+            Grid.Row="1" >
+            @* <EmptyView>
                 <Label Text="Nothing here." />
-            </EmptyView>
+            </EmptyView> *@
 
             <ItemTemplate>
                 <Item Value="@context" />
             </ItemTemplate>
-        </CollectionView>
+        </ListBox>
     </Grid>
-</ContentPage>
+</ContentControl>
 
 @code {
     List<int> _intItems = Enumerable.Range(1, 100).ToList();
