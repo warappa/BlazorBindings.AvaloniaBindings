@@ -1,0 +1,94 @@
+@inherits ElementTestBase
+@using BlazorBindings.UnitTests.Components
+
+@code
+{
+    [AvaloniaTest]
+    public async Task ChildPageBecomesRootPage()
+    {
+        var navigationPage = await Render<AC.NavigationPage>(
+            @<NavigationPage>
+                <ContentPage><Label>Root</Label></ContentPage>
+            </NavigationPage>);
+
+        Assert.That(navigationPage.NavigationStack, Has.Count.EqualTo(1));
+        Assert.That(((AC.ContentPage)navigationPage.NavigationStack[0]).Content, Is.TypeOf<AC.Label>());
+    }
+
+    [AvaloniaTest]
+    public async Task ChildControlIsWrappedInContentPage()
+    {
+        var navigationPage = await Render<AC.NavigationPage>(
+            @<NavigationPage>
+                <Label>Root</Label>
+            </NavigationPage>);
+
+        var root = (AC.ContentPage)navigationPage.NavigationStack.Single();
+        Assert.That(root.Content, Is.TypeOf<AC.Label>());
+    }
+
+    [AvaloniaTest]
+    public async Task ReplacingRootKeepsSingleRoot()
+    {
+        var useFirst = true;
+        var navigationPage = await Render<AC.NavigationPage>(
+            @<NavigationPage>
+                @if (useFirst)
+                {
+                    <Label>First</Label>
+                }
+                else
+                {
+                    <Button>Second</Button>
+                }
+            </NavigationPage>);
+
+        useFirst = false;
+        StateHasChanged();
+
+        var root = (AC.ContentPage)navigationPage.NavigationStack.Single();
+        Assert.That(root.Content, Is.TypeOf<AC.Button>());
+    }
+
+    [AvaloniaTest]
+    public async Task HasNavigationBarAttachment()
+    {
+        var navigationPage = await Render<AC.NavigationPage>(
+            @<NavigationPage>
+                <ContentPage>
+                    <NavigationPage_Attachment HasNavigationBar="false" />
+                    <Label>Root</Label>
+                </ContentPage>
+            </NavigationPage>);
+
+        Assert.That(AC.NavigationPage.GetHasNavigationBar(navigationPage.NavigationStack[0]), Is.False);
+    }
+
+    [AvaloniaTest]
+    public async Task RootNavigationPageIsHostedAndHandlesBack()
+    {
+        var navigationPage = await Render<AC.NavigationPage>(
+            @<NavigationPage>
+                <Label>Root</Label>
+            </NavigationPage>);
+        var window = ((TestApplication)Avalonia.Application.Current!).Window!;
+        Assert.That(window.Content, Is.TypeOf<AC.PageNavigationHost>());
+
+        var navigation = ((TestApplication)Avalonia.Application.Current!).ServiceProvider.GetRequiredService<INavigation>();
+        await navigation.PushAsync<PageContent>(animated: false);
+        Assert.That(navigationPage.NavigationStack, Has.Count.EqualTo(2));
+
+        // The host routes back to its presented page, which exists after layout (as it does in a running app).
+        window.UpdateLayout();
+        var args = new Avalonia.Interactivity.RoutedEventArgs(AC.TopLevel.BackRequestedEvent);
+        window.RaiseEvent(args);
+        var stopwatch = System.Diagnostics.Stopwatch.StartNew();
+        while (navigationPage.NavigationStack.Count > 1 && stopwatch.Elapsed < TimeSpan.FromSeconds(5))
+        {
+            await Task.Delay(10);
+        }
+
+        Assert.That(args.Handled);
+        Assert.That(navigationPage.NavigationStack, Has.Count.EqualTo(1));
+    }
+}

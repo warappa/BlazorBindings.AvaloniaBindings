@@ -278,6 +278,78 @@ using Avalonia.Controls.Primitives;
 [assembly: GenerateComponent(typeof(WindowBase))]
 [assembly: GenerateComponent(typeof(WrapPanel))]
 
+// Pages (Avalonia 12 page navigation)
+[assembly: GenerateComponent(typeof(Page),
+    ContentProperties = new[]
+    {
+        nameof(Page.Header),
+        nameof(Page.HeaderTemplate),
+        nameof(Page.Icon),
+        nameof(Page.IconTemplate)
+    },
+    Exclude = new[]
+    {
+        nameof(Page.CurrentPage),
+        nameof(Page.Navigation),
+        nameof(Page.IsInNavigationPage),
+        nameof(Page.SafeAreaPadding)
+    })]
+[assembly: GenerateComponent(typeof(ContentPage),
+    ContentProperties = new[]
+    {
+        nameof(ContentPage.Content),
+        nameof(ContentPage.ContentTemplate),
+        nameof(ContentPage.TopCommandBar),
+        nameof(ContentPage.BottomCommandBar)
+    })]
+[assembly: GenerateComponent(typeof(NavigationPage),
+    Exclude = new[]
+    {
+        nameof(NavigationPage.Content),
+        nameof(NavigationPage.NavigationStack),
+        nameof(NavigationPage.ModalStack),
+        nameof(NavigationPage.IsBackButtonEffectivelyVisible),
+        nameof(NavigationPage.EffectiveBarHeight)
+    })]
+[assembly: GenerateComponent(typeof(MultiPage),
+    ContentProperties = new[]
+    {
+        nameof(MultiPage.PageTemplate)
+    },
+    Exclude = new[]
+    {
+        nameof(MultiPage.Pages),
+        nameof(MultiPage.ItemsSource),
+        nameof(MultiPage.PagesChanged)
+    })]
+[assembly: GenerateComponent(typeof(SelectingMultiPage))]
+[assembly: GenerateComponent(typeof(TabbedPage),
+    ContentProperties = new[]
+    {
+        nameof(TabbedPage.IndicatorTemplate)
+    })]
+[assembly: GenerateComponent(typeof(CarouselPage))]
+// Hosts a root page: forwards the system back button into the page tree. The page is its child content.
+[assembly: GenerateComponent(typeof(PageNavigationHost),
+    Exclude = new[]
+    {
+        nameof(PageNavigationHost.Page)
+    })]
+[assembly: GenerateComponent(typeof(DrawerPage),
+    ContentProperties = new[]
+    {
+        nameof(DrawerPage.Content),
+        nameof(DrawerPage.ContentTemplate),
+        nameof(DrawerPage.Drawer),
+        nameof(DrawerPage.DrawerTemplate),
+        nameof(DrawerPage.DrawerHeader),
+        nameof(DrawerPage.DrawerHeaderTemplate),
+        nameof(DrawerPage.DrawerFooter),
+        nameof(DrawerPage.DrawerFooterTemplate),
+        nameof(DrawerPage.DrawerIcon),
+        nameof(DrawerPage.DrawerIconTemplate)
+    })]
+
 // Shapes
 [assembly: GenerateComponent(typeof(Ellipse))]
 [assembly: GenerateComponent(typeof(Line))]

@@ -98,6 +98,31 @@ The `"/"` part is a route. It is useful if you want use routing in your applicat
 > [!TIP]
 > For a (somewhat) complete example please look at the `MainPage.razor` and `SubPage.razor` pages in `BlazorBindings.AvaloniaBindings.HelloWorld` sample.
 
+## 🧭 Navigation
+Navigation uses Avalonia's page controls (`NavigationPage`, `TabbedPage`, `DrawerPage`, `CarouselPage`, `ContentPage`), wrapped as Blazor components like every other control.
+Put a `NavigationPage` into your app, e.g. as the root component, and navigate with the injected `INavigation`:
+
+```razor
+@* AppShell.razor, the root component *@
+<NavigationPage>
+    <ContentPage>
+        <Header><TextBlock Text="Home" /></Header>
+        <ChildContent>
+            <Button OnClick="@(() => Navigation.PushAsync<DetailsPage>())">Details</Button>
+        </ChildContent>
+    </ContentPage>
+</NavigationPage>
+
+@code {
+    [Inject] INavigation Navigation { get; set; } = null!;
+}
+```
+
+- Pushed components that don't render a page are shown in a `ContentPage`. `NavigationPage` shows a navigation bar with a back button; hide it per page with `<NavigationPage_Attachment HasNavigationBar="false" />`.
+- The system back button (Android back, mouse back button, Alt+Left) goes back. A root page is hosted in a `PageNavigationHost`, which routes it; inside a `<Window>`, wrap the page in `<PageNavigationHost>` yourself.
+- Navigation pages can be nested, e.g. a `TabbedPage` with one `NavigationPage` per tab: `INavigation` and the back button apply to the innermost active one (the selected tab's).
+- `NavigateToAsync("/route")` navigates to components with an `@page` route.
+
 ## ⚡ Blazor
 Blazor was originally a technology for interactive web apps. But the authors imagined from the start that it could also be used on-top of any UI framework. This architecture allows us to use Blazor to drive Avalonia controls.
 

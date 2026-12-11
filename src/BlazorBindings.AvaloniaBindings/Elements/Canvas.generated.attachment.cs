@@ -130,6 +130,10 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         private Avalonia.AvaloniaObject _parent;
 
+        // Names of the parameters the component was given explicitly; the others fall back to the
+        // attached property's default when attached (a value equal to the CLR default can be intended).
+        private readonly HashSet<string> _setParameters = new();
+
         public object TargetElement => _parent;
 
         public override Task SetParametersAsync(ParameterView parameters)
@@ -137,6 +141,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             foreach (var parameterValue in parameters)
             {
                 var value = parameterValue.Value;
+                _setParameters.Add(parameterValue.Name);
                 switch (parameterValue.Name)
                 {
                     case nameof(Bottom):
@@ -226,10 +231,10 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                Bottom = Bottom != default ? Bottom : Avalonia.Controls.Canvas.BottomProperty.GetDefaultValue(parentType);
-                Left = Left != default ? Left : Avalonia.Controls.Canvas.LeftProperty.GetDefaultValue(parentType);
-                Right = Right != default ? Right : Avalonia.Controls.Canvas.RightProperty.GetDefaultValue(parentType);
-                Top = Top != default ? Top : Avalonia.Controls.Canvas.TopProperty.GetDefaultValue(parentType);
+                Bottom = _setParameters.Contains(nameof(Bottom)) ? Bottom : Avalonia.Controls.Canvas.BottomProperty.GetDefaultValue(parentType);
+                Left = _setParameters.Contains(nameof(Left)) ? Left : Avalonia.Controls.Canvas.LeftProperty.GetDefaultValue(parentType);
+                Right = _setParameters.Contains(nameof(Right)) ? Right : Avalonia.Controls.Canvas.RightProperty.GetDefaultValue(parentType);
+                Top = _setParameters.Contains(nameof(Top)) ? Top : Avalonia.Controls.Canvas.TopProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }

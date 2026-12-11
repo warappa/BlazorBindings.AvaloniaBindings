@@ -3,4 +3,7 @@
 @code {
 public static RenderFragment PageWithParameters(string par1, int par2)
     => @<PageContentWithParameters Par1="@par1" Par2="@par2" />;
+
+public static RenderFragment ContentPageWithTag(string tag)
+    => @<ContentPage Tag="@tag"><Label>Page</Label></ContentPage>;
 }

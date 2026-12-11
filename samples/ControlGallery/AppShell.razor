@@ -12,125 +12,131 @@
 @using ControlGallery.Views.SetValues
 @using ControlGallery.Views.Shell
 
-<TabControl T="object" TabStripPlacement="AC.Dock.Left">
+@* Navigation (INavigation, back button) works in this NavigationPage. A root page is hosted in a PageNavigationHost automatically. *@
+<NavigationPage>
+    <ContentPage>
+        <NavigationPage_Attachment HasNavigationBar="false" />
+        <TabControl T="object" TabStripPlacement="AC.Dock.Left">
 
-    @*Present data*@
-    <TabItem Header="@("BoxView")">
-        <BoxViewPage />
-    </TabItem>
-    <TabItem Header="@("LabelPage")">
-        <LabelPage />
-    </TabItem>
-    <TabItem Header="@("Shapes")">
-        <Shapes />
-    </TabItem>
+            @*Present data*@
+            <TabItem Header="@("BoxView")">
+                <BoxViewPage />
+            </TabItem>
+            <TabItem Header="@("LabelPage")">
+                <LabelPage />
+            </TabItem>
+            <TabItem Header="@("Shapes")">
+                <Shapes />
+            </TabItem>
 
-    @*Initiate commands*@
-    <TabItem Header="@("Button")">
-        <ButtonPage />
-    </TabItem>
-    <TabItem Header="@("Refresh")">
-        <RefreshViewPage />
-    </TabItem>
-    @* <TabItem>
-        <SearchBarPage />
-    </TabItem> *@
-    @* <TabItem>
-        <SwipeViewPage />
-    </TabItem> *@
+            @*Initiate commands*@
+            <TabItem Header="@("Button")">
+                <ButtonPage />
+            </TabItem>
+            <TabItem Header="@("Refresh")">
+                <RefreshViewPage />
+            </TabItem>
+            @* <TabItem>
+                <SearchBarPage />
+            </TabItem> *@
+            @* <TabItem>
+                <SwipeViewPage />
+            </TabItem> *@
 
-    @*Set values*@
-    <TabItem Header="@("Slider")">
-        <SliderPage />
-    </TabItem>
-    <TabItem Header="@("Checkbox")">
-        <CheckboxPage />
-    </TabItem>
-    <TabItem Header="@("Switch")">
-        <SwitchPage />
-    </TabItem>
-    <TabItem Header="@("RadioButtion")">
-        <RadioButtonPage />
-    </TabItem>
-    <TabItem Header="@("DatePicker")">
-        <DatePickerPage />
-    </TabItem>
-    <TabItem Header="@("TimePicker")">
-        <TimePickerPage />
-    </TabItem>
+            @*Set values*@
+            <TabItem Header="@("Slider")">
+                <SliderPage />
+            </TabItem>
+            <TabItem Header="@("Checkbox")">
+                <CheckboxPage />
+            </TabItem>
+            <TabItem Header="@("Switch")">
+                <SwitchPage />
+            </TabItem>
+            <TabItem Header="@("RadioButtion")">
+                <RadioButtonPage />
+            </TabItem>
+            <TabItem Header="@("DatePicker")">
+                <DatePickerPage />
+            </TabItem>
+            <TabItem Header="@("TimePicker")">
+                <TimePickerPage />
+            </TabItem>
 
-    @*Edit text*@
-    @* <TabItem>
-        <EntryPage />
-    </TabItem> *@
-    <TabItem Header="@("Editor")">
-        <EditorPage />
-    </TabItem>
+            @*Edit text*@
+            @* <TabItem>
+                <EntryPage />
+            </TabItem> *@
+            <TabItem Header="@("Editor")">
+                <EditorPage />
+            </TabItem>
 
-    @*Display collections*@
-    <TabItem Header="@("Carousel")">
-        <CarouselViewPage />
-    </TabItem>
-    <TabItem Header="@("Add Remove")">
-        <AddRemovePage />
-    </TabItem>
-    @* <TabItem>
-        <GridLayoutPage />
-    </TabItem> *@
-    <TabItem Header="@("Selection")">
-        <SelectionPage />
-    </TabItem>
-    @* <TabItem>
-        <InfiniteScrollPage />
-    </TabItem> *@
-    <TabItem Header="@("DynamicItems")">
-        <DynamicItemsPage />
-    </TabItem>
-    <TabItem Header="@("Picker")">
-        <PickerPage />
-    </TabItem>
-    <TabItem Header="@("Table")">
-        <TableViewPage />
-    </TabItem>
-    <TabItem Header="@("List")">
-        <ListViewPage />
-    </TabItem>
+            @*Display collections*@
+            <TabItem Header="@("Carousel")">
+                <CarouselViewPage />
+            </TabItem>
+            <TabItem Header="@("Add Remove")">
+                <AddRemovePage />
+            </TabItem>
+            @* <TabItem>
+                <GridLayoutPage />
+            </TabItem> *@
+            <TabItem Header="@("Selection")">
+                <SelectionPage />
+            </TabItem>
+            @* <TabItem>
+                <InfiniteScrollPage />
+            </TabItem> *@
+            <TabItem Header="@("DynamicItems")">
+                <DynamicItemsPage />
+            </TabItem>
+            <TabItem Header="@("Picker")">
+                <PickerPage />
+            </TabItem>
+            <TabItem Header="@("Table")">
+                <TableViewPage />
+            </TabItem>
+            <TabItem Header="@("List")">
+                <ListViewPage />
+            </TabItem>
 
-    @*Layouts*@
-    <TabItem Header="@("Canvas")">
-        <AbsoluteLayoutPage />
-    </TabItem>
-    <TabItem Header="@("Grid")">
-        <GridPage />
-    </TabItem>
-    @* <TabItem>
-        <FlexLayoutPage />
-    </TabItem> *@
+            @*Layouts*@
+            <TabItem Header="@("Canvas")">
+                <AbsoluteLayoutPage />
+            </TabItem>
+            <TabItem Header="@("Grid")">
+                <GridPage />
+            </TabItem>
+            @* <TabItem>
+                <FlexLayoutPage />
+            </TabItem> *@
 
-    @*Shell*@
+            @*Shell*@
 
-    @* <TabItem>
-        <ShellItemsPage />
-    </TabItem> *@
-    @*Navigation*@
-    <TabItem Header="@("Navigation")">
-        <NavigationPage />
-    </TabItem>
-    <TabItem Header="@("Uri Navigation")">
-        <UriNavigationPage />
-    </TabItem>
+            @* <TabItem>
+                <ShellItemsPage />
+            </TabItem> *@
+            @*Navigation*@
+            <TabItem Header="@("Navigation")">
+                <NavigationDemoPage />
+            </TabItem>
+            <TabItem Header="@("Uri Navigation")">
+                <UriNavigationPage />
+            </TabItem>
 
-    @*Other*@
-    @* <TabItem>
-        <ShadowsPage />
-    </TabItem> *@
-    <TabItem Header="@("Gesture")">
-        <GestureEvents />
-    </TabItem>
-    <TabItem Header="@("Gesture Recognizer")">
-        <GestureRecognizersPage />
-    </TabItem>
-    <TabItem Header="@("Error Boundaries")">
-        <ErrorBoundariesPage />
-    </TabItem>
-</TabControl>
+            @*Other*@
+            @* <TabItem>
+                <ShadowsPage />
+            </TabItem> *@
+            <TabItem Header="@("Gesture")">
+                <GestureEvents />
+            </TabItem>
+            <TabItem Header="@("Gesture Recognizer")">
+                <GestureRecognizersPage />
+            </TabItem>
+            <TabItem Header="@("Error Boundaries")">
+                <ErrorBoundariesPage />
+            </TabItem>
+        </TabControl>
+    </ContentPage>
+</NavigationPage>

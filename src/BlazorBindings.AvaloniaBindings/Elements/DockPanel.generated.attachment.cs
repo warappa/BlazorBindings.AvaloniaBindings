@@ -52,6 +52,10 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         private Avalonia.Controls.Control _parent;
 
+        // Names of the parameters the component was given explicitly; the others fall back to the
+        // attached property's default when attached (a value equal to the CLR default can be intended).
+        private readonly HashSet<string> _setParameters = new();
+
         public object TargetElement => _parent;
 
         public override Task SetParametersAsync(ParameterView parameters)
@@ -59,6 +63,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             foreach (var parameterValue in parameters)
             {
                 var value = parameterValue.Value;
+                _setParameters.Add(parameterValue.Name);
                 switch (parameterValue.Name)
                 {
                     case nameof(Dock):
@@ -97,7 +102,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                Dock = Dock != default ? Dock : Avalonia.Controls.DockPanel.DockProperty.GetDefaultValue(parentType);
+                Dock = _setParameters.Contains(nameof(Dock)) ? Dock : Avalonia.Controls.DockPanel.DockProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }

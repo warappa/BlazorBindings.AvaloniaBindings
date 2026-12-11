@@ -312,6 +312,10 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         private Avalonia.Controls.Control _parent;
 
+        // Names of the parameters the component was given explicitly; the others fall back to the
+        // attached property's default when attached (a value equal to the CLR default can be intended).
+        private readonly HashSet<string> _setParameters = new();
+
         public object TargetElement => _parent;
 
         public override Task SetParametersAsync(ParameterView parameters)
@@ -319,6 +323,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             foreach (var parameterValue in parameters)
             {
                 var value = parameterValue.Value;
+                _setParameters.Add(parameterValue.Name);
                 switch (parameterValue.Name)
                 {
                     case nameof(AllowAutoHide):
@@ -527,17 +532,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                AllowAutoHide = AllowAutoHide != default ? AllowAutoHide : Avalonia.Controls.ScrollViewer.AllowAutoHideProperty.GetDefaultValue(parentType);
-                BringIntoViewOnFocusChange = BringIntoViewOnFocusChange != default ? BringIntoViewOnFocusChange : Avalonia.Controls.ScrollViewer.BringIntoViewOnFocusChangeProperty.GetDefaultValue(parentType);
-                HorizontalScrollBarVisibility = HorizontalScrollBarVisibility != default ? HorizontalScrollBarVisibility : Avalonia.Controls.ScrollViewer.HorizontalScrollBarVisibilityProperty.GetDefaultValue(parentType);
-                HorizontalSnapPointsAlignment = HorizontalSnapPointsAlignment != default ? HorizontalSnapPointsAlignment : Avalonia.Controls.ScrollViewer.HorizontalSnapPointsAlignmentProperty.GetDefaultValue(parentType);
-                HorizontalSnapPointsType = HorizontalSnapPointsType != default ? HorizontalSnapPointsType : Avalonia.Controls.ScrollViewer.HorizontalSnapPointsTypeProperty.GetDefaultValue(parentType);
-                IsDeferredScrollingEnabled = IsDeferredScrollingEnabled != default ? IsDeferredScrollingEnabled : Avalonia.Controls.ScrollViewer.IsDeferredScrollingEnabledProperty.GetDefaultValue(parentType);
-                IsScrollChainingEnabled = IsScrollChainingEnabled != default ? IsScrollChainingEnabled : Avalonia.Controls.ScrollViewer.IsScrollChainingEnabledProperty.GetDefaultValue(parentType);
-                IsScrollInertiaEnabled = IsScrollInertiaEnabled != default ? IsScrollInertiaEnabled : Avalonia.Controls.ScrollViewer.IsScrollInertiaEnabledProperty.GetDefaultValue(parentType);
-                VerticalScrollBarVisibility = VerticalScrollBarVisibility != default ? VerticalScrollBarVisibility : Avalonia.Controls.ScrollViewer.VerticalScrollBarVisibilityProperty.GetDefaultValue(parentType);
-                VerticalSnapPointsAlignment = VerticalSnapPointsAlignment != default ? VerticalSnapPointsAlignment : Avalonia.Controls.ScrollViewer.VerticalSnapPointsAlignmentProperty.GetDefaultValue(parentType);
-                VerticalSnapPointsType = VerticalSnapPointsType != default ? VerticalSnapPointsType : Avalonia.Controls.ScrollViewer.VerticalSnapPointsTypeProperty.GetDefaultValue(parentType);
+                AllowAutoHide = _setParameters.Contains(nameof(AllowAutoHide)) ? AllowAutoHide : Avalonia.Controls.ScrollViewer.AllowAutoHideProperty.GetDefaultValue(parentType);
+                BringIntoViewOnFocusChange = _setParameters.Contains(nameof(BringIntoViewOnFocusChange)) ? BringIntoViewOnFocusChange : Avalonia.Controls.ScrollViewer.BringIntoViewOnFocusChangeProperty.GetDefaultValue(parentType);
+                HorizontalScrollBarVisibility = _setParameters.Contains(nameof(HorizontalScrollBarVisibility)) ? HorizontalScrollBarVisibility : Avalonia.Controls.ScrollViewer.HorizontalScrollBarVisibilityProperty.GetDefaultValue(parentType);
+                HorizontalSnapPointsAlignment = _setParameters.Contains(nameof(HorizontalSnapPointsAlignment)) ? HorizontalSnapPointsAlignment : Avalonia.Controls.ScrollViewer.HorizontalSnapPointsAlignmentProperty.GetDefaultValue(parentType);
+                HorizontalSnapPointsType = _setParameters.Contains(nameof(HorizontalSnapPointsType)) ? HorizontalSnapPointsType : Avalonia.Controls.ScrollViewer.HorizontalSnapPointsTypeProperty.GetDefaultValue(parentType);
+                IsDeferredScrollingEnabled = _setParameters.Contains(nameof(IsDeferredScrollingEnabled)) ? IsDeferredScrollingEnabled : Avalonia.Controls.ScrollViewer.IsDeferredScrollingEnabledProperty.GetDefaultValue(parentType);
+                IsScrollChainingEnabled = _setParameters.Contains(nameof(IsScrollChainingEnabled)) ? IsScrollChainingEnabled : Avalonia.Controls.ScrollViewer.IsScrollChainingEnabledProperty.GetDefaultValue(parentType);
+                IsScrollInertiaEnabled = _setParameters.Contains(nameof(IsScrollInertiaEnabled)) ? IsScrollInertiaEnabled : Avalonia.Controls.ScrollViewer.IsScrollInertiaEnabledProperty.GetDefaultValue(parentType);
+                VerticalScrollBarVisibility = _setParameters.Contains(nameof(VerticalScrollBarVisibility)) ? VerticalScrollBarVisibility : Avalonia.Controls.ScrollViewer.VerticalScrollBarVisibilityProperty.GetDefaultValue(parentType);
+                VerticalSnapPointsAlignment = _setParameters.Contains(nameof(VerticalSnapPointsAlignment)) ? VerticalSnapPointsAlignment : Avalonia.Controls.ScrollViewer.VerticalSnapPointsAlignmentProperty.GetDefaultValue(parentType);
+                VerticalSnapPointsType = _setParameters.Contains(nameof(VerticalSnapPointsType)) ? VerticalSnapPointsType : Avalonia.Controls.ScrollViewer.VerticalSnapPointsTypeProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }

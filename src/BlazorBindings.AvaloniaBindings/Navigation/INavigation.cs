@@ -3,14 +3,20 @@
 public interface INavigation
 {
     /// <summary>
-    /// Snapshot of the native pages currently shown as modals, bottom first.
+    /// Snapshot of the modal pages of the active navigation page, bottom first. Pushed content that is not a page is
+    /// shown in a <see cref="AC.ContentPage"/>. Empty if there is no active navigation page.
     /// </summary>
-    public IReadOnlyList<AC.Control> ModalStack { get; }
+    public IReadOnlyList<AC.Page> ModalStack { get; }
 
     /// <summary>
-    /// Snapshot of the native pages on the navigation stack, root first.
+    /// Snapshot of the navigation stack of the active navigation page, root first. Pushed content that is not a page is
+    /// shown in a <see cref="AC.ContentPage"/>. Empty if there is no active navigation page.
     /// </summary>
-    public IReadOnlyList<AC.Control> NavigationStack { get; }
+    /// <remarks>
+    /// Navigation applies to the innermost active <see cref="AC.NavigationPage"/>: the one the visible page belongs to
+    /// (e.g. the navigation page of the selected tab of a tabbed page).
+    /// </remarks>
+    public IReadOnlyList<AC.Page> NavigationStack { get; }
 
     /// <summary>
     /// Performs URI-based Shell navigation. This method is only available for Shell-based applications.
