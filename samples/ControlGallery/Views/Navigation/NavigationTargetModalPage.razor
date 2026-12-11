@@ -2,22 +2,30 @@
 
 @inject INavigation Navigation
 
-<ContentControl Tag="@("Navigation modal")">
-    <ScrollViewer>
-        <StackPanel Margin="new(6)" Spacing="6">
-            <Label>Name: @Item?.Name</Label>
-            <Label>Value: @Item?.Value</Label>
-
+@* A modal page as Avalonia shows it: it covers the whole navigation page and has no navigation bar, so it brings
+   its own title and way to close it (the system back button closes it as well). *@
+<ContentPage Tag="@("Navigation modal")">
+    <TopCommandBar>
+        <StackPanel Orientation="Avalonia.Layout.Orientation.Horizontal" Spacing="6" Margin="new(6)">
             <Button OnClick="Close">Close</Button>
+            <TextBlock Text="Modal page" VerticalAlignment="Avalonia.Layout.VerticalAlignment.Center" />
         </StackPanel>
-    </ScrollViewer>
-</ContentControl>
+    </TopCommandBar>
+    <ChildContent>
+        <ScrollViewer>
+            <StackPanel Margin="new(6)" Spacing="6">
+                <Label>Name: @Item?.Name</Label>
+                <Label>Value: @Item?.Value</Label>
+            </StackPanel>
+        </ScrollViewer>
+    </ChildContent>
+</ContentPage>
 
 @code {
-[Parameter] public NavigationParameterModel? Item { get; set; }
+    [Parameter] public NavigationParameterModel? Item { get; set; }
 
-async Task Close()
-{
-    await Navigation.PopModalAsync();
-}
+    async Task Close()
+    {
+        await Navigation.PopModalAsync();
+    }
 }
