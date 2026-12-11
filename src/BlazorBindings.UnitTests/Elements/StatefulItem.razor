@@ -5,9 +5,9 @@
 @code {
     public static int Alive;
 
-    [Parameter] public string Value { get; set; }
+    [Parameter] public string Value { get; set; } = default!;
 
-    private string _captured;
+    private string _captured = null!;
 
     protected override void OnInitialized()
     {

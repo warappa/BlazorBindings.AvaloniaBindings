@@ -30,6 +30,6 @@
 
         Assert.That(GetContentLabel(), Is.EqualTo("2"));
 
-        object GetContentLabel() => ((AC.Label)((AC.ContentControl)flyoutPage.Content).Content).Content;
+        object? GetContentLabel() => ((AC.Label)((AC.ContentControl)flyoutPage.Content!).Content!).Content;
     }
 }

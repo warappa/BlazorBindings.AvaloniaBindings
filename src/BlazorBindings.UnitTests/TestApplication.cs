@@ -16,7 +16,7 @@ public class TestApplication : BlazorBindingsApplication, IAvaloniaBlazorApplica
         Styles.Add(new FluentTheme());
     }
 
-    public Window Window { get; set; }
+    public Window? Window { get; set; }
 
     public static AppBuilder BuildAvaloniaApp() => AppBuilder.Configure<TestApplication>()
         .UseSkia()

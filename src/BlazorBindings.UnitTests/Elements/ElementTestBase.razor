@@ -7,25 +7,25 @@
 
 @code
 {
-    private TestApplication _application;
-    private TestBlazorBindingsRenderer _renderer;
-    protected RenderFragmentComponent _renderedComponent;
+    private TestApplication _application = null!;
+    private TestBlazorBindingsRenderer _renderer = null!;
+    protected RenderFragmentComponent _renderedComponent = null!;
 
     protected async Task<T> Render<T>(RenderFragment renderFragment)
     {
-        _application ??= (TestApplication)Avalonia.Application.Current ??
+        _application ??= (TestApplication?)Avalonia.Application.Current ??
             throw new InvalidOperationException("Application not initialized - did you use [AvaloniaTest]?");
         _renderer ??= (TestBlazorBindingsRenderer)TestBlazorBindingsRenderer.Get(_application);
 
         Avalonia.Threading.Dispatcher.UIThread.VerifyAccess();
         
         var container = new ApplicationHandler(_application);
-        _renderedComponent = await _renderer.AddComponent<RenderFragmentComponent>(container, new Dictionary<string, object>
+        _renderedComponent = (await _renderer.AddComponent<RenderFragmentComponent>(container, new Dictionary<string, object?>
         {
             ["RenderFragment"] = renderFragment
-        });
+        }))!;
 
-        return (T)_application.Window.Content;
+        return (T)_application.Window!.Content!;
     }
 
     protected new void StateHasChanged()
@@ -36,7 +36,7 @@
 
     protected void ThrowOnException()
     {
-        _application ??= (TestApplication)Avalonia.Application.Current ??
+        _application ??= (TestApplication?)Avalonia.Application.Current ??
             throw new InvalidOperationException("Application not initialized - did you use [AvaloniaTest]?");
         _renderer ??= (TestBlazorBindingsRenderer)TestBlazorBindingsRenderer.Get(_application);
 
@@ -46,7 +46,7 @@
         }
     }
 
-    Task IHandleEvent.HandleEventAsync(EventCallbackWorkItem callback, object arg)
+    Task IHandleEvent.HandleEventAsync(EventCallbackWorkItem callback, object? arg)
     {
         var task = (_renderedComponent as IHandleEvent)?.HandleEventAsync(callback, arg);
         ThrowOnException();
@@ -55,7 +55,7 @@
 
     protected class RenderFragmentComponent : ComponentBase
     {
-        [Parameter] public RenderFragment RenderFragment { get; set; }
+        [Parameter] public RenderFragment RenderFragment { get; set; } = default!;
 
         protected override void BuildRenderTree(RenderTreeBuilder builder)
         {

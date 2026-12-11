@@ -8,13 +8,13 @@ namespace BlazorBindings.UnitTests.Navigation;
 
 public class UriNavigationTests
 {
-    private BlazorNavigation _navigationService;
-    private AvaloniaNavigation _nativeNavigation;
+    private BlazorNavigation _navigationService = null!;
+    private AvaloniaNavigation _nativeNavigation = null!;
 
     [SetUp]
     public async Task SetupAsync()
     {
-        var app = (TestApplication)Avalonia.Application.Current;
+        var app = (TestApplication)Avalonia.Application.Current!;
         var serviceProvider = app.ServiceProvider;
 
         _navigationService = (BlazorNavigation)serviceProvider.GetRequiredService<INavigation>();
@@ -103,7 +103,7 @@ public class UriNavigationTests
     {
         await _navigationService.NavigateToAsync($"/test/path/DisposeTest");
         var nativePage = _nativeNavigation.NavigationStack.Last();
-        var component = (PageWithUrl)nativePage.GetValue(TestProperties.ComponentProperty);
+        var component = (PageWithUrl)nativePage.GetValue(TestProperties.ComponentProperty)!;
 
         var isDisposed = false;
         component.OnDispose += () => isDisposed = true;
@@ -126,14 +126,14 @@ public class UriNavigationTests
         Assert.That(_nativeNavigation.NavigationStack.Count, Is.EqualTo(2));
         Assert.That(navigatedPage.Tag, Is.EqualTo("Page1"));
 
-        var switchButton = (AC.Button)((AC.ContentControl)navigatedPage).Content;
+        var switchButton = (AC.Button)((AC.ContentControl)navigatedPage).Content!;
         switchButton.ClickTrigger();
         navigatedPage = _nativeNavigation.NavigationStack.Last();
 
         Assert.That(_nativeNavigation.NavigationStack.Count, Is.EqualTo(2));
         Assert.That(navigatedPage.Tag, Is.EqualTo("Page2"));
 
-        switchButton = (AC.Button)((AC.ContentControl)navigatedPage).Content;
+        switchButton = (AC.Button)((AC.ContentControl)navigatedPage).Content!;
         switchButton.ClickTrigger();
         navigatedPage = _nativeNavigation.NavigationStack.Last();
 

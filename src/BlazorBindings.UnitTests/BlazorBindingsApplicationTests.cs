@@ -7,8 +7,8 @@ namespace BlazorBindings.UnitTests;
 
 public class BlazorBindingsApplicationTests
 {
-    private TestApplication _application;
-    private Window _window;
+    private TestApplication _application = null!;
+    private Window _window = null!;
 
     [AvaloniaTest]
     public void SetsTheMainPage_ContentPage()
@@ -17,7 +17,7 @@ public class BlazorBindingsApplicationTests
         
         application.RenderComponent(true);
 
-        PageContent.ValidateContent((Avalonia.StyledElement)_window.Content);
+        PageContent.ValidateContent((Avalonia.StyledElement)_window.Content!);
     }
 
     [AvaloniaTest]
@@ -27,12 +27,12 @@ public class BlazorBindingsApplicationTests
 
         application.RenderComponent(true);
 
-        PageContentWithCascadingParameter.ValidateContent((StyledElement)_window.Content, WrapperWithCascadingValue.Value);
+        PageContentWithCascadingParameter.ValidateContent((StyledElement)_window.Content!, WrapperWithCascadingValue.Value);
     }
 
     private BlazorBindingsApplication CreateApplication<T>() where T : IComponent
     {
-        _application = (TestApplication)Application.Current;
+        _application = (TestApplication)Application.Current!;
         _application.ComponentType = typeof(T);
 
         Avalonia.Threading.Dispatcher.UIThread.VerifyAccess();
@@ -50,7 +50,7 @@ public class BlazorBindingsApplicationTests
         where TMain : IComponent
         where TWrapper : IComponent
     {
-        _application = (TestApplication)Application.Current;
+        _application = (TestApplication)Application.Current!;
         _application.ComponentType = typeof(TMain);
         _application.WrapperComponentType = typeof(TWrapper);
 
