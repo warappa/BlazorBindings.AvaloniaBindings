@@ -1,4 +1,5 @@
-﻿namespace BlazorBindings.AvaloniaBindings.Elements.Primitives;
+﻿#nullable enable annotations
+namespace BlazorBindings.AvaloniaBindings.Elements.Primitives;
 
 public partial class SelectingItemsControl<T>
 {

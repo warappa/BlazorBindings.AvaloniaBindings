@@ -1,4 +1,5 @@
-﻿// Copyright (c) Microsoft Corporation.
+﻿#nullable enable annotations
+// Copyright (c) Microsoft Corporation.
 // Licensed under the MIT license.
 
 using Microsoft.AspNetCore.Components.Rendering;
