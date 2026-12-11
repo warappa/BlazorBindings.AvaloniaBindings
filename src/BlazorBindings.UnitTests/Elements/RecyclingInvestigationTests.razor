@@ -162,7 +162,7 @@
     public async Task ComboBox_SelectionBoxAndDropDownStayInSync()
     {
         var items = Enumerable.Range(0, 200).Select(i => $"Item {i}").ToList();
-        string selected = null;
+        string? selected = null;
 
         var comboBox = await RenderInWindow<AC.ComboBox>(
             @<ComboBox T="string" ItemsSource="items" @bind-SelectedItem="selected" MaxDropDownHeight="150">
@@ -295,7 +295,7 @@
         Assert.That(anyChecked, Is.True, "no row details were rendered. visuals: " + string.Join(", ", types) + " presenters: " + string.Join(" ", presenters)
             + $" template={dataGrid.RowDetailsTemplate?.GetType().Name} mode={dataGrid.RowDetailsVisibilityMode}"
             + $" itemsSource={dataGrid.ItemsSource?.GetType().Name}/{dataGrid.ItemsSource?.Cast<object>().Count()} columns={dataGrid.Columns.Count} auto={dataGrid.AutoGenerateColumns}"
-            + $" attached={dataGrid.GetVisualRoot() != null} bounds={dataGrid.Bounds} isVisible={dataGrid.IsEffectivelyVisible} windowContent={((TestApplication)Avalonia.Application.Current).Window.Content?.GetType().Name}");
+            + $" attached={dataGrid.GetVisualRoot() != null} bounds={dataGrid.Bounds} isVisible={dataGrid.IsEffectivelyVisible} windowContent={((TestApplication)Avalonia.Application.Current!).Window?.Content?.GetType().Name}");
     }
 
     // ---------- ContentControl.ContentTemplate (non-generic RenderFragment) ----------
@@ -362,7 +362,7 @@
     private async Task<T> RenderInWindow<T>(RenderFragment fragment) where T : Avalonia.Visual
     {
         StatefulItem.Alive = 0;
-        var app = (TestApplication)Avalonia.Application.Current;
+        var app = (TestApplication)Avalonia.Application.Current!;
         app.Window = new AC.Window { Width = 400, Height = 300 };
         var control = await Render<T>(fragment);
         app.Window.Show();
@@ -372,7 +372,7 @@
 
     private static void EnsureDataGridTheme()
     {
-        var app = Avalonia.Application.Current;
+        var app = Avalonia.Application.Current!;
         var uri = new Uri("avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml");
         if (!app.Styles.OfType<Avalonia.Markup.Xaml.Styling.StyleInclude>().Any(s => s.Source == uri))
             app.Styles.Add(new Avalonia.Markup.Xaml.Styling.StyleInclude(uri) { Source = uri });
@@ -383,7 +383,7 @@
         for (int i = 0; i < 5; i++)
         {
             Avalonia.Threading.Dispatcher.UIThread.RunJobs();
-            ((TestApplication)Avalonia.Application.Current).Window?.UpdateLayout();
+            ((TestApplication)Avalonia.Application.Current!).Window?.UpdateLayout();
         }
         Avalonia.Threading.Dispatcher.UIThread.RunJobs();
     }

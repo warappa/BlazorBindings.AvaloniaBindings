@@ -17,7 +17,7 @@
             await Task.Delay(20);
             refreshCount++;
         };
-        Label labelRef = null;
+        Label? labelRef = null;
 
         var refreshView = await Render<AC.RefreshContainer>(
             @<RefreshContainer OnRefreshRequested="e => refreshAction(e)" PullDirection="Avalonia.Input.PullDirection.TopToBottom">
@@ -42,7 +42,7 @@
         await Task.Delay(50);
 
         Assert.That(refreshCount, Is.EqualTo(1));
-        Assert.That(labelRef.NativeControl.Content, Is.EqualTo("1"));
+        Assert.That(labelRef!.NativeControl.Content, Is.EqualTo("1"));
     }
 
     private void Tick()

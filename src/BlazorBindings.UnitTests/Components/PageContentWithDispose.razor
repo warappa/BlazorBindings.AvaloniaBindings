@@ -6,9 +6,9 @@
 
 @code
 {
-    ContentControl _page;
+    ContentControl _page = null!;
 
-    public event Action OnDispose;
+    public event Action? OnDispose;
 
     protected override void OnAfterRender(bool firstRender)
     {
