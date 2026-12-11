@@ -157,7 +157,7 @@ If you use **3rd party Avalonia controls** or have **self-made Avalonia controls
 
 > [!TIP]
 > If you have attached properties, you can register them by adding them to the static constructor.  
-> Please refer to this library's components also using them like `Grid` or `Canvas`, especially the `RegisterAdditionalHandlers()` method found in `<component-name>.generated.attachments.cs`.
+> Please refer to this library's components also using them like `Grid` or `Canvas`, especially the `RegisterAdditionalHandlers()` method found in `<component-name>.generated.attachment.cs`.
 
 #### 🔌 Example: Blazorize Avalonia's Button
 This simplified example is taken from this repository's generated `Button` Blazor component.
@@ -231,7 +231,7 @@ public partial class Button : ContentControl
 
     static partial void RegisterAdditionalHandlers()
     {
-        // Used for registering attached properties - see `Grid.generated.attachments.cs` for how that can be done
+        // Used for registering attached properties - see `Grid.generated.attachment.cs` for how that can be done
     }
 }
 ```

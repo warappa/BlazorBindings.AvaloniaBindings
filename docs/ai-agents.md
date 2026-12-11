@@ -70,4 +70,5 @@ Without it, everything still works, except that Claude Code and Cline won't see 
 ## Changing `AGENTS.md`
 
 - Keep it short and limited to what every session needs. Move procedures into skills.
-- A subfolder can get its own `AGENTS.md` for local rules. Most tools load the nearest one when working there.
+- A subfolder can get its own `AGENTS.md` for local rules. Most tools load the nearest one when working there
+  (see `src/BlazorBindings.AvaloniaBindings.ComponentGenerator/AGENTS.md`).
