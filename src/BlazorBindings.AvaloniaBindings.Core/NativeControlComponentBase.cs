@@ -12,7 +12,7 @@ public abstract class NativeControlComponentBase : IComponent
     private readonly RenderFragment _renderFragment;
     private bool _hasPendingQueuedRender;
     private RenderHandle _renderHandle;
-    private Exception _eventCallbackException;
+    private Exception? _eventCallbackException;
     private bool _initialized;
 
     public NativeControlComponentBase()
@@ -236,7 +236,7 @@ public abstract class NativeControlComponentBase : IComponent
         }
     }
 
-    protected virtual RenderFragment GetChildContent() => null;
+    protected virtual RenderFragment? GetChildContent() => null;
 
     private async Task HandleExceptionAsync(Task task)
     {
@@ -248,7 +248,7 @@ public abstract class NativeControlComponentBase : IComponent
             // Developer experience for async exceptions is not great in Android. Therefore I try to 
             // throw an exception without awaiting if possible.
             // https://developercommunity.visualstudio.com/t/VS-doesnt-break-properly-on-async-excep/10263624
-            HandleException(task.Exception.InnerException);
+            HandleException(task.Exception.InnerException ?? task.Exception);
         }
         else
         {

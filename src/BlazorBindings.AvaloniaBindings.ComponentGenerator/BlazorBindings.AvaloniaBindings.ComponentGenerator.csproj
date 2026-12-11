@@ -1,6 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
+    <Nullable>disable</Nullable><!-- TEMP-NULLABLE -->
 		<OutputType>Exe</OutputType>
 		<TargetFrameworks>net10.0</TargetFrameworks>
 		<!-- MSBuildLocator can only load an SDK's MSBuild into a runtime of the same or newer major version.

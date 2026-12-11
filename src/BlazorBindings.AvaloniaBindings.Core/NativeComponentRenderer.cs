@@ -11,7 +11,7 @@ public abstract class NativeComponentRenderer : Renderer
 {
     private readonly Dictionary<int, NativeComponentAdapter> _componentIdToAdapter = new();
     private readonly List<(int Id, IComponent Component)> _rootComponents = new();
-    private ElementManager _elementManager;
+    private ElementManager? _elementManager;
 
     public NativeComponentRenderer(IServiceProvider serviceProvider, ILoggerFactory loggerFactory)
         : base(serviceProvider, loggerFactory)
@@ -31,9 +31,9 @@ public abstract class NativeComponentRenderer : Renderer
     /// <param name="parent"></param>
     /// <param name="parameters"></param>
     /// <returns></returns>
-    public async Task<TComponent> AddComponent<TComponent>(IElementHandler parent, Dictionary<string, object> parameters = null) where TComponent : IComponent
+    public async Task<TComponent?> AddComponent<TComponent>(IElementHandler parent, Dictionary<string, object?>? parameters = null) where TComponent : IComponent
     {
-        return (TComponent)await AddComponent(typeof(TComponent), parent, parameters);
+        return (TComponent?)await AddComponent(typeof(TComponent), parent, parameters);
     }
 
     /// <summary>
@@ -43,7 +43,8 @@ public abstract class NativeComponentRenderer : Renderer
     /// <param name="parent"></param>
     /// <param name="parameters"></param>
     /// <returns></returns>
-    public async Task<IComponent> AddComponent(Type componentType, IElementHandler parent, Dictionary<string, object> parameters = null)
+    /// <returns>The component, or <c>null</c> if rendering it failed and <see cref="Renderer.HandleException"/> did not rethrow.</returns>
+    public async Task<IComponent?> AddComponent(Type componentType, IElementHandler parent, Dictionary<string, object?>? parameters = null)
     {
         try
         {
