@@ -23,6 +23,7 @@ internal class DataTemplateItemsComponent<TControl, TItem> : NativeControlCompon
                 builder.OpenComponent<DataTemplateItemComponent<TItem>>(4);
                 builder.AddAttribute(5, nameof(DataTemplateItemComponent<TItem>.ContentView), itemRoot);
                 builder.AddAttribute(6, nameof(DataTemplateItemComponent<TItem>.Template), Template);
+                builder.AddAttribute(7, nameof(DataTemplateItemComponent<TItem>.ParentRenderVersion), _parentRenderVersion);
                 builder.CloseComponent();
             }));
 
@@ -33,6 +34,17 @@ internal class DataTemplateItemsComponent<TControl, TItem> : NativeControlCompon
     [Parameter] public Action<TControl, AvaloniaDataTemplate> SetDataTemplateAction { get; set; }
 
     [Parameter] public RenderFragment<TItem> Template { get; set; }
+
+    // Incremented whenever the parent passes parameters, i.e. whenever the parent re-rendered.
+    // Item components re-render on a new version (the template may capture changed state even if the
+    // delegate instance is the same), but not when this component only re-renders to add or release roots.
+    private int _parentRenderVersion;
+
+    protected override void OnParametersSet()
+    {
+        _parentRenderVersion++;
+        base.OnParametersSet();
+    }
 
     private readonly List<AvaloniaContentView> _itemRoots = [];
     // Roots that have had a parent at least once. Only those can become orphaned;
