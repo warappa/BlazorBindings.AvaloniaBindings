@@ -214,6 +214,18 @@ public class NonUriNavigationTests
     }
 
     [AvaloniaTest]
+    public async Task StacksExposeNativePages()
+    {
+        await _navigationService.PushAsync<PageContent>(animated: false);
+        await _navigationService.PushModalAsync<PageContentWithParameters>(animated: false);
+
+        Assert.That(_navigationService.NavigationStack, Is.EqualTo(_nativeNavigation.NavigationStack));
+        Assert.That(_navigationService.NavigationStack, Has.Count.EqualTo(2));
+        Assert.That(_navigationService.ModalStack, Is.EqualTo(_nativeNavigation.ModalStack));
+        Assert.That(_navigationService.ModalStack, Has.Count.EqualTo(1));
+    }
+
+    [AvaloniaTest]
     public async Task RemovePage_BelowTop_KeepsPagesAbove()
     {
         await _navigationService.PushAsync<PageContent>(animated: false);

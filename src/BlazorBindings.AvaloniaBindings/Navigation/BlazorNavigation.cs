@@ -24,9 +24,9 @@ public partial class BlazorNavigation : INavigation
     protected AvaloniaNavigation AvaloniaNavigation => (Application.Current ?? throw new InvalidOperationException("There is no current Avalonia application."))
         .Cast<IAvaloniaBlazorApplication>().Navigation; //((IClassicDesktopStyleApplicationLifetime)Application.Current.ApplicationLifetime).MainWindow.MainWindow.Navigation;
 
-    public IReadOnlyList<RenderFragment> ModalStack => ModalStack.ToList().AsReadOnly();
+    public IReadOnlyList<AC.Control> ModalStack => AvaloniaNavigation.ModalStack.ToList().AsReadOnly();
 
-    public IReadOnlyList<RenderFragment> NavigationStack => NavigationStack.ToList().AsReadOnly();
+    public IReadOnlyList<AC.Control> NavigationStack => AvaloniaNavigation.NavigationStack.ToList().AsReadOnly();
 
     /// <summary>
     /// Push page component <typeparamref name="T"/> to the Navigation Stack.
