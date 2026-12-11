@@ -1,11 +1,13 @@
-﻿<RadioButton Value="Value" @bind-IsChecked="isChecked">
-    <ControlTemplate>
-        <Label TextColor="@(isChecked ? Colors.Green : Colors.Red)" Text="@Value" />
-    </ControlTemplate>
+﻿<RadioButton Value="Value" @bind-IsChecked="isChecked" @bind-GroupName="GroupName">
+    <Template>
+        <Label Foreground="@(isChecked == true ? Brushes.Green : Brushes.Red)" Text="@Value" />
+    </Template>
 </RadioButton>
 
-@code {
-[Parameter] public string Value { get; set; }
+@code
+{
+    [Parameter] public string Value { get; set; }
+    [Parameter] public string GroupName { get; set; }
 
-bool isChecked;
+    bool? isChecked;
 }

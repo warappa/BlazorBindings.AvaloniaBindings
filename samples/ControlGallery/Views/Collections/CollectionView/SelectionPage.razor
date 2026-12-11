@@ -1,34 +1,34 @@
 ﻿@page "/collectionviewplayground/selection"
+@using System.Collections.ObjectModel
+@using System.Collections
 
-<ContentPage Title="Selection">
-    <Grid RowDefinitions="Auto,Auto,*">
-        <Button Text="Select Random"
-                OnClick="SelectRandom"
-                Grid.Row="0" />
+<ContentControl Tag="@("Selection")">
+    <Grid RowDefinitions="@(new("Auto,Auto,*"))">
+        <Button OnClick="SelectRandom"
+                Grid.Row="0">
+            Select Random
+        </Button>
 
-        <Label Text=@($"Selected Items: {(_selectedItems == null ? "" : string.Join(", ", _selectedItems))}")
-               Grid.Row="1" />
+        <Label Grid.Row="1">Selected Items: @(_selectedItems == null ? "" : string.Join(", ", _selectedItems.OfType<object>()))</Label>
 
-        <CollectionView ItemsSource="_intItems"
-                        SelectionMode="SelectionMode.Multiple"
-                        @bind-SelectedItems="_selectedItems"
-                        Grid.Row="2">
+        <ListBox ItemsSource="_intItems"
+            SelectionMode="AC.SelectionMode.Multiple"
+            @bind-SelectedItems="_selectedItems"
+            Grid.Row="2">
             <ItemTemplate>
                 <Item Value="@context" />
             </ItemTemplate>
-        </CollectionView>
+        </ListBox>
     </Grid>
-</ContentPage>
+</ContentControl>
 
 @code {
     Random _random = new Random();
     List<int> _intItems = Enumerable.Range(1, 100).ToList();
-    IList<object> _selectedItems;
+    IList _selectedItems = new ObservableCollection<int>();
 
     void SelectRandom()
     {
-        _selectedItems = _selectedItems ?? new List<object>();
-
         _selectedItems.Clear();
         _selectedItems.Add(_random.Next(1, 10));
     }

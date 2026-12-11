@@ -1,60 +1,77 @@
-﻿<ContentPage Title="Error boundaries">
-    <VerticalStackLayout Margin="8" Spacing="6">
+﻿<ContentControl Tag="@("Error boundaries")">
+    <StackPanel Margin="new(8)" Spacing="6">
 
-        <Border StrokeColor="Colors.Black" StrokeThickness="1" Padding="6">
-            <VerticalStackLayout>
+        <Border BorderBrush="Brushes.Black" BorderThickness="new(1)" Padding="new(6)">
+            <StackPanel>
                 <Label>Inside of Local Error Boundary</Label>
 
                 <ErrorBoundary @ref="errorBoundary">
                     <ChildContent>
-                        <Button Text="Throw" OnClick="ThrowException" />
+                        <Button OnClick="ThrowException">Throw</Button>
                     </ChildContent>
 
                     <ErrorContent>
                         <Label>Exception '@context.Message' is handled by the local ErrorBoundary.</Label>
-                        <Button Text="Recover" OnClick="Recover" />
+                        <Button OnClick="Recover">Recover</Button>
                     </ErrorContent>
                 </ErrorBoundary>
 
-            </VerticalStackLayout>
+            </StackPanel>
         </Border>
 
         <Label>Outside of local Error Boundary</Label>
-        <Button Text="Throw" OnClick="ThrowException" />
+        <Button OnClick="ThrowException">Throw</Button>
 
         @if (ShowNavigation)
-    {
-        <Label>Navigations</Label>
-        <Button Text="Open page" OnClick="PushToStack" />
-        <Button Text="Open modal" OnClick="PushModal" />
-    }
-    </VerticalStackLayout>
-</ContentPage>
+        {
+            <Label>Navigations</Label>
+            <Button OnClick="PushToStack">Open page</Button>
+            <Button OnClick="PushModal">Open modal</Button>
+        }
+        else
+        {
+            <Button OnClick="Close">Close</Button>
+        }
+    </StackPanel>
+</ContentControl>
 
 @code {
-[Parameter] public bool ShowNavigation { get; set; } = true;
+    [Parameter] public bool ShowNavigation { get; set; } = true;
+    [Parameter] public bool IsModal { get; set; } = false;
 
-[Inject] INavigation Navigation { get; set; }
+    [Inject] INavigation Navigation { get; set; }
 
-ErrorBoundary errorBoundary;
+    ErrorBoundary errorBoundary;
 
-void Recover()
-{
-    errorBoundary.Recover();
-}
+    void Recover()
+    {
+        errorBoundary.Recover();
+    }
 
-void ThrowException()
-{
-    throw new InvalidOperationException("Something unxepected happened.");
-}
+    void ThrowException()
+    {
+        throw new InvalidOperationException("Something unxepected happened.");
+    }
 
-async Task PushToStack()
-{
-    await Navigation.PushAsync(@<ErrorBoundariesPage ShowNavigation="false" />);
-}
+    async Task PushToStack()
+    {
+        await Navigation.PushAsync(@<ErrorBoundariesPage ShowNavigation="false" />);
+    }
 
-async Task PushModal()
-{
-    await Navigation.PushModalAsync(@<ErrorBoundariesPage ShowNavigation="false" />);
-}
+    async Task PushModal()
+    {
+        await Navigation.PushModalAsync(@<ErrorBoundariesPage ShowNavigation="false" IsModal="true" />);
+    }
+
+    async Task Close()
+    {
+        if (IsModal)
+        {
+            await Navigation.PopModalAsync(ShowNavigation);
+        }
+        else
+        {
+            await Navigation.PopAsync();
+        }
+    }
 }

@@ -105,10 +105,68 @@ internal sealed class NativeComponentAdapter : IDisposable
 
                         break;
                     }
+                case RenderTreeEditType.PermutationListEntry:
+                    (_pendingPermutation ??= new()).Add((edit.SiblingIndex, edit.MoveToSiblingIndex));
+                    break;
+                case RenderTreeEditType.PermutationListEnd:
+                    ApplyPermutation(_pendingPermutation, adaptersWithPendingEdits);
+                    _pendingPermutation.Clear();
+                    break;
                 default:
                     throw new NotImplementedException($"Not supported edit type: {edit.Type}");
             }
         }
+    }
+
+    private List<(int From, int To)> _pendingPermutation;
+
+    /// <summary>
+    /// Blazor emits a permutation when keyed children change their order. All entries refer to positions
+    /// before the permutation, and the set of source positions equals the set of target positions.
+    /// </summary>
+    private void ApplyPermutation(List<(int From, int To)> moves, HashSet<NativeComponentAdapter> adaptersWithPendingEdits)
+    {
+        var moved = moves.Select(m => (m.From, m.To, Adapter: Children[m.From])).ToList();
+
+        // Take the moved children out, from the back so indexes stay valid, removing their native elements.
+        foreach (var (from, _, adapter) in moved.OrderByDescending(m => m.From))
+        {
+            foreach (var physical in GetTopmostPhysicalAdapters(adapter).Reverse())
+                PhysicalTarget.AddPendingRemoval(physical, PhysicalTarget.GetChildPhysicalIndex(physical), adaptersWithPendingEdits);
+
+            Children.RemoveAt(from);
+        }
+
+        // Insert them at their targets in ascending order: every position before a target is final by then.
+        foreach (var (_, to, adapter) in moved.OrderBy(m => m.To))
+        {
+            Children.Insert(to, adapter);
+
+            foreach (var physical in GetTopmostPhysicalAdapters(adapter))
+                physical.Parent.AddElementAsChildElement(physical, adaptersWithPendingEdits);
+        }
+    }
+
+    /// <summary>
+    /// The adapters whose native elements are added to the closest physical parent of <paramref name="adapter"/>.
+    /// </summary>
+    private static IEnumerable<NativeComponentAdapter> GetTopmostPhysicalAdapters(NativeComponentAdapter adapter)
+    {
+        if (adapter is null)
+            yield break;
+
+        if (adapter._targetElement is INonPhysicalChild)
+            yield break; // Not part of the parent's element list, its position doesn't matter.
+
+        if (adapter._targetElement != null)
+        {
+            yield return adapter;
+            yield break;
+        }
+
+        foreach (var child in adapter.Children)
+            foreach (var physical in GetTopmostPhysicalAdapters(child))
+                yield return physical;
     }
 
     // a) We want to add child element from the deepest element to the top one, so that elements are added to parents with all the required changes.
@@ -230,8 +288,9 @@ internal sealed class NativeComponentAdapter : IDisposable
         }
         else if (childToRemove != null)
         {
-            // This adapter is just a container for other adapters
-            for (int i = 0; i < childToRemove.Children.Count; i++)
+            // This adapter is just a container for other adapters.
+            // ApplyRemoveFrame removes the child from the list, so go from the back.
+            for (int i = childToRemove.Children.Count - 1; i >= 0; i--)
                 childToRemove.ApplyRemoveFrame(i, adaptersWithPendingEdits);
         }
     }
