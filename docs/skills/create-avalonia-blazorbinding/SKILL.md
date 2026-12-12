@@ -37,7 +37,8 @@ dotnet tool install BlazorBindings.AvaloniaBindings.ComponentGenerator --version
 ```
 
 Take it from the same NuGet feed your library package comes from (add `--add-source <feed>` if that feed isn't
-in `nuget.config`). If the tool isn't available on any feed, run it from a source checkout of the library instead,
+in `nuget.config`). The packages aren't on nuget.org yet; projects usually use a local feed built with
+`dotnet pack` from the library repository, which contains the tool too. If the tool isn't on any feed, run it from a source checkout of the library instead,
 on the tag/commit that matches your package version:
 `dotnet run --project <checkout>/src/BlazorBindings.AvaloniaBindings.ComponentGenerator --no-launch-profile -- <args>`.
 

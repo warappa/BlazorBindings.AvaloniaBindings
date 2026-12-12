@@ -1,7 +1,5 @@
 # 🪢 BlazorBindings.AvaloniaBindings
 
-[![Nuget](https://img.shields.io/nuget/v/BlazorBindings.AvaloniaBindings)](https://www.nuget.org/packages/BlazorBindings.AvaloniaBindings/)
-
 ## ⏱️ TL;DR
 - Use <a href="https://dotnet.microsoft.com/en-us/apps/aspnet/web-apps/blazor">⚡ Blazor</a> syntax for <a href="https://avaloniaui.net/">Avalonia</a> apps
 - 😎 Simpler syntax than XAML
@@ -28,6 +26,20 @@ And as this library builds on-top of the same foundation as the regular Blazor i
 ## 📋 Requirements
 - **.NET 10** (earlier releases targeted .NET 8)
 - **Avalonia 12** (for Avalonia 11.3 use the `avalonia-11` branch)
+
+## 📥 Installation
+The packages are **not on nuget.org yet**. Build them from this repository and use the output folder as a NuGet source:
+
+```sh
+dotnet pack BlazorBindings.AvaloniaBindings.sln -c Release -o ~/NugetLocal
+dotnet nuget add source ~/NugetLocal --name BlazorBindingsLocal   # once
+```
+
+| Package | What |
+|---|---|
+| `BlazorBindings.AvaloniaBindings` | The library: Blazor components for Avalonia's built-in controls |
+| `BlazorBindings.AvaloniaBindings.DataGrid` | Optional: component for `Avalonia.Controls.DataGrid` |
+| `BlazorBindings.AvaloniaBindings.ComponentGenerator` | Optional .NET tool (`dotnet-generate-avalonia-blazor-components`) that generates components for your own controls; use the same version as the library |
 
 ## 🔬 Example: Counter Component
 This is an example on how you use the Blazor UI model to create a **component** (aka. "Blazor UI control").
