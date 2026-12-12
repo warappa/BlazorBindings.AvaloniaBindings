@@ -42,6 +42,15 @@
 		<None Include="buildTransitive\BlazorBindings.AvaloniaBindings.ComponentGenerator.targets" Pack="true" PackagePath="buildTransitive" />
 		<None Include="..\BlazorBindings.AvaloniaBindings.ComponentGenerator\bin\$(Configuration)\netstandard2.0\BlazorBindings.AvaloniaBindings.ComponentGenerator.dll"
 		      Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+		<!-- The analyzer for component attributes in .razor files (BBAR001). -->
+		<None Include="..\BlazorBindings.AvaloniaBindings.Analyzers\bin\$(Configuration)\netstandard2.0\BlazorBindings.AvaloniaBindings.Analyzers.dll"
+		      Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- Only to build the analyzer before packing it (see above). -->
+		<ProjectReference Include="..\BlazorBindings.AvaloniaBindings.Analyzers\BlazorBindings.AvaloniaBindings.Analyzers.csproj"
+		                  ReferenceOutputAssembly="false" PrivateAssets="all" />
 	</ItemGroup>
 
 	<!-- Generates Elements/**/*.generated*.cs from Properties/AttributeInfo.cs, see the file. -->

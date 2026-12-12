@@ -167,6 +167,7 @@ generated file. See the library's README, section "Blazorize Your Own Avalonia C
 | Symptom | Cause and fix |
 |---|---|
 | RZ10012 `Found markup element with unexpected name 'MyControl'` | The wrappers are generated in the same project as the page: enable same-project mode (step 2), or the `@using` for the component namespace is missing (step 5). |
+| BBAR001 `'X' has no parameter or attached property 'Y'` | The attribute would throw at runtime: a typo, a property the control doesn't have (or not in this Avalonia version), or an attached property without wrapper (register its owner type with `GenerateComponent`). |
 | BBAG002 warning | A Razor project generates wrappers without same-project mode. Set `BlazorBindingsWrappersBeforeCompile` to `true` (pages in this project use them) or `false` (only other projects do), step 2. |
 | BBAG001 `... is already generated` | The type is registered twice, or two types share a name and group: remove the duplicate. |
 | An option (`ContentProperties`, `Exclude`, …) has no effect | Names that don't exist on the control are ignored silently. Use `nameof(MyControl.Property)` instead of strings where possible. |
