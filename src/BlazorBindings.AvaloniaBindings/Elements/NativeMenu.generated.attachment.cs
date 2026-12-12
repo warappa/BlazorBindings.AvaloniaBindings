@@ -31,7 +31,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
     public static partial class NativeMenuExtensions
     {
-        public static AvaloniaObject NativeMenu_Menu(this AvaloniaObject element, AC.NativeMenu value)
+        public static TElement NativeMenu_Menu<TElement>(this TElement element, AC.NativeMenu value) where TElement : AvaloniaObject
         {
             element.AttachedProperties["NativeMenu.Menu"] = value;
             return element;

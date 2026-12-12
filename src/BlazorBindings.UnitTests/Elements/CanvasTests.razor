@@ -122,4 +122,20 @@
         Assert.That(AC.Canvas.GetLeft(first), Is.EqualTo(22));
         Assert.That(AC.Canvas.GetTop(first), Is.NaN);
     }
+
+    [AvaloniaTest]
+    public async Task ExtensionMethodsChainAcrossOwnerTypes()
+    {
+        // Regression: Canvas_Left returned AvaloniaObject, so ToolTip_Tip (which extends Control) didn't compile after it.
+        var layout = await Render<AC.Canvas>(
+            @<Canvas>
+                <TextBlock Attached="@((TextBlock t) => t.Canvas_Left(12).ToolTip_Tip("aaa").Canvas_All(1, 2, 3, 4).Grid_Row(1))" />
+            </Canvas>);
+
+        var textBlock = layout.Children[0];
+        Assert.That(AC.ToolTip.GetTip(textBlock), Is.EqualTo("aaa"));
+        Assert.That(AC.Canvas.GetLeft(textBlock), Is.EqualTo(1));
+        Assert.That(AC.Canvas.GetBottom(textBlock), Is.EqualTo(4));
+        Assert.That(AC.Grid.GetRow(textBlock), Is.EqualTo(1));
+    }
 }

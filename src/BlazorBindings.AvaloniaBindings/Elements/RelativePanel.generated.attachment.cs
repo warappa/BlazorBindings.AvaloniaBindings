@@ -214,7 +214,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Identifies the <see cref="F:Avalonia.Controls.RelativePanel.AboveProperty" /> XAML attached property.
         /// </summary>
-        public static AvaloniaObject RelativePanel_Above(this AvaloniaObject element, object value)
+        public static TElement RelativePanel_Above<TElement>(this TElement element, object value) where TElement : AvaloniaObject
         {
             element.AttachedProperties["RelativePanel.Above"] = value;
             return element;
@@ -222,7 +222,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Identifies the <see cref="F:Avalonia.Controls.RelativePanel.AlignBottomWithPanelProperty" /> XAML attached property.
         /// </summary>
-        public static AvaloniaObject RelativePanel_AlignBottomWithPanel(this AvaloniaObject element, bool value)
+        public static TElement RelativePanel_AlignBottomWithPanel<TElement>(this TElement element, bool value) where TElement : AvaloniaObject
         {
             element.AttachedProperties["RelativePanel.AlignBottomWithPanel"] = value;
             return element;
@@ -230,7 +230,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Identifies the <see cref="F:Avalonia.Controls.RelativePanel.AlignBottomWithProperty" /> XAML attached property.
         /// </summary>
-        public static AvaloniaObject RelativePanel_AlignBottomWith(this AvaloniaObject element, object value)
+        public static TElement RelativePanel_AlignBottomWith<TElement>(this TElement element, object value) where TElement : AvaloniaObject
         {
             element.AttachedProperties["RelativePanel.AlignBottomWith"] = value;
             return element;
@@ -238,7 +238,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Identifies the <see cref="F:Avalonia.Controls.RelativePanel.AlignHorizontalCenterWithPanelProperty" /> XAML attached property.
         /// </summary>
-        public static AvaloniaObject RelativePanel_AlignHorizontalCenterWithPanel(this AvaloniaObject element, bool value)
+        public static TElement RelativePanel_AlignHorizontalCenterWithPanel<TElement>(this TElement element, bool value) where TElement : AvaloniaObject
         {
             element.AttachedProperties["RelativePanel.AlignHorizontalCenterWithPanel"] = value;
             return element;
@@ -246,7 +246,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Identifies the <see cref="F:Avalonia.Controls.RelativePanel.AlignHorizontalCenterWithProperty" /> XAML attached property.
         /// </summary>
-        public static AvaloniaObject RelativePanel_AlignHorizontalCenterWith(this AvaloniaObject element, object value)
+        public static TElement RelativePanel_AlignHorizontalCenterWith<TElement>(this TElement element, object value) where TElement : AvaloniaObject
         {
             element.AttachedProperties["RelativePanel.AlignHorizontalCenterWith"] = value;
             return element;
@@ -254,7 +254,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Identifies the <see cref="F:Avalonia.Controls.RelativePanel.AlignLeftWithPanelProperty" /> XAML attached property.
         /// </summary>
-        public static AvaloniaObject RelativePanel_AlignLeftWithPanel(this AvaloniaObject element, bool value)
+        public static TElement RelativePanel_AlignLeftWithPanel<TElement>(this TElement element, bool value) where TElement : AvaloniaObject
         {
             element.AttachedProperties["RelativePanel.AlignLeftWithPanel"] = value;
             return element;
@@ -262,7 +262,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Identifies the <see cref="F:Avalonia.Controls.RelativePanel.AlignLeftWithProperty" /> XAML attached property.
         /// </summary>
-        public static AvaloniaObject RelativePanel_AlignLeftWith(this AvaloniaObject element, object value)
+        public static TElement RelativePanel_AlignLeftWith<TElement>(this TElement element, object value) where TElement : AvaloniaObject
         {
             element.AttachedProperties["RelativePanel.AlignLeftWith"] = value;
             return element;
@@ -270,7 +270,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Identifies the <see cref="F:Avalonia.Controls.RelativePanel.AlignRightWithPanelProperty" /> XAML attached property.
         /// </summary>
-        public static AvaloniaObject RelativePanel_AlignRightWithPanel(this AvaloniaObject element, bool value)
+        public static TElement RelativePanel_AlignRightWithPanel<TElement>(this TElement element, bool value) where TElement : AvaloniaObject
         {
             element.AttachedProperties["RelativePanel.AlignRightWithPanel"] = value;
             return element;
@@ -278,7 +278,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Identifies the <see cref="F:Avalonia.Controls.RelativePanel.AlignRightWithProperty" /> XAML attached property.
         /// </summary>
-        public static AvaloniaObject RelativePanel_AlignRightWith(this AvaloniaObject element, object value)
+        public static TElement RelativePanel_AlignRightWith<TElement>(this TElement element, object value) where TElement : AvaloniaObject
         {
             element.AttachedProperties["RelativePanel.AlignRightWith"] = value;
             return element;
@@ -286,7 +286,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Identifies the <see cref="F:Avalonia.Controls.RelativePanel.AlignTopWithPanelProperty" /> XAML attached property.
         /// </summary>
-        public static AvaloniaObject RelativePanel_AlignTopWithPanel(this AvaloniaObject element, bool value)
+        public static TElement RelativePanel_AlignTopWithPanel<TElement>(this TElement element, bool value) where TElement : AvaloniaObject
         {
             element.AttachedProperties["RelativePanel.AlignTopWithPanel"] = value;
             return element;
@@ -294,7 +294,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Identifies the <see cref="F:Avalonia.Controls.RelativePanel.AlignTopWithProperty" /> XAML attached property.
         /// </summary>
-        public static AvaloniaObject RelativePanel_AlignTopWith(this AvaloniaObject element, object value)
+        public static TElement RelativePanel_AlignTopWith<TElement>(this TElement element, object value) where TElement : AvaloniaObject
         {
             element.AttachedProperties["RelativePanel.AlignTopWith"] = value;
             return element;
@@ -302,7 +302,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Identifies the <see cref="F:Avalonia.Controls.RelativePanel.AlignVerticalCenterWithPanelProperty" /> XAML attached property.
         /// </summary>
-        public static AvaloniaObject RelativePanel_AlignVerticalCenterWithPanel(this AvaloniaObject element, bool value)
+        public static TElement RelativePanel_AlignVerticalCenterWithPanel<TElement>(this TElement element, bool value) where TElement : AvaloniaObject
         {
             element.AttachedProperties["RelativePanel.AlignVerticalCenterWithPanel"] = value;
             return element;
@@ -310,7 +310,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Identifies the <see cref="F:Avalonia.Controls.RelativePanel.AlignVerticalCenterWithProperty" /> XAML attached property.
         /// </summary>
-        public static AvaloniaObject RelativePanel_AlignVerticalCenterWith(this AvaloniaObject element, object value)
+        public static TElement RelativePanel_AlignVerticalCenterWith<TElement>(this TElement element, object value) where TElement : AvaloniaObject
         {
             element.AttachedProperties["RelativePanel.AlignVerticalCenterWith"] = value;
             return element;
@@ -318,7 +318,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Identifies the <see cref="F:Avalonia.Controls.RelativePanel.BelowProperty" /> XAML attached property.
         /// </summary>
-        public static AvaloniaObject RelativePanel_Below(this AvaloniaObject element, object value)
+        public static TElement RelativePanel_Below<TElement>(this TElement element, object value) where TElement : AvaloniaObject
         {
             element.AttachedProperties["RelativePanel.Below"] = value;
             return element;
@@ -326,7 +326,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Identifies the <see cref="F:Avalonia.Controls.RelativePanel.LeftOfProperty" /> XAML attached property.
         /// </summary>
-        public static AvaloniaObject RelativePanel_LeftOf(this AvaloniaObject element, object value)
+        public static TElement RelativePanel_LeftOf<TElement>(this TElement element, object value) where TElement : AvaloniaObject
         {
             element.AttachedProperties["RelativePanel.LeftOf"] = value;
             return element;
@@ -334,7 +334,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Identifies the <see cref="F:Avalonia.Controls.RelativePanel.RightOfProperty" /> XAML attached property.
         /// </summary>
-        public static AvaloniaObject RelativePanel_RightOf(this AvaloniaObject element, object value)
+        public static TElement RelativePanel_RightOf<TElement>(this TElement element, object value) where TElement : AvaloniaObject
         {
             element.AttachedProperties["RelativePanel.RightOf"] = value;
             return element;

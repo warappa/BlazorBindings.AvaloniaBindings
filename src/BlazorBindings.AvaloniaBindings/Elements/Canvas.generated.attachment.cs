@@ -70,7 +70,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the Bottom attached property.
         /// </summary>
-        public static AvaloniaObject Canvas_Bottom(this AvaloniaObject element, double value)
+        public static TElement Canvas_Bottom<TElement>(this TElement element, double value) where TElement : AvaloniaObject
         {
             element.AttachedProperties["Canvas.Bottom"] = value;
             return element;
@@ -78,7 +78,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the Left attached property.
         /// </summary>
-        public static AvaloniaObject Canvas_Left(this AvaloniaObject element, double value)
+        public static TElement Canvas_Left<TElement>(this TElement element, double value) where TElement : AvaloniaObject
         {
             element.AttachedProperties["Canvas.Left"] = value;
             return element;
@@ -86,7 +86,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the Right attached property.
         /// </summary>
-        public static AvaloniaObject Canvas_Right(this AvaloniaObject element, double value)
+        public static TElement Canvas_Right<TElement>(this TElement element, double value) where TElement : AvaloniaObject
         {
             element.AttachedProperties["Canvas.Right"] = value;
             return element;
@@ -94,7 +94,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the Top attached property.
         /// </summary>
-        public static AvaloniaObject Canvas_Top(this AvaloniaObject element, double value)
+        public static TElement Canvas_Top<TElement>(this TElement element, double value) where TElement : AvaloniaObject
         {
             element.AttachedProperties["Canvas.Top"] = value;
             return element;

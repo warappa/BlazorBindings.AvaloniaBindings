@@ -82,7 +82,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Column property. This is an attached property. Grid defines Column property, so that it can be set on any element treated as a cell. Column property specifies child's position with respect to columns.
         /// </summary>
-        public static Control Grid_Column(this Control element, int value)
+        public static TElement Grid_Column<TElement>(this TElement element, int value) where TElement : Control
         {
             element.AttachedProperties["Grid.Column"] = value;
             return element;
@@ -90,7 +90,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// ColumnSpan property. This is an attached property. Grid defines ColumnSpan, so that it can be set on any element treated as a cell. ColumnSpan property specifies child's width with respect to columns. Example, ColumnSpan == 2 means that child will span across two columns.
         /// </summary>
-        public static Control Grid_ColumnSpan(this Control element, int value)
+        public static TElement Grid_ColumnSpan<TElement>(this TElement element, int value) where TElement : Control
         {
             element.AttachedProperties["Grid.ColumnSpan"] = value;
             return element;
@@ -98,7 +98,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// IsSharedSizeScope property marks scoping element for shared size.
         /// </summary>
-        public static Control Grid_IsSharedSizeScope(this Control element, bool value)
+        public static TElement Grid_IsSharedSizeScope<TElement>(this TElement element, bool value) where TElement : Control
         {
             element.AttachedProperties["Grid.IsSharedSizeScope"] = value;
             return element;
@@ -106,7 +106,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Row property. This is an attached property. Grid defines Row, so that it can be set on any element treated as a cell. Row property specifies child's position with respect to rows. <remarks><para> Rows are 0 - based. In order to appear in first row, element should have Row property set to <c>0</c>. </para><para> Default value for the property is <c>0</c>. </para></remarks>
         /// </summary>
-        public static Control Grid_Row(this Control element, int value)
+        public static TElement Grid_Row<TElement>(this TElement element, int value) where TElement : Control
         {
             element.AttachedProperties["Grid.Row"] = value;
             return element;
@@ -114,7 +114,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// RowSpan property. This is an attached property. Grid defines RowSpan, so that it can be set on any element treated as a cell. RowSpan property specifies child's height with respect to row grid lines. Example, RowSpan == 3 means that child will span across three rows.
         /// </summary>
-        public static Control Grid_RowSpan(this Control element, int value)
+        public static TElement Grid_RowSpan<TElement>(this TElement element, int value) where TElement : Control
         {
             element.AttachedProperties["Grid.RowSpan"] = value;
             return element;

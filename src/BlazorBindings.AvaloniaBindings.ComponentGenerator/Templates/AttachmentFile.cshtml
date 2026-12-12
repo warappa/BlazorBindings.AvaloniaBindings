@@ -66,7 +66,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// @value
         /// </value>
 </text>}
-<text>        public static @property.ExtensionHostType @(property.OwnerName)_@(property.RegistryName)(this @property.ExtensionHostType element, @property.ValueType value)
+<text>        public static TElement @(property.OwnerName)_@(property.RegistryName)<TElement>(this TElement element, @property.ValueType value) where TElement : @property.ExtensionHostType
         {
             element.AttachedProperties["@(property.OwnerName).@property.RegistryName"] = value;
             return element;

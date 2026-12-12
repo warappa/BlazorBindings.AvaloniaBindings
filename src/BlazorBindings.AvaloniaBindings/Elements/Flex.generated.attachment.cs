@@ -82,7 +82,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines an attached property to control the cross-axis alignment of a specific child in a flex layout.
         /// </summary>
-        public static global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable Flex_AlignSelf(this global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable element, Nullable<AC.FlexAlignItems> value)
+        public static TElement Flex_AlignSelf<TElement>(this TElement element, Nullable<AC.FlexAlignItems> value) where TElement : global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable
         {
             element.AttachedProperties["Flex.AlignSelf"] = value;
             return element;
@@ -90,7 +90,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines an attached property to control the initial main-axis size of a specific child in a flex layout.
         /// </summary>
-        public static global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable Flex_Basis(this global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable element, AC.FlexBasis value)
+        public static TElement Flex_Basis<TElement>(this TElement element, AC.FlexBasis value) where TElement : global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable
         {
             element.AttachedProperties["Flex.Basis"] = value;
             return element;
@@ -98,7 +98,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines an attached property to control the factor by which a specific child can grow along the main-axis in a flex layout.
         /// </summary>
-        public static global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable Flex_Grow(this global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable element, double value)
+        public static TElement Flex_Grow<TElement>(this TElement element, double value) where TElement : global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable
         {
             element.AttachedProperties["Flex.Grow"] = value;
             return element;
@@ -106,7 +106,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines an attached property to control the order of a specific child in a flex layout.
         /// </summary>
-        public static global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable Flex_Order(this global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable element, int value)
+        public static TElement Flex_Order<TElement>(this TElement element, int value) where TElement : global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable
         {
             element.AttachedProperties["Flex.Order"] = value;
             return element;
@@ -114,7 +114,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines an attached property to control the factor by which a specific child can shrink along the main-axis in a flex layout.
         /// </summary>
-        public static global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable Flex_Shrink(this global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable element, double value)
+        public static TElement Flex_Shrink<TElement>(this TElement element, double value) where TElement : global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable
         {
             element.AttachedProperties["Flex.Shrink"] = value;
             return element;

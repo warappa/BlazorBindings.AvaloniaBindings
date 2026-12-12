@@ -34,7 +34,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the Dock attached property.
         /// </summary>
-        public static Control DockPanel_Dock(this Control element, AC.Dock value)
+        public static TElement DockPanel_Dock<TElement>(this TElement element, AC.Dock value) where TElement : Control
         {
             element.AttachedProperties["DockPanel.Dock"] = value;
             return element;

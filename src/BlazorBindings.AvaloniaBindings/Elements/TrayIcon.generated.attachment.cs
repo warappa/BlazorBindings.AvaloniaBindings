@@ -34,7 +34,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="T:Avalonia.Controls.TrayIcons" /> attached property.
         /// </summary>
-        public static Application TrayIcon_Icons(this Application element, AC.TrayIcons value)
+        public static TElement TrayIcon_Icons<TElement>(this TElement element, AC.TrayIcons value) where TElement : Application
         {
             element.AttachedProperties["TrayIcon.Icons"] = value;
             return element;
