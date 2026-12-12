@@ -7,16 +7,11 @@ namespace BlazorBindings.AvaloniaBindings.Elements
     /// <summary>
     /// A control that displays a block of text.
     /// </summary>
-    public partial class TextBlock : IHandleChildContentText
+    public partial class TextBlock
     {
-        private TextSpanContainer? _textSpanContainer;
-
         [Parameter] public RenderFragment? ChildContent { get; set; }
 
-        protected override RenderFragment? GetChildContent()
-        {
-            return ChildContent;
-        }
+        // ChildContent is rendered only by the inline content component (RenderAdditionalPartialElementContent).
 
         protected override bool HandleAdditionalParameter(string name, object? value)
         {
@@ -33,12 +28,10 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             base.RenderAdditionalPartialElementContent(builder, ref sequence);
 
-            RenderTreeBuilderHelper.AddContentProperty<AC.TextBlock>(builder, sequence++, ChildContent,
-                (nativeControl, value) =>
-                {
-                    if (nativeControl is not null)
-                        nativeControl.Text = (string?)value;
-                });
+            // Like XAML: inline elements (<Run>, <Bold>, ...) go to Inlines, plain text to Text.
+            RenderTreeBuilderHelper.AddInlineContentProperty<AC.TextBlock>(builder, sequence++, ChildContent,
+                nativeControl => nativeControl.Inlines ??= new(),
+                (nativeControl, text) => nativeControl.Text = text);
         }
 
         protected override void RenderAdditionalElementContent(RenderTreeBuilder builder, ref int sequence)
@@ -46,11 +39,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             base.RenderAdditionalElementContent(builder, ref sequence);
 
 
-        }
-
-        public void HandleText(bool isAdd, int index, string? text)
-        {
-            NativeControl.Text = (_textSpanContainer ??= new()).GetUpdatedText(isAdd, index, text);
         }
     }
 }

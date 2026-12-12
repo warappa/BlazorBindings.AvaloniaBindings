@@ -27,6 +27,7 @@ using Avalonia.Controls.Primitives;
         nameof(AutoCompleteBox.ItemTemplate)
     })]
 [assembly: GenerateComponent(typeof(Border))]
+[assembly: GenerateComponent(typeof(Bold))]
 [assembly: GenerateComponent(typeof(Brush))]
 [assembly: GenerateComponent(typeof(Button))]
 [assembly: GenerateComponent(typeof(ButtonSpinner))]
@@ -36,6 +37,7 @@ using Avalonia.Controls.Primitives;
 [assembly: GenerateComponent(typeof(Carousel))]
 [assembly: GenerateComponent(typeof(CheckBox))]
 [assembly: GenerateComponent(typeof(ComboBox))]
+[assembly: GenerateComponent(typeof(ComboBoxItem))]
 [assembly: GenerateComponent(typeof(ContentControl),
     ContentProperties = new[]
     {
@@ -60,7 +62,11 @@ using Avalonia.Controls.Primitives;
     })]
 [assembly: GenerateComponent(typeof(DatePicker))]
 [assembly: GenerateComponent(typeof(DockPanel))]
+[assembly: GenerateComponent(typeof(DragDrop))]
+[assembly: GenerateComponent(typeof(DropDownButton))]
 [assembly: GenerateComponent(typeof(Expander))]
+[assembly: GenerateComponent(typeof(Flex))]
+[assembly: GenerateComponent(typeof(FlexPanel))]
 [assembly: GenerateComponent(typeof(Flyout),
     ContentProperties =
     [
@@ -75,6 +81,7 @@ using Avalonia.Controls.Primitives;
     {
         nameof(GridSplitter.PreviewContent)
     })]
+[assembly: GenerateComponent(typeof(GroupBox))]
 [assembly: GenerateComponent(typeof(HeaderedContentControl),
     ContentProperties = new[]
     {
@@ -91,11 +98,14 @@ using Avalonia.Controls.Primitives;
         nameof(HeaderedSelectingItemsControl.HeaderTemplate)
     })]
 
+[assembly: GenerateComponent(typeof(HyperlinkButton))]
 [assembly: GenerateComponent(typeof(Inline))]
 [assembly: GenerateComponent(typeof(InlineUIContainer))]
 [assembly: GenerateComponent(typeof(InputElement))]
 [assembly: GenerateComponent(typeof(Interactive))]
+[assembly: GenerateComponent(typeof(IconElement))]
 [assembly: GenerateComponent(typeof(Image))]
+[assembly: GenerateComponent(typeof(Italic))]
 [assembly: GenerateComponent(typeof(ItemsControl),
     ContentProperties = new string[]
     {
@@ -128,6 +138,7 @@ using Avalonia.Controls.Primitives;
 [assembly: GenerateComponent(typeof(Label))]
 [assembly: GenerateComponent(typeof(Layoutable))]
 [assembly: GenerateComponent(typeof(LayoutTransformControl))]
+[assembly: GenerateComponent(typeof(LineBreak))]
 [assembly: GenerateComponent(typeof(LinearGradientBrush))]
 [assembly: GenerateComponent(typeof(ListBox),
     Exclude = new string[]
@@ -158,11 +169,24 @@ using Avalonia.Controls.Primitives;
         //$"{nameof(ListView.HeaderTemplate)}:Header",
         //$"{nameof(ListView.FooterTemplate)}:Footer" 
     })]
+[assembly: GenerateComponent(typeof(ListBoxItem))]
 [assembly: GenerateComponent(typeof(MaskedTextBox))]
 [assembly: GenerateComponent(typeof(Menu))]
 [assembly: GenerateComponent(typeof(MenuBase))]
 [assembly: GenerateComponent(typeof(MenuItem))]
+[assembly: GenerateComponent(typeof(MenuFlyout),
+    ContentProperties = new[]
+    {
+        nameof(MenuFlyout.Items)
+    })]
+[assembly: GenerateComponent(typeof(KeyboardNavigation),
+    Exclude = new[]
+    {
+        // Focus bookkeeping of a container, set by Avalonia at runtime.
+        "TabOnceActiveElementProperty"
+    })]
 [assembly: GenerateComponent(typeof(NativeMenu))]
+[assembly: GenerateComponent(typeof(NativeControlHost))]
 [assembly: GenerateComponent(typeof(NumericUpDown))]
 [assembly: GenerateComponent(typeof(Panel),
     ContentProperties = new string[]
@@ -170,7 +194,13 @@ using Avalonia.Controls.Primitives;
         nameof(Panel.Children)
     }
     )]
+[assembly: GenerateComponent(typeof(PathIcon))]
 [assembly: GenerateComponent(typeof(PopupFlyoutBase))]
+[assembly: GenerateComponent(typeof(Popup),
+    ContentProperties = new[]
+    {
+        nameof(Popup.Child)
+    })]
 [assembly: GenerateComponent(typeof(ProgressBar))]
 [assembly: GenerateComponent(typeof(RelativePanel))]
 [assembly: GenerateComponent(typeof(RadialGradientBrush))]
@@ -178,8 +208,12 @@ using Avalonia.Controls.Primitives;
 [assembly: GenerateComponent(typeof(RefreshContainer))]
 [assembly: GenerateComponent(typeof(RefreshVisualizer))]
 [assembly: GenerateComponent(typeof(RangeBase))]
+[assembly: GenerateComponent(typeof(RepeatButton))]
+[assembly: GenerateComponent(typeof(ReversibleStackPanel))]
+[assembly: GenerateComponent(typeof(Run))]
 [assembly: GenerateComponent(typeof(ScrollBar))]
 [assembly: GenerateComponent(typeof(ScrollViewer))]
+[assembly: GenerateComponent(typeof(SelectableTextBlock))]
 [assembly: GenerateComponent(typeof(Separator))]
 [assembly: GenerateComponent(typeof(SelectingItemsControl),
     Include = new string[]
@@ -222,9 +256,11 @@ using Avalonia.Controls.Primitives;
     {
         nameof(TemplatedControl.Template)
     })]
+[assembly: GenerateComponent(typeof(TextSearch))]
 [assembly: GenerateComponent(typeof(TextBox))]
 [assembly: GenerateComponent(typeof(TextElement))]
 [assembly: GenerateComponent(typeof(TextBlock))]
+[assembly: GenerateComponent(typeof(ThemeVariantScope))]
 [assembly: GenerateComponent(typeof(Thumb))]
 [assembly: GenerateComponent(typeof(TrayIcon))]
 [assembly: GenerateComponent(typeof(ToggleButton))]
@@ -247,7 +283,11 @@ using Avalonia.Controls.Primitives;
 [assembly: GenerateComponent(typeof(TreeViewItem))]
 [assembly: GenerateComponent(typeof(TransitioningContentControl))]
 [assembly: GenerateComponent(typeof(UserControl))]
+[assembly: GenerateComponent(typeof(Underline))]
+[assembly: GenerateComponent(typeof(UniformGrid))]
 [assembly: GenerateComponent(typeof(Viewbox))]
+[assembly: GenerateComponent(typeof(VirtualizingPanel))]
+[assembly: GenerateComponent(typeof(VirtualizingStackPanel))]
 //[assembly: GenerateComponent(typeof(VirtualizingLayout))]
 
 [assembly: GenerateComponent(typeof(Visual),
@@ -343,9 +383,12 @@ using Avalonia.Controls.Primitives;
     })]
 
 // Shapes
+[assembly: GenerateComponent(typeof(Arc))]
 [assembly: GenerateComponent(typeof(Ellipse))]
 [assembly: GenerateComponent(typeof(Line))]
+[assembly: GenerateComponent(typeof(Avalonia.Controls.Shapes.Path))]
 [assembly: GenerateComponent(typeof(Polygon))]
 [assembly: GenerateComponent(typeof(Polyline))]
 [assembly: GenerateComponent(typeof(Rectangle))]
+[assembly: GenerateComponent(typeof(Sector))]
 [assembly: GenerateComponent(typeof(Shape))]
