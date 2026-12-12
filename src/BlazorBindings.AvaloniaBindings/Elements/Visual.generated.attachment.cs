@@ -25,7 +25,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Visual.SetFlowDirection((global::Avalonia.Visual)element, (A.Media.FlowDirection)Convert.ChangeType(value, typeof(A.Media.FlowDirection)));
+                        global::Avalonia.Visual.SetFlowDirection((global::Avalonia.Visual)element, AttachedPropertyRegistry.ConvertValue<A.Media.FlowDirection>(value));
                     }
                 });
         }
@@ -36,7 +36,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Visual.FlowDirection" /> property.
         /// </summary>
-        public static Visual VisualFlowDirection(this Visual element, A.Media.FlowDirection value)
+        public static Visual Visual_FlowDirection(this Visual element, A.Media.FlowDirection value)
         {
             element.AttachedProperties["Visual.FlowDirection"] = value;
             return element;

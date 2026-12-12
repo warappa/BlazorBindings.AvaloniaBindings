@@ -11,8 +11,12 @@
     </ItemsControl>
 
     <Canvas>
-        <TextBlock Tag="@("attached")" Attached="@((TextBlock t) => t.CanvasLeft(22))" Text="Positioned" />
+        <TextBlock Tag="@("attached")" Attached="@((TextBlock t) => t.Canvas_Left(22))" Text="Positioned" />
     </Canvas>
+
+    <DockPanel>
+        <TextBlock Tag="@("docked")" DockPanel.Dock="Right" Text="Docked" />
+    </DockPanel>
 
     <TextBox @bind-Text="text" />
     <TextBlock Tag="@("bound")" Text="@($"Bound: {text}")" />

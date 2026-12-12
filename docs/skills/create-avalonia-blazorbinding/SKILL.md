@@ -146,9 +146,12 @@ What gets generated:
 
   ```razor
   <Button Badge.Text="@("new")" />
-  <Button Attached="@((Button b) => b.BadgeText("new"))" />
+  <Button Attached="@((Button b) => b.Badge_Text("new"))" />
   <Button>Save <Badge_Attachment Text="new" /></Button>
   ```
+
+  The extension method is named `<Owner>_<Property>`, like the attribute `<Owner>.<Property>` (C# names can't contain
+  dots). Attribute values are converted like in XAML: `DockPanel.Dock="Left"` and `Canvas.Left="1.5"` (invariant culture).
 
 Razor treats values of `object`-typed parameters as C# (`Header="Title"` looks for a field named `Title`). Write
 string literals for them as `Header="@("Title")"`.

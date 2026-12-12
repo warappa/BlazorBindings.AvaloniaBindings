@@ -23,7 +23,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Shapes
 
     public static class EllipseExtensions
     {
-        public static Ellipse ToolTip_TipExtension(this Ellipse self, string text)
+        public static Ellipse ToolTip_Tip(this Ellipse self, string text)
         {
             self.AttachedProperties["ToolTip.Tip"] = text;
 

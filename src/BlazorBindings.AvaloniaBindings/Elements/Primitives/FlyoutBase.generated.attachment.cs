@@ -26,7 +26,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.Primitives.FlyoutBase.SetAttachedFlyout((global::Avalonia.Controls.Control)element, (ACP.FlyoutBase)Convert.ChangeType(value, typeof(ACP.FlyoutBase)));
+                        global::Avalonia.Controls.Primitives.FlyoutBase.SetAttachedFlyout((global::Avalonia.Controls.Control)element, AttachedPropertyRegistry.ConvertValue<ACP.FlyoutBase>(value));
                     }
                 });
         }
@@ -37,7 +37,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AttachedFlyout property
         /// </summary>
-        public static Control FlyoutBaseAttachedFlyout(this Control element, ACP.FlyoutBase value)
+        public static Control FlyoutBase_AttachedFlyout(this Control element, ACP.FlyoutBase value)
         {
             element.AttachedProperties["FlyoutBase.AttachedFlyout"] = value;
             return element;

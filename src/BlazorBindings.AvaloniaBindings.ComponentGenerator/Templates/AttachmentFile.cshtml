@@ -33,7 +33,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
 @foreach (var property in properties)
 {
-<text>            AttachedPropertyRegistry.RegisterAttachedPropertyHandler("@(property.OwnerName).@property.Name",
+<text>            AttachedPropertyRegistry.RegisterAttachedPropertyHandler("@(property.OwnerName).@property.RegistryName",
                 (element, value) =>
                 {
                     if (value?.Equals(AvaloniaProperty.UnsetValue) == true)
@@ -66,9 +66,9 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// @value
         /// </value>
 </text>}
-<text>        public static @property.ExtensionHostType @(property.OwnerName)@(property.Name)(this @property.ExtensionHostType element, @property.Type value)
+<text>        public static @property.ExtensionHostType @(property.OwnerName)_@(property.RegistryName)(this @property.ExtensionHostType element, @property.ValueType value)
         {
-            element.AttachedProperties["@(property.OwnerName).@property.Name"] = value;
+            element.AttachedProperties["@(property.OwnerName).@property.RegistryName"] = value;
             return element;
         }
 </text>

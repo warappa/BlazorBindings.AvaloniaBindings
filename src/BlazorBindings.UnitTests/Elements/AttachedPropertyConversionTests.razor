@@ -1,0 +1,102 @@
+@inherits ElementTestBase
+
+@using System.Globalization
+@using BlazorBindings.AvaloniaBindings.Elements.Shapes
+
+@code
+{
+    // Regression tests: attribute values and extension method arguments of attached properties went through
+    // Convert.ChangeType, which failed for strings to enums and for values that are only assignable to the type.
+
+    [AvaloniaTest]
+    public async Task EnumFromAttributeString()
+    {
+        var panel = await Render<AC.DockPanel>(
+            @<DockPanel>
+                <Button DockPanel.Dock="Left" />
+                <Button DockPanel.Dock="right" />
+            </DockPanel>);
+
+        Assert.That(AC.DockPanel.GetDock(panel.Children[0]), Is.EqualTo(AC.Dock.Left));
+        Assert.That(AC.DockPanel.GetDock(panel.Children[1]), Is.EqualTo(AC.Dock.Right));
+    }
+
+    [AvaloniaTest]
+    public async Task ToolTipPlacementFromAttributeString()
+    {
+        var button = await Render<AC.Button>(@<Button ToolTip.Placement="Bottom" />);
+
+        Assert.That(AC.ToolTip.GetPlacement(button), Is.EqualTo(AC.PlacementMode.Bottom));
+    }
+
+    [AvaloniaTest]
+    public async Task NumberFromAttributeStringUsesInvariantCulture()
+    {
+        var culture = CultureInfo.CurrentCulture;
+        CultureInfo.CurrentCulture = new CultureInfo("de-AT");
+        try
+        {
+            var canvas = await Render<AC.Canvas>(
+                @<Canvas>
+                    <Button Canvas.Left="1.5" />
+                </Canvas>);
+
+            Assert.That(AC.Canvas.GetLeft(canvas.Children[0]), Is.EqualTo(1.5));
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = culture;
+        }
+    }
+
+    [AvaloniaTest]
+    public async Task InterfaceTypedValueFromExtensionMethod()
+    {
+        var textBlock = await Render<AC.TextBlock>(
+            @<TextBlock Attached="@((TextBlock t) => t.TextElement_Foreground(Avalonia.Media.Brushes.Red))" />);
+
+        Assert.That(AC.Documents.TextElement.GetForeground(textBlock), Is.SameAs(Avalonia.Media.Brushes.Red));
+    }
+
+    [AvaloniaTest]
+    public async Task ToolTipTipFromAttribute()
+    {
+        var control = new AC.TextBlock { Text = "Close" };
+        var panel = await Render<AC.StackPanel>(
+            @<StackPanel>
+                <Button ToolTip.Tip="Close" />
+                <Button ToolTip.Tip="@control" />
+            </StackPanel>);
+
+        Assert.That(AC.ToolTip.GetTip(panel.Children[0]), Is.EqualTo("Close"));
+        Assert.That(AC.ToolTip.GetTip(panel.Children[1]), Is.SameAs(control));
+    }
+
+    [AvaloniaTest]
+    public async Task ToolTipTipFromExtensionMethod()
+    {
+        var panel = await Render<AC.StackPanel>(
+            @<StackPanel>
+                <Button Attached="@((Button b) => b.ToolTip_Tip("Close"))" />
+                <Ellipse Attached="@((Ellipse e) => e.ToolTip_Tip("Shape"))" />
+            </StackPanel>);
+
+        Assert.That(AC.ToolTip.GetTip(panel.Children[0]), Is.EqualTo("Close"));
+        Assert.That(AC.ToolTip.GetTip(panel.Children[1]), Is.EqualTo("Shape"));
+    }
+
+    [AvaloniaTest]
+    public async Task RemovedAttributeClearsToolTipTip()
+    {
+        var hasTip = true;
+        var button = await Render<AC.Button>(
+            @<Button Attached="@((Button b) => { if (hasTip) b.ToolTip_Tip("Close"); })" />);
+
+        Assert.That(AC.ToolTip.GetTip(button), Is.EqualTo("Close"));
+
+        hasTip = false;
+        StateHasChanged();
+
+        Assert.That(AC.ToolTip.GetTip(button), Is.Null);
+    }
+}

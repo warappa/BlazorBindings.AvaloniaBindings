@@ -23,7 +23,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.NativeMenu.SetMenu((global::Avalonia.AvaloniaObject)element, (AC.NativeMenu)Convert.ChangeType(value, typeof(AC.NativeMenu)));
+                        global::Avalonia.Controls.NativeMenu.SetMenu((global::Avalonia.AvaloniaObject)element, AttachedPropertyRegistry.ConvertValue<AC.NativeMenu>(value));
                     }
                 });
         }
@@ -31,7 +31,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
     public static partial class NativeMenuExtensions
     {
-        public static AvaloniaObject NativeMenuMenu(this AvaloniaObject element, AC.NativeMenu value)
+        public static AvaloniaObject NativeMenu_Menu(this AvaloniaObject element, AC.NativeMenu value)
         {
             element.AttachedProperties["NativeMenu.Menu"] = value;
             return element;

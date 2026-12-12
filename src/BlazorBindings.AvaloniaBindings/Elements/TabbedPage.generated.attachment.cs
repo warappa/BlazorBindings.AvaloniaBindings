@@ -23,7 +23,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.TabbedPage.SetIsTabEnabled((global::Avalonia.Controls.Page)element, (bool)Convert.ChangeType(value, typeof(bool)));
+                        global::Avalonia.Controls.TabbedPage.SetIsTabEnabled((global::Avalonia.Controls.Page)element, AttachedPropertyRegistry.ConvertValue<bool>(value));
                     }
                 });
         }
@@ -34,7 +34,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="F:Avalonia.Controls.TabbedPage.IsTabEnabledProperty" /> attached property.
         /// </summary>
-        public static Page TabbedPageIsTabEnabled(this Page element, bool value)
+        public static Page TabbedPage_IsTabEnabled(this Page element, bool value)
         {
             element.AttachedProperties["TabbedPage.IsTabEnabled"] = value;
             return element;

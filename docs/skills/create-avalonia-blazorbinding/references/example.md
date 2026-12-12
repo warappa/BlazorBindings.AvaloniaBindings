@@ -162,7 +162,7 @@ and inherits `ChildContent`/`Content` from the library's `ContentControl` wrappe
             <TextBlock>Title</TextBlock>
         </Header>
     </Card>
-    <TextBlock Attached="@((TextBlock t) => t.BadgeText("ext"))">x</TextBlock>
+    <TextBlock Attached="@((TextBlock t) => t.Badge_Text("ext"))">x</TextBlock>
     <Button>
         btn
         <Badge_Attachment Text="tag" />

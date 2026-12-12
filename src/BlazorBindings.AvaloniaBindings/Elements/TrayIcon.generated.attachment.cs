@@ -23,7 +23,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.TrayIcon.SetIcons((global::Avalonia.Application)element, (AC.TrayIcons)Convert.ChangeType(value, typeof(AC.TrayIcons)));
+                        global::Avalonia.Controls.TrayIcon.SetIcons((global::Avalonia.Application)element, AttachedPropertyRegistry.ConvertValue<AC.TrayIcons>(value));
                     }
                 });
         }
@@ -34,7 +34,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="T:Avalonia.Controls.TrayIcons" /> attached property.
         /// </summary>
-        public static Application TrayIconIcons(this Application element, AC.TrayIcons value)
+        public static Application TrayIcon_Icons(this Application element, AC.TrayIcons value)
         {
             element.AttachedProperties["TrayIcon.Icons"] = value;
             return element;

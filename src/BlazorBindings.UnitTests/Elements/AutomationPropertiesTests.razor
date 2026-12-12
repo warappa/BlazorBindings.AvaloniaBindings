@@ -18,7 +18,7 @@
     public async Task ExtensionMethodsSetAutomationProperties()
     {
         var button = await Render<AC.Button>(
-            @<Button Attached="@((Button b) => b.AutomationPropertiesAutomationId("SaveButton").AutomationPropertiesHelpText("Saves the file"))" />);
+            @<Button Attached="@((Button b) => b.AutomationProperties_AutomationId("SaveButton").AutomationProperties_HelpText("Saves the file"))" />);
 
         Assert.That(AA.AutomationProperties.GetAutomationId(button), Is.EqualTo("SaveButton"));
         Assert.That(AA.AutomationProperties.GetHelpText(button), Is.EqualTo("Saves the file"));
@@ -41,7 +41,7 @@
     {
         var button = await Render<AC.Button>(
             @<Button AutomationProperties.ControlTypeOverride="@AA.Peers.AutomationControlType.Hyperlink"
-                     Attached="@((Button b) => b.AutomationPropertiesIsControlElementOverride(false))" />);
+                     Attached="@((Button b) => b.AutomationProperties_IsControlElementOverride(false))" />);
 
         Assert.That(AA.AutomationProperties.GetControlTypeOverride(button), Is.EqualTo(AA.Peers.AutomationControlType.Hyperlink));
         Assert.That(AA.AutomationProperties.GetIsControlElementOverride(button), Is.False);

@@ -26,7 +26,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Input.DragDrop.SetAllowDrop((global::Avalonia.Interactivity.Interactive)element, (bool)Convert.ChangeType(value, typeof(bool)));
+                        global::Avalonia.Input.DragDrop.SetAllowDrop((global::Avalonia.Interactivity.Interactive)element, AttachedPropertyRegistry.ConvertValue<bool>(value));
                     }
                 });
         }
@@ -34,7 +34,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
     public static partial class DragDropExtensions
     {
-        public static global::BlazorBindings.AvaloniaBindings.Elements.Interactivity.Interactive DragDropAllowDrop(this global::BlazorBindings.AvaloniaBindings.Elements.Interactivity.Interactive element, bool value)
+        public static global::BlazorBindings.AvaloniaBindings.Elements.Interactivity.Interactive DragDrop_AllowDrop(this global::BlazorBindings.AvaloniaBindings.Elements.Interactivity.Interactive element, bool value)
         {
             element.AttachedProperties["DragDrop.AllowDrop"] = value;
             return element;

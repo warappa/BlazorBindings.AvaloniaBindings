@@ -23,7 +23,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.Canvas.SetBottom((global::Avalonia.AvaloniaObject)element, (double)Convert.ChangeType(value, typeof(double)));
+                        global::Avalonia.Controls.Canvas.SetBottom((global::Avalonia.AvaloniaObject)element, AttachedPropertyRegistry.ConvertValue<double>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("Canvas.Left",
@@ -35,7 +35,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.Canvas.SetLeft((global::Avalonia.AvaloniaObject)element, (double)Convert.ChangeType(value, typeof(double)));
+                        global::Avalonia.Controls.Canvas.SetLeft((global::Avalonia.AvaloniaObject)element, AttachedPropertyRegistry.ConvertValue<double>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("Canvas.Right",
@@ -47,7 +47,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.Canvas.SetRight((global::Avalonia.AvaloniaObject)element, (double)Convert.ChangeType(value, typeof(double)));
+                        global::Avalonia.Controls.Canvas.SetRight((global::Avalonia.AvaloniaObject)element, AttachedPropertyRegistry.ConvertValue<double>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("Canvas.Top",
@@ -59,7 +59,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.Canvas.SetTop((global::Avalonia.AvaloniaObject)element, (double)Convert.ChangeType(value, typeof(double)));
+                        global::Avalonia.Controls.Canvas.SetTop((global::Avalonia.AvaloniaObject)element, AttachedPropertyRegistry.ConvertValue<double>(value));
                     }
                 });
         }
@@ -70,7 +70,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the Bottom attached property.
         /// </summary>
-        public static AvaloniaObject CanvasBottom(this AvaloniaObject element, double value)
+        public static AvaloniaObject Canvas_Bottom(this AvaloniaObject element, double value)
         {
             element.AttachedProperties["Canvas.Bottom"] = value;
             return element;
@@ -78,7 +78,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the Left attached property.
         /// </summary>
-        public static AvaloniaObject CanvasLeft(this AvaloniaObject element, double value)
+        public static AvaloniaObject Canvas_Left(this AvaloniaObject element, double value)
         {
             element.AttachedProperties["Canvas.Left"] = value;
             return element;
@@ -86,7 +86,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the Right attached property.
         /// </summary>
-        public static AvaloniaObject CanvasRight(this AvaloniaObject element, double value)
+        public static AvaloniaObject Canvas_Right(this AvaloniaObject element, double value)
         {
             element.AttachedProperties["Canvas.Right"] = value;
             return element;
@@ -94,7 +94,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the Top attached property.
         /// </summary>
-        public static AvaloniaObject CanvasTop(this AvaloniaObject element, double value)
+        public static AvaloniaObject Canvas_Top(this AvaloniaObject element, double value)
         {
             element.AttachedProperties["Canvas.Top"] = value;
             return element;

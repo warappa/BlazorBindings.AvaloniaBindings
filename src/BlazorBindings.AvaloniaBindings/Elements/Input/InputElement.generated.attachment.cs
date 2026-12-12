@@ -26,7 +26,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Input.InputElement.SetIsHoldingEnabled((global::Avalonia.StyledElement)element, (bool)Convert.ChangeType(value, typeof(bool)));
+                        global::Avalonia.Input.InputElement.SetIsHoldingEnabled((global::Avalonia.StyledElement)element, AttachedPropertyRegistry.ConvertValue<bool>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("InputElement.IsHoldWithMouseEnabled",
@@ -38,7 +38,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Input.InputElement.SetIsHoldWithMouseEnabled((global::Avalonia.StyledElement)element, (bool)Convert.ChangeType(value, typeof(bool)));
+                        global::Avalonia.Input.InputElement.SetIsHoldWithMouseEnabled((global::Avalonia.StyledElement)element, AttachedPropertyRegistry.ConvertValue<bool>(value));
                     }
                 });
         }
@@ -49,7 +49,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the IsHoldingEnabled attached property.
         /// </summary>
-        public static StyledElement InputElementIsHoldingEnabled(this StyledElement element, bool value)
+        public static StyledElement InputElement_IsHoldingEnabled(this StyledElement element, bool value)
         {
             element.AttachedProperties["InputElement.IsHoldingEnabled"] = value;
             return element;
@@ -57,7 +57,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the IsHoldWithMouseEnabled attached property.
         /// </summary>
-        public static StyledElement InputElementIsHoldWithMouseEnabled(this StyledElement element, bool value)
+        public static StyledElement InputElement_IsHoldWithMouseEnabled(this StyledElement element, bool value)
         {
             element.AttachedProperties["InputElement.IsHoldWithMouseEnabled"] = value;
             return element;

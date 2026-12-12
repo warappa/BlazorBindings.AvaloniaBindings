@@ -23,7 +23,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.Flex.SetAlignSelf((global::Avalonia.Layout.Layoutable)element, value is null ? null : (Nullable<AC.FlexAlignItems>)Convert.ChangeType(value, typeof(AC.FlexAlignItems)));
+                        global::Avalonia.Controls.Flex.SetAlignSelf((global::Avalonia.Layout.Layoutable)element, AttachedPropertyRegistry.ConvertValue<Nullable<AC.FlexAlignItems>>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("Flex.Basis",
@@ -35,7 +35,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.Flex.SetBasis((global::Avalonia.Layout.Layoutable)element, (AC.FlexBasis)Convert.ChangeType(value, typeof(AC.FlexBasis)));
+                        global::Avalonia.Controls.Flex.SetBasis((global::Avalonia.Layout.Layoutable)element, AttachedPropertyRegistry.ConvertValue<AC.FlexBasis>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("Flex.Grow",
@@ -47,7 +47,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.Flex.SetGrow((global::Avalonia.Layout.Layoutable)element, (double)Convert.ChangeType(value, typeof(double)));
+                        global::Avalonia.Controls.Flex.SetGrow((global::Avalonia.Layout.Layoutable)element, AttachedPropertyRegistry.ConvertValue<double>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("Flex.Order",
@@ -59,7 +59,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.Flex.SetOrder((global::Avalonia.Layout.Layoutable)element, (int)Convert.ChangeType(value, typeof(int)));
+                        global::Avalonia.Controls.Flex.SetOrder((global::Avalonia.Layout.Layoutable)element, AttachedPropertyRegistry.ConvertValue<int>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("Flex.Shrink",
@@ -71,7 +71,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.Flex.SetShrink((global::Avalonia.Layout.Layoutable)element, (double)Convert.ChangeType(value, typeof(double)));
+                        global::Avalonia.Controls.Flex.SetShrink((global::Avalonia.Layout.Layoutable)element, AttachedPropertyRegistry.ConvertValue<double>(value));
                     }
                 });
         }
@@ -82,7 +82,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines an attached property to control the cross-axis alignment of a specific child in a flex layout.
         /// </summary>
-        public static global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable FlexAlignSelf(this global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable element, Nullable<AC.FlexAlignItems> value)
+        public static global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable Flex_AlignSelf(this global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable element, Nullable<AC.FlexAlignItems> value)
         {
             element.AttachedProperties["Flex.AlignSelf"] = value;
             return element;
@@ -90,7 +90,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines an attached property to control the initial main-axis size of a specific child in a flex layout.
         /// </summary>
-        public static global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable FlexBasis(this global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable element, AC.FlexBasis value)
+        public static global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable Flex_Basis(this global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable element, AC.FlexBasis value)
         {
             element.AttachedProperties["Flex.Basis"] = value;
             return element;
@@ -98,7 +98,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines an attached property to control the factor by which a specific child can grow along the main-axis in a flex layout.
         /// </summary>
-        public static global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable FlexGrow(this global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable element, double value)
+        public static global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable Flex_Grow(this global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable element, double value)
         {
             element.AttachedProperties["Flex.Grow"] = value;
             return element;
@@ -106,7 +106,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines an attached property to control the order of a specific child in a flex layout.
         /// </summary>
-        public static global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable FlexOrder(this global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable element, int value)
+        public static global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable Flex_Order(this global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable element, int value)
         {
             element.AttachedProperties["Flex.Order"] = value;
             return element;
@@ -114,7 +114,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines an attached property to control the factor by which a specific child can shrink along the main-axis in a flex layout.
         /// </summary>
-        public static global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable FlexShrink(this global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable element, double value)
+        public static global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable Flex_Shrink(this global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable element, double value)
         {
             element.AttachedProperties["Flex.Shrink"] = value;
             return element;

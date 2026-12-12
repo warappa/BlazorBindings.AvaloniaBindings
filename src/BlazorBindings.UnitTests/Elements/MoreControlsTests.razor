@@ -99,7 +99,7 @@
         var flexPanel = await Render<AC.FlexPanel>(
             @<FlexPanel Direction="AC.FlexDirection.Column" Wrap="AC.FlexWrap.Wrap">
                 <TextBlock Flex.Grow="2">grow</TextBlock>
-                <TextBlock Attached="@((TextBlock t) => t.FlexOrder(-1))">first</TextBlock>
+                <TextBlock Attached="@((TextBlock t) => t.Flex_Order(-1))">first</TextBlock>
                 <TextBlock>
                     attached
                     <Flex_Attachment Shrink="0" />
@@ -168,7 +168,7 @@
         var button = await Render<AC.Button>(
             @<Button KeyboardNavigation.IsTabStop="false"
                      DragDrop.AllowDrop="true"
-                     Attached="@((Button b) => b.KeyboardNavigationTabIndex(3))">
+                     Attached="@((Button b) => b.KeyboardNavigation_TabIndex(3))">
                 <TextSearch_Attachment Text="Search me" />
             </Button>);
 

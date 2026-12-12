@@ -35,7 +35,7 @@
                             <Button class="bold" OnClick="@(async () => await navigation.PushModalAsync(GetModalFragment()))">Open Modal</Button>
 
                             <Canvas Width="200" Height="100" Background="Brushes.DarkOrchid" ClipToBounds="true">
-                                <TextBlock Attached="@((TextBlock x) => x.CanvasLeft(22))">Canvas positioned text block
+                                <TextBlock Attached="@((TextBlock x) => x.Canvas_Left(22))">Canvas positioned text block
 
                                     <Canvas_Attachment Top="30"></Canvas_Attachment>
                                 </TextBlock>
@@ -95,7 +95,7 @@
                             </StackPanel>
                             <Slider @bind-Value="slider"></Slider>
 
-                            @* Attached="@((x) => x.ToolTip_TipExtension("func 5 tool tip"))" *@
+                            @* Attached="@((x) => x.ToolTip_Tip("func 5 tool tip"))" *@
                             <Ellipse Width="slider" Height="slider/2" Fill="Brushes.Green"
                                      Attached="@((Ellipse x) => { })">
                                 <ToolTip_Attachment Placement="global::Avalonia.Controls.PlacementMode.Bottom">

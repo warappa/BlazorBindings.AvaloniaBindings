@@ -26,7 +26,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.Primitives.TextSearch.SetTextBinding((global::Avalonia.AvaloniaObject)element, (global::Avalonia.Data.BindingBase)Convert.ChangeType(value, typeof(global::Avalonia.Data.BindingBase)));
+                        global::Avalonia.Controls.Primitives.TextSearch.SetTextBinding((global::Avalonia.AvaloniaObject)element, AttachedPropertyRegistry.ConvertValue<global::Avalonia.Data.BindingBase>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("TextSearch.Text",
@@ -38,7 +38,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.Primitives.TextSearch.SetText((global::Avalonia.AvaloniaObject)element, (string)Convert.ChangeType(value, typeof(string)));
+                        global::Avalonia.Controls.Primitives.TextSearch.SetText((global::Avalonia.AvaloniaObject)element, AttachedPropertyRegistry.ConvertValue<string>(value));
                     }
                 });
         }
@@ -49,7 +49,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the TextBinding attached property. The binding will be applied to each item during text search in <see cref="T:Avalonia.Controls.Primitives.SelectingItemsControl" /> (such as <see cref="T:Avalonia.Controls.ComboBox" />).
         /// </summary>
-        public static AvaloniaObject TextSearchTextBinding(this AvaloniaObject element, global::Avalonia.Data.BindingBase value)
+        public static AvaloniaObject TextSearch_TextBinding(this AvaloniaObject element, global::Avalonia.Data.BindingBase value)
         {
             element.AttachedProperties["TextSearch.TextBinding"] = value;
             return element;
@@ -57,7 +57,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the Text attached property. This text will be considered during text search in <see cref="T:Avalonia.Controls.Primitives.SelectingItemsControl" /> (such as <see cref="T:Avalonia.Controls.ComboBox" />). This property is usually applied to an item container directly.
         /// </summary>
-        public static AvaloniaObject TextSearchText(this AvaloniaObject element, string value)
+        public static AvaloniaObject TextSearch_Text(this AvaloniaObject element, string value)
         {
             element.AttachedProperties["TextSearch.Text"] = value;
             return element;
