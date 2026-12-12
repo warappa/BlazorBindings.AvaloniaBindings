@@ -327,7 +327,7 @@ namespace {componentNamespace}
             handleAttachedPopertiesBuilder.AppendLine($$"""
                                     if ({{attached.ComponentFieldName}} == {{avaloniaAttachedPropertyName}}.GetDefaultValue(parentElement.GetType()))
                                     {
-                                        (({{attached.HostType}})parentElement).ClearValue({{avaloniaAttachedPropertyName}});
+                                        (({{(attached.HostType.TypeKind == TypeKind.Interface ? "Avalonia.AvaloniaObject" : attached.HostType.ToString())}})parentElement).ClearValue({{avaloniaAttachedPropertyName}});
                                     }
                                     else
                                     {
@@ -609,7 +609,7 @@ namespace {componentNamespace}
     private static readonly List<string> ReservedKeywords = new List<string>
         { "class", };
 
-    private string GetComponentGroup(INamedTypeSymbol typeToGenerate)
+    internal static string GetComponentGroup(INamespaceOrTypeSymbol typeToGenerate)
     {
         var nsName = typeToGenerate.ContainingNamespace.GetFullName();
         var parts = nsName.Split('.')
@@ -618,7 +618,7 @@ namespace {componentNamespace}
         return string.Join('.', parts);
     }
 
-    private string GetComponentNamespace(INamedTypeSymbol typeToGenerate)
+    internal static string GetComponentNamespace(INamespaceOrTypeSymbol typeToGenerate)
     {
         var group = GetComponentGroup(typeToGenerate);
         return string.IsNullOrEmpty(group) ? "BlazorBindings.AvaloniaBindings.Elements" : $"BlazorBindings.AvaloniaBindings.Elements.{group}";
