@@ -48,6 +48,9 @@ public sealed class WrapperGenerator : IIncrementalGenerator
     /// </summary>
     public const string ManifestHintName = "WrapperManifest.g.cs";
 
+    private const string RazorProjectProperty = "build_property.UsingMicrosoftNETSdkRazor";
+    private const string BeforeCompileProperty = "build_property.BlazorBindingsWrappersBeforeCompile";
+
     public void Initialize(IncrementalGeneratorInitializationContext context)
     {
         // Cheap syntax check, so projects without the attributes (e.g. every app using the library) skip the rest.
@@ -94,6 +97,22 @@ public sealed class WrapperGenerator : IIncrementalGenerator
             }
         });
 
+        // A Razor project that generates components can't use them in its own .razor files (see the class remarks),
+        // unless the package's same-project mode generates them before the compilation.
+        var hintSameProjectMode = context.AnalyzerConfigOptionsProvider
+            .Select(static (options, _) => options.GlobalOptions.TryGetValue(RazorProjectProperty, out var razor)
+                && string.Equals(razor, "true", StringComparison.OrdinalIgnoreCase)
+                && (!options.GlobalOptions.TryGetValue(BeforeCompileProperty, out var mode) || mode is null or ""));
+
+        context.RegisterSourceOutput(outputs.Collect().Combine(hintSameProjectMode), static (context, input) =>
+        {
+            var (outputs, hint) = input;
+            if (hint && outputs.Any(output => output.Component is not null || output.Attachment is not null))
+            {
+                context.ReportDiagnostic(Diagnostic.Create(DiagnosticDescriptors.WrappersNotVisibleToRazor, Location.None));
+            }
+        });
+
         var writeManifest = context.AnalyzerConfigOptionsProvider
             .Select(static (options, _) => options.GlobalOptions.TryGetValue(ManifestProperty, out var value)
                 && string.Equals(value, "true", StringComparison.OrdinalIgnoreCase));
@@ -101,7 +120,10 @@ public sealed class WrapperGenerator : IIncrementalGenerator
         context.RegisterSourceOutput(outputs.Collect().Combine(writeManifest), static (context, input) =>
         {
             var (outputs, writeManifest) = input;
-            if (!writeManifest)
+
+            // No manifest after an error: the build fails, and the next one must not take an incomplete set of files
+            // as up to date (same-project mode) or delete the wrappers of the failed types (Elements/ mirror).
+            if (!writeManifest || outputs.Any(output => output.ErrorMessage is not null))
                 return;
 
             var hintNames = outputs

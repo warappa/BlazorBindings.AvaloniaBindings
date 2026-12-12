@@ -6,3 +6,4 @@
 Rule ID | Category | Severity | Notes
 --------|----------|----------|-------
 BBAG001 | BlazorBindings.AvaloniaBindings.ComponentGenerator | Error | DiagnosticDescriptors
+BBAG002 | BlazorBindings.AvaloniaBindings.ComponentGenerator | Warning | DiagnosticDescriptors

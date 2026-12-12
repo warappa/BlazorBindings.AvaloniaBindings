@@ -24,7 +24,6 @@
     <ProjectReference Include="$(MSBuildThisFileDirectory)../BlazorBindings.AvaloniaBindings.ComponentGenerator.csproj"
                       OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
     <Compile Remove="Elements/**/*.generated.cs;Elements/**/*.generated.attachment.cs" />
-    <CompilerVisibleProperty Include="BlazorBindingsWrapperManifest" />
   </ItemGroup>
 
   <Import Project="$(MSBuildThisFileDirectory)../../BlazorBindings.AvaloniaBindings/buildTransitive/BlazorBindings.AvaloniaBindings.ComponentGenerator.targets" />

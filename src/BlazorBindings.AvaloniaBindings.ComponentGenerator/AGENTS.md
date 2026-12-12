@@ -20,9 +20,17 @@ Where it runs:
   committed for reviewable diffs but **not compiled** (the compiler has the generated sources). CI fails if a build
   changes them.
 - **For consumers**, it ships in the `BlazorBindings.AvaloniaBindings` package (`analyzers/dotnet/cs`), with
-  `buildTransitive/BlazorBindings.AvaloniaBindings.ComponentGenerator.targets` (reference XML docs, see Gotchas).
-- Razor can't see source generator output of the same project: wrappers are usable from `.razor` files in projects
-  that reference the generating project, not in the generating project itself.
+  `buildTransitive/BlazorBindings.AvaloniaBindings.ComponentGenerator.targets` (reference XML docs, see Gotchas, and
+  same-project mode).
+- Razor can't see source generator output of the same project: by default, wrappers are usable from `.razor` files
+  in projects that reference the generating project. A Razor project that generates wrappers gets the hint `BBAG002`.
+- **Same-project mode** (`<BlazorBindingsWrappersBeforeCompile>true</BlazorBindingsWrappersBeforeCompile>`, for apps
+  with controls and pages in one project): before `BeforeCompile`, the package targets run the SDK's compiler with
+  the project's sources, references and the generator into `obj/.../bbwrappers/` (`/generatedfilesout`). That
+  compilation fails (no Razor output yet) and only its generated files are used: they are added as `Compile` items
+  (per the manifest), and the generator is removed from the real compilation. Only generator, command-line and
+  generator-load errors of that run are reported (`CustomErrorRegularExpression`). Incremental via
+  `Inputs`/`Outputs` (manifest); the generator writes no manifest after an error, so the next build reports it again.
 
 ## Map
 
@@ -40,7 +48,7 @@ Where it runs:
 | `GeneratedPropertyInfo.RenderFragment.cs` | `RenderFragment` parameters (`ContentProperties`, templates, item lists) and which `RenderTreeBuilderHelper` method renders them |
 | `GeneratedFieldInfo.cs` | Attached properties discovered from static `AvaloniaProperty` fields |
 | `Extensions/SymbolExtensions.cs` | Roslyn symbol helpers |
-| `DiagnosticDescriptors.cs`, `AnalyzerReleases.*.md` | The generator's diagnostics (`BBAG001`) and their release tracking |
+| `DiagnosticDescriptors.cs`, `AnalyzerReleases.*.md` | The generator's diagnostics (`BBAG001` errors, `BBAG002` same-project hint) and their release tracking |
 | `build/GeneratedWrappers.targets` | Repository-only MSBuild wiring (analyzer reference, mirror into `Elements/`) |
 
 Layout changes go into `Templates/`; decisions about *what* to generate (filtering, type mapping, naming) go into the
@@ -82,6 +90,7 @@ There are no unit tests for the generator. **The regenerated `Elements/` folder 
 - The compiler doesn't delete files it emitted for earlier builds. The generator writes `WrapperManifest.g.cs` (a
   comment listing the current files) when `BlazorBindingsWrapperManifest` is set; the mirror copies only those and
   deletes other `*.generated*.cs` in `Elements/`. Hand-written partials never match that pattern; keep it that way.
+  No manifest is written when a type fails (`BBAG001`), so a failed build never deletes the wrappers of that type.
 - The mirror is skipped in design-time builds (the compiler doesn't run there), so an IDE doesn't update `Elements/`;
   a real build does.
 - Emitted files start with a UTF-8 BOM (the compiler writes them that way). Leave it.
@@ -101,6 +110,9 @@ There are no unit tests for the generator. **The regenerated `Elements/` folder 
 - Generated code must compile without warnings. If the native API is obsolete, skip the member (properties,
   fields and events all check `IsObsolete`) rather than emitting `#pragma`s.
 - Removing a generated parameter is a **breaking change** for library users. Call it out in the commit message.
+- Same-project mode must stay working: changes to the package targets or to the generator's MSBuild inputs
+  (properties, additional files) are tested against a consumer project with the flag on (see the worked example in
+  `docs/skills/create-avalonia-blazorbinding/references/example.md`).
 - Generated code also compiles in **consumer assemblies** (apps generating wrappers for their own controls, see
   `docs/skills/create-avalonia-blazorbinding`). There, `MyApp.Controls.X` inside
   `namespace BlazorBindings.AvaloniaBindings.Elements` resolves `MyApp` to the generated sibling namespace

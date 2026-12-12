@@ -1,15 +1,27 @@
 <Project>
   <!--
-    Feeds the component generator (analyzers/dotnet/cs in this package) with the XML documentation of referenced
-    assemblies, so generated components carry the doc comments of the wrapped Avalonia members. The compiler doesn't
-    load reference documentation itself, so a source generator can't get it otherwise.
+    MSBuild support for the component generator (analyzers/dotnet/cs in this package), which generates Blazor
+    components for the types registered with [assembly: GenerateComponent(typeof(MyControl))].
 
-    Only package and project references are passed, not the framework reference packs (large and never wrapped).
-    The generator reads a file only if the assembly contains a type it wraps.
-    Opt out with <BlazorBindingsReferenceDocs>false</BlazorBindingsReferenceDocs>.
+    1. Reference documentation: the compiler doesn't load the XML documentation of referenced assemblies, so a source
+       generator can't copy the doc comments of wrapped members otherwise. The XML files next to referenced DLLs are
+       passed as additional files. Framework reference packs are skipped (large, never wrapped), and the generator
+       reads a file only if the assembly contains a type it wraps.
+       Opt out with <BlazorBindingsReferenceDocs>false</BlazorBindingsReferenceDocs>.
+
+    2. Same-project mode, <BlazorBindingsWrappersBeforeCompile>true</BlazorBindingsWrappersBeforeCompile>:
+       Razor can't see source generator output of its own project, so by default the generated components can only
+       be used in .razor files of projects that reference this one. In this mode the generator runs before the
+       compilation instead, in a separate run of the SDK's compiler, and its files are added as normal sources
+       (obj/.../bbwrappers/), so .razor files of the same project can use them. That run only needs the controls: errors
+       of code that references Razor components are expected there and ignored. Generator errors are reported.
   -->
   <ItemGroup>
     <CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="BlazorBindingsReferenceDoc" />
+    <!-- For the generator's hint (BBAG002) to Razor projects that generate wrappers without same-project mode. -->
+    <CompilerVisibleProperty Include="UsingMicrosoftNETSdkRazor" />
+    <CompilerVisibleProperty Include="BlazorBindingsWrappersBeforeCompile" />
+    <CompilerVisibleProperty Include="BlazorBindingsWrapperManifest" />
   </ItemGroup>
 
   <Target Name="BlazorBindingsAddReferenceDocs"
@@ -22,6 +34,92 @@
       <AdditionalFiles Include="@(_BlazorBindingsReferenceDocCandidate)"
                        Condition="Exists('%(Identity)')"
                        BlazorBindingsReferenceDoc="true" />
+    </ItemGroup>
+  </Target>
+
+  <!-- Same-project mode -->
+
+  <PropertyGroup Condition="'$(BlazorBindingsWrappersBeforeCompile)' == 'true'">
+    <!-- The generator lists its files in WrapperManifest.g.cs (the output folder can hold files of earlier runs). -->
+    <BlazorBindingsWrapperManifest>true</BlazorBindingsWrapperManifest>
+  </PropertyGroup>
+
+  <Target Name="_BlazorBindingsPrepareWrappersBeforeCompile" Condition="'$(BlazorBindingsWrappersBeforeCompile)' == 'true'">
+    <PropertyGroup>
+      <_BlazorBindingsWrappersDir>$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(IntermediateOutputPath)', 'bbwrappers'))</_BlazorBindingsWrappersDir>
+      <_BlazorBindingsWrappersGeneratedDir>$(_BlazorBindingsWrappersDir)g/</_BlazorBindingsWrappersGeneratedDir>
+      <_BlazorBindingsWrappersOutputDir>$([MSBuild]::NormalizeDirectory('$(_BlazorBindingsWrappersGeneratedDir)', 'BlazorBindings.AvaloniaBindings.ComponentGenerator', 'BlazorBindings.AvaloniaBindings.ComponentGenerator.WrapperGenerator'))</_BlazorBindingsWrappersOutputDir>
+      <_BlazorBindingsWrappersManifest>$(_BlazorBindingsWrappersOutputDir)WrapperManifest.g.cs</_BlazorBindingsWrappersManifest>
+    </PropertyGroup>
+    <ItemGroup>
+      <_BlazorBindingsGeneratorAnalyzer Include="@(Analyzer)" Condition="'%(Filename)' == 'BlazorBindings.AvaloniaBindings.ComponentGenerator'" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="_BlazorBindingsGenerateWrappersBeforeCompile"
+          BeforeTargets="BeforeCompile"
+          DependsOnTargets="ResolveReferences;FindReferenceAssembliesForReferences;_BlazorBindingsPrepareWrappersBeforeCompile;GenerateMSBuildEditorConfigFile"
+          Condition="'$(BlazorBindingsWrappersBeforeCompile)' == 'true' and '$(DesignTimeBuild)' != 'true'"
+          Inputs="$(MSBuildAllProjects);@(Compile);@(ReferencePathWithRefAssemblies);@(_BlazorBindingsGeneratorAnalyzer);@(EditorConfigFiles)"
+          Outputs="$(_BlazorBindingsWrappersManifest)">
+    <PropertyGroup>
+      <_BlazorBindingsDotnet>$(DOTNET_HOST_PATH)</_BlazorBindingsDotnet>
+      <_BlazorBindingsDotnet Condition="'$(_BlazorBindingsDotnet)' == ''">dotnet</_BlazorBindingsDotnet>
+      <_BlazorBindingsCompiler Condition="'$(MSBuildRuntimeType)' == 'Core'">"$(_BlazorBindingsDotnet)" "$(RoslynTargetsPath)/bincore/csc.dll"</_BlazorBindingsCompiler>
+      <_BlazorBindingsCompiler Condition="'$(MSBuildRuntimeType)' != 'Core'">"$(RoslynTargetsPath)\csc.exe"</_BlazorBindingsCompiler>
+      <_BlazorBindingsUnsafe Condition="'$(AllowUnsafeBlocks)' == 'true'">/unsafe+</_BlazorBindingsUnsafe>
+    </PropertyGroup>
+    <ItemGroup>
+      <_BlazorBindingsDefine Include="$(DefineConstants)" />
+      <_BlazorBindingsCompilerArg Include="/nologo;/nostdlib+;/target:library;/deterministic+;/warn:0" />
+      <_BlazorBindingsCompilerArg Include="/out:&quot;$(_BlazorBindingsWrappersDir)pass.dll&quot;" />
+      <_BlazorBindingsCompilerArg Include="/langversion:$(LangVersion)" Condition="'$(LangVersion)' != ''" />
+      <_BlazorBindingsCompilerArg Include="/nullable:$(Nullable)" Condition="'$(Nullable)' != ''" />
+      <_BlazorBindingsCompilerArg Include="@(_BlazorBindingsDefine->'/define:%(Identity)')" />
+      <_BlazorBindingsCompilerArg Include="$(_BlazorBindingsUnsafe)" Condition="'$(_BlazorBindingsUnsafe)' != ''" />
+      <_BlazorBindingsCompilerArg Include="@(ReferencePathWithRefAssemblies->'/reference:&quot;%(FullPath)&quot;')" />
+      <_BlazorBindingsCompilerArg Include="@(_BlazorBindingsGeneratorAnalyzer->'/analyzer:&quot;%(FullPath)&quot;')" />
+      <_BlazorBindingsCompilerArg Include="@(EditorConfigFiles->'/analyzerconfig:&quot;%(FullPath)&quot;')" />
+      <_BlazorBindingsCompilerArg Include="@(AdditionalFiles->'/additionalfile:&quot;%(FullPath)&quot;')" />
+      <_BlazorBindingsCompilerArg Include="/generatedfilesout:&quot;$(_BlazorBindingsWrappersGeneratedDir.TrimEnd('/').TrimEnd('\'))&quot;" />
+      <_BlazorBindingsCompilerArg Include="@(Compile->'&quot;%(FullPath)&quot;')" />
+    </ItemGroup>
+
+    <Warning Condition="'@(_BlazorBindingsGeneratorAnalyzer)' == ''"
+             Text="BlazorBindingsWrappersBeforeCompile is set, but the component generator isn't referenced (BlazorBindings.AvaloniaBindings package with its analyzers), so no components are generated." />
+
+    <!-- Also removes the manifest: without one, the next build runs this target again. -->
+    <RemoveDir Directories="$(_BlazorBindingsWrappersDir)" />
+    <MakeDir Directories="$(_BlazorBindingsWrappersGeneratedDir)" />
+    <WriteLinesToFile File="$(_BlazorBindingsWrappersDir)pass.rsp" Lines="@(_BlazorBindingsCompilerArg)" Overwrite="true" />
+
+    <!--
+      The compilation itself is expected to fail (no Razor sources): only its generated files are used, and its output
+      is logged with low importance. The generator writes no manifest when it reports an error, so the next build
+      reports it again. Reported as errors: generator errors (BBAG), a generator that failed to load or
+      run (CS8032, CS8784, CS8785), command-line errors (CS2xxx), missing references (CS0006) and files that couldn't
+      be written (CS0016).
+    -->
+    <Exec Command="$(_BlazorBindingsCompiler) /noconfig @&quot;$(_BlazorBindingsWrappersDir)pass.rsp&quot;"
+          IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true"
+          CustomErrorRegularExpression="(error (BBAG\d+|CS2\d{3}|CS0006|CS0016)|warning (CS8032|CS8784|CS8785)):"
+          StandardOutputImportance="low" StandardErrorImportance="low" EchoOff="true" />
+  </Target>
+
+  <!-- Also in design-time builds, so the IDE's Razor tooling knows the components (from the last build). -->
+  <Target Name="_BlazorBindingsAddWrappersBeforeCompile"
+          AfterTargets="_BlazorBindingsGenerateWrappersBeforeCompile"
+          BeforeTargets="BeforeCompile"
+          DependsOnTargets="_BlazorBindingsPrepareWrappersBeforeCompile"
+          Condition="'$(BlazorBindingsWrappersBeforeCompile)' == 'true'">
+    <ReadLinesFromFile File="$(_BlazorBindingsWrappersManifest)" Condition="Exists('$(_BlazorBindingsWrappersManifest)')">
+      <Output TaskParameter="Lines" ItemName="_BlazorBindingsWrapperManifestLine" />
+    </ReadLinesFromFile>
+    <ItemGroup>
+      <_BlazorBindingsWrapperName Include="@(_BlazorBindingsWrapperManifestLine)" Condition="'%(Identity)' != '/*' and '%(Identity)' != '*/'" />
+      <Compile Include="@(_BlazorBindingsWrapperName->'$(_BlazorBindingsWrappersOutputDir)%(Identity)')" />
+      <!-- The generated files are sources now: generating them again in the compilation would duplicate them. -->
+      <Analyzer Remove="@(_BlazorBindingsGeneratorAnalyzer)" />
     </ItemGroup>
   </Target>
 </Project>

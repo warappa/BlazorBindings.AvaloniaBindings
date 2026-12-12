@@ -11,4 +11,12 @@ internal static class DiagnosticDescriptors
         category: "BlazorBindings.AvaloniaBindings.ComponentGenerator",
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
+
+    public static readonly DiagnosticDescriptor WrappersNotVisibleToRazor = new(
+        id: "BBAG002",
+        title: "Generated components aren't usable in .razor files of this project",
+        messageFormat: "Razor can't see components generated in its own project. To use them in .razor files of this project, set <BlazorBindingsWrappersBeforeCompile>true</BlazorBindingsWrappersBeforeCompile>. If only other projects use them, set it to false to silence this warning.",
+        category: "BlazorBindings.AvaloniaBindings.ComponentGenerator",
+        defaultSeverity: DiagnosticSeverity.Warning,
+        isEnabledByDefault: true);
 }
