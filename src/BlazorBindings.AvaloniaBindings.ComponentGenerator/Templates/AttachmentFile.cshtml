@@ -112,8 +112,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
     }
 <text>        private @Model.ParentType _parent;
 
-        // Names of the parameters the component was given explicitly; the others fall back to the
-        // attached property's default when attached (a value equal to the CLR default can be intended).
+        // Names of the parameters the component was given explicitly. Only these are applied to and cleared from
+        // the parent: others may be set another way (Attached, attributes) and must stay untouched.
         private readonly HashSet<string> _setParameters = new();
 
         public object TargetElement => _parent;
@@ -168,13 +168,16 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 </text>
     foreach (var property in valueProperties)
     {
-<text>                if (@property.Name == @(Model.AvaloniaType).@(property.Name)Property.GetDefaultValue(parentElement.GetType()))
+<text>                if (_setParameters.Contains(nameof(@property.Name)))
                 {
-                    ((@property.ClearValueHostType)parentElement).ClearValue(@(Model.AvaloniaType).@(property.Name)Property);
-                }
-                else
-                {
-                    @(Model.AvaloniaType).Set@(property.Name)((@property.HostType)parentElement, @property.Name);
+                    if (@property.Name == @(Model.AvaloniaType).@(property.Name)Property.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((@property.ClearValueHostType)parentElement).ClearValue(@(Model.AvaloniaType).@(property.Name)Property);
+                    }
+                    else
+                    {
+                        @(Model.AvaloniaType).Set@(property.Name)((@property.HostType)parentElement, @property.Name);
+                    }
                 }
 </text>
     }
@@ -213,15 +216,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 <text>
         void INonPhysicalChild.SetParent(object parentElement)
         {
-            var parentType = parentElement?.GetType();
-            if (parentType is not null)
+            if (parentElement is not null)
             {
-</text>
-    foreach (var property in valueProperties)
-    {
-@:                @property.Name = _setParameters.Contains(nameof(@property.Name)) ? @property.Name : @(Model.AvaloniaType).@(property.Name)Property.GetDefaultValue(parentType);
-    }
-<text>
                 TryUpdateParent(parentElement);
 </text>
     if (contentValueProperties.Count > 0)
@@ -238,28 +234,29 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 </text>
     if (contentProperties.Count > 0)
     {
-<text>            if (_parent is not null)
-            {
-</text>
         foreach (var property in contentProperties)
         {
-@:                @(Model.AvaloniaType).Set@(property.AvaloniaName)(_parent, default);
-        }
-<text>            }
+            var setByValue = property.ContentValueName is null ? "" : $" || _setParameters.Contains(nameof({property.ContentValueName}))";
+<text>            if (_parent is not null && (@property.Name is not null@(setByValue)))
+            {
+                @(Model.AvaloniaType).Set@(property.AvaloniaName)(_parent, default);
+            }
 
 </text>
+        }
     }
-<text>            var parentType = parentElement?.GetType();
-            if (parentType is not null)
+<text>            if (parentElement is not null)
             {
 </text>
     foreach (var property in valueProperties)
     {
-@:                @property.Name = @(Model.AvaloniaType).@(property.Name)Property.GetDefaultValue(parentType);
+<text>                if (_setParameters.Contains(nameof(@property.Name)))
+                {
+                    ((@property.ClearValueHostType)parentElement).ClearValue(@(Model.AvaloniaType).@(property.Name)Property);
+                }
+</text>
     }
-<text>
-                TryUpdateParent(parentElement);
-            }
+<text>            }
 
             _parent = null;
         }

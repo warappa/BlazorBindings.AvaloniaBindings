@@ -425,8 +425,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         private global::Avalonia.AvaloniaObject _parent;
 
-        // Names of the parameters the component was given explicitly; the others fall back to the
-        // attached property's default when attached (a value equal to the CLR default can be intended).
+        // Names of the parameters the component was given explicitly. Only these are applied to and cleared from
+        // the parent: others may be set another way (Attached, attributes) and must stay untouched.
         private readonly HashSet<string> _setParameters = new();
 
         public object TargetElement => _parent;
@@ -548,159 +548,189 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             if (parentElement is not null)
             {
-                if (Above == global::Avalonia.Controls.RelativePanel.AboveProperty.GetDefaultValue(parentElement.GetType()))
+                if (_setParameters.Contains(nameof(Above)))
                 {
-                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AboveProperty);
+                    if (Above == global::Avalonia.Controls.RelativePanel.AboveProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AboveProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.RelativePanel.SetAbove((global::Avalonia.AvaloniaObject)parentElement, Above);
+                    }
                 }
-                else
+                if (_setParameters.Contains(nameof(AlignBottomWithPanel)))
                 {
-                    global::Avalonia.Controls.RelativePanel.SetAbove((global::Avalonia.AvaloniaObject)parentElement, Above);
+                    if (AlignBottomWithPanel == global::Avalonia.Controls.RelativePanel.AlignBottomWithPanelProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignBottomWithPanelProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.RelativePanel.SetAlignBottomWithPanel((global::Avalonia.AvaloniaObject)parentElement, AlignBottomWithPanel);
+                    }
                 }
-                if (AlignBottomWithPanel == global::Avalonia.Controls.RelativePanel.AlignBottomWithPanelProperty.GetDefaultValue(parentElement.GetType()))
+                if (_setParameters.Contains(nameof(AlignBottomWith)))
                 {
-                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignBottomWithPanelProperty);
+                    if (AlignBottomWith == global::Avalonia.Controls.RelativePanel.AlignBottomWithProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignBottomWithProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.RelativePanel.SetAlignBottomWith((global::Avalonia.AvaloniaObject)parentElement, AlignBottomWith);
+                    }
                 }
-                else
+                if (_setParameters.Contains(nameof(AlignHorizontalCenterWithPanel)))
                 {
-                    global::Avalonia.Controls.RelativePanel.SetAlignBottomWithPanel((global::Avalonia.AvaloniaObject)parentElement, AlignBottomWithPanel);
+                    if (AlignHorizontalCenterWithPanel == global::Avalonia.Controls.RelativePanel.AlignHorizontalCenterWithPanelProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignHorizontalCenterWithPanelProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.RelativePanel.SetAlignHorizontalCenterWithPanel((global::Avalonia.AvaloniaObject)parentElement, AlignHorizontalCenterWithPanel);
+                    }
                 }
-                if (AlignBottomWith == global::Avalonia.Controls.RelativePanel.AlignBottomWithProperty.GetDefaultValue(parentElement.GetType()))
+                if (_setParameters.Contains(nameof(AlignHorizontalCenterWith)))
                 {
-                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignBottomWithProperty);
+                    if (AlignHorizontalCenterWith == global::Avalonia.Controls.RelativePanel.AlignHorizontalCenterWithProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignHorizontalCenterWithProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.RelativePanel.SetAlignHorizontalCenterWith((global::Avalonia.AvaloniaObject)parentElement, AlignHorizontalCenterWith);
+                    }
                 }
-                else
+                if (_setParameters.Contains(nameof(AlignLeftWithPanel)))
                 {
-                    global::Avalonia.Controls.RelativePanel.SetAlignBottomWith((global::Avalonia.AvaloniaObject)parentElement, AlignBottomWith);
+                    if (AlignLeftWithPanel == global::Avalonia.Controls.RelativePanel.AlignLeftWithPanelProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignLeftWithPanelProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.RelativePanel.SetAlignLeftWithPanel((global::Avalonia.AvaloniaObject)parentElement, AlignLeftWithPanel);
+                    }
                 }
-                if (AlignHorizontalCenterWithPanel == global::Avalonia.Controls.RelativePanel.AlignHorizontalCenterWithPanelProperty.GetDefaultValue(parentElement.GetType()))
+                if (_setParameters.Contains(nameof(AlignLeftWith)))
                 {
-                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignHorizontalCenterWithPanelProperty);
+                    if (AlignLeftWith == global::Avalonia.Controls.RelativePanel.AlignLeftWithProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignLeftWithProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.RelativePanel.SetAlignLeftWith((global::Avalonia.AvaloniaObject)parentElement, AlignLeftWith);
+                    }
                 }
-                else
+                if (_setParameters.Contains(nameof(AlignRightWithPanel)))
                 {
-                    global::Avalonia.Controls.RelativePanel.SetAlignHorizontalCenterWithPanel((global::Avalonia.AvaloniaObject)parentElement, AlignHorizontalCenterWithPanel);
+                    if (AlignRightWithPanel == global::Avalonia.Controls.RelativePanel.AlignRightWithPanelProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignRightWithPanelProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.RelativePanel.SetAlignRightWithPanel((global::Avalonia.AvaloniaObject)parentElement, AlignRightWithPanel);
+                    }
                 }
-                if (AlignHorizontalCenterWith == global::Avalonia.Controls.RelativePanel.AlignHorizontalCenterWithProperty.GetDefaultValue(parentElement.GetType()))
+                if (_setParameters.Contains(nameof(AlignRightWith)))
                 {
-                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignHorizontalCenterWithProperty);
+                    if (AlignRightWith == global::Avalonia.Controls.RelativePanel.AlignRightWithProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignRightWithProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.RelativePanel.SetAlignRightWith((global::Avalonia.AvaloniaObject)parentElement, AlignRightWith);
+                    }
                 }
-                else
+                if (_setParameters.Contains(nameof(AlignTopWithPanel)))
                 {
-                    global::Avalonia.Controls.RelativePanel.SetAlignHorizontalCenterWith((global::Avalonia.AvaloniaObject)parentElement, AlignHorizontalCenterWith);
+                    if (AlignTopWithPanel == global::Avalonia.Controls.RelativePanel.AlignTopWithPanelProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignTopWithPanelProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.RelativePanel.SetAlignTopWithPanel((global::Avalonia.AvaloniaObject)parentElement, AlignTopWithPanel);
+                    }
                 }
-                if (AlignLeftWithPanel == global::Avalonia.Controls.RelativePanel.AlignLeftWithPanelProperty.GetDefaultValue(parentElement.GetType()))
+                if (_setParameters.Contains(nameof(AlignTopWith)))
                 {
-                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignLeftWithPanelProperty);
+                    if (AlignTopWith == global::Avalonia.Controls.RelativePanel.AlignTopWithProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignTopWithProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.RelativePanel.SetAlignTopWith((global::Avalonia.AvaloniaObject)parentElement, AlignTopWith);
+                    }
                 }
-                else
+                if (_setParameters.Contains(nameof(AlignVerticalCenterWithPanel)))
                 {
-                    global::Avalonia.Controls.RelativePanel.SetAlignLeftWithPanel((global::Avalonia.AvaloniaObject)parentElement, AlignLeftWithPanel);
+                    if (AlignVerticalCenterWithPanel == global::Avalonia.Controls.RelativePanel.AlignVerticalCenterWithPanelProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignVerticalCenterWithPanelProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.RelativePanel.SetAlignVerticalCenterWithPanel((global::Avalonia.AvaloniaObject)parentElement, AlignVerticalCenterWithPanel);
+                    }
                 }
-                if (AlignLeftWith == global::Avalonia.Controls.RelativePanel.AlignLeftWithProperty.GetDefaultValue(parentElement.GetType()))
+                if (_setParameters.Contains(nameof(AlignVerticalCenterWith)))
                 {
-                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignLeftWithProperty);
+                    if (AlignVerticalCenterWith == global::Avalonia.Controls.RelativePanel.AlignVerticalCenterWithProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignVerticalCenterWithProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.RelativePanel.SetAlignVerticalCenterWith((global::Avalonia.AvaloniaObject)parentElement, AlignVerticalCenterWith);
+                    }
                 }
-                else
+                if (_setParameters.Contains(nameof(Below)))
                 {
-                    global::Avalonia.Controls.RelativePanel.SetAlignLeftWith((global::Avalonia.AvaloniaObject)parentElement, AlignLeftWith);
+                    if (Below == global::Avalonia.Controls.RelativePanel.BelowProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.BelowProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.RelativePanel.SetBelow((global::Avalonia.AvaloniaObject)parentElement, Below);
+                    }
                 }
-                if (AlignRightWithPanel == global::Avalonia.Controls.RelativePanel.AlignRightWithPanelProperty.GetDefaultValue(parentElement.GetType()))
+                if (_setParameters.Contains(nameof(LeftOf)))
                 {
-                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignRightWithPanelProperty);
+                    if (LeftOf == global::Avalonia.Controls.RelativePanel.LeftOfProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.LeftOfProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.RelativePanel.SetLeftOf((global::Avalonia.AvaloniaObject)parentElement, LeftOf);
+                    }
                 }
-                else
+                if (_setParameters.Contains(nameof(RightOf)))
                 {
-                    global::Avalonia.Controls.RelativePanel.SetAlignRightWithPanel((global::Avalonia.AvaloniaObject)parentElement, AlignRightWithPanel);
-                }
-                if (AlignRightWith == global::Avalonia.Controls.RelativePanel.AlignRightWithProperty.GetDefaultValue(parentElement.GetType()))
-                {
-                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignRightWithProperty);
-                }
-                else
-                {
-                    global::Avalonia.Controls.RelativePanel.SetAlignRightWith((global::Avalonia.AvaloniaObject)parentElement, AlignRightWith);
-                }
-                if (AlignTopWithPanel == global::Avalonia.Controls.RelativePanel.AlignTopWithPanelProperty.GetDefaultValue(parentElement.GetType()))
-                {
-                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignTopWithPanelProperty);
-                }
-                else
-                {
-                    global::Avalonia.Controls.RelativePanel.SetAlignTopWithPanel((global::Avalonia.AvaloniaObject)parentElement, AlignTopWithPanel);
-                }
-                if (AlignTopWith == global::Avalonia.Controls.RelativePanel.AlignTopWithProperty.GetDefaultValue(parentElement.GetType()))
-                {
-                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignTopWithProperty);
-                }
-                else
-                {
-                    global::Avalonia.Controls.RelativePanel.SetAlignTopWith((global::Avalonia.AvaloniaObject)parentElement, AlignTopWith);
-                }
-                if (AlignVerticalCenterWithPanel == global::Avalonia.Controls.RelativePanel.AlignVerticalCenterWithPanelProperty.GetDefaultValue(parentElement.GetType()))
-                {
-                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignVerticalCenterWithPanelProperty);
-                }
-                else
-                {
-                    global::Avalonia.Controls.RelativePanel.SetAlignVerticalCenterWithPanel((global::Avalonia.AvaloniaObject)parentElement, AlignVerticalCenterWithPanel);
-                }
-                if (AlignVerticalCenterWith == global::Avalonia.Controls.RelativePanel.AlignVerticalCenterWithProperty.GetDefaultValue(parentElement.GetType()))
-                {
-                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignVerticalCenterWithProperty);
-                }
-                else
-                {
-                    global::Avalonia.Controls.RelativePanel.SetAlignVerticalCenterWith((global::Avalonia.AvaloniaObject)parentElement, AlignVerticalCenterWith);
-                }
-                if (Below == global::Avalonia.Controls.RelativePanel.BelowProperty.GetDefaultValue(parentElement.GetType()))
-                {
-                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.BelowProperty);
-                }
-                else
-                {
-                    global::Avalonia.Controls.RelativePanel.SetBelow((global::Avalonia.AvaloniaObject)parentElement, Below);
-                }
-                if (LeftOf == global::Avalonia.Controls.RelativePanel.LeftOfProperty.GetDefaultValue(parentElement.GetType()))
-                {
-                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.LeftOfProperty);
-                }
-                else
-                {
-                    global::Avalonia.Controls.RelativePanel.SetLeftOf((global::Avalonia.AvaloniaObject)parentElement, LeftOf);
-                }
-                if (RightOf == global::Avalonia.Controls.RelativePanel.RightOfProperty.GetDefaultValue(parentElement.GetType()))
-                {
-                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.RightOfProperty);
-                }
-                else
-                {
-                    global::Avalonia.Controls.RelativePanel.SetRightOf((global::Avalonia.AvaloniaObject)parentElement, RightOf);
+                    if (RightOf == global::Avalonia.Controls.RelativePanel.RightOfProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.RightOfProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.RelativePanel.SetRightOf((global::Avalonia.AvaloniaObject)parentElement, RightOf);
+                    }
                 }
             }
         }
 
         void INonPhysicalChild.SetParent(object parentElement)
         {
-            var parentType = parentElement?.GetType();
-            if (parentType is not null)
+            if (parentElement is not null)
             {
-                Above = _setParameters.Contains(nameof(Above)) ? Above : global::Avalonia.Controls.RelativePanel.AboveProperty.GetDefaultValue(parentType);
-                AlignBottomWithPanel = _setParameters.Contains(nameof(AlignBottomWithPanel)) ? AlignBottomWithPanel : global::Avalonia.Controls.RelativePanel.AlignBottomWithPanelProperty.GetDefaultValue(parentType);
-                AlignBottomWith = _setParameters.Contains(nameof(AlignBottomWith)) ? AlignBottomWith : global::Avalonia.Controls.RelativePanel.AlignBottomWithProperty.GetDefaultValue(parentType);
-                AlignHorizontalCenterWithPanel = _setParameters.Contains(nameof(AlignHorizontalCenterWithPanel)) ? AlignHorizontalCenterWithPanel : global::Avalonia.Controls.RelativePanel.AlignHorizontalCenterWithPanelProperty.GetDefaultValue(parentType);
-                AlignHorizontalCenterWith = _setParameters.Contains(nameof(AlignHorizontalCenterWith)) ? AlignHorizontalCenterWith : global::Avalonia.Controls.RelativePanel.AlignHorizontalCenterWithProperty.GetDefaultValue(parentType);
-                AlignLeftWithPanel = _setParameters.Contains(nameof(AlignLeftWithPanel)) ? AlignLeftWithPanel : global::Avalonia.Controls.RelativePanel.AlignLeftWithPanelProperty.GetDefaultValue(parentType);
-                AlignLeftWith = _setParameters.Contains(nameof(AlignLeftWith)) ? AlignLeftWith : global::Avalonia.Controls.RelativePanel.AlignLeftWithProperty.GetDefaultValue(parentType);
-                AlignRightWithPanel = _setParameters.Contains(nameof(AlignRightWithPanel)) ? AlignRightWithPanel : global::Avalonia.Controls.RelativePanel.AlignRightWithPanelProperty.GetDefaultValue(parentType);
-                AlignRightWith = _setParameters.Contains(nameof(AlignRightWith)) ? AlignRightWith : global::Avalonia.Controls.RelativePanel.AlignRightWithProperty.GetDefaultValue(parentType);
-                AlignTopWithPanel = _setParameters.Contains(nameof(AlignTopWithPanel)) ? AlignTopWithPanel : global::Avalonia.Controls.RelativePanel.AlignTopWithPanelProperty.GetDefaultValue(parentType);
-                AlignTopWith = _setParameters.Contains(nameof(AlignTopWith)) ? AlignTopWith : global::Avalonia.Controls.RelativePanel.AlignTopWithProperty.GetDefaultValue(parentType);
-                AlignVerticalCenterWithPanel = _setParameters.Contains(nameof(AlignVerticalCenterWithPanel)) ? AlignVerticalCenterWithPanel : global::Avalonia.Controls.RelativePanel.AlignVerticalCenterWithPanelProperty.GetDefaultValue(parentType);
-                AlignVerticalCenterWith = _setParameters.Contains(nameof(AlignVerticalCenterWith)) ? AlignVerticalCenterWith : global::Avalonia.Controls.RelativePanel.AlignVerticalCenterWithProperty.GetDefaultValue(parentType);
-                Below = _setParameters.Contains(nameof(Below)) ? Below : global::Avalonia.Controls.RelativePanel.BelowProperty.GetDefaultValue(parentType);
-                LeftOf = _setParameters.Contains(nameof(LeftOf)) ? LeftOf : global::Avalonia.Controls.RelativePanel.LeftOfProperty.GetDefaultValue(parentType);
-                RightOf = _setParameters.Contains(nameof(RightOf)) ? RightOf : global::Avalonia.Controls.RelativePanel.RightOfProperty.GetDefaultValue(parentType);
-
                 TryUpdateParent(parentElement);
             }
 
@@ -709,27 +739,72 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public void RemoveFromParent(object parentElement)
         {
-            var parentType = parentElement?.GetType();
-            if (parentType is not null)
+            if (parentElement is not null)
             {
-                Above = global::Avalonia.Controls.RelativePanel.AboveProperty.GetDefaultValue(parentType);
-                AlignBottomWithPanel = global::Avalonia.Controls.RelativePanel.AlignBottomWithPanelProperty.GetDefaultValue(parentType);
-                AlignBottomWith = global::Avalonia.Controls.RelativePanel.AlignBottomWithProperty.GetDefaultValue(parentType);
-                AlignHorizontalCenterWithPanel = global::Avalonia.Controls.RelativePanel.AlignHorizontalCenterWithPanelProperty.GetDefaultValue(parentType);
-                AlignHorizontalCenterWith = global::Avalonia.Controls.RelativePanel.AlignHorizontalCenterWithProperty.GetDefaultValue(parentType);
-                AlignLeftWithPanel = global::Avalonia.Controls.RelativePanel.AlignLeftWithPanelProperty.GetDefaultValue(parentType);
-                AlignLeftWith = global::Avalonia.Controls.RelativePanel.AlignLeftWithProperty.GetDefaultValue(parentType);
-                AlignRightWithPanel = global::Avalonia.Controls.RelativePanel.AlignRightWithPanelProperty.GetDefaultValue(parentType);
-                AlignRightWith = global::Avalonia.Controls.RelativePanel.AlignRightWithProperty.GetDefaultValue(parentType);
-                AlignTopWithPanel = global::Avalonia.Controls.RelativePanel.AlignTopWithPanelProperty.GetDefaultValue(parentType);
-                AlignTopWith = global::Avalonia.Controls.RelativePanel.AlignTopWithProperty.GetDefaultValue(parentType);
-                AlignVerticalCenterWithPanel = global::Avalonia.Controls.RelativePanel.AlignVerticalCenterWithPanelProperty.GetDefaultValue(parentType);
-                AlignVerticalCenterWith = global::Avalonia.Controls.RelativePanel.AlignVerticalCenterWithProperty.GetDefaultValue(parentType);
-                Below = global::Avalonia.Controls.RelativePanel.BelowProperty.GetDefaultValue(parentType);
-                LeftOf = global::Avalonia.Controls.RelativePanel.LeftOfProperty.GetDefaultValue(parentType);
-                RightOf = global::Avalonia.Controls.RelativePanel.RightOfProperty.GetDefaultValue(parentType);
-
-                TryUpdateParent(parentElement);
+                if (_setParameters.Contains(nameof(Above)))
+                {
+                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AboveProperty);
+                }
+                if (_setParameters.Contains(nameof(AlignBottomWithPanel)))
+                {
+                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignBottomWithPanelProperty);
+                }
+                if (_setParameters.Contains(nameof(AlignBottomWith)))
+                {
+                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignBottomWithProperty);
+                }
+                if (_setParameters.Contains(nameof(AlignHorizontalCenterWithPanel)))
+                {
+                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignHorizontalCenterWithPanelProperty);
+                }
+                if (_setParameters.Contains(nameof(AlignHorizontalCenterWith)))
+                {
+                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignHorizontalCenterWithProperty);
+                }
+                if (_setParameters.Contains(nameof(AlignLeftWithPanel)))
+                {
+                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignLeftWithPanelProperty);
+                }
+                if (_setParameters.Contains(nameof(AlignLeftWith)))
+                {
+                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignLeftWithProperty);
+                }
+                if (_setParameters.Contains(nameof(AlignRightWithPanel)))
+                {
+                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignRightWithPanelProperty);
+                }
+                if (_setParameters.Contains(nameof(AlignRightWith)))
+                {
+                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignRightWithProperty);
+                }
+                if (_setParameters.Contains(nameof(AlignTopWithPanel)))
+                {
+                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignTopWithPanelProperty);
+                }
+                if (_setParameters.Contains(nameof(AlignTopWith)))
+                {
+                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignTopWithProperty);
+                }
+                if (_setParameters.Contains(nameof(AlignVerticalCenterWithPanel)))
+                {
+                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignVerticalCenterWithPanelProperty);
+                }
+                if (_setParameters.Contains(nameof(AlignVerticalCenterWith)))
+                {
+                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignVerticalCenterWithProperty);
+                }
+                if (_setParameters.Contains(nameof(Below)))
+                {
+                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.BelowProperty);
+                }
+                if (_setParameters.Contains(nameof(LeftOf)))
+                {
+                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.LeftOfProperty);
+                }
+                if (_setParameters.Contains(nameof(RightOf)))
+                {
+                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.RightOfProperty);
+                }
             }
 
             _parent = null;

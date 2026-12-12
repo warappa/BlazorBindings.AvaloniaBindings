@@ -92,4 +92,34 @@
         var top = AC.Canvas.GetTop(rectangle);
         Assert.That(top, Is.EqualTo(2));
     }
+
+    [AvaloniaTest]
+    public async Task AttachmentDoesNotClearPropertiesItWasNotGiven()
+    {
+        // Regression: <Canvas_Attachment Top="30" /> cleared Canvas.Left set by Attached (and by attributes).
+        var attached = true;
+        var layout = await Render<AC.Canvas>(
+            @<Canvas>
+                <TextBlock Attached="@((TextBlock t) => t.Canvas_Left(22))">
+                    Text
+                    @if (attached)
+                    {
+                        <Canvas_Attachment Top="30" />
+                    }
+                </TextBlock>
+                <TextBlock Canvas.Right="5"><Canvas_Attachment Bottom="7" /></TextBlock>
+            </Canvas>);
+
+        var first = layout.Children[0];
+        Assert.That(AC.Canvas.GetLeft(first), Is.EqualTo(22));
+        Assert.That(AC.Canvas.GetTop(first), Is.EqualTo(30));
+        Assert.That(AC.Canvas.GetRight(layout.Children[1]), Is.EqualTo(5));
+        Assert.That(AC.Canvas.GetBottom(layout.Children[1]), Is.EqualTo(7));
+
+        attached = false;
+        StateHasChanged();
+
+        Assert.That(AC.Canvas.GetLeft(first), Is.EqualTo(22));
+        Assert.That(AC.Canvas.GetTop(first), Is.NaN);
+    }
 }

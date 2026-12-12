@@ -53,8 +53,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         private global::Avalonia.Controls.Control _parent;
 
-        // Names of the parameters the component was given explicitly; the others fall back to the
-        // attached property's default when attached (a value equal to the CLR default can be intended).
+        // Names of the parameters the component was given explicitly. Only these are applied to and cleared from
+        // the parent: others may be set another way (Attached, attributes) and must stay untouched.
         private readonly HashSet<string> _setParameters = new();
 
         public object TargetElement => _parent;
@@ -86,24 +86,24 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             if (parentElement is not null)
             {
-                if (IsTemplateFocusTarget == global::Avalonia.Controls.Primitives.TemplatedControl.IsTemplateFocusTargetProperty.GetDefaultValue(parentElement.GetType()))
+                if (_setParameters.Contains(nameof(IsTemplateFocusTarget)))
                 {
-                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.Primitives.TemplatedControl.IsTemplateFocusTargetProperty);
-                }
-                else
-                {
-                    global::Avalonia.Controls.Primitives.TemplatedControl.SetIsTemplateFocusTarget((global::Avalonia.Controls.Control)parentElement, IsTemplateFocusTarget);
+                    if (IsTemplateFocusTarget == global::Avalonia.Controls.Primitives.TemplatedControl.IsTemplateFocusTargetProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.Primitives.TemplatedControl.IsTemplateFocusTargetProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.Primitives.TemplatedControl.SetIsTemplateFocusTarget((global::Avalonia.Controls.Control)parentElement, IsTemplateFocusTarget);
+                    }
                 }
             }
         }
 
         void INonPhysicalChild.SetParent(object parentElement)
         {
-            var parentType = parentElement?.GetType();
-            if (parentType is not null)
+            if (parentElement is not null)
             {
-                IsTemplateFocusTarget = _setParameters.Contains(nameof(IsTemplateFocusTarget)) ? IsTemplateFocusTarget : global::Avalonia.Controls.Primitives.TemplatedControl.IsTemplateFocusTargetProperty.GetDefaultValue(parentType);
-
                 TryUpdateParent(parentElement);
             }
 
@@ -112,12 +112,12 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public void RemoveFromParent(object parentElement)
         {
-            var parentType = parentElement?.GetType();
-            if (parentType is not null)
+            if (parentElement is not null)
             {
-                IsTemplateFocusTarget = global::Avalonia.Controls.Primitives.TemplatedControl.IsTemplateFocusTargetProperty.GetDefaultValue(parentType);
-
-                TryUpdateParent(parentElement);
+                if (_setParameters.Contains(nameof(IsTemplateFocusTarget)))
+                {
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.Primitives.TemplatedControl.IsTemplateFocusTargetProperty);
+                }
             }
 
             _parent = null;

@@ -50,8 +50,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         private global::Avalonia.Application _parent;
 
-        // Names of the parameters the component was given explicitly; the others fall back to the
-        // attached property's default when attached (a value equal to the CLR default can be intended).
+        // Names of the parameters the component was given explicitly. Only these are applied to and cleared from
+        // the parent: others may be set another way (Attached, attributes) and must stay untouched.
         private readonly HashSet<string> _setParameters = new();
 
         public object TargetElement => _parent;
@@ -83,24 +83,24 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             if (parentElement is not null)
             {
-                if (Icons == global::Avalonia.Controls.TrayIcon.IconsProperty.GetDefaultValue(parentElement.GetType()))
+                if (_setParameters.Contains(nameof(Icons)))
                 {
-                    ((global::Avalonia.Application)parentElement).ClearValue(global::Avalonia.Controls.TrayIcon.IconsProperty);
-                }
-                else
-                {
-                    global::Avalonia.Controls.TrayIcon.SetIcons((global::Avalonia.Application)parentElement, Icons);
+                    if (Icons == global::Avalonia.Controls.TrayIcon.IconsProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.Application)parentElement).ClearValue(global::Avalonia.Controls.TrayIcon.IconsProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.TrayIcon.SetIcons((global::Avalonia.Application)parentElement, Icons);
+                    }
                 }
             }
         }
 
         void INonPhysicalChild.SetParent(object parentElement)
         {
-            var parentType = parentElement?.GetType();
-            if (parentType is not null)
+            if (parentElement is not null)
             {
-                Icons = _setParameters.Contains(nameof(Icons)) ? Icons : global::Avalonia.Controls.TrayIcon.IconsProperty.GetDefaultValue(parentType);
-
                 TryUpdateParent(parentElement);
             }
 
@@ -109,12 +109,12 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public void RemoveFromParent(object parentElement)
         {
-            var parentType = parentElement?.GetType();
-            if (parentType is not null)
+            if (parentElement is not null)
             {
-                Icons = global::Avalonia.Controls.TrayIcon.IconsProperty.GetDefaultValue(parentType);
-
-                TryUpdateParent(parentElement);
+                if (_setParameters.Contains(nameof(Icons)))
+                {
+                    ((global::Avalonia.Application)parentElement).ClearValue(global::Avalonia.Controls.TrayIcon.IconsProperty);
+                }
             }
 
             _parent = null;

@@ -53,8 +53,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         private global::Avalonia.Controls.Control _parent;
 
-        // Names of the parameters the component was given explicitly; the others fall back to the
-        // attached property's default when attached (a value equal to the CLR default can be intended).
+        // Names of the parameters the component was given explicitly. Only these are applied to and cleared from
+        // the parent: others may be set another way (Attached, attributes) and must stay untouched.
         private readonly HashSet<string> _setParameters = new();
 
         public object TargetElement => _parent;
@@ -86,24 +86,24 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             if (parentElement is not null)
             {
-                if (TakesFocusFromNativeControl == global::Avalonia.Controls.Primitives.Popup.TakesFocusFromNativeControlProperty.GetDefaultValue(parentElement.GetType()))
+                if (_setParameters.Contains(nameof(TakesFocusFromNativeControl)))
                 {
-                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.Primitives.Popup.TakesFocusFromNativeControlProperty);
-                }
-                else
-                {
-                    global::Avalonia.Controls.Primitives.Popup.SetTakesFocusFromNativeControl((global::Avalonia.Controls.Control)parentElement, TakesFocusFromNativeControl);
+                    if (TakesFocusFromNativeControl == global::Avalonia.Controls.Primitives.Popup.TakesFocusFromNativeControlProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.Primitives.Popup.TakesFocusFromNativeControlProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.Primitives.Popup.SetTakesFocusFromNativeControl((global::Avalonia.Controls.Control)parentElement, TakesFocusFromNativeControl);
+                    }
                 }
             }
         }
 
         void INonPhysicalChild.SetParent(object parentElement)
         {
-            var parentType = parentElement?.GetType();
-            if (parentType is not null)
+            if (parentElement is not null)
             {
-                TakesFocusFromNativeControl = _setParameters.Contains(nameof(TakesFocusFromNativeControl)) ? TakesFocusFromNativeControl : global::Avalonia.Controls.Primitives.Popup.TakesFocusFromNativeControlProperty.GetDefaultValue(parentType);
-
                 TryUpdateParent(parentElement);
             }
 
@@ -112,12 +112,12 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public void RemoveFromParent(object parentElement)
         {
-            var parentType = parentElement?.GetType();
-            if (parentType is not null)
+            if (parentElement is not null)
             {
-                TakesFocusFromNativeControl = global::Avalonia.Controls.Primitives.Popup.TakesFocusFromNativeControlProperty.GetDefaultValue(parentType);
-
-                TryUpdateParent(parentElement);
+                if (_setParameters.Contains(nameof(TakesFocusFromNativeControl)))
+                {
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.Primitives.Popup.TakesFocusFromNativeControlProperty);
+                }
             }
 
             _parent = null;

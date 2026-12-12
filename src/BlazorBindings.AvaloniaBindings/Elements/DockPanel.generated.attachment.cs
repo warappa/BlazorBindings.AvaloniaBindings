@@ -50,8 +50,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         private global::Avalonia.Controls.Control _parent;
 
-        // Names of the parameters the component was given explicitly; the others fall back to the
-        // attached property's default when attached (a value equal to the CLR default can be intended).
+        // Names of the parameters the component was given explicitly. Only these are applied to and cleared from
+        // the parent: others may be set another way (Attached, attributes) and must stay untouched.
         private readonly HashSet<string> _setParameters = new();
 
         public object TargetElement => _parent;
@@ -83,24 +83,24 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             if (parentElement is not null)
             {
-                if (Dock == global::Avalonia.Controls.DockPanel.DockProperty.GetDefaultValue(parentElement.GetType()))
+                if (_setParameters.Contains(nameof(Dock)))
                 {
-                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.DockPanel.DockProperty);
-                }
-                else
-                {
-                    global::Avalonia.Controls.DockPanel.SetDock((global::Avalonia.Controls.Control)parentElement, Dock);
+                    if (Dock == global::Avalonia.Controls.DockPanel.DockProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.DockPanel.DockProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.DockPanel.SetDock((global::Avalonia.Controls.Control)parentElement, Dock);
+                    }
                 }
             }
         }
 
         void INonPhysicalChild.SetParent(object parentElement)
         {
-            var parentType = parentElement?.GetType();
-            if (parentType is not null)
+            if (parentElement is not null)
             {
-                Dock = _setParameters.Contains(nameof(Dock)) ? Dock : global::Avalonia.Controls.DockPanel.DockProperty.GetDefaultValue(parentType);
-
                 TryUpdateParent(parentElement);
             }
 
@@ -109,12 +109,12 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public void RemoveFromParent(object parentElement)
         {
-            var parentType = parentElement?.GetType();
-            if (parentType is not null)
+            if (parentElement is not null)
             {
-                Dock = global::Avalonia.Controls.DockPanel.DockProperty.GetDefaultValue(parentType);
-
-                TryUpdateParent(parentElement);
+                if (_setParameters.Contains(nameof(Dock)))
+                {
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.DockPanel.DockProperty);
+                }
             }
 
             _parent = null;

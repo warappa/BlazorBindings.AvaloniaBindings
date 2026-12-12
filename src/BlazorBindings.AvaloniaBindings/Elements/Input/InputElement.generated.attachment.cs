@@ -78,8 +78,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         private global::Avalonia.StyledElement _parent;
 
-        // Names of the parameters the component was given explicitly; the others fall back to the
-        // attached property's default when attached (a value equal to the CLR default can be intended).
+        // Names of the parameters the component was given explicitly. Only these are applied to and cleared from
+        // the parent: others may be set another way (Attached, attributes) and must stay untouched.
         private readonly HashSet<string> _setParameters = new();
 
         public object TargetElement => _parent;
@@ -117,33 +117,35 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             if (parentElement is not null)
             {
-                if (IsHoldingEnabled == global::Avalonia.Input.InputElement.IsHoldingEnabledProperty.GetDefaultValue(parentElement.GetType()))
+                if (_setParameters.Contains(nameof(IsHoldingEnabled)))
                 {
-                    ((global::Avalonia.StyledElement)parentElement).ClearValue(global::Avalonia.Input.InputElement.IsHoldingEnabledProperty);
+                    if (IsHoldingEnabled == global::Avalonia.Input.InputElement.IsHoldingEnabledProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.StyledElement)parentElement).ClearValue(global::Avalonia.Input.InputElement.IsHoldingEnabledProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Input.InputElement.SetIsHoldingEnabled((global::Avalonia.StyledElement)parentElement, IsHoldingEnabled);
+                    }
                 }
-                else
+                if (_setParameters.Contains(nameof(IsHoldWithMouseEnabled)))
                 {
-                    global::Avalonia.Input.InputElement.SetIsHoldingEnabled((global::Avalonia.StyledElement)parentElement, IsHoldingEnabled);
-                }
-                if (IsHoldWithMouseEnabled == global::Avalonia.Input.InputElement.IsHoldWithMouseEnabledProperty.GetDefaultValue(parentElement.GetType()))
-                {
-                    ((global::Avalonia.StyledElement)parentElement).ClearValue(global::Avalonia.Input.InputElement.IsHoldWithMouseEnabledProperty);
-                }
-                else
-                {
-                    global::Avalonia.Input.InputElement.SetIsHoldWithMouseEnabled((global::Avalonia.StyledElement)parentElement, IsHoldWithMouseEnabled);
+                    if (IsHoldWithMouseEnabled == global::Avalonia.Input.InputElement.IsHoldWithMouseEnabledProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.StyledElement)parentElement).ClearValue(global::Avalonia.Input.InputElement.IsHoldWithMouseEnabledProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Input.InputElement.SetIsHoldWithMouseEnabled((global::Avalonia.StyledElement)parentElement, IsHoldWithMouseEnabled);
+                    }
                 }
             }
         }
 
         void INonPhysicalChild.SetParent(object parentElement)
         {
-            var parentType = parentElement?.GetType();
-            if (parentType is not null)
+            if (parentElement is not null)
             {
-                IsHoldingEnabled = _setParameters.Contains(nameof(IsHoldingEnabled)) ? IsHoldingEnabled : global::Avalonia.Input.InputElement.IsHoldingEnabledProperty.GetDefaultValue(parentType);
-                IsHoldWithMouseEnabled = _setParameters.Contains(nameof(IsHoldWithMouseEnabled)) ? IsHoldWithMouseEnabled : global::Avalonia.Input.InputElement.IsHoldWithMouseEnabledProperty.GetDefaultValue(parentType);
-
                 TryUpdateParent(parentElement);
             }
 
@@ -152,13 +154,16 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public void RemoveFromParent(object parentElement)
         {
-            var parentType = parentElement?.GetType();
-            if (parentType is not null)
+            if (parentElement is not null)
             {
-                IsHoldingEnabled = global::Avalonia.Input.InputElement.IsHoldingEnabledProperty.GetDefaultValue(parentType);
-                IsHoldWithMouseEnabled = global::Avalonia.Input.InputElement.IsHoldWithMouseEnabledProperty.GetDefaultValue(parentType);
-
-                TryUpdateParent(parentElement);
+                if (_setParameters.Contains(nameof(IsHoldingEnabled)))
+                {
+                    ((global::Avalonia.StyledElement)parentElement).ClearValue(global::Avalonia.Input.InputElement.IsHoldingEnabledProperty);
+                }
+                if (_setParameters.Contains(nameof(IsHoldWithMouseEnabled)))
+                {
+                    ((global::Avalonia.StyledElement)parentElement).ClearValue(global::Avalonia.Input.InputElement.IsHoldWithMouseEnabledProperty);
+                }
             }
 
             _parent = null;

@@ -300,8 +300,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         private global::Avalonia.Controls.Control _parent;
 
-        // Names of the parameters the component was given explicitly; the others fall back to the
-        // attached property's default when attached (a value equal to the CLR default can be intended).
+        // Names of the parameters the component was given explicitly. Only these are applied to and cleared from
+        // the parent: others may be set another way (Attached, attributes) and must stay untouched.
         private readonly HashSet<string> _setParameters = new();
 
         public object TargetElement => _parent;
@@ -393,114 +393,134 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             if (parentElement is not null)
             {
-                if (AllowAutoHide == global::Avalonia.Controls.ScrollViewer.AllowAutoHideProperty.GetDefaultValue(parentElement.GetType()))
+                if (_setParameters.Contains(nameof(AllowAutoHide)))
                 {
-                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ScrollViewer.AllowAutoHideProperty);
+                    if (AllowAutoHide == global::Avalonia.Controls.ScrollViewer.AllowAutoHideProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ScrollViewer.AllowAutoHideProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.ScrollViewer.SetAllowAutoHide((global::Avalonia.Controls.Control)parentElement, AllowAutoHide);
+                    }
                 }
-                else
+                if (_setParameters.Contains(nameof(BringIntoViewOnFocusChange)))
                 {
-                    global::Avalonia.Controls.ScrollViewer.SetAllowAutoHide((global::Avalonia.Controls.Control)parentElement, AllowAutoHide);
+                    if (BringIntoViewOnFocusChange == global::Avalonia.Controls.ScrollViewer.BringIntoViewOnFocusChangeProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ScrollViewer.BringIntoViewOnFocusChangeProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.ScrollViewer.SetBringIntoViewOnFocusChange((global::Avalonia.Controls.Control)parentElement, BringIntoViewOnFocusChange);
+                    }
                 }
-                if (BringIntoViewOnFocusChange == global::Avalonia.Controls.ScrollViewer.BringIntoViewOnFocusChangeProperty.GetDefaultValue(parentElement.GetType()))
+                if (_setParameters.Contains(nameof(HorizontalScrollBarVisibility)))
                 {
-                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ScrollViewer.BringIntoViewOnFocusChangeProperty);
+                    if (HorizontalScrollBarVisibility == global::Avalonia.Controls.ScrollViewer.HorizontalScrollBarVisibilityProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ScrollViewer.HorizontalScrollBarVisibilityProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.ScrollViewer.SetHorizontalScrollBarVisibility((global::Avalonia.Controls.Control)parentElement, HorizontalScrollBarVisibility);
+                    }
                 }
-                else
+                if (_setParameters.Contains(nameof(HorizontalSnapPointsAlignment)))
                 {
-                    global::Avalonia.Controls.ScrollViewer.SetBringIntoViewOnFocusChange((global::Avalonia.Controls.Control)parentElement, BringIntoViewOnFocusChange);
+                    if (HorizontalSnapPointsAlignment == global::Avalonia.Controls.ScrollViewer.HorizontalSnapPointsAlignmentProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ScrollViewer.HorizontalSnapPointsAlignmentProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.ScrollViewer.SetHorizontalSnapPointsAlignment((global::Avalonia.Controls.Control)parentElement, HorizontalSnapPointsAlignment);
+                    }
                 }
-                if (HorizontalScrollBarVisibility == global::Avalonia.Controls.ScrollViewer.HorizontalScrollBarVisibilityProperty.GetDefaultValue(parentElement.GetType()))
+                if (_setParameters.Contains(nameof(HorizontalSnapPointsType)))
                 {
-                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ScrollViewer.HorizontalScrollBarVisibilityProperty);
+                    if (HorizontalSnapPointsType == global::Avalonia.Controls.ScrollViewer.HorizontalSnapPointsTypeProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ScrollViewer.HorizontalSnapPointsTypeProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.ScrollViewer.SetHorizontalSnapPointsType((global::Avalonia.Controls.Control)parentElement, HorizontalSnapPointsType);
+                    }
                 }
-                else
+                if (_setParameters.Contains(nameof(IsDeferredScrollingEnabled)))
                 {
-                    global::Avalonia.Controls.ScrollViewer.SetHorizontalScrollBarVisibility((global::Avalonia.Controls.Control)parentElement, HorizontalScrollBarVisibility);
+                    if (IsDeferredScrollingEnabled == global::Avalonia.Controls.ScrollViewer.IsDeferredScrollingEnabledProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ScrollViewer.IsDeferredScrollingEnabledProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.ScrollViewer.SetIsDeferredScrollingEnabled((global::Avalonia.Controls.Control)parentElement, IsDeferredScrollingEnabled);
+                    }
                 }
-                if (HorizontalSnapPointsAlignment == global::Avalonia.Controls.ScrollViewer.HorizontalSnapPointsAlignmentProperty.GetDefaultValue(parentElement.GetType()))
+                if (_setParameters.Contains(nameof(IsScrollChainingEnabled)))
                 {
-                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ScrollViewer.HorizontalSnapPointsAlignmentProperty);
+                    if (IsScrollChainingEnabled == global::Avalonia.Controls.ScrollViewer.IsScrollChainingEnabledProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ScrollViewer.IsScrollChainingEnabledProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.ScrollViewer.SetIsScrollChainingEnabled((global::Avalonia.Controls.Control)parentElement, IsScrollChainingEnabled);
+                    }
                 }
-                else
+                if (_setParameters.Contains(nameof(IsScrollInertiaEnabled)))
                 {
-                    global::Avalonia.Controls.ScrollViewer.SetHorizontalSnapPointsAlignment((global::Avalonia.Controls.Control)parentElement, HorizontalSnapPointsAlignment);
+                    if (IsScrollInertiaEnabled == global::Avalonia.Controls.ScrollViewer.IsScrollInertiaEnabledProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ScrollViewer.IsScrollInertiaEnabledProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.ScrollViewer.SetIsScrollInertiaEnabled((global::Avalonia.Controls.Control)parentElement, IsScrollInertiaEnabled);
+                    }
                 }
-                if (HorizontalSnapPointsType == global::Avalonia.Controls.ScrollViewer.HorizontalSnapPointsTypeProperty.GetDefaultValue(parentElement.GetType()))
+                if (_setParameters.Contains(nameof(VerticalScrollBarVisibility)))
                 {
-                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ScrollViewer.HorizontalSnapPointsTypeProperty);
+                    if (VerticalScrollBarVisibility == global::Avalonia.Controls.ScrollViewer.VerticalScrollBarVisibilityProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ScrollViewer.VerticalScrollBarVisibilityProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.ScrollViewer.SetVerticalScrollBarVisibility((global::Avalonia.Controls.Control)parentElement, VerticalScrollBarVisibility);
+                    }
                 }
-                else
+                if (_setParameters.Contains(nameof(VerticalSnapPointsAlignment)))
                 {
-                    global::Avalonia.Controls.ScrollViewer.SetHorizontalSnapPointsType((global::Avalonia.Controls.Control)parentElement, HorizontalSnapPointsType);
+                    if (VerticalSnapPointsAlignment == global::Avalonia.Controls.ScrollViewer.VerticalSnapPointsAlignmentProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ScrollViewer.VerticalSnapPointsAlignmentProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.ScrollViewer.SetVerticalSnapPointsAlignment((global::Avalonia.Controls.Control)parentElement, VerticalSnapPointsAlignment);
+                    }
                 }
-                if (IsDeferredScrollingEnabled == global::Avalonia.Controls.ScrollViewer.IsDeferredScrollingEnabledProperty.GetDefaultValue(parentElement.GetType()))
+                if (_setParameters.Contains(nameof(VerticalSnapPointsType)))
                 {
-                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ScrollViewer.IsDeferredScrollingEnabledProperty);
-                }
-                else
-                {
-                    global::Avalonia.Controls.ScrollViewer.SetIsDeferredScrollingEnabled((global::Avalonia.Controls.Control)parentElement, IsDeferredScrollingEnabled);
-                }
-                if (IsScrollChainingEnabled == global::Avalonia.Controls.ScrollViewer.IsScrollChainingEnabledProperty.GetDefaultValue(parentElement.GetType()))
-                {
-                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ScrollViewer.IsScrollChainingEnabledProperty);
-                }
-                else
-                {
-                    global::Avalonia.Controls.ScrollViewer.SetIsScrollChainingEnabled((global::Avalonia.Controls.Control)parentElement, IsScrollChainingEnabled);
-                }
-                if (IsScrollInertiaEnabled == global::Avalonia.Controls.ScrollViewer.IsScrollInertiaEnabledProperty.GetDefaultValue(parentElement.GetType()))
-                {
-                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ScrollViewer.IsScrollInertiaEnabledProperty);
-                }
-                else
-                {
-                    global::Avalonia.Controls.ScrollViewer.SetIsScrollInertiaEnabled((global::Avalonia.Controls.Control)parentElement, IsScrollInertiaEnabled);
-                }
-                if (VerticalScrollBarVisibility == global::Avalonia.Controls.ScrollViewer.VerticalScrollBarVisibilityProperty.GetDefaultValue(parentElement.GetType()))
-                {
-                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ScrollViewer.VerticalScrollBarVisibilityProperty);
-                }
-                else
-                {
-                    global::Avalonia.Controls.ScrollViewer.SetVerticalScrollBarVisibility((global::Avalonia.Controls.Control)parentElement, VerticalScrollBarVisibility);
-                }
-                if (VerticalSnapPointsAlignment == global::Avalonia.Controls.ScrollViewer.VerticalSnapPointsAlignmentProperty.GetDefaultValue(parentElement.GetType()))
-                {
-                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ScrollViewer.VerticalSnapPointsAlignmentProperty);
-                }
-                else
-                {
-                    global::Avalonia.Controls.ScrollViewer.SetVerticalSnapPointsAlignment((global::Avalonia.Controls.Control)parentElement, VerticalSnapPointsAlignment);
-                }
-                if (VerticalSnapPointsType == global::Avalonia.Controls.ScrollViewer.VerticalSnapPointsTypeProperty.GetDefaultValue(parentElement.GetType()))
-                {
-                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ScrollViewer.VerticalSnapPointsTypeProperty);
-                }
-                else
-                {
-                    global::Avalonia.Controls.ScrollViewer.SetVerticalSnapPointsType((global::Avalonia.Controls.Control)parentElement, VerticalSnapPointsType);
+                    if (VerticalSnapPointsType == global::Avalonia.Controls.ScrollViewer.VerticalSnapPointsTypeProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ScrollViewer.VerticalSnapPointsTypeProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.ScrollViewer.SetVerticalSnapPointsType((global::Avalonia.Controls.Control)parentElement, VerticalSnapPointsType);
+                    }
                 }
             }
         }
 
         void INonPhysicalChild.SetParent(object parentElement)
         {
-            var parentType = parentElement?.GetType();
-            if (parentType is not null)
+            if (parentElement is not null)
             {
-                AllowAutoHide = _setParameters.Contains(nameof(AllowAutoHide)) ? AllowAutoHide : global::Avalonia.Controls.ScrollViewer.AllowAutoHideProperty.GetDefaultValue(parentType);
-                BringIntoViewOnFocusChange = _setParameters.Contains(nameof(BringIntoViewOnFocusChange)) ? BringIntoViewOnFocusChange : global::Avalonia.Controls.ScrollViewer.BringIntoViewOnFocusChangeProperty.GetDefaultValue(parentType);
-                HorizontalScrollBarVisibility = _setParameters.Contains(nameof(HorizontalScrollBarVisibility)) ? HorizontalScrollBarVisibility : global::Avalonia.Controls.ScrollViewer.HorizontalScrollBarVisibilityProperty.GetDefaultValue(parentType);
-                HorizontalSnapPointsAlignment = _setParameters.Contains(nameof(HorizontalSnapPointsAlignment)) ? HorizontalSnapPointsAlignment : global::Avalonia.Controls.ScrollViewer.HorizontalSnapPointsAlignmentProperty.GetDefaultValue(parentType);
-                HorizontalSnapPointsType = _setParameters.Contains(nameof(HorizontalSnapPointsType)) ? HorizontalSnapPointsType : global::Avalonia.Controls.ScrollViewer.HorizontalSnapPointsTypeProperty.GetDefaultValue(parentType);
-                IsDeferredScrollingEnabled = _setParameters.Contains(nameof(IsDeferredScrollingEnabled)) ? IsDeferredScrollingEnabled : global::Avalonia.Controls.ScrollViewer.IsDeferredScrollingEnabledProperty.GetDefaultValue(parentType);
-                IsScrollChainingEnabled = _setParameters.Contains(nameof(IsScrollChainingEnabled)) ? IsScrollChainingEnabled : global::Avalonia.Controls.ScrollViewer.IsScrollChainingEnabledProperty.GetDefaultValue(parentType);
-                IsScrollInertiaEnabled = _setParameters.Contains(nameof(IsScrollInertiaEnabled)) ? IsScrollInertiaEnabled : global::Avalonia.Controls.ScrollViewer.IsScrollInertiaEnabledProperty.GetDefaultValue(parentType);
-                VerticalScrollBarVisibility = _setParameters.Contains(nameof(VerticalScrollBarVisibility)) ? VerticalScrollBarVisibility : global::Avalonia.Controls.ScrollViewer.VerticalScrollBarVisibilityProperty.GetDefaultValue(parentType);
-                VerticalSnapPointsAlignment = _setParameters.Contains(nameof(VerticalSnapPointsAlignment)) ? VerticalSnapPointsAlignment : global::Avalonia.Controls.ScrollViewer.VerticalSnapPointsAlignmentProperty.GetDefaultValue(parentType);
-                VerticalSnapPointsType = _setParameters.Contains(nameof(VerticalSnapPointsType)) ? VerticalSnapPointsType : global::Avalonia.Controls.ScrollViewer.VerticalSnapPointsTypeProperty.GetDefaultValue(parentType);
-
                 TryUpdateParent(parentElement);
             }
 
@@ -509,22 +529,52 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public void RemoveFromParent(object parentElement)
         {
-            var parentType = parentElement?.GetType();
-            if (parentType is not null)
+            if (parentElement is not null)
             {
-                AllowAutoHide = global::Avalonia.Controls.ScrollViewer.AllowAutoHideProperty.GetDefaultValue(parentType);
-                BringIntoViewOnFocusChange = global::Avalonia.Controls.ScrollViewer.BringIntoViewOnFocusChangeProperty.GetDefaultValue(parentType);
-                HorizontalScrollBarVisibility = global::Avalonia.Controls.ScrollViewer.HorizontalScrollBarVisibilityProperty.GetDefaultValue(parentType);
-                HorizontalSnapPointsAlignment = global::Avalonia.Controls.ScrollViewer.HorizontalSnapPointsAlignmentProperty.GetDefaultValue(parentType);
-                HorizontalSnapPointsType = global::Avalonia.Controls.ScrollViewer.HorizontalSnapPointsTypeProperty.GetDefaultValue(parentType);
-                IsDeferredScrollingEnabled = global::Avalonia.Controls.ScrollViewer.IsDeferredScrollingEnabledProperty.GetDefaultValue(parentType);
-                IsScrollChainingEnabled = global::Avalonia.Controls.ScrollViewer.IsScrollChainingEnabledProperty.GetDefaultValue(parentType);
-                IsScrollInertiaEnabled = global::Avalonia.Controls.ScrollViewer.IsScrollInertiaEnabledProperty.GetDefaultValue(parentType);
-                VerticalScrollBarVisibility = global::Avalonia.Controls.ScrollViewer.VerticalScrollBarVisibilityProperty.GetDefaultValue(parentType);
-                VerticalSnapPointsAlignment = global::Avalonia.Controls.ScrollViewer.VerticalSnapPointsAlignmentProperty.GetDefaultValue(parentType);
-                VerticalSnapPointsType = global::Avalonia.Controls.ScrollViewer.VerticalSnapPointsTypeProperty.GetDefaultValue(parentType);
-
-                TryUpdateParent(parentElement);
+                if (_setParameters.Contains(nameof(AllowAutoHide)))
+                {
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ScrollViewer.AllowAutoHideProperty);
+                }
+                if (_setParameters.Contains(nameof(BringIntoViewOnFocusChange)))
+                {
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ScrollViewer.BringIntoViewOnFocusChangeProperty);
+                }
+                if (_setParameters.Contains(nameof(HorizontalScrollBarVisibility)))
+                {
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ScrollViewer.HorizontalScrollBarVisibilityProperty);
+                }
+                if (_setParameters.Contains(nameof(HorizontalSnapPointsAlignment)))
+                {
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ScrollViewer.HorizontalSnapPointsAlignmentProperty);
+                }
+                if (_setParameters.Contains(nameof(HorizontalSnapPointsType)))
+                {
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ScrollViewer.HorizontalSnapPointsTypeProperty);
+                }
+                if (_setParameters.Contains(nameof(IsDeferredScrollingEnabled)))
+                {
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ScrollViewer.IsDeferredScrollingEnabledProperty);
+                }
+                if (_setParameters.Contains(nameof(IsScrollChainingEnabled)))
+                {
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ScrollViewer.IsScrollChainingEnabledProperty);
+                }
+                if (_setParameters.Contains(nameof(IsScrollInertiaEnabled)))
+                {
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ScrollViewer.IsScrollInertiaEnabledProperty);
+                }
+                if (_setParameters.Contains(nameof(VerticalScrollBarVisibility)))
+                {
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ScrollViewer.VerticalScrollBarVisibilityProperty);
+                }
+                if (_setParameters.Contains(nameof(VerticalSnapPointsAlignment)))
+                {
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ScrollViewer.VerticalSnapPointsAlignmentProperty);
+                }
+                if (_setParameters.Contains(nameof(VerticalSnapPointsType)))
+                {
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ScrollViewer.VerticalSnapPointsTypeProperty);
+                }
             }
 
             _parent = null;
