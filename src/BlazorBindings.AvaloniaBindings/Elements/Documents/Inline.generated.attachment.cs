@@ -8,6 +8,8 @@
 using ACD = Avalonia.Controls.Documents;
 using BlazorBindings.AvaloniaBindings.Elements;
 
+#pragma warning disable CA2252
+
 namespace BlazorBindings.AvaloniaBindings.Elements
 {
     
@@ -25,7 +27,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.Documents.Inline.SetTextDecorations((Avalonia.Controls.Control)element, (global::Avalonia.Media.TextDecorationCollection)Convert.ChangeType(value, typeof(global::Avalonia.Media.TextDecorationCollection)));
+                        global::Avalonia.Controls.Documents.Inline.SetTextDecorations((global::Avalonia.Controls.Control)element, (global::Avalonia.Media.TextDecorationCollection)Convert.ChangeType(value, typeof(global::Avalonia.Media.TextDecorationCollection)));
                     }
                 });
         }
@@ -51,7 +53,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// </summary>
         [Parameter] public global::Avalonia.Media.TextDecorationCollection TextDecorations { get; set; }
 
-        private Avalonia.Controls.Control _parent;
+        private global::Avalonia.Controls.Control _parent;
 
         // Names of the parameters the component was given explicitly; the others fall back to the
         // attached property's default when attached (a value equal to the CLR default can be intended).
@@ -86,13 +88,13 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             if (parentElement is not null)
             {
-                if (TextDecorations == Avalonia.Controls.Documents.Inline.TextDecorationsProperty.GetDefaultValue(parentElement.GetType()))
+                if (TextDecorations == global::Avalonia.Controls.Documents.Inline.TextDecorationsProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.Documents.Inline.TextDecorationsProperty);
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.Documents.Inline.TextDecorationsProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.Documents.Inline.SetTextDecorations((Avalonia.Controls.Control)parentElement, TextDecorations);
+                    global::Avalonia.Controls.Documents.Inline.SetTextDecorations((global::Avalonia.Controls.Control)parentElement, TextDecorations);
                 }
                 
             }
@@ -103,12 +105,12 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                TextDecorations = _setParameters.Contains(nameof(TextDecorations)) ? TextDecorations : Avalonia.Controls.Documents.Inline.TextDecorationsProperty.GetDefaultValue(parentType);
+                TextDecorations = _setParameters.Contains(nameof(TextDecorations)) ? TextDecorations : global::Avalonia.Controls.Documents.Inline.TextDecorationsProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }
 
-            _parent = (Avalonia.Controls.Control)parentElement;
+            _parent = (global::Avalonia.Controls.Control)parentElement;
         }
         
         
@@ -117,7 +119,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                TextDecorations = Avalonia.Controls.Documents.Inline.TextDecorationsProperty.GetDefaultValue(parentType);
+                TextDecorations = global::Avalonia.Controls.Documents.Inline.TextDecorationsProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }

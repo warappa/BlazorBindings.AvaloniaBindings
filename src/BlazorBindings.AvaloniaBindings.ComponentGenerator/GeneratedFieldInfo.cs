@@ -113,7 +113,7 @@ public partial class GeneratedFieldInfo
         const string indent = "        ";
         var xmlDocContents = _fieldInfo is null ? "" : ComponentWrapperGenerator.GetXmlDocContents(_fieldInfo, indent);
 
-        var effectiveBindingHostType = HostType.GetFullName();
+        var effectiveBindingHostType = HostType.GetGlobalFullName();
 
         var effectiveAvaloniaFieldName = AvaloniaFieldName[..^8];
 
@@ -133,7 +133,7 @@ public partial class GeneratedFieldInfo
             {{indent}}            }
             {{indent}}            else
             {{indent}}            {
-            {{indent}}                {{_typeInfo.AvaloniaType.GetFullName()}}.Set{{effectiveAvaloniaFieldName}}(({{effectiveBindingHostType}})element, {{convertedValue}});
+            {{indent}}                {{_typeInfo.AvaloniaType.GetGlobalFullName()}}.Set{{effectiveAvaloniaFieldName}}(({{effectiveBindingHostType}})element, {{convertedValue}});
             {{indent}}            }
             {{indent}}        });
             """;

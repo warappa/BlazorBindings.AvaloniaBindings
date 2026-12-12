@@ -7,6 +7,8 @@
 
 
 
+#pragma warning disable CA2252
+
 namespace BlazorBindings.AvaloniaBindings.Elements
 {
     
@@ -24,7 +26,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.Grid.SetColumn((Avalonia.Controls.Control)element, (int)Convert.ChangeType(value, typeof(int)));
+                        global::Avalonia.Controls.Grid.SetColumn((global::Avalonia.Controls.Control)element, (int)Convert.ChangeType(value, typeof(int)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("Grid.ColumnSpan",
@@ -36,7 +38,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.Grid.SetColumnSpan((Avalonia.Controls.Control)element, (int)Convert.ChangeType(value, typeof(int)));
+                        global::Avalonia.Controls.Grid.SetColumnSpan((global::Avalonia.Controls.Control)element, (int)Convert.ChangeType(value, typeof(int)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("Grid.IsSharedSizeScope",
@@ -48,7 +50,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.Grid.SetIsSharedSizeScope((Avalonia.Controls.Control)element, (bool)Convert.ChangeType(value, typeof(bool)));
+                        global::Avalonia.Controls.Grid.SetIsSharedSizeScope((global::Avalonia.Controls.Control)element, (bool)Convert.ChangeType(value, typeof(bool)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("Grid.Row",
@@ -60,7 +62,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.Grid.SetRow((Avalonia.Controls.Control)element, (int)Convert.ChangeType(value, typeof(int)));
+                        global::Avalonia.Controls.Grid.SetRow((global::Avalonia.Controls.Control)element, (int)Convert.ChangeType(value, typeof(int)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("Grid.RowSpan",
@@ -72,7 +74,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.Grid.SetRowSpan((Avalonia.Controls.Control)element, (int)Convert.ChangeType(value, typeof(int)));
+                        global::Avalonia.Controls.Grid.SetRowSpan((global::Avalonia.Controls.Control)element, (int)Convert.ChangeType(value, typeof(int)));
                     }
                 });
         }
@@ -154,7 +156,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// </summary>
         [Parameter] public int RowSpan { get; set; }
 
-        private Avalonia.Controls.Control _parent;
+        private global::Avalonia.Controls.Control _parent;
 
         // Names of the parameters the component was given explicitly; the others fall back to the
         // attached property's default when attached (a value equal to the CLR default can be intended).
@@ -221,49 +223,49 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             if (parentElement is not null)
             {
-                if (Column == Avalonia.Controls.Grid.ColumnProperty.GetDefaultValue(parentElement.GetType()))
+                if (Column == global::Avalonia.Controls.Grid.ColumnProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.Grid.ColumnProperty);
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.Grid.ColumnProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.Grid.SetColumn((Avalonia.Controls.Control)parentElement, Column);
+                    global::Avalonia.Controls.Grid.SetColumn((global::Avalonia.Controls.Control)parentElement, Column);
                 }
                 
-                if (ColumnSpan == Avalonia.Controls.Grid.ColumnSpanProperty.GetDefaultValue(parentElement.GetType()))
+                if (ColumnSpan == global::Avalonia.Controls.Grid.ColumnSpanProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.Grid.ColumnSpanProperty);
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.Grid.ColumnSpanProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.Grid.SetColumnSpan((Avalonia.Controls.Control)parentElement, ColumnSpan);
+                    global::Avalonia.Controls.Grid.SetColumnSpan((global::Avalonia.Controls.Control)parentElement, ColumnSpan);
                 }
                 
-                if (IsSharedSizeScope == Avalonia.Controls.Grid.IsSharedSizeScopeProperty.GetDefaultValue(parentElement.GetType()))
+                if (IsSharedSizeScope == global::Avalonia.Controls.Grid.IsSharedSizeScopeProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.Grid.IsSharedSizeScopeProperty);
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.Grid.IsSharedSizeScopeProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.Grid.SetIsSharedSizeScope((Avalonia.Controls.Control)parentElement, IsSharedSizeScope);
+                    global::Avalonia.Controls.Grid.SetIsSharedSizeScope((global::Avalonia.Controls.Control)parentElement, IsSharedSizeScope);
                 }
                 
-                if (Row == Avalonia.Controls.Grid.RowProperty.GetDefaultValue(parentElement.GetType()))
+                if (Row == global::Avalonia.Controls.Grid.RowProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.Grid.RowProperty);
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.Grid.RowProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.Grid.SetRow((Avalonia.Controls.Control)parentElement, Row);
+                    global::Avalonia.Controls.Grid.SetRow((global::Avalonia.Controls.Control)parentElement, Row);
                 }
                 
-                if (RowSpan == Avalonia.Controls.Grid.RowSpanProperty.GetDefaultValue(parentElement.GetType()))
+                if (RowSpan == global::Avalonia.Controls.Grid.RowSpanProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.Grid.RowSpanProperty);
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.Grid.RowSpanProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.Grid.SetRowSpan((Avalonia.Controls.Control)parentElement, RowSpan);
+                    global::Avalonia.Controls.Grid.SetRowSpan((global::Avalonia.Controls.Control)parentElement, RowSpan);
                 }
                 
             }
@@ -274,16 +276,16 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                Column = _setParameters.Contains(nameof(Column)) ? Column : Avalonia.Controls.Grid.ColumnProperty.GetDefaultValue(parentType);
-                ColumnSpan = _setParameters.Contains(nameof(ColumnSpan)) ? ColumnSpan : Avalonia.Controls.Grid.ColumnSpanProperty.GetDefaultValue(parentType);
-                IsSharedSizeScope = _setParameters.Contains(nameof(IsSharedSizeScope)) ? IsSharedSizeScope : Avalonia.Controls.Grid.IsSharedSizeScopeProperty.GetDefaultValue(parentType);
-                Row = _setParameters.Contains(nameof(Row)) ? Row : Avalonia.Controls.Grid.RowProperty.GetDefaultValue(parentType);
-                RowSpan = _setParameters.Contains(nameof(RowSpan)) ? RowSpan : Avalonia.Controls.Grid.RowSpanProperty.GetDefaultValue(parentType);
+                Column = _setParameters.Contains(nameof(Column)) ? Column : global::Avalonia.Controls.Grid.ColumnProperty.GetDefaultValue(parentType);
+                ColumnSpan = _setParameters.Contains(nameof(ColumnSpan)) ? ColumnSpan : global::Avalonia.Controls.Grid.ColumnSpanProperty.GetDefaultValue(parentType);
+                IsSharedSizeScope = _setParameters.Contains(nameof(IsSharedSizeScope)) ? IsSharedSizeScope : global::Avalonia.Controls.Grid.IsSharedSizeScopeProperty.GetDefaultValue(parentType);
+                Row = _setParameters.Contains(nameof(Row)) ? Row : global::Avalonia.Controls.Grid.RowProperty.GetDefaultValue(parentType);
+                RowSpan = _setParameters.Contains(nameof(RowSpan)) ? RowSpan : global::Avalonia.Controls.Grid.RowSpanProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }
 
-            _parent = (Avalonia.Controls.Control)parentElement;
+            _parent = (global::Avalonia.Controls.Control)parentElement;
         }
         
         
@@ -292,11 +294,11 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                Column = Avalonia.Controls.Grid.ColumnProperty.GetDefaultValue(parentType);
-                ColumnSpan = Avalonia.Controls.Grid.ColumnSpanProperty.GetDefaultValue(parentType);
-                IsSharedSizeScope = Avalonia.Controls.Grid.IsSharedSizeScopeProperty.GetDefaultValue(parentType);
-                Row = Avalonia.Controls.Grid.RowProperty.GetDefaultValue(parentType);
-                RowSpan = Avalonia.Controls.Grid.RowSpanProperty.GetDefaultValue(parentType);
+                Column = global::Avalonia.Controls.Grid.ColumnProperty.GetDefaultValue(parentType);
+                ColumnSpan = global::Avalonia.Controls.Grid.ColumnSpanProperty.GetDefaultValue(parentType);
+                IsSharedSizeScope = global::Avalonia.Controls.Grid.IsSharedSizeScopeProperty.GetDefaultValue(parentType);
+                Row = global::Avalonia.Controls.Grid.RowProperty.GetDefaultValue(parentType);
+                RowSpan = global::Avalonia.Controls.Grid.RowSpanProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }

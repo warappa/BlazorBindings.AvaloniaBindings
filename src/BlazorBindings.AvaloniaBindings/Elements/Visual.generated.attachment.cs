@@ -7,6 +7,8 @@
 
 using A = Avalonia;
 
+#pragma warning disable CA2252
+
 namespace BlazorBindings.AvaloniaBindings.Elements
 {
     
@@ -24,7 +26,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Visual.SetFlowDirection((Avalonia.Visual)element, (A.Media.FlowDirection)Convert.ChangeType(value, typeof(A.Media.FlowDirection)));
+                        global::Avalonia.Visual.SetFlowDirection((global::Avalonia.Visual)element, (A.Media.FlowDirection)Convert.ChangeType(value, typeof(A.Media.FlowDirection)));
                     }
                 });
         }
@@ -50,7 +52,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// </summary>
         [Parameter] public A.Media.FlowDirection FlowDirection { get; set; }
 
-        private Avalonia.Visual _parent;
+        private global::Avalonia.Visual _parent;
 
         // Names of the parameters the component was given explicitly; the others fall back to the
         // attached property's default when attached (a value equal to the CLR default can be intended).
@@ -85,13 +87,13 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             if (parentElement is not null)
             {
-                if (FlowDirection == Avalonia.Visual.FlowDirectionProperty.GetDefaultValue(parentElement.GetType()))
+                if (FlowDirection == global::Avalonia.Visual.FlowDirectionProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.Visual)parentElement).ClearValue(Avalonia.Visual.FlowDirectionProperty);
+                    ((global::Avalonia.Visual)parentElement).ClearValue(global::Avalonia.Visual.FlowDirectionProperty);
                 }
                 else
                 {
-                    Avalonia.Visual.SetFlowDirection((Avalonia.Visual)parentElement, FlowDirection);
+                    global::Avalonia.Visual.SetFlowDirection((global::Avalonia.Visual)parentElement, FlowDirection);
                 }
                 
             }
@@ -102,12 +104,12 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                FlowDirection = _setParameters.Contains(nameof(FlowDirection)) ? FlowDirection : Avalonia.Visual.FlowDirectionProperty.GetDefaultValue(parentType);
+                FlowDirection = _setParameters.Contains(nameof(FlowDirection)) ? FlowDirection : global::Avalonia.Visual.FlowDirectionProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }
 
-            _parent = (Avalonia.Visual)parentElement;
+            _parent = (global::Avalonia.Visual)parentElement;
         }
         
         
@@ -116,7 +118,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                FlowDirection = Avalonia.Visual.FlowDirectionProperty.GetDefaultValue(parentType);
+                FlowDirection = global::Avalonia.Visual.FlowDirectionProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }

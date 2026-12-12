@@ -8,6 +8,8 @@
 using AI = Avalonia.Input;
 using BlazorBindings.AvaloniaBindings.Elements;
 
+#pragma warning disable CA2252
+
 namespace BlazorBindings.AvaloniaBindings.Elements
 {
     
@@ -25,7 +27,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Input.DragDrop.SetAllowDrop((Avalonia.Interactivity.Interactive)element, (bool)Convert.ChangeType(value, typeof(bool)));
+                        global::Avalonia.Input.DragDrop.SetAllowDrop((global::Avalonia.Interactivity.Interactive)element, (bool)Convert.ChangeType(value, typeof(bool)));
                     }
                 });
         }
@@ -45,7 +47,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
     {
         [Parameter] public bool AllowDrop { get; set; }
 
-        private Avalonia.Interactivity.Interactive _parent;
+        private global::Avalonia.Interactivity.Interactive _parent;
 
         // Names of the parameters the component was given explicitly; the others fall back to the
         // attached property's default when attached (a value equal to the CLR default can be intended).
@@ -80,13 +82,13 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             if (parentElement is not null)
             {
-                if (AllowDrop == Avalonia.Input.DragDrop.AllowDropProperty.GetDefaultValue(parentElement.GetType()))
+                if (AllowDrop == global::Avalonia.Input.DragDrop.AllowDropProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.Interactivity.Interactive)parentElement).ClearValue(Avalonia.Input.DragDrop.AllowDropProperty);
+                    ((global::Avalonia.Interactivity.Interactive)parentElement).ClearValue(global::Avalonia.Input.DragDrop.AllowDropProperty);
                 }
                 else
                 {
-                    Avalonia.Input.DragDrop.SetAllowDrop((Avalonia.Interactivity.Interactive)parentElement, AllowDrop);
+                    global::Avalonia.Input.DragDrop.SetAllowDrop((global::Avalonia.Interactivity.Interactive)parentElement, AllowDrop);
                 }
                 
             }
@@ -97,12 +99,12 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                AllowDrop = _setParameters.Contains(nameof(AllowDrop)) ? AllowDrop : Avalonia.Input.DragDrop.AllowDropProperty.GetDefaultValue(parentType);
+                AllowDrop = _setParameters.Contains(nameof(AllowDrop)) ? AllowDrop : global::Avalonia.Input.DragDrop.AllowDropProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }
 
-            _parent = (Avalonia.Interactivity.Interactive)parentElement;
+            _parent = (global::Avalonia.Interactivity.Interactive)parentElement;
         }
         
         
@@ -111,7 +113,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                AllowDrop = Avalonia.Input.DragDrop.AllowDropProperty.GetDefaultValue(parentType);
+                AllowDrop = global::Avalonia.Input.DragDrop.AllowDropProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }

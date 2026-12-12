@@ -8,6 +8,8 @@
 using AI = Avalonia.Input;
 using BlazorBindings.AvaloniaBindings.Elements;
 
+#pragma warning disable CA2252
+
 namespace BlazorBindings.AvaloniaBindings.Elements
 {
     
@@ -25,7 +27,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Input.InputElement.SetIsHoldingEnabled((Avalonia.StyledElement)element, (bool)Convert.ChangeType(value, typeof(bool)));
+                        global::Avalonia.Input.InputElement.SetIsHoldingEnabled((global::Avalonia.StyledElement)element, (bool)Convert.ChangeType(value, typeof(bool)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("InputElement.IsHoldWithMouseEnabled",
@@ -37,7 +39,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Input.InputElement.SetIsHoldWithMouseEnabled((Avalonia.StyledElement)element, (bool)Convert.ChangeType(value, typeof(bool)));
+                        global::Avalonia.Input.InputElement.SetIsHoldWithMouseEnabled((global::Avalonia.StyledElement)element, (bool)Convert.ChangeType(value, typeof(bool)));
                     }
                 });
         }
@@ -77,7 +79,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// </summary>
         [Parameter] public bool IsHoldWithMouseEnabled { get; set; }
 
-        private Avalonia.StyledElement _parent;
+        private global::Avalonia.StyledElement _parent;
 
         // Names of the parameters the component was given explicitly; the others fall back to the
         // attached property's default when attached (a value equal to the CLR default can be intended).
@@ -120,22 +122,22 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             if (parentElement is not null)
             {
-                if (IsHoldingEnabled == Avalonia.Input.InputElement.IsHoldingEnabledProperty.GetDefaultValue(parentElement.GetType()))
+                if (IsHoldingEnabled == global::Avalonia.Input.InputElement.IsHoldingEnabledProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.StyledElement)parentElement).ClearValue(Avalonia.Input.InputElement.IsHoldingEnabledProperty);
+                    ((global::Avalonia.StyledElement)parentElement).ClearValue(global::Avalonia.Input.InputElement.IsHoldingEnabledProperty);
                 }
                 else
                 {
-                    Avalonia.Input.InputElement.SetIsHoldingEnabled((Avalonia.StyledElement)parentElement, IsHoldingEnabled);
+                    global::Avalonia.Input.InputElement.SetIsHoldingEnabled((global::Avalonia.StyledElement)parentElement, IsHoldingEnabled);
                 }
                 
-                if (IsHoldWithMouseEnabled == Avalonia.Input.InputElement.IsHoldWithMouseEnabledProperty.GetDefaultValue(parentElement.GetType()))
+                if (IsHoldWithMouseEnabled == global::Avalonia.Input.InputElement.IsHoldWithMouseEnabledProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.StyledElement)parentElement).ClearValue(Avalonia.Input.InputElement.IsHoldWithMouseEnabledProperty);
+                    ((global::Avalonia.StyledElement)parentElement).ClearValue(global::Avalonia.Input.InputElement.IsHoldWithMouseEnabledProperty);
                 }
                 else
                 {
-                    Avalonia.Input.InputElement.SetIsHoldWithMouseEnabled((Avalonia.StyledElement)parentElement, IsHoldWithMouseEnabled);
+                    global::Avalonia.Input.InputElement.SetIsHoldWithMouseEnabled((global::Avalonia.StyledElement)parentElement, IsHoldWithMouseEnabled);
                 }
                 
             }
@@ -146,13 +148,13 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                IsHoldingEnabled = _setParameters.Contains(nameof(IsHoldingEnabled)) ? IsHoldingEnabled : Avalonia.Input.InputElement.IsHoldingEnabledProperty.GetDefaultValue(parentType);
-                IsHoldWithMouseEnabled = _setParameters.Contains(nameof(IsHoldWithMouseEnabled)) ? IsHoldWithMouseEnabled : Avalonia.Input.InputElement.IsHoldWithMouseEnabledProperty.GetDefaultValue(parentType);
+                IsHoldingEnabled = _setParameters.Contains(nameof(IsHoldingEnabled)) ? IsHoldingEnabled : global::Avalonia.Input.InputElement.IsHoldingEnabledProperty.GetDefaultValue(parentType);
+                IsHoldWithMouseEnabled = _setParameters.Contains(nameof(IsHoldWithMouseEnabled)) ? IsHoldWithMouseEnabled : global::Avalonia.Input.InputElement.IsHoldWithMouseEnabledProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }
 
-            _parent = (Avalonia.StyledElement)parentElement;
+            _parent = (global::Avalonia.StyledElement)parentElement;
         }
         
         
@@ -161,8 +163,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                IsHoldingEnabled = Avalonia.Input.InputElement.IsHoldingEnabledProperty.GetDefaultValue(parentType);
-                IsHoldWithMouseEnabled = Avalonia.Input.InputElement.IsHoldWithMouseEnabledProperty.GetDefaultValue(parentType);
+                IsHoldingEnabled = global::Avalonia.Input.InputElement.IsHoldingEnabledProperty.GetDefaultValue(parentType);
+                IsHoldWithMouseEnabled = global::Avalonia.Input.InputElement.IsHoldWithMouseEnabledProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }

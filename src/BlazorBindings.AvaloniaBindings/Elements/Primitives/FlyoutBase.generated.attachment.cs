@@ -8,6 +8,8 @@
 using ACP = Avalonia.Controls.Primitives;
 using BlazorBindings.AvaloniaBindings.Elements;
 
+#pragma warning disable CA2252
+
 namespace BlazorBindings.AvaloniaBindings.Elements
 {
     
@@ -25,7 +27,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.Primitives.FlyoutBase.SetAttachedFlyout((Avalonia.Controls.Control)element, (ACP.FlyoutBase)Convert.ChangeType(value, typeof(ACP.FlyoutBase)));
+                        global::Avalonia.Controls.Primitives.FlyoutBase.SetAttachedFlyout((global::Avalonia.Controls.Control)element, (ACP.FlyoutBase)Convert.ChangeType(value, typeof(ACP.FlyoutBase)));
                     }
                 });
         }
@@ -51,7 +53,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// </summary>
         [Parameter] public ACP.FlyoutBase AttachedFlyout { get; set; }
 
-        private Avalonia.Controls.Control _parent;
+        private global::Avalonia.Controls.Control _parent;
 
         // Names of the parameters the component was given explicitly; the others fall back to the
         // attached property's default when attached (a value equal to the CLR default can be intended).
@@ -86,13 +88,13 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             if (parentElement is not null)
             {
-                if (AttachedFlyout == Avalonia.Controls.Primitives.FlyoutBase.AttachedFlyoutProperty.GetDefaultValue(parentElement.GetType()))
+                if (AttachedFlyout == global::Avalonia.Controls.Primitives.FlyoutBase.AttachedFlyoutProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.Primitives.FlyoutBase.AttachedFlyoutProperty);
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.Primitives.FlyoutBase.AttachedFlyoutProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.Primitives.FlyoutBase.SetAttachedFlyout((Avalonia.Controls.Control)parentElement, AttachedFlyout);
+                    global::Avalonia.Controls.Primitives.FlyoutBase.SetAttachedFlyout((global::Avalonia.Controls.Control)parentElement, AttachedFlyout);
                 }
                 
             }
@@ -103,12 +105,12 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                AttachedFlyout = _setParameters.Contains(nameof(AttachedFlyout)) ? AttachedFlyout : Avalonia.Controls.Primitives.FlyoutBase.AttachedFlyoutProperty.GetDefaultValue(parentType);
+                AttachedFlyout = _setParameters.Contains(nameof(AttachedFlyout)) ? AttachedFlyout : global::Avalonia.Controls.Primitives.FlyoutBase.AttachedFlyoutProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }
 
-            _parent = (Avalonia.Controls.Control)parentElement;
+            _parent = (global::Avalonia.Controls.Control)parentElement;
         }
         
         
@@ -117,7 +119,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                AttachedFlyout = Avalonia.Controls.Primitives.FlyoutBase.AttachedFlyoutProperty.GetDefaultValue(parentType);
+                AttachedFlyout = global::Avalonia.Controls.Primitives.FlyoutBase.AttachedFlyoutProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }

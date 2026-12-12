@@ -7,6 +7,8 @@
 
 
 
+#pragma warning disable CA2252
+
 namespace BlazorBindings.AvaloniaBindings.Elements
 {
     
@@ -24,7 +26,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.TopLevel.SetAutoSafeAreaPadding((Avalonia.Controls.Control)element, (bool)Convert.ChangeType(value, typeof(bool)));
+                        global::Avalonia.Controls.TopLevel.SetAutoSafeAreaPadding((global::Avalonia.Controls.Control)element, (bool)Convert.ChangeType(value, typeof(bool)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("TopLevel.SystemBarColor",
@@ -36,7 +38,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.TopLevel.SetSystemBarColor((Avalonia.Controls.Control)element, (global::Avalonia.Media.SolidColorBrush)Convert.ChangeType(value, typeof(global::Avalonia.Media.SolidColorBrush)));
+                        global::Avalonia.Controls.TopLevel.SetSystemBarColor((global::Avalonia.Controls.Control)element, (global::Avalonia.Media.SolidColorBrush)Convert.ChangeType(value, typeof(global::Avalonia.Media.SolidColorBrush)));
                     }
                 });
         }
@@ -76,7 +78,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// </summary>
         [Parameter] public global::Avalonia.Media.SolidColorBrush SystemBarColor { get; set; }
 
-        private Avalonia.Controls.Control _parent;
+        private global::Avalonia.Controls.Control _parent;
 
         // Names of the parameters the component was given explicitly; the others fall back to the
         // attached property's default when attached (a value equal to the CLR default can be intended).
@@ -119,22 +121,22 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             if (parentElement is not null)
             {
-                if (AutoSafeAreaPadding == Avalonia.Controls.TopLevel.AutoSafeAreaPaddingProperty.GetDefaultValue(parentElement.GetType()))
+                if (AutoSafeAreaPadding == global::Avalonia.Controls.TopLevel.AutoSafeAreaPaddingProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.TopLevel.AutoSafeAreaPaddingProperty);
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TopLevel.AutoSafeAreaPaddingProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.TopLevel.SetAutoSafeAreaPadding((Avalonia.Controls.Control)parentElement, AutoSafeAreaPadding);
+                    global::Avalonia.Controls.TopLevel.SetAutoSafeAreaPadding((global::Avalonia.Controls.Control)parentElement, AutoSafeAreaPadding);
                 }
                 
-                if (SystemBarColor == Avalonia.Controls.TopLevel.SystemBarColorProperty.GetDefaultValue(parentElement.GetType()))
+                if (SystemBarColor == global::Avalonia.Controls.TopLevel.SystemBarColorProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.TopLevel.SystemBarColorProperty);
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TopLevel.SystemBarColorProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.TopLevel.SetSystemBarColor((Avalonia.Controls.Control)parentElement, SystemBarColor);
+                    global::Avalonia.Controls.TopLevel.SetSystemBarColor((global::Avalonia.Controls.Control)parentElement, SystemBarColor);
                 }
                 
             }
@@ -145,13 +147,13 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                AutoSafeAreaPadding = _setParameters.Contains(nameof(AutoSafeAreaPadding)) ? AutoSafeAreaPadding : Avalonia.Controls.TopLevel.AutoSafeAreaPaddingProperty.GetDefaultValue(parentType);
-                SystemBarColor = _setParameters.Contains(nameof(SystemBarColor)) ? SystemBarColor : Avalonia.Controls.TopLevel.SystemBarColorProperty.GetDefaultValue(parentType);
+                AutoSafeAreaPadding = _setParameters.Contains(nameof(AutoSafeAreaPadding)) ? AutoSafeAreaPadding : global::Avalonia.Controls.TopLevel.AutoSafeAreaPaddingProperty.GetDefaultValue(parentType);
+                SystemBarColor = _setParameters.Contains(nameof(SystemBarColor)) ? SystemBarColor : global::Avalonia.Controls.TopLevel.SystemBarColorProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }
 
-            _parent = (Avalonia.Controls.Control)parentElement;
+            _parent = (global::Avalonia.Controls.Control)parentElement;
         }
         
         
@@ -160,8 +162,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                AutoSafeAreaPadding = Avalonia.Controls.TopLevel.AutoSafeAreaPaddingProperty.GetDefaultValue(parentType);
-                SystemBarColor = Avalonia.Controls.TopLevel.SystemBarColorProperty.GetDefaultValue(parentType);
+                AutoSafeAreaPadding = global::Avalonia.Controls.TopLevel.AutoSafeAreaPaddingProperty.GetDefaultValue(parentType);
+                SystemBarColor = global::Avalonia.Controls.TopLevel.SystemBarColorProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }

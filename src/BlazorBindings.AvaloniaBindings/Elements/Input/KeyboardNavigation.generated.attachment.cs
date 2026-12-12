@@ -8,6 +8,8 @@
 using AI = Avalonia.Input;
 using BlazorBindings.AvaloniaBindings.Elements;
 
+#pragma warning disable CA2252
+
 namespace BlazorBindings.AvaloniaBindings.Elements
 {
     
@@ -25,7 +27,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Input.KeyboardNavigation.SetIsTabStop((Avalonia.Input.InputElement)element, (bool)Convert.ChangeType(value, typeof(bool)));
+                        global::Avalonia.Input.KeyboardNavigation.SetIsTabStop((global::Avalonia.Input.InputElement)element, (bool)Convert.ChangeType(value, typeof(bool)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("KeyboardNavigation.TabIndex",
@@ -37,7 +39,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Input.KeyboardNavigation.SetTabIndex((Avalonia.Input.IInputElement)element, (int)Convert.ChangeType(value, typeof(int)));
+                        global::Avalonia.Input.KeyboardNavigation.SetTabIndex((global::Avalonia.Input.IInputElement)element, (int)Convert.ChangeType(value, typeof(int)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("KeyboardNavigation.TabNavigation",
@@ -49,7 +51,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Input.KeyboardNavigation.SetTabNavigation((Avalonia.Input.InputElement)element, (AI.KeyboardNavigationMode)Convert.ChangeType(value, typeof(AI.KeyboardNavigationMode)));
+                        global::Avalonia.Input.KeyboardNavigation.SetTabNavigation((global::Avalonia.Input.InputElement)element, (AI.KeyboardNavigationMode)Convert.ChangeType(value, typeof(AI.KeyboardNavigationMode)));
                     }
                 });
         }
@@ -103,7 +105,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// </summary>
         [Parameter] public AI.KeyboardNavigationMode TabNavigation { get; set; }
 
-        private Avalonia.Input.InputElement _parent;
+        private global::Avalonia.Input.InputElement _parent;
 
         // Names of the parameters the component was given explicitly; the others fall back to the
         // attached property's default when attached (a value equal to the CLR default can be intended).
@@ -154,31 +156,31 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             if (parentElement is not null)
             {
-                if (IsTabStop == Avalonia.Input.KeyboardNavigation.IsTabStopProperty.GetDefaultValue(parentElement.GetType()))
+                if (IsTabStop == global::Avalonia.Input.KeyboardNavigation.IsTabStopProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.Input.InputElement)parentElement).ClearValue(Avalonia.Input.KeyboardNavigation.IsTabStopProperty);
+                    ((global::Avalonia.Input.InputElement)parentElement).ClearValue(global::Avalonia.Input.KeyboardNavigation.IsTabStopProperty);
                 }
                 else
                 {
-                    Avalonia.Input.KeyboardNavigation.SetIsTabStop((Avalonia.Input.InputElement)parentElement, IsTabStop);
+                    global::Avalonia.Input.KeyboardNavigation.SetIsTabStop((global::Avalonia.Input.InputElement)parentElement, IsTabStop);
                 }
                 
-                if (TabIndex == Avalonia.Input.KeyboardNavigation.TabIndexProperty.GetDefaultValue(parentElement.GetType()))
+                if (TabIndex == global::Avalonia.Input.KeyboardNavigation.TabIndexProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.AvaloniaObject)parentElement).ClearValue(Avalonia.Input.KeyboardNavigation.TabIndexProperty);
+                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Input.KeyboardNavigation.TabIndexProperty);
                 }
                 else
                 {
-                    Avalonia.Input.KeyboardNavigation.SetTabIndex((Avalonia.Input.IInputElement)parentElement, TabIndex);
+                    global::Avalonia.Input.KeyboardNavigation.SetTabIndex((global::Avalonia.Input.IInputElement)parentElement, TabIndex);
                 }
                 
-                if (TabNavigation == Avalonia.Input.KeyboardNavigation.TabNavigationProperty.GetDefaultValue(parentElement.GetType()))
+                if (TabNavigation == global::Avalonia.Input.KeyboardNavigation.TabNavigationProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.Input.InputElement)parentElement).ClearValue(Avalonia.Input.KeyboardNavigation.TabNavigationProperty);
+                    ((global::Avalonia.Input.InputElement)parentElement).ClearValue(global::Avalonia.Input.KeyboardNavigation.TabNavigationProperty);
                 }
                 else
                 {
-                    Avalonia.Input.KeyboardNavigation.SetTabNavigation((Avalonia.Input.InputElement)parentElement, TabNavigation);
+                    global::Avalonia.Input.KeyboardNavigation.SetTabNavigation((global::Avalonia.Input.InputElement)parentElement, TabNavigation);
                 }
                 
             }
@@ -189,14 +191,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                IsTabStop = _setParameters.Contains(nameof(IsTabStop)) ? IsTabStop : Avalonia.Input.KeyboardNavigation.IsTabStopProperty.GetDefaultValue(parentType);
-                TabIndex = _setParameters.Contains(nameof(TabIndex)) ? TabIndex : Avalonia.Input.KeyboardNavigation.TabIndexProperty.GetDefaultValue(parentType);
-                TabNavigation = _setParameters.Contains(nameof(TabNavigation)) ? TabNavigation : Avalonia.Input.KeyboardNavigation.TabNavigationProperty.GetDefaultValue(parentType);
+                IsTabStop = _setParameters.Contains(nameof(IsTabStop)) ? IsTabStop : global::Avalonia.Input.KeyboardNavigation.IsTabStopProperty.GetDefaultValue(parentType);
+                TabIndex = _setParameters.Contains(nameof(TabIndex)) ? TabIndex : global::Avalonia.Input.KeyboardNavigation.TabIndexProperty.GetDefaultValue(parentType);
+                TabNavigation = _setParameters.Contains(nameof(TabNavigation)) ? TabNavigation : global::Avalonia.Input.KeyboardNavigation.TabNavigationProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }
 
-            _parent = (Avalonia.Input.InputElement)parentElement;
+            _parent = (global::Avalonia.Input.InputElement)parentElement;
         }
         
         
@@ -205,9 +207,9 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                IsTabStop = Avalonia.Input.KeyboardNavigation.IsTabStopProperty.GetDefaultValue(parentType);
-                TabIndex = Avalonia.Input.KeyboardNavigation.TabIndexProperty.GetDefaultValue(parentType);
-                TabNavigation = Avalonia.Input.KeyboardNavigation.TabNavigationProperty.GetDefaultValue(parentType);
+                IsTabStop = global::Avalonia.Input.KeyboardNavigation.IsTabStopProperty.GetDefaultValue(parentType);
+                TabIndex = global::Avalonia.Input.KeyboardNavigation.TabIndexProperty.GetDefaultValue(parentType);
+                TabNavigation = global::Avalonia.Input.KeyboardNavigation.TabNavigationProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }

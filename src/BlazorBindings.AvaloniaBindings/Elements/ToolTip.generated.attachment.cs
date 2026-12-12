@@ -7,6 +7,8 @@
 
 
 
+#pragma warning disable CA2252
+
 namespace BlazorBindings.AvaloniaBindings.Elements
 {
     
@@ -24,7 +26,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.ToolTip.SetBetweenShowDelay((Avalonia.Controls.Control)element, (int)Convert.ChangeType(value, typeof(int)));
+                        global::Avalonia.Controls.ToolTip.SetBetweenShowDelay((global::Avalonia.Controls.Control)element, (int)Convert.ChangeType(value, typeof(int)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("ToolTip.CustomPopupPlacementCallback",
@@ -36,7 +38,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.ToolTip.SetCustomPopupPlacementCallback((Avalonia.Controls.Control)element, (AC.Primitives.PopupPositioning.CustomPopupPlacementCallback)Convert.ChangeType(value, typeof(AC.Primitives.PopupPositioning.CustomPopupPlacementCallback)));
+                        global::Avalonia.Controls.ToolTip.SetCustomPopupPlacementCallback((global::Avalonia.Controls.Control)element, (AC.Primitives.PopupPositioning.CustomPopupPlacementCallback)Convert.ChangeType(value, typeof(AC.Primitives.PopupPositioning.CustomPopupPlacementCallback)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("ToolTip.HorizontalOffset",
@@ -48,7 +50,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.ToolTip.SetHorizontalOffset((Avalonia.Controls.Control)element, (double)Convert.ChangeType(value, typeof(double)));
+                        global::Avalonia.Controls.ToolTip.SetHorizontalOffset((global::Avalonia.Controls.Control)element, (double)Convert.ChangeType(value, typeof(double)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("ToolTip.IsOpen",
@@ -60,7 +62,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.ToolTip.SetIsOpen((Avalonia.Controls.Control)element, (bool)Convert.ChangeType(value, typeof(bool)));
+                        global::Avalonia.Controls.ToolTip.SetIsOpen((global::Avalonia.Controls.Control)element, (bool)Convert.ChangeType(value, typeof(bool)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("ToolTip.Placement",
@@ -72,7 +74,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.ToolTip.SetPlacement((Avalonia.Controls.Control)element, (AC.PlacementMode)Convert.ChangeType(value, typeof(AC.PlacementMode)));
+                        global::Avalonia.Controls.ToolTip.SetPlacement((global::Avalonia.Controls.Control)element, (AC.PlacementMode)Convert.ChangeType(value, typeof(AC.PlacementMode)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("ToolTip.ServiceEnabled",
@@ -84,7 +86,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.ToolTip.SetServiceEnabled((Avalonia.Controls.Control)element, (bool)Convert.ChangeType(value, typeof(bool)));
+                        global::Avalonia.Controls.ToolTip.SetServiceEnabled((global::Avalonia.Controls.Control)element, (bool)Convert.ChangeType(value, typeof(bool)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("ToolTip.ShouldUseOverlayLayer",
@@ -96,7 +98,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.ToolTip.SetShouldUseOverlayLayer((Avalonia.Controls.Control)element, (bool)Convert.ChangeType(value, typeof(bool)));
+                        global::Avalonia.Controls.ToolTip.SetShouldUseOverlayLayer((global::Avalonia.Controls.Control)element, (bool)Convert.ChangeType(value, typeof(bool)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("ToolTip.ShowDelay",
@@ -108,7 +110,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.ToolTip.SetShowDelay((Avalonia.Controls.Control)element, (int)Convert.ChangeType(value, typeof(int)));
+                        global::Avalonia.Controls.ToolTip.SetShowDelay((global::Avalonia.Controls.Control)element, (int)Convert.ChangeType(value, typeof(int)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("ToolTip.ShowOnDisabled",
@@ -120,7 +122,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.ToolTip.SetShowOnDisabled((Avalonia.Controls.Control)element, (bool)Convert.ChangeType(value, typeof(bool)));
+                        global::Avalonia.Controls.ToolTip.SetShowOnDisabled((global::Avalonia.Controls.Control)element, (bool)Convert.ChangeType(value, typeof(bool)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("ToolTip.ChildContent",
@@ -132,7 +134,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.ToolTip.SetTip((Avalonia.Controls.Control)element, (object)Convert.ChangeType(value, typeof(object)));
+                        global::Avalonia.Controls.ToolTip.SetTip((global::Avalonia.Controls.Control)element, (object)Convert.ChangeType(value, typeof(object)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("ToolTip.VerticalOffset",
@@ -144,7 +146,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.ToolTip.SetVerticalOffset((Avalonia.Controls.Control)element, (double)Convert.ChangeType(value, typeof(double)));
+                        global::Avalonia.Controls.ToolTip.SetVerticalOffset((global::Avalonia.Controls.Control)element, (double)Convert.ChangeType(value, typeof(double)));
                     }
                 });
         }
@@ -298,7 +300,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// </summary>
         [Parameter] public double VerticalOffset { get; set; }
 
-        private Avalonia.Controls.Control _parent;
+        private global::Avalonia.Controls.Control _parent;
 
         // Names of the parameters the component was given explicitly; the others fall back to the
         // attached property's default when attached (a value equal to the CLR default can be intended).
@@ -413,94 +415,94 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             if (parentElement is not null)
             {
-                if (BetweenShowDelay == Avalonia.Controls.ToolTip.BetweenShowDelayProperty.GetDefaultValue(parentElement.GetType()))
+                if (BetweenShowDelay == global::Avalonia.Controls.ToolTip.BetweenShowDelayProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.ToolTip.BetweenShowDelayProperty);
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ToolTip.BetweenShowDelayProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.ToolTip.SetBetweenShowDelay((Avalonia.Controls.Control)parentElement, BetweenShowDelay);
+                    global::Avalonia.Controls.ToolTip.SetBetweenShowDelay((global::Avalonia.Controls.Control)parentElement, BetweenShowDelay);
                 }
                 
-                if (CustomPopupPlacementCallback == Avalonia.Controls.ToolTip.CustomPopupPlacementCallbackProperty.GetDefaultValue(parentElement.GetType()))
+                if (CustomPopupPlacementCallback == global::Avalonia.Controls.ToolTip.CustomPopupPlacementCallbackProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.ToolTip.CustomPopupPlacementCallbackProperty);
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ToolTip.CustomPopupPlacementCallbackProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.ToolTip.SetCustomPopupPlacementCallback((Avalonia.Controls.Control)parentElement, CustomPopupPlacementCallback);
+                    global::Avalonia.Controls.ToolTip.SetCustomPopupPlacementCallback((global::Avalonia.Controls.Control)parentElement, CustomPopupPlacementCallback);
                 }
                 
-                if (HorizontalOffset == Avalonia.Controls.ToolTip.HorizontalOffsetProperty.GetDefaultValue(parentElement.GetType()))
+                if (HorizontalOffset == global::Avalonia.Controls.ToolTip.HorizontalOffsetProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.ToolTip.HorizontalOffsetProperty);
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ToolTip.HorizontalOffsetProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.ToolTip.SetHorizontalOffset((Avalonia.Controls.Control)parentElement, HorizontalOffset);
+                    global::Avalonia.Controls.ToolTip.SetHorizontalOffset((global::Avalonia.Controls.Control)parentElement, HorizontalOffset);
                 }
                 
-                if (IsOpen == Avalonia.Controls.ToolTip.IsOpenProperty.GetDefaultValue(parentElement.GetType()))
+                if (IsOpen == global::Avalonia.Controls.ToolTip.IsOpenProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.ToolTip.IsOpenProperty);
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ToolTip.IsOpenProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.ToolTip.SetIsOpen((Avalonia.Controls.Control)parentElement, IsOpen);
+                    global::Avalonia.Controls.ToolTip.SetIsOpen((global::Avalonia.Controls.Control)parentElement, IsOpen);
                 }
                 
-                if (Placement == Avalonia.Controls.ToolTip.PlacementProperty.GetDefaultValue(parentElement.GetType()))
+                if (Placement == global::Avalonia.Controls.ToolTip.PlacementProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.ToolTip.PlacementProperty);
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ToolTip.PlacementProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.ToolTip.SetPlacement((Avalonia.Controls.Control)parentElement, Placement);
+                    global::Avalonia.Controls.ToolTip.SetPlacement((global::Avalonia.Controls.Control)parentElement, Placement);
                 }
                 
-                if (ServiceEnabled == Avalonia.Controls.ToolTip.ServiceEnabledProperty.GetDefaultValue(parentElement.GetType()))
+                if (ServiceEnabled == global::Avalonia.Controls.ToolTip.ServiceEnabledProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.ToolTip.ServiceEnabledProperty);
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ToolTip.ServiceEnabledProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.ToolTip.SetServiceEnabled((Avalonia.Controls.Control)parentElement, ServiceEnabled);
+                    global::Avalonia.Controls.ToolTip.SetServiceEnabled((global::Avalonia.Controls.Control)parentElement, ServiceEnabled);
                 }
                 
-                if (ShouldUseOverlayLayer == Avalonia.Controls.ToolTip.ShouldUseOverlayLayerProperty.GetDefaultValue(parentElement.GetType()))
+                if (ShouldUseOverlayLayer == global::Avalonia.Controls.ToolTip.ShouldUseOverlayLayerProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.ToolTip.ShouldUseOverlayLayerProperty);
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ToolTip.ShouldUseOverlayLayerProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.ToolTip.SetShouldUseOverlayLayer((Avalonia.Controls.Control)parentElement, ShouldUseOverlayLayer);
+                    global::Avalonia.Controls.ToolTip.SetShouldUseOverlayLayer((global::Avalonia.Controls.Control)parentElement, ShouldUseOverlayLayer);
                 }
                 
-                if (ShowDelay == Avalonia.Controls.ToolTip.ShowDelayProperty.GetDefaultValue(parentElement.GetType()))
+                if (ShowDelay == global::Avalonia.Controls.ToolTip.ShowDelayProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.ToolTip.ShowDelayProperty);
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ToolTip.ShowDelayProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.ToolTip.SetShowDelay((Avalonia.Controls.Control)parentElement, ShowDelay);
+                    global::Avalonia.Controls.ToolTip.SetShowDelay((global::Avalonia.Controls.Control)parentElement, ShowDelay);
                 }
                 
-                if (ShowOnDisabled == Avalonia.Controls.ToolTip.ShowOnDisabledProperty.GetDefaultValue(parentElement.GetType()))
+                if (ShowOnDisabled == global::Avalonia.Controls.ToolTip.ShowOnDisabledProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.ToolTip.ShowOnDisabledProperty);
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ToolTip.ShowOnDisabledProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.ToolTip.SetShowOnDisabled((Avalonia.Controls.Control)parentElement, ShowOnDisabled);
+                    global::Avalonia.Controls.ToolTip.SetShowOnDisabled((global::Avalonia.Controls.Control)parentElement, ShowOnDisabled);
                 }
                 
-                if (VerticalOffset == Avalonia.Controls.ToolTip.VerticalOffsetProperty.GetDefaultValue(parentElement.GetType()))
+                if (VerticalOffset == global::Avalonia.Controls.ToolTip.VerticalOffsetProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.ToolTip.VerticalOffsetProperty);
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.ToolTip.VerticalOffsetProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.ToolTip.SetVerticalOffset((Avalonia.Controls.Control)parentElement, VerticalOffset);
+                    global::Avalonia.Controls.ToolTip.SetVerticalOffset((global::Avalonia.Controls.Control)parentElement, VerticalOffset);
                 }
                 
             }
@@ -511,21 +513,21 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                BetweenShowDelay = _setParameters.Contains(nameof(BetweenShowDelay)) ? BetweenShowDelay : Avalonia.Controls.ToolTip.BetweenShowDelayProperty.GetDefaultValue(parentType);
-                CustomPopupPlacementCallback = _setParameters.Contains(nameof(CustomPopupPlacementCallback)) ? CustomPopupPlacementCallback : Avalonia.Controls.ToolTip.CustomPopupPlacementCallbackProperty.GetDefaultValue(parentType);
-                HorizontalOffset = _setParameters.Contains(nameof(HorizontalOffset)) ? HorizontalOffset : Avalonia.Controls.ToolTip.HorizontalOffsetProperty.GetDefaultValue(parentType);
-                IsOpen = _setParameters.Contains(nameof(IsOpen)) ? IsOpen : Avalonia.Controls.ToolTip.IsOpenProperty.GetDefaultValue(parentType);
-                Placement = _setParameters.Contains(nameof(Placement)) ? Placement : Avalonia.Controls.ToolTip.PlacementProperty.GetDefaultValue(parentType);
-                ServiceEnabled = _setParameters.Contains(nameof(ServiceEnabled)) ? ServiceEnabled : Avalonia.Controls.ToolTip.ServiceEnabledProperty.GetDefaultValue(parentType);
-                ShouldUseOverlayLayer = _setParameters.Contains(nameof(ShouldUseOverlayLayer)) ? ShouldUseOverlayLayer : Avalonia.Controls.ToolTip.ShouldUseOverlayLayerProperty.GetDefaultValue(parentType);
-                ShowDelay = _setParameters.Contains(nameof(ShowDelay)) ? ShowDelay : Avalonia.Controls.ToolTip.ShowDelayProperty.GetDefaultValue(parentType);
-                ShowOnDisabled = _setParameters.Contains(nameof(ShowOnDisabled)) ? ShowOnDisabled : Avalonia.Controls.ToolTip.ShowOnDisabledProperty.GetDefaultValue(parentType);
-                VerticalOffset = _setParameters.Contains(nameof(VerticalOffset)) ? VerticalOffset : Avalonia.Controls.ToolTip.VerticalOffsetProperty.GetDefaultValue(parentType);
+                BetweenShowDelay = _setParameters.Contains(nameof(BetweenShowDelay)) ? BetweenShowDelay : global::Avalonia.Controls.ToolTip.BetweenShowDelayProperty.GetDefaultValue(parentType);
+                CustomPopupPlacementCallback = _setParameters.Contains(nameof(CustomPopupPlacementCallback)) ? CustomPopupPlacementCallback : global::Avalonia.Controls.ToolTip.CustomPopupPlacementCallbackProperty.GetDefaultValue(parentType);
+                HorizontalOffset = _setParameters.Contains(nameof(HorizontalOffset)) ? HorizontalOffset : global::Avalonia.Controls.ToolTip.HorizontalOffsetProperty.GetDefaultValue(parentType);
+                IsOpen = _setParameters.Contains(nameof(IsOpen)) ? IsOpen : global::Avalonia.Controls.ToolTip.IsOpenProperty.GetDefaultValue(parentType);
+                Placement = _setParameters.Contains(nameof(Placement)) ? Placement : global::Avalonia.Controls.ToolTip.PlacementProperty.GetDefaultValue(parentType);
+                ServiceEnabled = _setParameters.Contains(nameof(ServiceEnabled)) ? ServiceEnabled : global::Avalonia.Controls.ToolTip.ServiceEnabledProperty.GetDefaultValue(parentType);
+                ShouldUseOverlayLayer = _setParameters.Contains(nameof(ShouldUseOverlayLayer)) ? ShouldUseOverlayLayer : global::Avalonia.Controls.ToolTip.ShouldUseOverlayLayerProperty.GetDefaultValue(parentType);
+                ShowDelay = _setParameters.Contains(nameof(ShowDelay)) ? ShowDelay : global::Avalonia.Controls.ToolTip.ShowDelayProperty.GetDefaultValue(parentType);
+                ShowOnDisabled = _setParameters.Contains(nameof(ShowOnDisabled)) ? ShowOnDisabled : global::Avalonia.Controls.ToolTip.ShowOnDisabledProperty.GetDefaultValue(parentType);
+                VerticalOffset = _setParameters.Contains(nameof(VerticalOffset)) ? VerticalOffset : global::Avalonia.Controls.ToolTip.VerticalOffsetProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }
 
-            _parent = (Avalonia.Controls.Control)parentElement;
+            _parent = (global::Avalonia.Controls.Control)parentElement;
         }
         
         
@@ -533,22 +535,22 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             if (_parent is not null)
             {
-                Avalonia.Controls.ToolTip.SetTip(_parent, default);
+                global::Avalonia.Controls.ToolTip.SetTip(_parent, default);
             }
 
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                BetweenShowDelay = Avalonia.Controls.ToolTip.BetweenShowDelayProperty.GetDefaultValue(parentType);
-                CustomPopupPlacementCallback = Avalonia.Controls.ToolTip.CustomPopupPlacementCallbackProperty.GetDefaultValue(parentType);
-                HorizontalOffset = Avalonia.Controls.ToolTip.HorizontalOffsetProperty.GetDefaultValue(parentType);
-                IsOpen = Avalonia.Controls.ToolTip.IsOpenProperty.GetDefaultValue(parentType);
-                Placement = Avalonia.Controls.ToolTip.PlacementProperty.GetDefaultValue(parentType);
-                ServiceEnabled = Avalonia.Controls.ToolTip.ServiceEnabledProperty.GetDefaultValue(parentType);
-                ShouldUseOverlayLayer = Avalonia.Controls.ToolTip.ShouldUseOverlayLayerProperty.GetDefaultValue(parentType);
-                ShowDelay = Avalonia.Controls.ToolTip.ShowDelayProperty.GetDefaultValue(parentType);
-                ShowOnDisabled = Avalonia.Controls.ToolTip.ShowOnDisabledProperty.GetDefaultValue(parentType);
-                VerticalOffset = Avalonia.Controls.ToolTip.VerticalOffsetProperty.GetDefaultValue(parentType);
+                BetweenShowDelay = global::Avalonia.Controls.ToolTip.BetweenShowDelayProperty.GetDefaultValue(parentType);
+                CustomPopupPlacementCallback = global::Avalonia.Controls.ToolTip.CustomPopupPlacementCallbackProperty.GetDefaultValue(parentType);
+                HorizontalOffset = global::Avalonia.Controls.ToolTip.HorizontalOffsetProperty.GetDefaultValue(parentType);
+                IsOpen = global::Avalonia.Controls.ToolTip.IsOpenProperty.GetDefaultValue(parentType);
+                Placement = global::Avalonia.Controls.ToolTip.PlacementProperty.GetDefaultValue(parentType);
+                ServiceEnabled = global::Avalonia.Controls.ToolTip.ServiceEnabledProperty.GetDefaultValue(parentType);
+                ShouldUseOverlayLayer = global::Avalonia.Controls.ToolTip.ShouldUseOverlayLayerProperty.GetDefaultValue(parentType);
+                ShowDelay = global::Avalonia.Controls.ToolTip.ShowDelayProperty.GetDefaultValue(parentType);
+                ShowOnDisabled = global::Avalonia.Controls.ToolTip.ShowOnDisabledProperty.GetDefaultValue(parentType);
+                VerticalOffset = global::Avalonia.Controls.ToolTip.VerticalOffsetProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }
@@ -567,12 +569,12 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         protected override void RenderAdditionalElementContent(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder builder, ref int sequence)
         {
             base.RenderAdditionalElementContent(builder, ref sequence);
-            RenderTreeBuilderHelper.AddContentProperty<Avalonia.Controls.Control>(builder, sequence++, ChildContent,
+            RenderTreeBuilderHelper.AddContentProperty<global::Avalonia.Controls.Control>(builder, sequence++, ChildContent,
                 (nativeControl, value) =>
                 {
                     if (_parent is not null)
                     {
-                        Avalonia.Controls.ToolTip.SetTip(_parent, value);
+                        global::Avalonia.Controls.ToolTip.SetTip(_parent, value);
                     }
                 });
         }

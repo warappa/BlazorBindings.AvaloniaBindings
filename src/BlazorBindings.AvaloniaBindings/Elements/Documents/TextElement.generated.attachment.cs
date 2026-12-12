@@ -8,6 +8,8 @@
 using ACD = Avalonia.Controls.Documents;
 using BlazorBindings.AvaloniaBindings.Elements;
 
+#pragma warning disable CA2252
+
 namespace BlazorBindings.AvaloniaBindings.Elements
 {
     
@@ -25,7 +27,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.Documents.TextElement.SetFontFamily((Avalonia.Controls.Control)element, (global::Avalonia.Media.FontFamily)Convert.ChangeType(value, typeof(global::Avalonia.Media.FontFamily)));
+                        global::Avalonia.Controls.Documents.TextElement.SetFontFamily((global::Avalonia.Controls.Control)element, (global::Avalonia.Media.FontFamily)Convert.ChangeType(value, typeof(global::Avalonia.Media.FontFamily)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("TextElement.FontFeatures",
@@ -37,7 +39,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.Documents.TextElement.SetFontFeatures((Avalonia.Controls.Control)element, (global::Avalonia.Media.FontFeatureCollection)Convert.ChangeType(value, typeof(global::Avalonia.Media.FontFeatureCollection)));
+                        global::Avalonia.Controls.Documents.TextElement.SetFontFeatures((global::Avalonia.Controls.Control)element, (global::Avalonia.Media.FontFeatureCollection)Convert.ChangeType(value, typeof(global::Avalonia.Media.FontFeatureCollection)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("TextElement.FontSize",
@@ -49,7 +51,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.Documents.TextElement.SetFontSize((Avalonia.Controls.Control)element, (double)Convert.ChangeType(value, typeof(double)));
+                        global::Avalonia.Controls.Documents.TextElement.SetFontSize((global::Avalonia.Controls.Control)element, (double)Convert.ChangeType(value, typeof(double)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("TextElement.FontStretch",
@@ -61,7 +63,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.Documents.TextElement.SetFontStretch((Avalonia.Controls.Control)element, (global::Avalonia.Media.FontStretch)Convert.ChangeType(value, typeof(global::Avalonia.Media.FontStretch)));
+                        global::Avalonia.Controls.Documents.TextElement.SetFontStretch((global::Avalonia.Controls.Control)element, (global::Avalonia.Media.FontStretch)Convert.ChangeType(value, typeof(global::Avalonia.Media.FontStretch)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("TextElement.FontStyle",
@@ -73,7 +75,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.Documents.TextElement.SetFontStyle((Avalonia.Controls.Control)element, (global::Avalonia.Media.FontStyle)Convert.ChangeType(value, typeof(global::Avalonia.Media.FontStyle)));
+                        global::Avalonia.Controls.Documents.TextElement.SetFontStyle((global::Avalonia.Controls.Control)element, (global::Avalonia.Media.FontStyle)Convert.ChangeType(value, typeof(global::Avalonia.Media.FontStyle)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("TextElement.FontVariations",
@@ -85,7 +87,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.Documents.TextElement.SetFontVariations((Avalonia.Controls.Control)element, (global::Avalonia.Media.FontVariationSettings)Convert.ChangeType(value, typeof(global::Avalonia.Media.FontVariationSettings)));
+                        global::Avalonia.Controls.Documents.TextElement.SetFontVariations((global::Avalonia.Controls.Control)element, (global::Avalonia.Media.FontVariationSettings)Convert.ChangeType(value, typeof(global::Avalonia.Media.FontVariationSettings)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("TextElement.FontWeight",
@@ -97,7 +99,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.Documents.TextElement.SetFontWeight((Avalonia.Controls.Control)element, (global::Avalonia.Media.FontWeight)Convert.ChangeType(value, typeof(global::Avalonia.Media.FontWeight)));
+                        global::Avalonia.Controls.Documents.TextElement.SetFontWeight((global::Avalonia.Controls.Control)element, (global::Avalonia.Media.FontWeight)Convert.ChangeType(value, typeof(global::Avalonia.Media.FontWeight)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("TextElement.Foreground",
@@ -109,7 +111,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.Documents.TextElement.SetForeground((Avalonia.Controls.Control)element, (global::Avalonia.Media.IBrush)Convert.ChangeType(value, typeof(global::Avalonia.Media.IBrush)));
+                        global::Avalonia.Controls.Documents.TextElement.SetForeground((global::Avalonia.Controls.Control)element, (global::Avalonia.Media.IBrush)Convert.ChangeType(value, typeof(global::Avalonia.Media.IBrush)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("TextElement.LetterSpacing",
@@ -121,7 +123,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.Documents.TextElement.SetLetterSpacing((Avalonia.Controls.Control)element, (double)Convert.ChangeType(value, typeof(double)));
+                        global::Avalonia.Controls.Documents.TextElement.SetLetterSpacing((global::Avalonia.Controls.Control)element, (double)Convert.ChangeType(value, typeof(double)));
                     }
                 });
         }
@@ -259,7 +261,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// </summary>
         [Parameter] public double LetterSpacing { get; set; }
 
-        private Avalonia.Controls.Control _parent;
+        private global::Avalonia.Controls.Control _parent;
 
         // Names of the parameters the component was given explicitly; the others fall back to the
         // attached property's default when attached (a value equal to the CLR default can be intended).
@@ -358,85 +360,85 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             if (parentElement is not null)
             {
-                if (FontFamily == Avalonia.Controls.Documents.TextElement.FontFamilyProperty.GetDefaultValue(parentElement.GetType()))
+                if (FontFamily == global::Avalonia.Controls.Documents.TextElement.FontFamilyProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.Documents.TextElement.FontFamilyProperty);
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.Documents.TextElement.FontFamilyProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.Documents.TextElement.SetFontFamily((Avalonia.Controls.Control)parentElement, FontFamily);
+                    global::Avalonia.Controls.Documents.TextElement.SetFontFamily((global::Avalonia.Controls.Control)parentElement, FontFamily);
                 }
                 
-                if (FontFeatures == Avalonia.Controls.Documents.TextElement.FontFeaturesProperty.GetDefaultValue(parentElement.GetType()))
+                if (FontFeatures == global::Avalonia.Controls.Documents.TextElement.FontFeaturesProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.Documents.TextElement.FontFeaturesProperty);
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.Documents.TextElement.FontFeaturesProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.Documents.TextElement.SetFontFeatures((Avalonia.Controls.Control)parentElement, FontFeatures);
+                    global::Avalonia.Controls.Documents.TextElement.SetFontFeatures((global::Avalonia.Controls.Control)parentElement, FontFeatures);
                 }
                 
-                if (FontSize == Avalonia.Controls.Documents.TextElement.FontSizeProperty.GetDefaultValue(parentElement.GetType()))
+                if (FontSize == global::Avalonia.Controls.Documents.TextElement.FontSizeProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.Documents.TextElement.FontSizeProperty);
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.Documents.TextElement.FontSizeProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.Documents.TextElement.SetFontSize((Avalonia.Controls.Control)parentElement, FontSize);
+                    global::Avalonia.Controls.Documents.TextElement.SetFontSize((global::Avalonia.Controls.Control)parentElement, FontSize);
                 }
                 
-                if (FontStretch == Avalonia.Controls.Documents.TextElement.FontStretchProperty.GetDefaultValue(parentElement.GetType()))
+                if (FontStretch == global::Avalonia.Controls.Documents.TextElement.FontStretchProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.Documents.TextElement.FontStretchProperty);
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.Documents.TextElement.FontStretchProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.Documents.TextElement.SetFontStretch((Avalonia.Controls.Control)parentElement, FontStretch);
+                    global::Avalonia.Controls.Documents.TextElement.SetFontStretch((global::Avalonia.Controls.Control)parentElement, FontStretch);
                 }
                 
-                if (FontStyle == Avalonia.Controls.Documents.TextElement.FontStyleProperty.GetDefaultValue(parentElement.GetType()))
+                if (FontStyle == global::Avalonia.Controls.Documents.TextElement.FontStyleProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.Documents.TextElement.FontStyleProperty);
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.Documents.TextElement.FontStyleProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.Documents.TextElement.SetFontStyle((Avalonia.Controls.Control)parentElement, FontStyle);
+                    global::Avalonia.Controls.Documents.TextElement.SetFontStyle((global::Avalonia.Controls.Control)parentElement, FontStyle);
                 }
                 
-                if (FontVariations == Avalonia.Controls.Documents.TextElement.FontVariationsProperty.GetDefaultValue(parentElement.GetType()))
+                if (FontVariations == global::Avalonia.Controls.Documents.TextElement.FontVariationsProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.Documents.TextElement.FontVariationsProperty);
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.Documents.TextElement.FontVariationsProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.Documents.TextElement.SetFontVariations((Avalonia.Controls.Control)parentElement, FontVariations);
+                    global::Avalonia.Controls.Documents.TextElement.SetFontVariations((global::Avalonia.Controls.Control)parentElement, FontVariations);
                 }
                 
-                if (FontWeight == Avalonia.Controls.Documents.TextElement.FontWeightProperty.GetDefaultValue(parentElement.GetType()))
+                if (FontWeight == global::Avalonia.Controls.Documents.TextElement.FontWeightProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.Documents.TextElement.FontWeightProperty);
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.Documents.TextElement.FontWeightProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.Documents.TextElement.SetFontWeight((Avalonia.Controls.Control)parentElement, FontWeight);
+                    global::Avalonia.Controls.Documents.TextElement.SetFontWeight((global::Avalonia.Controls.Control)parentElement, FontWeight);
                 }
                 
-                if (Foreground == Avalonia.Controls.Documents.TextElement.ForegroundProperty.GetDefaultValue(parentElement.GetType()))
+                if (Foreground == global::Avalonia.Controls.Documents.TextElement.ForegroundProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.Documents.TextElement.ForegroundProperty);
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.Documents.TextElement.ForegroundProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.Documents.TextElement.SetForeground((Avalonia.Controls.Control)parentElement, Foreground);
+                    global::Avalonia.Controls.Documents.TextElement.SetForeground((global::Avalonia.Controls.Control)parentElement, Foreground);
                 }
                 
-                if (LetterSpacing == Avalonia.Controls.Documents.TextElement.LetterSpacingProperty.GetDefaultValue(parentElement.GetType()))
+                if (LetterSpacing == global::Avalonia.Controls.Documents.TextElement.LetterSpacingProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.Documents.TextElement.LetterSpacingProperty);
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.Documents.TextElement.LetterSpacingProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.Documents.TextElement.SetLetterSpacing((Avalonia.Controls.Control)parentElement, LetterSpacing);
+                    global::Avalonia.Controls.Documents.TextElement.SetLetterSpacing((global::Avalonia.Controls.Control)parentElement, LetterSpacing);
                 }
                 
             }
@@ -447,20 +449,20 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                FontFamily = _setParameters.Contains(nameof(FontFamily)) ? FontFamily : Avalonia.Controls.Documents.TextElement.FontFamilyProperty.GetDefaultValue(parentType);
-                FontFeatures = _setParameters.Contains(nameof(FontFeatures)) ? FontFeatures : Avalonia.Controls.Documents.TextElement.FontFeaturesProperty.GetDefaultValue(parentType);
-                FontSize = _setParameters.Contains(nameof(FontSize)) ? FontSize : Avalonia.Controls.Documents.TextElement.FontSizeProperty.GetDefaultValue(parentType);
-                FontStretch = _setParameters.Contains(nameof(FontStretch)) ? FontStretch : Avalonia.Controls.Documents.TextElement.FontStretchProperty.GetDefaultValue(parentType);
-                FontStyle = _setParameters.Contains(nameof(FontStyle)) ? FontStyle : Avalonia.Controls.Documents.TextElement.FontStyleProperty.GetDefaultValue(parentType);
-                FontVariations = _setParameters.Contains(nameof(FontVariations)) ? FontVariations : Avalonia.Controls.Documents.TextElement.FontVariationsProperty.GetDefaultValue(parentType);
-                FontWeight = _setParameters.Contains(nameof(FontWeight)) ? FontWeight : Avalonia.Controls.Documents.TextElement.FontWeightProperty.GetDefaultValue(parentType);
-                Foreground = _setParameters.Contains(nameof(Foreground)) ? Foreground : Avalonia.Controls.Documents.TextElement.ForegroundProperty.GetDefaultValue(parentType);
-                LetterSpacing = _setParameters.Contains(nameof(LetterSpacing)) ? LetterSpacing : Avalonia.Controls.Documents.TextElement.LetterSpacingProperty.GetDefaultValue(parentType);
+                FontFamily = _setParameters.Contains(nameof(FontFamily)) ? FontFamily : global::Avalonia.Controls.Documents.TextElement.FontFamilyProperty.GetDefaultValue(parentType);
+                FontFeatures = _setParameters.Contains(nameof(FontFeatures)) ? FontFeatures : global::Avalonia.Controls.Documents.TextElement.FontFeaturesProperty.GetDefaultValue(parentType);
+                FontSize = _setParameters.Contains(nameof(FontSize)) ? FontSize : global::Avalonia.Controls.Documents.TextElement.FontSizeProperty.GetDefaultValue(parentType);
+                FontStretch = _setParameters.Contains(nameof(FontStretch)) ? FontStretch : global::Avalonia.Controls.Documents.TextElement.FontStretchProperty.GetDefaultValue(parentType);
+                FontStyle = _setParameters.Contains(nameof(FontStyle)) ? FontStyle : global::Avalonia.Controls.Documents.TextElement.FontStyleProperty.GetDefaultValue(parentType);
+                FontVariations = _setParameters.Contains(nameof(FontVariations)) ? FontVariations : global::Avalonia.Controls.Documents.TextElement.FontVariationsProperty.GetDefaultValue(parentType);
+                FontWeight = _setParameters.Contains(nameof(FontWeight)) ? FontWeight : global::Avalonia.Controls.Documents.TextElement.FontWeightProperty.GetDefaultValue(parentType);
+                Foreground = _setParameters.Contains(nameof(Foreground)) ? Foreground : global::Avalonia.Controls.Documents.TextElement.ForegroundProperty.GetDefaultValue(parentType);
+                LetterSpacing = _setParameters.Contains(nameof(LetterSpacing)) ? LetterSpacing : global::Avalonia.Controls.Documents.TextElement.LetterSpacingProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }
 
-            _parent = (Avalonia.Controls.Control)parentElement;
+            _parent = (global::Avalonia.Controls.Control)parentElement;
         }
         
         
@@ -469,15 +471,15 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                FontFamily = Avalonia.Controls.Documents.TextElement.FontFamilyProperty.GetDefaultValue(parentType);
-                FontFeatures = Avalonia.Controls.Documents.TextElement.FontFeaturesProperty.GetDefaultValue(parentType);
-                FontSize = Avalonia.Controls.Documents.TextElement.FontSizeProperty.GetDefaultValue(parentType);
-                FontStretch = Avalonia.Controls.Documents.TextElement.FontStretchProperty.GetDefaultValue(parentType);
-                FontStyle = Avalonia.Controls.Documents.TextElement.FontStyleProperty.GetDefaultValue(parentType);
-                FontVariations = Avalonia.Controls.Documents.TextElement.FontVariationsProperty.GetDefaultValue(parentType);
-                FontWeight = Avalonia.Controls.Documents.TextElement.FontWeightProperty.GetDefaultValue(parentType);
-                Foreground = Avalonia.Controls.Documents.TextElement.ForegroundProperty.GetDefaultValue(parentType);
-                LetterSpacing = Avalonia.Controls.Documents.TextElement.LetterSpacingProperty.GetDefaultValue(parentType);
+                FontFamily = global::Avalonia.Controls.Documents.TextElement.FontFamilyProperty.GetDefaultValue(parentType);
+                FontFeatures = global::Avalonia.Controls.Documents.TextElement.FontFeaturesProperty.GetDefaultValue(parentType);
+                FontSize = global::Avalonia.Controls.Documents.TextElement.FontSizeProperty.GetDefaultValue(parentType);
+                FontStretch = global::Avalonia.Controls.Documents.TextElement.FontStretchProperty.GetDefaultValue(parentType);
+                FontStyle = global::Avalonia.Controls.Documents.TextElement.FontStyleProperty.GetDefaultValue(parentType);
+                FontVariations = global::Avalonia.Controls.Documents.TextElement.FontVariationsProperty.GetDefaultValue(parentType);
+                FontWeight = global::Avalonia.Controls.Documents.TextElement.FontWeightProperty.GetDefaultValue(parentType);
+                Foreground = global::Avalonia.Controls.Documents.TextElement.ForegroundProperty.GetDefaultValue(parentType);
+                LetterSpacing = global::Avalonia.Controls.Documents.TextElement.LetterSpacingProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }

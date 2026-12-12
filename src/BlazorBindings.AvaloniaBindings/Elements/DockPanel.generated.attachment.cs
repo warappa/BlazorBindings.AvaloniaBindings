@@ -7,6 +7,8 @@
 
 
 
+#pragma warning disable CA2252
+
 namespace BlazorBindings.AvaloniaBindings.Elements
 {
     
@@ -24,7 +26,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.DockPanel.SetDock((Avalonia.Controls.Control)element, (AC.Dock)Convert.ChangeType(value, typeof(AC.Dock)));
+                        global::Avalonia.Controls.DockPanel.SetDock((global::Avalonia.Controls.Control)element, (AC.Dock)Convert.ChangeType(value, typeof(AC.Dock)));
                     }
                 });
         }
@@ -50,7 +52,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// </summary>
         [Parameter] public AC.Dock Dock { get; set; }
 
-        private Avalonia.Controls.Control _parent;
+        private global::Avalonia.Controls.Control _parent;
 
         // Names of the parameters the component was given explicitly; the others fall back to the
         // attached property's default when attached (a value equal to the CLR default can be intended).
@@ -85,13 +87,13 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             if (parentElement is not null)
             {
-                if (Dock == Avalonia.Controls.DockPanel.DockProperty.GetDefaultValue(parentElement.GetType()))
+                if (Dock == global::Avalonia.Controls.DockPanel.DockProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.Controls.Control)parentElement).ClearValue(Avalonia.Controls.DockPanel.DockProperty);
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.DockPanel.DockProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.DockPanel.SetDock((Avalonia.Controls.Control)parentElement, Dock);
+                    global::Avalonia.Controls.DockPanel.SetDock((global::Avalonia.Controls.Control)parentElement, Dock);
                 }
                 
             }
@@ -102,12 +104,12 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                Dock = _setParameters.Contains(nameof(Dock)) ? Dock : Avalonia.Controls.DockPanel.DockProperty.GetDefaultValue(parentType);
+                Dock = _setParameters.Contains(nameof(Dock)) ? Dock : global::Avalonia.Controls.DockPanel.DockProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }
 
-            _parent = (Avalonia.Controls.Control)parentElement;
+            _parent = (global::Avalonia.Controls.Control)parentElement;
         }
         
         
@@ -116,7 +118,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                Dock = Avalonia.Controls.DockPanel.DockProperty.GetDefaultValue(parentType);
+                Dock = global::Avalonia.Controls.DockPanel.DockProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }
