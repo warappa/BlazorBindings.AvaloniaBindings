@@ -5,13 +5,21 @@
 //     the code is regenerated.
 // </auto-generated>
 
-using AM = Avalonia.Media;
+using Avalonia;
 using BlazorBindings.AvaloniaBindings.Elements;
+using BlazorBindings.Core;
+using Microsoft.AspNetCore.Components;
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 #pragma warning disable CA2252
 
 namespace BlazorBindings.AvaloniaBindings.Elements.Media
 {
+    using AC = global::Avalonia.Controls;
+    using AM = global::Avalonia.Media;
+
     /// <summary>
     /// Fills an area with a solid color.
     /// </summary>

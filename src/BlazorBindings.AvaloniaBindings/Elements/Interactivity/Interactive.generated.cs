@@ -5,13 +5,21 @@
 //     the code is regenerated.
 // </auto-generated>
 
-using AI = Avalonia.Interactivity;
+using Avalonia;
 using BlazorBindings.AvaloniaBindings.Elements;
+using BlazorBindings.Core;
+using Microsoft.AspNetCore.Components;
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 #pragma warning disable CA2252
 
 namespace BlazorBindings.AvaloniaBindings.Elements.Interactivity
 {
+    using AC = global::Avalonia.Controls;
+    using AI = global::Avalonia.Interactivity;
+
     /// <summary>
     /// Base class for objects that raise routed events.
     /// </summary>

@@ -5,14 +5,21 @@
 //     the code is regenerated.
 // </auto-generated>
 
-using ACS = Avalonia.Controls.Shapes;
+using Avalonia;
 using BlazorBindings.AvaloniaBindings.Elements;
+using BlazorBindings.Core;
+using Microsoft.AspNetCore.Components;
+using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
 #pragma warning disable CA2252
 
 namespace BlazorBindings.AvaloniaBindings.Elements.Shapes
 {
+    using AC = global::Avalonia.Controls;
+    using ACS = global::Avalonia.Controls.Shapes;
+
     public partial class Polyline : Shape
     {
         static Polyline()

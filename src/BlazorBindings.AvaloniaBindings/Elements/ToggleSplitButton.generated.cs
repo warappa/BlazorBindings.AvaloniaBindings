@@ -5,10 +5,19 @@
 //     the code is regenerated.
 // </auto-generated>
 
+using Avalonia;
+using BlazorBindings.Core;
+using Microsoft.AspNetCore.Components;
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+
 #pragma warning disable CA2252
 
 namespace BlazorBindings.AvaloniaBindings.Elements
 {
+    using AC = global::Avalonia.Controls;
+
     /// <summary>
     /// A button with primary and secondary parts that can each be pressed separately. The primary part behaves like a <see cref="T:Avalonia.Controls.Primitives.ToggleButton" /> with two states and the secondary part opens a flyout.
     /// </summary>

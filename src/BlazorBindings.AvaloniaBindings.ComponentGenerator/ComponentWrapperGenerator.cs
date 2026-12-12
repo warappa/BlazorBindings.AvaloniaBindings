@@ -1,4 +1,4 @@
-// Copyright (c) Microsoft Corporation.
+﻿// Copyright (c) Microsoft Corporation.
 // Licensed under the MIT license.
 
 using BlazorBindings.AvaloniaBindings.ComponentGenerator.Extensions;
@@ -58,7 +58,8 @@ public partial class ComponentWrapperGenerator
 
         return new ComponentFileModel(
             Header: generatedInfo.FileHeader,
-            Usings: GetUsingLines(usings, componentNamespace),
+            Usings: GetUsingLines(usings, componentNamespace, aliases: false),
+            AliasUsings: GetUsingLines(usings, componentNamespace, aliases: true),
             Namespace: componentNamespace,
             XmlDoc: generatedType.GetXmlDoc(typeToGenerate),
             IsAbstract: isComponentAbstract,
@@ -98,11 +99,13 @@ public partial class ComponentWrapperGenerator
 
         // Unlike component files, the usings are taken before the property models resolve their type names.
         // Those use global:: names or namespaces covered by the library's global usings.
-        var usingLines = GetUsingLines(usings, componentNamespace);
+        var usingLines = GetUsingLines(usings, componentNamespace, aliases: false);
+        var aliasUsingLines = GetUsingLines(usings, componentNamespace, aliases: true);
 
         return new AttachmentFileModel(
             Header: generatedInfo.FileHeader,
             Usings: usingLines,
+            AliasUsings: aliasUsingLines,
             Name: typeToGenerate.Name,
             AvaloniaType: typeToGenerate.GetGlobalFullName(),
             ParentType: attachedProperties[0].HostType.GetGlobalFullName(),
@@ -111,28 +114,43 @@ public partial class ComponentWrapperGenerator
             Properties: attachedProperties.Select(prop => prop.ToAttachedPropertyModel()).ToEquatableArray());
     }
 
-    private static EquatableArray<string> GetUsingLines(IEnumerable<UsingStatement> usings, string componentNamespace)
+    /// <summary>
+    /// Namespaces the templates use by simple name (<c>HashSet</c>, <c>AvaloniaProperty.UnsetValue</c>) that must not
+    /// take part in type name resolution: with <c>Avalonia</c> there, <c>Avalonia.Application</c> would be written as
+    /// <c>Application</c>, which is the Blazor wrapper.
+    /// </summary>
+    private static readonly string[] EmitOnlyNamespaces = ["Avalonia", "System.Collections.Generic"];
+
+    // Generated files are self-contained: they declare every using they need, so the project generating them needs no
+    // global usings.
+    private static EquatableArray<string> GetUsingLines(IEnumerable<UsingStatement> usings, string componentNamespace, bool aliases)
     {
-        return usings
-            .Distinct()
-            .Where(u => u.Namespace != componentNamespace)
-            .Where(u => u.IsUsed)
-            .Where(u => !u.IsGlobalUsing)
-            .OrderBy(u => u.ComparableString)
+        var used = usings
+            .Where(u => (u.Alias is not null) == aliases)
+            .Where(u => u.Alias is not null || u.Namespace != componentNamespace)
+            .Where(u => u.IsUsed);
+
+        if (!aliases)
+            used = used.Concat(EmitOnlyNamespaces.Select(ns => new UsingStatement { Namespace = ns, IsUsed = true }));
+
+        return used
+            .OrderBy(u => u.ComparableString, StringComparer.Ordinal)
             .Select(u => u.UsingText)
+            .Distinct() // e.g. the assembly alias AC for Avalonia.Controls.Documents is also the default AC
             .ToEquatableArray();
     }
 
     private static List<UsingStatement> GetDefaultUsings(INamedTypeSymbol typeToGenerate, string componentNamespace)
     {
+        // Also used to resolve type names (GeneratedTypeInfo.GetTypeNameAndAddNamespace): a type in one of these
+        // namespaces is written by its simple name. See EmitOnlyNamespaces for the rest of what the templates need.
         var usings = new List<UsingStatement>
             {
-                new UsingStatement { Namespace = "System", IsGlobalUsing = true },
-                new UsingStatement { Namespace = "Microsoft.AspNetCore.Components", IsUsed = true, IsGlobalUsing = true },
-                new UsingStatement { Namespace = "BlazorBindings.AvaloniaBindings.Core", IsUsed = true, IsGlobalUsing = true },
-                new UsingStatement { Namespace = "System.Threading.Tasks", IsUsed = true, IsGlobalUsing = true },
-                new UsingStatement { Namespace = "Avalonia.Controls", Alias = "AC", IsUsed = true, IsGlobalUsing = true },
-                //new UsingStatement { Namespace = "Avalonia.Templ", Alias = "MMP" }
+                new UsingStatement { Namespace = "System", IsUsed = true },
+                new UsingStatement { Namespace = "Microsoft.AspNetCore.Components", IsUsed = true },
+                new UsingStatement { Namespace = "BlazorBindings.Core", IsUsed = true },
+                new UsingStatement { Namespace = "System.Threading.Tasks", IsUsed = true },
+                new UsingStatement { Namespace = "Avalonia.Controls", Alias = "AC", IsUsed = true },
             };
 
         var typeNamespace = typeToGenerate.ContainingNamespace.GetFullName();
@@ -150,7 +168,7 @@ public partial class ComponentWrapperGenerator
         var assemblyName = typeToGenerate.ContainingAssembly.Name;
         if (assemblyName.Contains(".") && typeNamespace != assemblyName && typeNamespace.StartsWith(assemblyName))
         {
-            usings.Add(new UsingStatement { Namespace = assemblyName, IsUsed = true, IsGlobalUsing = true, Alias = GetNamespaceAlias(assemblyName) });
+            usings.Add(new UsingStatement { Namespace = assemblyName, IsUsed = true, Alias = GetNamespaceAlias(assemblyName) });
         }
 
         return usings;

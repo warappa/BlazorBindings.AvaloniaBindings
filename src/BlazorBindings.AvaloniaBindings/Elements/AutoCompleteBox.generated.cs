@@ -5,16 +5,23 @@
 //     the code is regenerated.
 // </auto-generated>
 
+using Avalonia;
+using BlazorBindings.Core;
+using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Rendering;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Threading;
+using System.Threading.Tasks;
 
 #pragma warning disable CA2252
 
 namespace BlazorBindings.AvaloniaBindings.Elements
 {
+    using AC = global::Avalonia.Controls;
+
     /// <summary>
     /// Represents a control that provides a text box for user input and a drop-down that contains possible matches based on the input in the text box.
     /// </summary>

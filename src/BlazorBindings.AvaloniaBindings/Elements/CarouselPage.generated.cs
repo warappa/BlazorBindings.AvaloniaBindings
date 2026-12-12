@@ -5,10 +5,19 @@
 //     the code is regenerated.
 // </auto-generated>
 
+using Avalonia;
+using BlazorBindings.Core;
+using Microsoft.AspNetCore.Components;
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+
 #pragma warning disable CA2252
 
 namespace BlazorBindings.AvaloniaBindings.Elements
 {
+    using AC = global::Avalonia.Controls;
+
     /// <summary>
     /// A page that displays its child pages in a horizontally scrollable carousel, with optional animated page transitions.
     /// </summary>

@@ -1,4 +1,4 @@
-using BlazorBindings.AvaloniaBindings.ComponentGenerator.Extensions;
+﻿using BlazorBindings.AvaloniaBindings.ComponentGenerator.Extensions;
 using Microsoft.CodeAnalysis;
 using System;
 using System.Collections.Generic;
@@ -88,6 +88,14 @@ internal static class ComponentSettingsReader
         {
             var baseTypeInfo = typesToGenerate.FirstOrDefault(t => SymbolEqualityComparer.Default.Equals(t.TypeSymbol, info.TypeSymbol.BaseType));
             info.BaseTypeInfo = baseTypeInfo;
+
+            // The base wrapper is not generated here: it may come from a referenced assembly (the library or
+            // another wrapper project), generic or not.
+            if (baseTypeInfo is null && info.TypeSymbol.BaseType is { } baseType)
+            {
+                var baseComponentName = $"{ComponentWrapperGenerator.GetComponentNamespace(baseType)}.{baseType.Name}`1";
+                info.IsReferencedBaseTypeGeneric = compilation.GetTypeByMetadataName(baseComponentName) is not null;
+            }
         }
 
         return typesToGenerate.ToArray();

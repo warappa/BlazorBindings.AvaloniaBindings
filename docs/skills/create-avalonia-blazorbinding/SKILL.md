@@ -22,7 +22,7 @@ A complete worked example (control, attributes, usage, headless check) is in
 - .NET SDK 10 or newer is installed (`dotnet --list-sdks`).
 - **The control's base class must already have a wrapper.** The library wraps the usual bases (`Control`,
   `TemplatedControl`, `ContentControl`, `HeaderedContentControl`, `ItemsControl`, `Panel`, `Decorator`, `Button`,
-  `TextBlock`, …). If the base is another custom class, register that class too (step 4). The generated
+  `TextBlock`, …). If the base is another custom class, register that class too (step 3). The generated
   class then derives from the generated base wrapper.
 - Static classes that only declare attached properties (`AvaloniaProperty.RegisterAttached`) are supported: they
   get attachment code only, no component.
@@ -47,26 +47,7 @@ source generator creates in the same project, so pick one of these:
 
 The generator ships in the `BlazorBindings.AvaloniaBindings` package, so it always matches the library version.
 
-## 3. Add the global usings the generated code needs
-
-Generated files omit a few `using`s and expect them as global usings. Add `Usings.cs` to the project (merge with an
-existing one):
-
-```csharp
-global using System;
-global using System.Collections.Generic;
-global using System.Threading.Tasks;
-global using Microsoft.AspNetCore.Components;
-global using BlazorBindings.Core;
-global using Avalonia;
-global using AC = Avalonia.Controls;
-```
-
-**Don't** add `global using BlazorBindings.AvaloniaBindings.Elements;` to a project that also contains native
-controls: the Blazor wrappers share their names (`Control`, `ContentControl`, …), and every native reference becomes
-ambiguous (CS0104). Generated files import that namespace themselves.
-
-## 4. Register the controls
+## 3. Register the controls
 
 In the project chosen in step 2, add `Properties/BlazorWrappers.cs` (any file name works) with one attribute per control:
 
@@ -89,9 +70,9 @@ Attribute options (all optional):
 | `Include` | Members that are skipped by default, e.g. inherited members of a base that has no wrapper. |
 | `Aliases` | Rename a parameter: `"AvaloniaName:BlazorName"`. |
 | `GenericProperties`, `IsGeneric` | Item-typed properties (`ItemsSource`, `ItemTemplate`): generate a generic component `<MyList T="Item">`. |
-| `PropertyChangedEvents` | Properties that need `@bind-` but have no `XChanged` CLR event: generates `XChanged` from `AvaloniaObject.PropertyChanged`. Prefer the naming convention in step 6 for your own controls. |
+| `PropertyChangedEvents` | Properties that need `@bind-` but have no `XChanged` CLR event: generates `XChanged` from `AvaloniaObject.PropertyChanged`. Prefer the naming convention in step 5 for your own controls. |
 
-## 5. Build
+## 4. Build
 
 ```sh
 dotnet build
@@ -112,7 +93,7 @@ dotnet build
 - In same-project mode the IDE's Razor tooling knows the components from the last build: build once after adding or
   changing a registration.
 
-## 6. Use the wrappers
+## 5. Use the wrappers
 
 Import the component namespace in `_Imports.razor`:
 
@@ -120,6 +101,11 @@ Import the component namespace in `_Imports.razor`:
 @using BlazorBindings.AvaloniaBindings.Elements
 @using BlazorBindings.AvaloniaBindings.Elements.MyApp
 ```
+
+Generated files bring their own `using`s: the project needs no global usings for them. Import
+`BlazorBindings.AvaloniaBindings.Elements` only in Razor files (`_Imports.razor`), not as a C# `global using` in a
+project with native controls: the Blazor wrappers share their names (`Control`, `ContentControl`, …), which makes every
+native reference ambiguous (CS0104).
 
 What gets generated:
 
@@ -156,7 +142,7 @@ What gets generated:
 Razor treats values of `object`-typed parameters as C# (`Header="Title"` looks for a field named `Title`). Write
 string literals for them as `Header="@("Title")"`.
 
-## 7. Add hand-written behavior (only if needed)
+## 6. Add hand-written behavior (only if needed)
 
 Put custom logic into a partial class **next to** the generated one, same namespace and name, without `.generated`
 in the file name. Hooks on the generated class:
@@ -170,7 +156,7 @@ in the file name. Hooks on the generated class:
 For a control that the generator can't express at all, write the whole wrapper by hand: same shape as a
 generated file. See the library's README, section "Blazorize Your Own Avalonia Controls".
 
-## 8. Verify
+## 7. Verify
 
 1. `dotnet build` must finish with 0 errors and no new warnings.
 2. Render the wrapper and assert the native control: put it on a page and run the app, or render it headless (see
@@ -180,14 +166,11 @@ generated file. See the library's README, section "Blazorize Your Own Avalonia C
 
 | Symptom | Cause and fix |
 |---|---|
-| RZ10012 `Found markup element with unexpected name 'MyControl'` | The wrappers are generated in the same project as the page: enable same-project mode (step 2), or the `@using` for the component namespace is missing (step 6). |
+| RZ10012 `Found markup element with unexpected name 'MyControl'` | The wrappers are generated in the same project as the page: enable same-project mode (step 2), or the `@using` for the component namespace is missing (step 5). |
 | BBAG002 warning | A Razor project generates wrappers without same-project mode. Set `BlazorBindingsWrappersBeforeCompile` to `true` (pages in this project use them) or `false` (only other projects do), step 2. |
 | BBAG001 `... is already generated` | The type is registered twice, or two types share a name and group: remove the duplicate. |
 | An option (`ContentProperties`, `Exclude`, …) has no effect | Names that don't exist on the control are ignored silently. Use `nameof(MyControl.Property)` instead of strings where possible. |
-| CS0104 `'Control' is an ambiguous reference` | `global using BlazorBindings.AvaloniaBindings.Elements;` in a project with native controls. Remove it (step 3). |
-| CS0246 `NativeControlComponentBase` / `INonPhysicalChild` not found | `global using BlazorBindings.Core;` is missing (step 3). |
-| CS0246 `RenderFragment` / `Parameter` / `EventCallback` not found | `global using Microsoft.AspNetCore.Components;` is missing (step 3). |
-| CS0104 `'Dispatcher' is ambiguous` in your own code | The global `Microsoft.AspNetCore.Components` using brings its `Dispatcher`. Alias it: `using Dispatcher = Avalonia.Threading.Dispatcher;`. |
+| CS0104 `'Control' is an ambiguous reference` | `global using BlazorBindings.AvaloniaBindings.Elements;` in a project with native controls. Remove it (step 5). |
 | CS1503 `EventCallback<int>` → `EventCallback` on `@bind-X` | Bind to a nullable field (`int?`). |
 | Generated class derives from a missing `Elements.<Base>` type | The base class has no wrapper. Register the base class too (step 1). |
 | A property is missing | It has no public setter, is `[Obsolete]` or `[EditorBrowsable(Never)]`, or its type can't be mapped. Expose a settable property, or use `Include`. |

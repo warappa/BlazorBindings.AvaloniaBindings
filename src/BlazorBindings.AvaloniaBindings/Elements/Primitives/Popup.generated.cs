@@ -5,14 +5,22 @@
 //     the code is regenerated.
 // </auto-generated>
 
-using ACP = Avalonia.Controls.Primitives;
+using Avalonia;
 using BlazorBindings.AvaloniaBindings.Elements;
+using BlazorBindings.Core;
+using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Rendering;
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 #pragma warning disable CA2252
 
 namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
 {
+    using AC = global::Avalonia.Controls;
+    using ACP = global::Avalonia.Controls.Primitives;
+
     /// <summary>
     /// Displays a popup window.
     /// </summary>

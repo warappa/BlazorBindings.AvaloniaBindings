@@ -5,12 +5,20 @@
 //     the code is regenerated.
 // </auto-generated>
 
-using A = Avalonia;
+using Avalonia;
+using BlazorBindings.Core;
+using Microsoft.AspNetCore.Components;
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 #pragma warning disable CA2252
 
 namespace BlazorBindings.AvaloniaBindings.Elements
 {
+    using A = global::Avalonia;
+    using AC = global::Avalonia.Controls;
+
     /// <summary>
     /// Extends an <see cref="T:Avalonia.Animation.Animatable" /> with the following features: - An inherited <see cref="P:Avalonia.StyledElement.DataContext" />. - Implements <see cref="T:Avalonia.LogicalTree.ILogical" /> to form part of a logical tree. - A collection of class strings for custom styling.
     /// </summary>

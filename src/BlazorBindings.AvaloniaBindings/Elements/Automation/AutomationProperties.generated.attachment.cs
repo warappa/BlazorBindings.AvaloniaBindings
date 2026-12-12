@@ -5,13 +5,21 @@
 //     the code is regenerated.
 // </auto-generated>
 
-using AA = Avalonia.Automation;
+using Avalonia;
 using BlazorBindings.AvaloniaBindings.Elements;
+using BlazorBindings.Core;
+using Microsoft.AspNetCore.Components;
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 #pragma warning disable CA2252
 
 namespace BlazorBindings.AvaloniaBindings.Elements
 {
+    using AA = global::Avalonia.Automation;
+    using AC = global::Avalonia.Controls;
+
     internal static class AutomationPropertiesInitializer
     {
         [System.Runtime.CompilerServices.ModuleInitializer]

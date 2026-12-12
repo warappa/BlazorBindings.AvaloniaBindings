@@ -22,7 +22,12 @@ public class GenerateComponentSettings
     public Dictionary<string, INamedTypeSymbol?> GenericProperties { get; set; } = new();
     public Dictionary<string, string> Aliases { get; set; } = new();
     public GenerateComponentSettings? BaseTypeInfo { get; set; }
-    public bool IsBaseTypeGeneric => BaseTypeInfo?.IsGeneric ?? false;
+    /// <summary>
+    /// Whether the base type's wrapper is generic when it comes from a referenced assembly (e.g. an app's own
+    /// <c>ItemsControl</c> subclass, whose base wrapper is the library's <c>ItemsControl&lt;T&gt;</c>).
+    /// </summary>
+    public bool IsReferencedBaseTypeGeneric { get; set; }
+    public bool IsBaseTypeGeneric => BaseTypeInfo?.IsGeneric ?? IsReferencedBaseTypeGeneric;
 
     public bool IsGeneric
     {

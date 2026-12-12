@@ -5,13 +5,21 @@
 //     the code is regenerated.
 // </auto-generated>
 
-using ACD = Avalonia.Controls.Documents;
+using Avalonia;
 using BlazorBindings.AvaloniaBindings.Elements;
+using BlazorBindings.Core;
+using Microsoft.AspNetCore.Components;
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 #pragma warning disable CA2252
 
 namespace BlazorBindings.AvaloniaBindings.Elements.Documents
 {
+    using AC = global::Avalonia.Controls;
+    using ACD = global::Avalonia.Controls.Documents;
+
     /// <summary>
     /// TextElement is an base class for content in text based controls. TextElements span other content, applying property values or providing structural information.
     /// </summary>

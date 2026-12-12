@@ -5,13 +5,21 @@
 //     the code is regenerated.
 // </auto-generated>
 
-using ACS = Avalonia.Controls.Shapes;
+using Avalonia;
 using BlazorBindings.AvaloniaBindings.Elements;
+using BlazorBindings.Core;
+using Microsoft.AspNetCore.Components;
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 #pragma warning disable CA2252
 
 namespace BlazorBindings.AvaloniaBindings.Elements.Shapes
 {
+    using AC = global::Avalonia.Controls;
+    using ACS = global::Avalonia.Controls.Shapes;
+
     /// <summary>
     /// Provides a base class for shape elements, such as <see cref="T:Avalonia.Controls.Shapes.Ellipse" />, <see cref="T:Avalonia.Controls.Shapes.Polygon" /> and <see cref="T:Avalonia.Controls.Shapes.Rectangle" />.
     /// </summary>

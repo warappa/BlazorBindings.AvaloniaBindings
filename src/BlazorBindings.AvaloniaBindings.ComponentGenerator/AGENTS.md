@@ -117,5 +117,8 @@ There are no unit tests for the generator. **The regenerated `Elements/` folder 
   `docs/skills/create-avalonia-blazorbinding`). There, `MyApp.Controls.X` inside
   `namespace BlazorBindings.AvaloniaBindings.Elements` resolves `MyApp` to the generated sibling namespace
   `Elements.MyApp`, so emit type names with `GetGlobalFullName()` (`global::`), and `[RequiresPreviewFeatures]`
-  library APIs need `#pragma warning disable CA2252`. Generated files also expect a few global usings there (see
-  that skill). Test such changes against a consumer project, not only by building this repo.
+  library APIs need `#pragma warning disable CA2252`. Generated files are self-contained: they declare every
+  `using` they need (namespaces at file level, next to a project's global usings, so names resolve as with them;
+  aliases inside the namespace block, where they shadow a project's global alias such as `AC` instead of clashing,
+  CS1537). A new simple name in a template needs its namespace in `GetDefaultUsings` or `EmitOnlyNamespaces`. Test
+  such changes against a consumer project without global usings, not only by building this repo.

@@ -1,4 +1,4 @@
-@inherits RazorBlade.PlainTextTemplate<AttachmentFileModel>
+﻿@inherits RazorBlade.PlainTextTemplate<AttachmentFileModel>
 @using System.Linq
 @using BlazorBindings.AvaloniaBindings.ComponentGenerator.Model
 @*
@@ -26,6 +26,14 @@
 
 namespace BlazorBindings.AvaloniaBindings.Elements
 {
+@if (!Model.AliasUsings.IsEmpty)
+{
+    foreach (var usingLine in Model.AliasUsings)
+    {
+@:    @usingLine
+    }
+@:
+}
     internal static class @(Model.Name)Initializer
     {
         [System.Runtime.CompilerServices.ModuleInitializer]
