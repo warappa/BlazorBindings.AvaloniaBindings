@@ -26,7 +26,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Documents
 
         protected override ACD.Bold CreateNativeElement() => new();
 
-
         static partial void RegisterAdditionalHandlers();
     }
 }

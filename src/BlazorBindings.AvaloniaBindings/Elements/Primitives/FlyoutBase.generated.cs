@@ -28,7 +28,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
 
         public new ACP.FlyoutBase NativeControl => (ACP.FlyoutBase)((AvaloniaObject)this).NativeControl;
 
-
         protected override void HandleParameter(string name, object value)
         {
             switch (name)

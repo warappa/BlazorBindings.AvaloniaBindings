@@ -26,7 +26,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Interactivity
 
         protected override AI.Interactive CreateNativeElement() => new();
 
-
         static partial void RegisterAdditionalHandlers();
     }
 }

@@ -5,20 +5,17 @@
 //     the code is regenerated.
 // </auto-generated>
 
-
-
 #pragma warning disable CA2252
 
 namespace BlazorBindings.AvaloniaBindings.Elements
 {
-    
     internal static class TabbedPageInitializer
     {
         [System.Runtime.CompilerServices.ModuleInitializer]
         internal static void RegisterAdditionalHandlers()
         {
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("TabbedPage.IsTabEnabled",
-                (element, value) => 
+                (element, value) =>
                 {
                     if (value?.Equals(AvaloniaProperty.UnsetValue) == true)
                     {
@@ -40,7 +37,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         public static Page TabbedPageIsTabEnabled(this Page element, bool value)
         {
             element.AttachedProperties["TabbedPage.IsTabEnabled"] = value;
-        
             return element;
         }
     }
@@ -69,13 +65,11 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 switch (parameterValue.Name)
                 {
                     case nameof(IsTabEnabled):
-                    if (!Equals(IsTabEnabled, value))
-                    {
-                        IsTabEnabled = (bool)value;
-                        //NativeControl.IsTabEnabledProperty = IsTabEnabled;
-                    }
-                    break;
-
+                        if (!Equals(IsTabEnabled, value))
+                        {
+                            IsTabEnabled = (bool)value;
+                        }
+                        break;
                     default:
                         throw new NotImplementedException($"{GetType().FullName} doesn't recognize parameter '{parameterValue.Name}'");
                 }
@@ -97,10 +91,9 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 {
                     global::Avalonia.Controls.TabbedPage.SetIsTabEnabled((global::Avalonia.Controls.Page)parentElement, IsTabEnabled);
                 }
-                
             }
         }
-    
+
         void INonPhysicalChild.SetParent(object parentElement)
         {
             var parentType = parentElement?.GetType();
@@ -113,8 +106,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
             _parent = (global::Avalonia.Controls.Page)parentElement;
         }
-        
-        
+
         public void RemoveFromParent(object parentElement)
         {
             var parentType = parentElement?.GetType();

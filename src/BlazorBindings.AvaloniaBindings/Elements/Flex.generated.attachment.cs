@@ -5,20 +5,17 @@
 //     the code is regenerated.
 // </auto-generated>
 
-
-
 #pragma warning disable CA2252
 
 namespace BlazorBindings.AvaloniaBindings.Elements
 {
-    
     internal static class FlexInitializer
     {
         [System.Runtime.CompilerServices.ModuleInitializer]
         internal static void RegisterAdditionalHandlers()
         {
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("Flex.AlignSelf",
-                (element, value) => 
+                (element, value) =>
                 {
                     if (value?.Equals(AvaloniaProperty.UnsetValue) == true)
                     {
@@ -30,7 +27,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("Flex.Basis",
-                (element, value) => 
+                (element, value) =>
                 {
                     if (value?.Equals(AvaloniaProperty.UnsetValue) == true)
                     {
@@ -42,7 +39,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("Flex.Grow",
-                (element, value) => 
+                (element, value) =>
                 {
                     if (value?.Equals(AvaloniaProperty.UnsetValue) == true)
                     {
@@ -54,7 +51,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("Flex.Order",
-                (element, value) => 
+                (element, value) =>
                 {
                     if (value?.Equals(AvaloniaProperty.UnsetValue) == true)
                     {
@@ -66,7 +63,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("Flex.Shrink",
-                (element, value) => 
+                (element, value) =>
                 {
                     if (value?.Equals(AvaloniaProperty.UnsetValue) == true)
                     {
@@ -88,7 +85,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         public static global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable FlexAlignSelf(this global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable element, Nullable<AC.FlexAlignItems> value)
         {
             element.AttachedProperties["Flex.AlignSelf"] = value;
-        
             return element;
         }
         /// <summary>
@@ -97,7 +93,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         public static global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable FlexBasis(this global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable element, AC.FlexBasis value)
         {
             element.AttachedProperties["Flex.Basis"] = value;
-        
             return element;
         }
         /// <summary>
@@ -106,7 +101,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         public static global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable FlexGrow(this global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable element, double value)
         {
             element.AttachedProperties["Flex.Grow"] = value;
-        
             return element;
         }
         /// <summary>
@@ -115,7 +109,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         public static global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable FlexOrder(this global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable element, int value)
         {
             element.AttachedProperties["Flex.Order"] = value;
-        
             return element;
         }
         /// <summary>
@@ -124,7 +117,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         public static global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable FlexShrink(this global::BlazorBindings.AvaloniaBindings.Elements.Layout.Layoutable element, double value)
         {
             element.AttachedProperties["Flex.Shrink"] = value;
-        
             return element;
         }
     }
@@ -173,45 +165,35 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 switch (parameterValue.Name)
                 {
                     case nameof(AlignSelf):
-                    if (!Equals(AlignSelf, value))
-                    {
-                        AlignSelf = (Nullable<AC.FlexAlignItems>)value;
-                        //NativeControl.AlignSelfProperty = AlignSelf;
-                    }
-                    break;
-
+                        if (!Equals(AlignSelf, value))
+                        {
+                            AlignSelf = (Nullable<AC.FlexAlignItems>)value;
+                        }
+                        break;
                     case nameof(Basis):
-                    if (!Equals(Basis, value))
-                    {
-                        Basis = (AC.FlexBasis)value;
-                        //NativeControl.BasisProperty = Basis;
-                    }
-                    break;
-
+                        if (!Equals(Basis, value))
+                        {
+                            Basis = (AC.FlexBasis)value;
+                        }
+                        break;
                     case nameof(Grow):
-                    if (!Equals(Grow, value))
-                    {
-                        Grow = (double)value;
-                        //NativeControl.GrowProperty = Grow;
-                    }
-                    break;
-
+                        if (!Equals(Grow, value))
+                        {
+                            Grow = (double)value;
+                        }
+                        break;
                     case nameof(Order):
-                    if (!Equals(Order, value))
-                    {
-                        Order = (int)value;
-                        //NativeControl.OrderProperty = Order;
-                    }
-                    break;
-
+                        if (!Equals(Order, value))
+                        {
+                            Order = (int)value;
+                        }
+                        break;
                     case nameof(Shrink):
-                    if (!Equals(Shrink, value))
-                    {
-                        Shrink = (double)value;
-                        //NativeControl.ShrinkProperty = Shrink;
-                    }
-                    break;
-
+                        if (!Equals(Shrink, value))
+                        {
+                            Shrink = (double)value;
+                        }
+                        break;
                     default:
                         throw new NotImplementedException($"{GetType().FullName} doesn't recognize parameter '{parameterValue.Name}'");
                 }
@@ -233,7 +215,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 {
                     global::Avalonia.Controls.Flex.SetAlignSelf((global::Avalonia.Layout.Layoutable)parentElement, AlignSelf);
                 }
-                
                 if (Basis == global::Avalonia.Controls.Flex.BasisProperty.GetDefaultValue(parentElement.GetType()))
                 {
                     ((global::Avalonia.Layout.Layoutable)parentElement).ClearValue(global::Avalonia.Controls.Flex.BasisProperty);
@@ -242,7 +223,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 {
                     global::Avalonia.Controls.Flex.SetBasis((global::Avalonia.Layout.Layoutable)parentElement, Basis);
                 }
-                
                 if (Grow == global::Avalonia.Controls.Flex.GrowProperty.GetDefaultValue(parentElement.GetType()))
                 {
                     ((global::Avalonia.Layout.Layoutable)parentElement).ClearValue(global::Avalonia.Controls.Flex.GrowProperty);
@@ -251,7 +231,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 {
                     global::Avalonia.Controls.Flex.SetGrow((global::Avalonia.Layout.Layoutable)parentElement, Grow);
                 }
-                
                 if (Order == global::Avalonia.Controls.Flex.OrderProperty.GetDefaultValue(parentElement.GetType()))
                 {
                     ((global::Avalonia.Layout.Layoutable)parentElement).ClearValue(global::Avalonia.Controls.Flex.OrderProperty);
@@ -260,7 +239,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 {
                     global::Avalonia.Controls.Flex.SetOrder((global::Avalonia.Layout.Layoutable)parentElement, Order);
                 }
-                
                 if (Shrink == global::Avalonia.Controls.Flex.ShrinkProperty.GetDefaultValue(parentElement.GetType()))
                 {
                     ((global::Avalonia.Layout.Layoutable)parentElement).ClearValue(global::Avalonia.Controls.Flex.ShrinkProperty);
@@ -269,10 +247,9 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 {
                     global::Avalonia.Controls.Flex.SetShrink((global::Avalonia.Layout.Layoutable)parentElement, Shrink);
                 }
-                
             }
         }
-    
+
         void INonPhysicalChild.SetParent(object parentElement)
         {
             var parentType = parentElement?.GetType();
@@ -289,8 +266,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
             _parent = (global::Avalonia.Layout.Layoutable)parentElement;
         }
-        
-        
+
         public void RemoveFromParent(object parentElement)
         {
             var parentType = parentElement?.GetType();

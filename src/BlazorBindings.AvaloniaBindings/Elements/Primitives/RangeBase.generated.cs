@@ -46,7 +46,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
 
         public new ACP.RangeBase NativeControl => (ACP.RangeBase)((AvaloniaObject)this).NativeControl;
 
-
         protected override void HandleParameter(string name, object value)
         {
             switch (name)

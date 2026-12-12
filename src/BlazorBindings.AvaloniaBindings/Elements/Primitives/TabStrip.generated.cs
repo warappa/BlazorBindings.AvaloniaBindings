@@ -23,7 +23,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
 
         protected override ACP.TabStrip CreateNativeElement() => new();
 
-
         static partial void RegisterAdditionalHandlers();
     }
 }

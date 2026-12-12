@@ -5,20 +5,17 @@
 //     the code is regenerated.
 // </auto-generated>
 
-
-
 #pragma warning disable CA2252
 
 namespace BlazorBindings.AvaloniaBindings.Elements
 {
-    
     internal static class NativeMenuInitializer
     {
         [System.Runtime.CompilerServices.ModuleInitializer]
         internal static void RegisterAdditionalHandlers()
         {
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("NativeMenu.Menu",
-                (element, value) => 
+                (element, value) =>
                 {
                     if (value?.Equals(AvaloniaProperty.UnsetValue) == true)
                     {
@@ -37,7 +34,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         public static AvaloniaObject NativeMenuMenu(this AvaloniaObject element, AC.NativeMenu value)
         {
             element.AttachedProperties["NativeMenu.Menu"] = value;
-        
             return element;
         }
     }
@@ -63,13 +59,11 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 switch (parameterValue.Name)
                 {
                     case nameof(Menu):
-                    if (!Equals(Menu, value))
-                    {
-                        Menu = (AC.NativeMenu)value;
-                        //NativeControl.MenuProperty = Menu;
-                    }
-                    break;
-
+                        if (!Equals(Menu, value))
+                        {
+                            Menu = (AC.NativeMenu)value;
+                        }
+                        break;
                     default:
                         throw new NotImplementedException($"{GetType().FullName} doesn't recognize parameter '{parameterValue.Name}'");
                 }
@@ -91,10 +85,9 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 {
                     global::Avalonia.Controls.NativeMenu.SetMenu((global::Avalonia.AvaloniaObject)parentElement, Menu);
                 }
-                
             }
         }
-    
+
         void INonPhysicalChild.SetParent(object parentElement)
         {
             var parentType = parentElement?.GetType();
@@ -107,8 +100,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
             _parent = (global::Avalonia.AvaloniaObject)parentElement;
         }
-        
-        
+
         public void RemoveFromParent(object parentElement)
         {
             var parentType = parentElement?.GetType();

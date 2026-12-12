@@ -5,8 +5,6 @@
 //     the code is regenerated.
 // </auto-generated>
 
-
-
 #pragma warning disable CA2252
 
 namespace BlazorBindings.AvaloniaBindings.Elements
@@ -25,7 +23,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         [Parameter] public EventCallback<global::Avalonia.Interactivity.RoutedEventArgs> OnClosed { get; set; }
 
         public new AC.MenuBase NativeControl => (AC.MenuBase)((AvaloniaObject)this).NativeControl;
-
 
         protected override void HandleParameter(string name, object value)
         {

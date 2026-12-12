@@ -5,20 +5,17 @@
 //     the code is regenerated.
 // </auto-generated>
 
-
-
 #pragma warning disable CA2252
 
 namespace BlazorBindings.AvaloniaBindings.Elements
 {
-    
     internal static class RelativePanelInitializer
     {
         [System.Runtime.CompilerServices.ModuleInitializer]
         internal static void RegisterAdditionalHandlers()
         {
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("RelativePanel.Above",
-                (element, value) => 
+                (element, value) =>
                 {
                     if (value?.Equals(AvaloniaProperty.UnsetValue) == true)
                     {
@@ -30,7 +27,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("RelativePanel.AlignBottomWithPanel",
-                (element, value) => 
+                (element, value) =>
                 {
                     if (value?.Equals(AvaloniaProperty.UnsetValue) == true)
                     {
@@ -42,7 +39,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("RelativePanel.AlignBottomWith",
-                (element, value) => 
+                (element, value) =>
                 {
                     if (value?.Equals(AvaloniaProperty.UnsetValue) == true)
                     {
@@ -54,7 +51,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("RelativePanel.AlignHorizontalCenterWithPanel",
-                (element, value) => 
+                (element, value) =>
                 {
                     if (value?.Equals(AvaloniaProperty.UnsetValue) == true)
                     {
@@ -66,7 +63,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("RelativePanel.AlignHorizontalCenterWith",
-                (element, value) => 
+                (element, value) =>
                 {
                     if (value?.Equals(AvaloniaProperty.UnsetValue) == true)
                     {
@@ -78,7 +75,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("RelativePanel.AlignLeftWithPanel",
-                (element, value) => 
+                (element, value) =>
                 {
                     if (value?.Equals(AvaloniaProperty.UnsetValue) == true)
                     {
@@ -90,7 +87,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("RelativePanel.AlignLeftWith",
-                (element, value) => 
+                (element, value) =>
                 {
                     if (value?.Equals(AvaloniaProperty.UnsetValue) == true)
                     {
@@ -102,7 +99,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("RelativePanel.AlignRightWithPanel",
-                (element, value) => 
+                (element, value) =>
                 {
                     if (value?.Equals(AvaloniaProperty.UnsetValue) == true)
                     {
@@ -114,7 +111,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("RelativePanel.AlignRightWith",
-                (element, value) => 
+                (element, value) =>
                 {
                     if (value?.Equals(AvaloniaProperty.UnsetValue) == true)
                     {
@@ -126,7 +123,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("RelativePanel.AlignTopWithPanel",
-                (element, value) => 
+                (element, value) =>
                 {
                     if (value?.Equals(AvaloniaProperty.UnsetValue) == true)
                     {
@@ -138,7 +135,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("RelativePanel.AlignTopWith",
-                (element, value) => 
+                (element, value) =>
                 {
                     if (value?.Equals(AvaloniaProperty.UnsetValue) == true)
                     {
@@ -150,7 +147,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("RelativePanel.AlignVerticalCenterWithPanel",
-                (element, value) => 
+                (element, value) =>
                 {
                     if (value?.Equals(AvaloniaProperty.UnsetValue) == true)
                     {
@@ -162,7 +159,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("RelativePanel.AlignVerticalCenterWith",
-                (element, value) => 
+                (element, value) =>
                 {
                     if (value?.Equals(AvaloniaProperty.UnsetValue) == true)
                     {
@@ -174,7 +171,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("RelativePanel.Below",
-                (element, value) => 
+                (element, value) =>
                 {
                     if (value?.Equals(AvaloniaProperty.UnsetValue) == true)
                     {
@@ -186,7 +183,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("RelativePanel.LeftOf",
-                (element, value) => 
+                (element, value) =>
                 {
                     if (value?.Equals(AvaloniaProperty.UnsetValue) == true)
                     {
@@ -198,7 +195,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("RelativePanel.RightOf",
-                (element, value) => 
+                (element, value) =>
                 {
                     if (value?.Equals(AvaloniaProperty.UnsetValue) == true)
                     {
@@ -220,7 +217,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         public static AvaloniaObject RelativePanelAbove(this AvaloniaObject element, object value)
         {
             element.AttachedProperties["RelativePanel.Above"] = value;
-        
             return element;
         }
         /// <summary>
@@ -229,7 +225,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         public static AvaloniaObject RelativePanelAlignBottomWithPanel(this AvaloniaObject element, bool value)
         {
             element.AttachedProperties["RelativePanel.AlignBottomWithPanel"] = value;
-        
             return element;
         }
         /// <summary>
@@ -238,7 +233,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         public static AvaloniaObject RelativePanelAlignBottomWith(this AvaloniaObject element, object value)
         {
             element.AttachedProperties["RelativePanel.AlignBottomWith"] = value;
-        
             return element;
         }
         /// <summary>
@@ -247,7 +241,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         public static AvaloniaObject RelativePanelAlignHorizontalCenterWithPanel(this AvaloniaObject element, bool value)
         {
             element.AttachedProperties["RelativePanel.AlignHorizontalCenterWithPanel"] = value;
-        
             return element;
         }
         /// <summary>
@@ -256,7 +249,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         public static AvaloniaObject RelativePanelAlignHorizontalCenterWith(this AvaloniaObject element, object value)
         {
             element.AttachedProperties["RelativePanel.AlignHorizontalCenterWith"] = value;
-        
             return element;
         }
         /// <summary>
@@ -265,7 +257,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         public static AvaloniaObject RelativePanelAlignLeftWithPanel(this AvaloniaObject element, bool value)
         {
             element.AttachedProperties["RelativePanel.AlignLeftWithPanel"] = value;
-        
             return element;
         }
         /// <summary>
@@ -274,7 +265,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         public static AvaloniaObject RelativePanelAlignLeftWith(this AvaloniaObject element, object value)
         {
             element.AttachedProperties["RelativePanel.AlignLeftWith"] = value;
-        
             return element;
         }
         /// <summary>
@@ -283,7 +273,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         public static AvaloniaObject RelativePanelAlignRightWithPanel(this AvaloniaObject element, bool value)
         {
             element.AttachedProperties["RelativePanel.AlignRightWithPanel"] = value;
-        
             return element;
         }
         /// <summary>
@@ -292,7 +281,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         public static AvaloniaObject RelativePanelAlignRightWith(this AvaloniaObject element, object value)
         {
             element.AttachedProperties["RelativePanel.AlignRightWith"] = value;
-        
             return element;
         }
         /// <summary>
@@ -301,7 +289,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         public static AvaloniaObject RelativePanelAlignTopWithPanel(this AvaloniaObject element, bool value)
         {
             element.AttachedProperties["RelativePanel.AlignTopWithPanel"] = value;
-        
             return element;
         }
         /// <summary>
@@ -310,7 +297,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         public static AvaloniaObject RelativePanelAlignTopWith(this AvaloniaObject element, object value)
         {
             element.AttachedProperties["RelativePanel.AlignTopWith"] = value;
-        
             return element;
         }
         /// <summary>
@@ -319,7 +305,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         public static AvaloniaObject RelativePanelAlignVerticalCenterWithPanel(this AvaloniaObject element, bool value)
         {
             element.AttachedProperties["RelativePanel.AlignVerticalCenterWithPanel"] = value;
-        
             return element;
         }
         /// <summary>
@@ -328,7 +313,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         public static AvaloniaObject RelativePanelAlignVerticalCenterWith(this AvaloniaObject element, object value)
         {
             element.AttachedProperties["RelativePanel.AlignVerticalCenterWith"] = value;
-        
             return element;
         }
         /// <summary>
@@ -337,7 +321,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         public static AvaloniaObject RelativePanelBelow(this AvaloniaObject element, object value)
         {
             element.AttachedProperties["RelativePanel.Below"] = value;
-        
             return element;
         }
         /// <summary>
@@ -346,7 +329,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         public static AvaloniaObject RelativePanelLeftOf(this AvaloniaObject element, object value)
         {
             element.AttachedProperties["RelativePanel.LeftOf"] = value;
-        
             return element;
         }
         /// <summary>
@@ -355,7 +337,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         public static AvaloniaObject RelativePanelRightOf(this AvaloniaObject element, object value)
         {
             element.AttachedProperties["RelativePanel.RightOf"] = value;
-        
             return element;
         }
     }
@@ -459,133 +440,101 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 switch (parameterValue.Name)
                 {
                     case nameof(Above):
-                    if (!Equals(Above, value))
-                    {
-                        Above = (object)value;
-                        //NativeControl.AboveProperty = Above;
-                    }
-                    break;
-
+                        if (!Equals(Above, value))
+                        {
+                            Above = (object)value;
+                        }
+                        break;
                     case nameof(AlignBottomWithPanel):
-                    if (!Equals(AlignBottomWithPanel, value))
-                    {
-                        AlignBottomWithPanel = (bool)value;
-                        //NativeControl.AlignBottomWithPanelProperty = AlignBottomWithPanel;
-                    }
-                    break;
-
+                        if (!Equals(AlignBottomWithPanel, value))
+                        {
+                            AlignBottomWithPanel = (bool)value;
+                        }
+                        break;
                     case nameof(AlignBottomWith):
-                    if (!Equals(AlignBottomWith, value))
-                    {
-                        AlignBottomWith = (object)value;
-                        //NativeControl.AlignBottomWithProperty = AlignBottomWith;
-                    }
-                    break;
-
+                        if (!Equals(AlignBottomWith, value))
+                        {
+                            AlignBottomWith = (object)value;
+                        }
+                        break;
                     case nameof(AlignHorizontalCenterWithPanel):
-                    if (!Equals(AlignHorizontalCenterWithPanel, value))
-                    {
-                        AlignHorizontalCenterWithPanel = (bool)value;
-                        //NativeControl.AlignHorizontalCenterWithPanelProperty = AlignHorizontalCenterWithPanel;
-                    }
-                    break;
-
+                        if (!Equals(AlignHorizontalCenterWithPanel, value))
+                        {
+                            AlignHorizontalCenterWithPanel = (bool)value;
+                        }
+                        break;
                     case nameof(AlignHorizontalCenterWith):
-                    if (!Equals(AlignHorizontalCenterWith, value))
-                    {
-                        AlignHorizontalCenterWith = (object)value;
-                        //NativeControl.AlignHorizontalCenterWithProperty = AlignHorizontalCenterWith;
-                    }
-                    break;
-
+                        if (!Equals(AlignHorizontalCenterWith, value))
+                        {
+                            AlignHorizontalCenterWith = (object)value;
+                        }
+                        break;
                     case nameof(AlignLeftWithPanel):
-                    if (!Equals(AlignLeftWithPanel, value))
-                    {
-                        AlignLeftWithPanel = (bool)value;
-                        //NativeControl.AlignLeftWithPanelProperty = AlignLeftWithPanel;
-                    }
-                    break;
-
+                        if (!Equals(AlignLeftWithPanel, value))
+                        {
+                            AlignLeftWithPanel = (bool)value;
+                        }
+                        break;
                     case nameof(AlignLeftWith):
-                    if (!Equals(AlignLeftWith, value))
-                    {
-                        AlignLeftWith = (object)value;
-                        //NativeControl.AlignLeftWithProperty = AlignLeftWith;
-                    }
-                    break;
-
+                        if (!Equals(AlignLeftWith, value))
+                        {
+                            AlignLeftWith = (object)value;
+                        }
+                        break;
                     case nameof(AlignRightWithPanel):
-                    if (!Equals(AlignRightWithPanel, value))
-                    {
-                        AlignRightWithPanel = (bool)value;
-                        //NativeControl.AlignRightWithPanelProperty = AlignRightWithPanel;
-                    }
-                    break;
-
+                        if (!Equals(AlignRightWithPanel, value))
+                        {
+                            AlignRightWithPanel = (bool)value;
+                        }
+                        break;
                     case nameof(AlignRightWith):
-                    if (!Equals(AlignRightWith, value))
-                    {
-                        AlignRightWith = (object)value;
-                        //NativeControl.AlignRightWithProperty = AlignRightWith;
-                    }
-                    break;
-
+                        if (!Equals(AlignRightWith, value))
+                        {
+                            AlignRightWith = (object)value;
+                        }
+                        break;
                     case nameof(AlignTopWithPanel):
-                    if (!Equals(AlignTopWithPanel, value))
-                    {
-                        AlignTopWithPanel = (bool)value;
-                        //NativeControl.AlignTopWithPanelProperty = AlignTopWithPanel;
-                    }
-                    break;
-
+                        if (!Equals(AlignTopWithPanel, value))
+                        {
+                            AlignTopWithPanel = (bool)value;
+                        }
+                        break;
                     case nameof(AlignTopWith):
-                    if (!Equals(AlignTopWith, value))
-                    {
-                        AlignTopWith = (object)value;
-                        //NativeControl.AlignTopWithProperty = AlignTopWith;
-                    }
-                    break;
-
+                        if (!Equals(AlignTopWith, value))
+                        {
+                            AlignTopWith = (object)value;
+                        }
+                        break;
                     case nameof(AlignVerticalCenterWithPanel):
-                    if (!Equals(AlignVerticalCenterWithPanel, value))
-                    {
-                        AlignVerticalCenterWithPanel = (bool)value;
-                        //NativeControl.AlignVerticalCenterWithPanelProperty = AlignVerticalCenterWithPanel;
-                    }
-                    break;
-
+                        if (!Equals(AlignVerticalCenterWithPanel, value))
+                        {
+                            AlignVerticalCenterWithPanel = (bool)value;
+                        }
+                        break;
                     case nameof(AlignVerticalCenterWith):
-                    if (!Equals(AlignVerticalCenterWith, value))
-                    {
-                        AlignVerticalCenterWith = (object)value;
-                        //NativeControl.AlignVerticalCenterWithProperty = AlignVerticalCenterWith;
-                    }
-                    break;
-
+                        if (!Equals(AlignVerticalCenterWith, value))
+                        {
+                            AlignVerticalCenterWith = (object)value;
+                        }
+                        break;
                     case nameof(Below):
-                    if (!Equals(Below, value))
-                    {
-                        Below = (object)value;
-                        //NativeControl.BelowProperty = Below;
-                    }
-                    break;
-
+                        if (!Equals(Below, value))
+                        {
+                            Below = (object)value;
+                        }
+                        break;
                     case nameof(LeftOf):
-                    if (!Equals(LeftOf, value))
-                    {
-                        LeftOf = (object)value;
-                        //NativeControl.LeftOfProperty = LeftOf;
-                    }
-                    break;
-
+                        if (!Equals(LeftOf, value))
+                        {
+                            LeftOf = (object)value;
+                        }
+                        break;
                     case nameof(RightOf):
-                    if (!Equals(RightOf, value))
-                    {
-                        RightOf = (object)value;
-                        //NativeControl.RightOfProperty = RightOf;
-                    }
-                    break;
-
+                        if (!Equals(RightOf, value))
+                        {
+                            RightOf = (object)value;
+                        }
+                        break;
                     default:
                         throw new NotImplementedException($"{GetType().FullName} doesn't recognize parameter '{parameterValue.Name}'");
                 }
@@ -607,7 +556,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 {
                     global::Avalonia.Controls.RelativePanel.SetAbove((global::Avalonia.AvaloniaObject)parentElement, Above);
                 }
-                
                 if (AlignBottomWithPanel == global::Avalonia.Controls.RelativePanel.AlignBottomWithPanelProperty.GetDefaultValue(parentElement.GetType()))
                 {
                     ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignBottomWithPanelProperty);
@@ -616,7 +564,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 {
                     global::Avalonia.Controls.RelativePanel.SetAlignBottomWithPanel((global::Avalonia.AvaloniaObject)parentElement, AlignBottomWithPanel);
                 }
-                
                 if (AlignBottomWith == global::Avalonia.Controls.RelativePanel.AlignBottomWithProperty.GetDefaultValue(parentElement.GetType()))
                 {
                     ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignBottomWithProperty);
@@ -625,7 +572,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 {
                     global::Avalonia.Controls.RelativePanel.SetAlignBottomWith((global::Avalonia.AvaloniaObject)parentElement, AlignBottomWith);
                 }
-                
                 if (AlignHorizontalCenterWithPanel == global::Avalonia.Controls.RelativePanel.AlignHorizontalCenterWithPanelProperty.GetDefaultValue(parentElement.GetType()))
                 {
                     ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignHorizontalCenterWithPanelProperty);
@@ -634,7 +580,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 {
                     global::Avalonia.Controls.RelativePanel.SetAlignHorizontalCenterWithPanel((global::Avalonia.AvaloniaObject)parentElement, AlignHorizontalCenterWithPanel);
                 }
-                
                 if (AlignHorizontalCenterWith == global::Avalonia.Controls.RelativePanel.AlignHorizontalCenterWithProperty.GetDefaultValue(parentElement.GetType()))
                 {
                     ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignHorizontalCenterWithProperty);
@@ -643,7 +588,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 {
                     global::Avalonia.Controls.RelativePanel.SetAlignHorizontalCenterWith((global::Avalonia.AvaloniaObject)parentElement, AlignHorizontalCenterWith);
                 }
-                
                 if (AlignLeftWithPanel == global::Avalonia.Controls.RelativePanel.AlignLeftWithPanelProperty.GetDefaultValue(parentElement.GetType()))
                 {
                     ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignLeftWithPanelProperty);
@@ -652,7 +596,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 {
                     global::Avalonia.Controls.RelativePanel.SetAlignLeftWithPanel((global::Avalonia.AvaloniaObject)parentElement, AlignLeftWithPanel);
                 }
-                
                 if (AlignLeftWith == global::Avalonia.Controls.RelativePanel.AlignLeftWithProperty.GetDefaultValue(parentElement.GetType()))
                 {
                     ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignLeftWithProperty);
@@ -661,7 +604,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 {
                     global::Avalonia.Controls.RelativePanel.SetAlignLeftWith((global::Avalonia.AvaloniaObject)parentElement, AlignLeftWith);
                 }
-                
                 if (AlignRightWithPanel == global::Avalonia.Controls.RelativePanel.AlignRightWithPanelProperty.GetDefaultValue(parentElement.GetType()))
                 {
                     ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignRightWithPanelProperty);
@@ -670,7 +612,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 {
                     global::Avalonia.Controls.RelativePanel.SetAlignRightWithPanel((global::Avalonia.AvaloniaObject)parentElement, AlignRightWithPanel);
                 }
-                
                 if (AlignRightWith == global::Avalonia.Controls.RelativePanel.AlignRightWithProperty.GetDefaultValue(parentElement.GetType()))
                 {
                     ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignRightWithProperty);
@@ -679,7 +620,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 {
                     global::Avalonia.Controls.RelativePanel.SetAlignRightWith((global::Avalonia.AvaloniaObject)parentElement, AlignRightWith);
                 }
-                
                 if (AlignTopWithPanel == global::Avalonia.Controls.RelativePanel.AlignTopWithPanelProperty.GetDefaultValue(parentElement.GetType()))
                 {
                     ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignTopWithPanelProperty);
@@ -688,7 +628,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 {
                     global::Avalonia.Controls.RelativePanel.SetAlignTopWithPanel((global::Avalonia.AvaloniaObject)parentElement, AlignTopWithPanel);
                 }
-                
                 if (AlignTopWith == global::Avalonia.Controls.RelativePanel.AlignTopWithProperty.GetDefaultValue(parentElement.GetType()))
                 {
                     ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignTopWithProperty);
@@ -697,7 +636,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 {
                     global::Avalonia.Controls.RelativePanel.SetAlignTopWith((global::Avalonia.AvaloniaObject)parentElement, AlignTopWith);
                 }
-                
                 if (AlignVerticalCenterWithPanel == global::Avalonia.Controls.RelativePanel.AlignVerticalCenterWithPanelProperty.GetDefaultValue(parentElement.GetType()))
                 {
                     ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignVerticalCenterWithPanelProperty);
@@ -706,7 +644,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 {
                     global::Avalonia.Controls.RelativePanel.SetAlignVerticalCenterWithPanel((global::Avalonia.AvaloniaObject)parentElement, AlignVerticalCenterWithPanel);
                 }
-                
                 if (AlignVerticalCenterWith == global::Avalonia.Controls.RelativePanel.AlignVerticalCenterWithProperty.GetDefaultValue(parentElement.GetType()))
                 {
                     ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.AlignVerticalCenterWithProperty);
@@ -715,7 +652,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 {
                     global::Avalonia.Controls.RelativePanel.SetAlignVerticalCenterWith((global::Avalonia.AvaloniaObject)parentElement, AlignVerticalCenterWith);
                 }
-                
                 if (Below == global::Avalonia.Controls.RelativePanel.BelowProperty.GetDefaultValue(parentElement.GetType()))
                 {
                     ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.BelowProperty);
@@ -724,7 +660,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 {
                     global::Avalonia.Controls.RelativePanel.SetBelow((global::Avalonia.AvaloniaObject)parentElement, Below);
                 }
-                
                 if (LeftOf == global::Avalonia.Controls.RelativePanel.LeftOfProperty.GetDefaultValue(parentElement.GetType()))
                 {
                     ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.LeftOfProperty);
@@ -733,7 +668,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 {
                     global::Avalonia.Controls.RelativePanel.SetLeftOf((global::Avalonia.AvaloniaObject)parentElement, LeftOf);
                 }
-                
                 if (RightOf == global::Avalonia.Controls.RelativePanel.RightOfProperty.GetDefaultValue(parentElement.GetType()))
                 {
                     ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.RelativePanel.RightOfProperty);
@@ -742,10 +676,9 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 {
                     global::Avalonia.Controls.RelativePanel.SetRightOf((global::Avalonia.AvaloniaObject)parentElement, RightOf);
                 }
-                
             }
         }
-    
+
         void INonPhysicalChild.SetParent(object parentElement)
         {
             var parentType = parentElement?.GetType();
@@ -773,8 +706,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
             _parent = (global::Avalonia.AvaloniaObject)parentElement;
         }
-        
-        
+
         public void RemoveFromParent(object parentElement)
         {
             var parentType = parentElement?.GetType();

@@ -5,8 +5,6 @@
 //     the code is regenerated.
 // </auto-generated>
 
-
-
 #pragma warning disable CA2252
 
 namespace BlazorBindings.AvaloniaBindings.Elements
@@ -19,8 +17,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         }
 
         public new AC.IconElement NativeControl => (AC.IconElement)((AvaloniaObject)this).NativeControl;
-
-
 
         static partial void RegisterAdditionalHandlers();
     }

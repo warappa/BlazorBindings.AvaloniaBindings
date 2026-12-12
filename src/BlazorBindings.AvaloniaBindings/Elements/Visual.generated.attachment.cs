@@ -11,14 +11,13 @@ using A = Avalonia;
 
 namespace BlazorBindings.AvaloniaBindings.Elements
 {
-    
     internal static class VisualInitializer
     {
         [System.Runtime.CompilerServices.ModuleInitializer]
         internal static void RegisterAdditionalHandlers()
         {
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("Visual.FlowDirection",
-                (element, value) => 
+                (element, value) =>
                 {
                     if (value?.Equals(AvaloniaProperty.UnsetValue) == true)
                     {
@@ -40,7 +39,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         public static Visual VisualFlowDirection(this Visual element, A.Media.FlowDirection value)
         {
             element.AttachedProperties["Visual.FlowDirection"] = value;
-        
             return element;
         }
     }
@@ -69,13 +67,11 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 switch (parameterValue.Name)
                 {
                     case nameof(FlowDirection):
-                    if (!Equals(FlowDirection, value))
-                    {
-                        FlowDirection = (A.Media.FlowDirection)value;
-                        //NativeControl.FlowDirectionProperty = FlowDirection;
-                    }
-                    break;
-
+                        if (!Equals(FlowDirection, value))
+                        {
+                            FlowDirection = (A.Media.FlowDirection)value;
+                        }
+                        break;
                     default:
                         throw new NotImplementedException($"{GetType().FullName} doesn't recognize parameter '{parameterValue.Name}'");
                 }
@@ -97,10 +93,9 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 {
                     global::Avalonia.Visual.SetFlowDirection((global::Avalonia.Visual)parentElement, FlowDirection);
                 }
-                
             }
         }
-    
+
         void INonPhysicalChild.SetParent(object parentElement)
         {
             var parentType = parentElement?.GetType();
@@ -113,8 +108,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
             _parent = (global::Avalonia.Visual)parentElement;
         }
-        
-        
+
         public void RemoveFromParent(object parentElement)
         {
             var parentType = parentElement?.GetType();

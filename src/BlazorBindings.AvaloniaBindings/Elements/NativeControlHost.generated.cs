@@ -5,8 +5,6 @@
 //     the code is regenerated.
 // </auto-generated>
 
-
-
 #pragma warning disable CA2252
 
 namespace BlazorBindings.AvaloniaBindings.Elements
@@ -21,7 +19,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         public new AC.NativeControlHost NativeControl => (AC.NativeControlHost)((AvaloniaObject)this).NativeControl;
 
         protected override AC.NativeControlHost CreateNativeElement() => new();
-
 
         static partial void RegisterAdditionalHandlers();
     }

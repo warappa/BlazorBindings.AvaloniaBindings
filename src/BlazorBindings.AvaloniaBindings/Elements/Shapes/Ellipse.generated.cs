@@ -23,7 +23,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Shapes
 
         protected override ACS.Ellipse CreateNativeElement() => new();
 
-
         static partial void RegisterAdditionalHandlers();
     }
 }

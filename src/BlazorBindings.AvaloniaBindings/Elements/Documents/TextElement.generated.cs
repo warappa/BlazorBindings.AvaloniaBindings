@@ -65,7 +65,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Documents
 
         public new ACD.TextElement NativeControl => (ACD.TextElement)((AvaloniaObject)this).NativeControl;
 
-
         protected override void HandleParameter(string name, object value)
         {
             switch (name)

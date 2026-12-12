@@ -5,8 +5,6 @@
 //     the code is regenerated.
 // </auto-generated>
 
-
-
 #pragma warning disable CA2252
 
 namespace BlazorBindings.AvaloniaBindings.Elements
@@ -24,7 +22,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         public new AC.CheckBox NativeControl => (AC.CheckBox)((AvaloniaObject)this).NativeControl;
 
         protected override AC.CheckBox CreateNativeElement() => new();
-
 
         static partial void RegisterAdditionalHandlers();
     }

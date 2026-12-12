@@ -26,7 +26,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Documents
 
         protected override ACD.Italic CreateNativeElement() => new();
 
-
         static partial void RegisterAdditionalHandlers();
     }
 }

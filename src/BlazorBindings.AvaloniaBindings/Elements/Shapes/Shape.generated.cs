@@ -61,7 +61,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Shapes
 
         public new ACS.Shape NativeControl => (ACS.Shape)((AvaloniaObject)this).NativeControl;
 
-
         protected override void HandleParameter(string name, object value)
         {
             switch (name)

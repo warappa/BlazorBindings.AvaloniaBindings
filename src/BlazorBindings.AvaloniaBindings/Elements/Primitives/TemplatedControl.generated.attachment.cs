@@ -12,14 +12,13 @@ using BlazorBindings.AvaloniaBindings.Elements;
 
 namespace BlazorBindings.AvaloniaBindings.Elements
 {
-    
     internal static class TemplatedControlInitializer
     {
         [System.Runtime.CompilerServices.ModuleInitializer]
         internal static void RegisterAdditionalHandlers()
         {
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("TemplatedControl.IsTemplateFocusTarget",
-                (element, value) => 
+                (element, value) =>
                 {
                     if (value?.Equals(AvaloniaProperty.UnsetValue) == true)
                     {
@@ -41,7 +40,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         public static Control TemplatedControlIsTemplateFocusTarget(this Control element, bool value)
         {
             element.AttachedProperties["TemplatedControl.IsTemplateFocusTarget"] = value;
-        
             return element;
         }
     }
@@ -70,13 +68,11 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 switch (parameterValue.Name)
                 {
                     case nameof(IsTemplateFocusTarget):
-                    if (!Equals(IsTemplateFocusTarget, value))
-                    {
-                        IsTemplateFocusTarget = (bool)value;
-                        //NativeControl.IsTemplateFocusTargetProperty = IsTemplateFocusTarget;
-                    }
-                    break;
-
+                        if (!Equals(IsTemplateFocusTarget, value))
+                        {
+                            IsTemplateFocusTarget = (bool)value;
+                        }
+                        break;
                     default:
                         throw new NotImplementedException($"{GetType().FullName} doesn't recognize parameter '{parameterValue.Name}'");
                 }
@@ -98,10 +94,9 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 {
                     global::Avalonia.Controls.Primitives.TemplatedControl.SetIsTemplateFocusTarget((global::Avalonia.Controls.Control)parentElement, IsTemplateFocusTarget);
                 }
-                
             }
         }
-    
+
         void INonPhysicalChild.SetParent(object parentElement)
         {
             var parentType = parentElement?.GetType();
@@ -114,8 +109,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
             _parent = (global::Avalonia.Controls.Control)parentElement;
         }
-        
-        
+
         public void RemoveFromParent(object parentElement)
         {
             var parentType = parentElement?.GetType();

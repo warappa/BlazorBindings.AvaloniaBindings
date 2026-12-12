@@ -5,8 +5,6 @@
 //     the code is regenerated.
 // </auto-generated>
 
-
-
 #pragma warning disable CA2252
 
 namespace BlazorBindings.AvaloniaBindings.Elements
@@ -28,7 +26,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         [Parameter] public EventCallback<AC.SpinEventArgs> OnSpin { get; set; }
 
         public new AC.Spinner NativeControl => (AC.Spinner)((AvaloniaObject)this).NativeControl;
-
 
         protected override void HandleParameter(string name, object value)
         {

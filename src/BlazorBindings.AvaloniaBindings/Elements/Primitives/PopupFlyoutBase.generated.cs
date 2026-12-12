@@ -44,7 +44,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
 
         public new ACP.PopupFlyoutBase NativeControl => (ACP.PopupFlyoutBase)((AvaloniaObject)this).NativeControl;
 
-
         protected override void HandleParameter(string name, object value)
         {
             switch (name)

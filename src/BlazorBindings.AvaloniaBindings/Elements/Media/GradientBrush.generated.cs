@@ -27,7 +27,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Media
 
         public new AM.GradientBrush NativeControl => (AM.GradientBrush)((AvaloniaObject)this).NativeControl;
 
-
         protected override void HandleParameter(string name, object value)
         {
             switch (name)

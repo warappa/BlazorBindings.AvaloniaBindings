@@ -12,14 +12,13 @@ using BlazorBindings.AvaloniaBindings.Elements;
 
 namespace BlazorBindings.AvaloniaBindings.Elements
 {
-    
     internal static class InputElementInitializer
     {
         [System.Runtime.CompilerServices.ModuleInitializer]
         internal static void RegisterAdditionalHandlers()
         {
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("InputElement.IsHoldingEnabled",
-                (element, value) => 
+                (element, value) =>
                 {
                     if (value?.Equals(AvaloniaProperty.UnsetValue) == true)
                     {
@@ -31,7 +30,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("InputElement.IsHoldWithMouseEnabled",
-                (element, value) => 
+                (element, value) =>
                 {
                     if (value?.Equals(AvaloniaProperty.UnsetValue) == true)
                     {
@@ -53,7 +52,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         public static StyledElement InputElementIsHoldingEnabled(this StyledElement element, bool value)
         {
             element.AttachedProperties["InputElement.IsHoldingEnabled"] = value;
-        
             return element;
         }
         /// <summary>
@@ -62,7 +60,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         public static StyledElement InputElementIsHoldWithMouseEnabled(this StyledElement element, bool value)
         {
             element.AttachedProperties["InputElement.IsHoldWithMouseEnabled"] = value;
-        
             return element;
         }
     }
@@ -96,21 +93,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 switch (parameterValue.Name)
                 {
                     case nameof(IsHoldingEnabled):
-                    if (!Equals(IsHoldingEnabled, value))
-                    {
-                        IsHoldingEnabled = (bool)value;
-                        //NativeControl.IsHoldingEnabledProperty = IsHoldingEnabled;
-                    }
-                    break;
-
+                        if (!Equals(IsHoldingEnabled, value))
+                        {
+                            IsHoldingEnabled = (bool)value;
+                        }
+                        break;
                     case nameof(IsHoldWithMouseEnabled):
-                    if (!Equals(IsHoldWithMouseEnabled, value))
-                    {
-                        IsHoldWithMouseEnabled = (bool)value;
-                        //NativeControl.IsHoldWithMouseEnabledProperty = IsHoldWithMouseEnabled;
-                    }
-                    break;
-
+                        if (!Equals(IsHoldWithMouseEnabled, value))
+                        {
+                            IsHoldWithMouseEnabled = (bool)value;
+                        }
+                        break;
                     default:
                         throw new NotImplementedException($"{GetType().FullName} doesn't recognize parameter '{parameterValue.Name}'");
                 }
@@ -132,7 +125,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 {
                     global::Avalonia.Input.InputElement.SetIsHoldingEnabled((global::Avalonia.StyledElement)parentElement, IsHoldingEnabled);
                 }
-                
                 if (IsHoldWithMouseEnabled == global::Avalonia.Input.InputElement.IsHoldWithMouseEnabledProperty.GetDefaultValue(parentElement.GetType()))
                 {
                     ((global::Avalonia.StyledElement)parentElement).ClearValue(global::Avalonia.Input.InputElement.IsHoldWithMouseEnabledProperty);
@@ -141,10 +133,9 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 {
                     global::Avalonia.Input.InputElement.SetIsHoldWithMouseEnabled((global::Avalonia.StyledElement)parentElement, IsHoldWithMouseEnabled);
                 }
-                
             }
         }
-    
+
         void INonPhysicalChild.SetParent(object parentElement)
         {
             var parentType = parentElement?.GetType();
@@ -158,8 +149,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
             _parent = (global::Avalonia.StyledElement)parentElement;
         }
-        
-        
+
         public void RemoveFromParent(object parentElement)
         {
             var parentType = parentElement?.GetType();

@@ -33,7 +33,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Documents
 
         public new ACD.Inline NativeControl => (ACD.Inline)((AvaloniaObject)this).NativeControl;
 
-
         protected override void HandleParameter(string name, object value)
         {
             switch (name)

@@ -37,7 +37,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.TopLevel NativeControl => (AC.TopLevel)((AvaloniaObject)this).NativeControl;
 
-
         protected override void HandleParameter(string name, object value)
         {
             switch (name)

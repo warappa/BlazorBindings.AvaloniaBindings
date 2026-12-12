@@ -5,8 +5,6 @@
 //     the code is regenerated.
 // </auto-generated>
 
-
-
 #pragma warning disable CA2252
 
 namespace BlazorBindings.AvaloniaBindings.Elements
@@ -31,7 +29,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         [Parameter] public EventCallback<AC.WindowResizedEventArgs> OnResized { get; set; }
 
         public new AC.WindowBase NativeControl => (AC.WindowBase)((AvaloniaObject)this).NativeControl;
-
 
         protected override void HandleParameter(string name, object value)
         {

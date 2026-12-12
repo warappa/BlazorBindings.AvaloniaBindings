@@ -38,7 +38,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Media
 
         public new AM.Brush NativeControl => (AM.Brush)((AvaloniaObject)this).NativeControl;
 
-
         protected override void HandleParameter(string name, object value)
         {
             switch (name)

@@ -5,8 +5,6 @@
 //     the code is regenerated.
 // </auto-generated>
 
-
-
 #pragma warning disable CA2252
 
 namespace BlazorBindings.AvaloniaBindings.Elements
@@ -22,8 +20,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         }
 
         public new AC.VirtualizingPanel NativeControl => (AC.VirtualizingPanel)((AvaloniaObject)this).NativeControl;
-
-
 
         static partial void RegisterAdditionalHandlers();
     }

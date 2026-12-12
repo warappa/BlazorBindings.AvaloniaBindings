@@ -5,8 +5,6 @@
 //     the code is regenerated.
 // </auto-generated>
 
-
-
 #pragma warning disable CA2252
 
 namespace BlazorBindings.AvaloniaBindings.Elements
@@ -24,7 +22,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         public new AC.PageNavigationHost NativeControl => (AC.PageNavigationHost)((AvaloniaObject)this).NativeControl;
 
         protected override AC.PageNavigationHost CreateNativeElement() => new();
-
 
         static partial void RegisterAdditionalHandlers();
     }

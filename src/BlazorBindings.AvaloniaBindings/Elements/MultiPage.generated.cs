@@ -29,7 +29,6 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.MultiPage NativeControl => (AC.MultiPage)((AvaloniaObject)this).NativeControl;
 
-
         protected override void HandleParameter(string name, object value)
         {
             switch (name)
