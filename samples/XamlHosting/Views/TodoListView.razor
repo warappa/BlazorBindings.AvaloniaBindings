@@ -12,7 +12,8 @@
 <DockPanel>
     <StackPanel DockPanel.Dock="Top" Spacing="8">
         <TextBlock FontSize="20" FontWeight="FontWeight.SemiBold" Text="@DataContext.Title" />
-        <TextBlock Text="@($"{DataContext.OpenCount} of {DataContext.Items.Count} open")" />
+        @* The app's own control (Controls/TodoProgress.cs), wrapped by the component generator in this same project. *@
+        <TodoProgress Done="@(DataContext.Items.Count - DataContext.OpenCount)" Total="DataContext.Items.Count" />
 
         <DockPanel>
             <Button DockPanel.Dock="Right" Margin="new(8, 0, 0, 0)" Command="DataContext.AddCommand">Add</Button>
