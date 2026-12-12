@@ -46,7 +46,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutoSafeAreaPadding attached property.
         /// </summary>
-        public static Control TopLevel_AutoSafeAreaPadding(this Control element, bool value)
+        public static TElement TopLevel_AutoSafeAreaPadding<TElement>(this TElement element, bool value) where TElement : Control
         {
             element.AttachedProperties["TopLevel.AutoSafeAreaPadding"] = value;
             return element;
@@ -54,7 +54,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the SystemBarColor attached property.
         /// </summary>
-        public static Control TopLevel_SystemBarColor(this Control element, global::Avalonia.Media.SolidColorBrush value)
+        public static TElement TopLevel_SystemBarColor<TElement>(this TElement element, global::Avalonia.Media.SolidColorBrush value) where TElement : Control
         {
             element.AttachedProperties["TopLevel.SystemBarColor"] = value;
             return element;

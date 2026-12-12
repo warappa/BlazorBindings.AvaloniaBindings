@@ -37,7 +37,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.Primitives.Popup.TakesFocusFromNativeControl" /> property.
         /// </summary>
-        public static Control Popup_TakesFocusFromNativeControl(this Control element, bool value)
+        public static TElement Popup_TakesFocusFromNativeControl<TElement>(this TElement element, bool value) where TElement : Control
         {
             element.AttachedProperties["Popup.TakesFocusFromNativeControl"] = value;
             return element;

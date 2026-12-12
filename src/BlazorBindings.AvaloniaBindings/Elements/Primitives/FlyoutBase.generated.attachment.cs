@@ -37,7 +37,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AttachedFlyout property
         /// </summary>
-        public static Control FlyoutBase_AttachedFlyout(this Control element, ACP.FlyoutBase value)
+        public static TElement FlyoutBase_AttachedFlyout<TElement>(this TElement element, ACP.FlyoutBase value) where TElement : Control
         {
             element.AttachedProperties["FlyoutBase.AttachedFlyout"] = value;
             return element;

@@ -49,7 +49,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the TextBinding attached property. The binding will be applied to each item during text search in <see cref="T:Avalonia.Controls.Primitives.SelectingItemsControl" /> (such as <see cref="T:Avalonia.Controls.ComboBox" />).
         /// </summary>
-        public static AvaloniaObject TextSearch_TextBinding(this AvaloniaObject element, global::Avalonia.Data.BindingBase value)
+        public static TElement TextSearch_TextBinding<TElement>(this TElement element, global::Avalonia.Data.BindingBase value) where TElement : AvaloniaObject
         {
             element.AttachedProperties["TextSearch.TextBinding"] = value;
             return element;
@@ -57,7 +57,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the Text attached property. This text will be considered during text search in <see cref="T:Avalonia.Controls.Primitives.SelectingItemsControl" /> (such as <see cref="T:Avalonia.Controls.ComboBox" />). This property is usually applied to an item container directly.
         /// </summary>
-        public static AvaloniaObject TextSearch_Text(this AvaloniaObject element, string value)
+        public static TElement TextSearch_Text<TElement>(this TElement element, string value) where TElement : AvaloniaObject
         {
             element.AttachedProperties["TextSearch.Text"] = value;
             return element;

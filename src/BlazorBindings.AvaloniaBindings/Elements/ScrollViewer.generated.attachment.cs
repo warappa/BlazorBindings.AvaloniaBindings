@@ -154,7 +154,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.ScrollViewer.AllowAutoHide" /> property.
         /// </summary>
-        public static Control ScrollViewer_AllowAutoHide(this Control element, bool value)
+        public static TElement ScrollViewer_AllowAutoHide<TElement>(this TElement element, bool value) where TElement : Control
         {
             element.AttachedProperties["ScrollViewer.AllowAutoHide"] = value;
             return element;
@@ -162,7 +162,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.ScrollViewer.BringIntoViewOnFocusChange" /> property.
         /// </summary>
-        public static Control ScrollViewer_BringIntoViewOnFocusChange(this Control element, bool value)
+        public static TElement ScrollViewer_BringIntoViewOnFocusChange<TElement>(this TElement element, bool value) where TElement : Control
         {
             element.AttachedProperties["ScrollViewer.BringIntoViewOnFocusChange"] = value;
             return element;
@@ -170,7 +170,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.ScrollViewer.HorizontalScrollBarVisibility" /> property.
         /// </summary>
-        public static Control ScrollViewer_HorizontalScrollBarVisibility(this Control element, AC.Primitives.ScrollBarVisibility value)
+        public static TElement ScrollViewer_HorizontalScrollBarVisibility<TElement>(this TElement element, AC.Primitives.ScrollBarVisibility value) where TElement : Control
         {
             element.AttachedProperties["ScrollViewer.HorizontalScrollBarVisibility"] = value;
             return element;
@@ -178,7 +178,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.ScrollViewer.HorizontalSnapPointsAlignment" /> property.
         /// </summary>
-        public static Control ScrollViewer_HorizontalSnapPointsAlignment(this Control element, AC.Primitives.SnapPointsAlignment value)
+        public static TElement ScrollViewer_HorizontalSnapPointsAlignment<TElement>(this TElement element, AC.Primitives.SnapPointsAlignment value) where TElement : Control
         {
             element.AttachedProperties["ScrollViewer.HorizontalSnapPointsAlignment"] = value;
             return element;
@@ -186,7 +186,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.ScrollViewer.HorizontalSnapPointsType" /> property.
         /// </summary>
-        public static Control ScrollViewer_HorizontalSnapPointsType(this Control element, AC.Primitives.SnapPointsType value)
+        public static TElement ScrollViewer_HorizontalSnapPointsType<TElement>(this TElement element, AC.Primitives.SnapPointsType value) where TElement : Control
         {
             element.AttachedProperties["ScrollViewer.HorizontalSnapPointsType"] = value;
             return element;
@@ -194,7 +194,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.ScrollViewer.IsDeferredScrollingEnabled" /> property.
         /// </summary>
-        public static Control ScrollViewer_IsDeferredScrollingEnabled(this Control element, bool value)
+        public static TElement ScrollViewer_IsDeferredScrollingEnabled<TElement>(this TElement element, bool value) where TElement : Control
         {
             element.AttachedProperties["ScrollViewer.IsDeferredScrollingEnabled"] = value;
             return element;
@@ -202,7 +202,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.ScrollViewer.IsScrollChainingEnabled" /> property.
         /// </summary>
-        public static Control ScrollViewer_IsScrollChainingEnabled(this Control element, bool value)
+        public static TElement ScrollViewer_IsScrollChainingEnabled<TElement>(this TElement element, bool value) where TElement : Control
         {
             element.AttachedProperties["ScrollViewer.IsScrollChainingEnabled"] = value;
             return element;
@@ -210,7 +210,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.ScrollViewer.IsScrollInertiaEnabled" /> property.
         /// </summary>
-        public static Control ScrollViewer_IsScrollInertiaEnabled(this Control element, bool value)
+        public static TElement ScrollViewer_IsScrollInertiaEnabled<TElement>(this TElement element, bool value) where TElement : Control
         {
             element.AttachedProperties["ScrollViewer.IsScrollInertiaEnabled"] = value;
             return element;
@@ -218,7 +218,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.ScrollViewer.VerticalScrollBarVisibility" /> property.
         /// </summary>
-        public static Control ScrollViewer_VerticalScrollBarVisibility(this Control element, AC.Primitives.ScrollBarVisibility value)
+        public static TElement ScrollViewer_VerticalScrollBarVisibility<TElement>(this TElement element, AC.Primitives.ScrollBarVisibility value) where TElement : Control
         {
             element.AttachedProperties["ScrollViewer.VerticalScrollBarVisibility"] = value;
             return element;
@@ -226,7 +226,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.ScrollViewer.VerticalSnapPointsAlignment" /> property.
         /// </summary>
-        public static Control ScrollViewer_VerticalSnapPointsAlignment(this Control element, AC.Primitives.SnapPointsAlignment value)
+        public static TElement ScrollViewer_VerticalSnapPointsAlignment<TElement>(this TElement element, AC.Primitives.SnapPointsAlignment value) where TElement : Control
         {
             element.AttachedProperties["ScrollViewer.VerticalSnapPointsAlignment"] = value;
             return element;
@@ -234,7 +234,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.ScrollViewer.VerticalSnapPointsType" /> property.
         /// </summary>
-        public static Control ScrollViewer_VerticalSnapPointsType(this Control element, AC.Primitives.SnapPointsType value)
+        public static TElement ScrollViewer_VerticalSnapPointsType<TElement>(this TElement element, AC.Primitives.SnapPointsType value) where TElement : Control
         {
             element.AttachedProperties["ScrollViewer.VerticalSnapPointsType"] = value;
             return element;

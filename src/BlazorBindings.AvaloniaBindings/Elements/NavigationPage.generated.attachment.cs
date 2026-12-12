@@ -118,7 +118,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="F:Avalonia.Controls.NavigationPage.BackButtonContentProperty" /> attached property.
         /// </summary>
-        public static Page NavigationPage_BackButtonContent(this Page element, object value)
+        public static TElement NavigationPage_BackButtonContent<TElement>(this TElement element, object value) where TElement : Page
         {
             element.AttachedProperties["NavigationPage.BackButtonContent"] = value;
             return element;
@@ -126,7 +126,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="F:Avalonia.Controls.NavigationPage.BarHeightOverrideProperty" /> attached property.
         /// </summary>
-        public static Page NavigationPage_BarHeightOverride(this Page element, Nullable<double> value)
+        public static TElement NavigationPage_BarHeightOverride<TElement>(this TElement element, Nullable<double> value) where TElement : Page
         {
             element.AttachedProperties["NavigationPage.BarHeightOverride"] = value;
             return element;
@@ -134,7 +134,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="F:Avalonia.Controls.NavigationPage.BarLayoutBehaviorProperty" /> attached property.
         /// </summary>
-        public static Page NavigationPage_BarLayoutBehavior(this Page element, Nullable<AC.BarLayoutBehavior> value)
+        public static TElement NavigationPage_BarLayoutBehavior<TElement>(this TElement element, Nullable<AC.BarLayoutBehavior> value) where TElement : Page
         {
             element.AttachedProperties["NavigationPage.BarLayoutBehavior"] = value;
             return element;
@@ -142,7 +142,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="F:Avalonia.Controls.NavigationPage.BottomCommandBarProperty" /> attached property.
         /// </summary>
-        public static Page NavigationPage_BottomCommandBar(this Page element, AC.Control value)
+        public static TElement NavigationPage_BottomCommandBar<TElement>(this TElement element, AC.Control value) where TElement : Page
         {
             element.AttachedProperties["NavigationPage.BottomCommandBar"] = value;
             return element;
@@ -150,7 +150,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="F:Avalonia.Controls.NavigationPage.HasBackButtonProperty" /> attached property.
         /// </summary>
-        public static Page NavigationPage_HasBackButton(this Page element, bool value)
+        public static TElement NavigationPage_HasBackButton<TElement>(this TElement element, bool value) where TElement : Page
         {
             element.AttachedProperties["NavigationPage.HasBackButton"] = value;
             return element;
@@ -158,7 +158,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="F:Avalonia.Controls.NavigationPage.HasNavigationBarProperty" /> attached property.
         /// </summary>
-        public static Page NavigationPage_HasNavigationBar(this Page element, bool value)
+        public static TElement NavigationPage_HasNavigationBar<TElement>(this TElement element, bool value) where TElement : Page
         {
             element.AttachedProperties["NavigationPage.HasNavigationBar"] = value;
             return element;
@@ -166,7 +166,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="F:Avalonia.Controls.NavigationPage.IsBackButtonEnabledProperty" /> attached property.
         /// </summary>
-        public static Page NavigationPage_IsBackButtonEnabled(this Page element, bool value)
+        public static TElement NavigationPage_IsBackButtonEnabled<TElement>(this TElement element, bool value) where TElement : Page
         {
             element.AttachedProperties["NavigationPage.IsBackButtonEnabled"] = value;
             return element;
@@ -174,7 +174,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="F:Avalonia.Controls.NavigationPage.TopCommandBarProperty" /> attached property.
         /// </summary>
-        public static Page NavigationPage_TopCommandBar(this Page element, AC.Control value)
+        public static TElement NavigationPage_TopCommandBar<TElement>(this TElement element, AC.Control value) where TElement : Page
         {
             element.AttachedProperties["NavigationPage.TopCommandBar"] = value;
             return element;

@@ -36,7 +36,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Visual.FlowDirection" /> property.
         /// </summary>
-        public static Visual Visual_FlowDirection(this Visual element, A.Media.FlowDirection value)
+        public static TElement Visual_FlowDirection<TElement>(this TElement element, A.Media.FlowDirection value) where TElement : Visual
         {
             element.AttachedProperties["Visual.FlowDirection"] = value;
             return element;

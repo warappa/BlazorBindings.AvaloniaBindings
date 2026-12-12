@@ -277,7 +277,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.AcceleratorKey attached property.
         /// </summary>
-        public static StyledElement AutomationProperties_AcceleratorKey(this StyledElement element, string value)
+        public static TElement AutomationProperties_AcceleratorKey<TElement>(this TElement element, string value) where TElement : StyledElement
         {
             element.AttachedProperties["AutomationProperties.AcceleratorKey"] = value;
             return element;
@@ -285,7 +285,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.AccessibilityView attached property.
         /// </summary>
-        public static StyledElement AutomationProperties_AccessibilityView(this StyledElement element, AA.AccessibilityView value)
+        public static TElement AutomationProperties_AccessibilityView<TElement>(this TElement element, AA.AccessibilityView value) where TElement : StyledElement
         {
             element.AttachedProperties["AutomationProperties.AccessibilityView"] = value;
             return element;
@@ -293,7 +293,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.AccessKey attached property
         /// </summary>
-        public static StyledElement AutomationProperties_AccessKey(this StyledElement element, string value)
+        public static TElement AutomationProperties_AccessKey<TElement>(this TElement element, string value) where TElement : StyledElement
         {
             element.AttachedProperties["AutomationProperties.AccessKey"] = value;
             return element;
@@ -301,7 +301,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.AutomationId attached property.
         /// </summary>
-        public static StyledElement AutomationProperties_AutomationId(this StyledElement element, string value)
+        public static TElement AutomationProperties_AutomationId<TElement>(this TElement element, string value) where TElement : StyledElement
         {
             element.AttachedProperties["AutomationProperties.AutomationId"] = value;
             return element;
@@ -309,7 +309,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.ClassNameOverride attached property.
         /// </summary>
-        public static StyledElement AutomationProperties_ClassNameOverride(this StyledElement element, string value)
+        public static TElement AutomationProperties_ClassNameOverride<TElement>(this TElement element, string value) where TElement : StyledElement
         {
             element.AttachedProperties["AutomationProperties.ClassNameOverride"] = value;
             return element;
@@ -317,7 +317,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.ControlTypeOverride attached property.
         /// </summary>
-        public static StyledElement AutomationProperties_ControlTypeOverride(this StyledElement element, Nullable<AA.Peers.AutomationControlType> value)
+        public static TElement AutomationProperties_ControlTypeOverride<TElement>(this TElement element, Nullable<AA.Peers.AutomationControlType> value) where TElement : StyledElement
         {
             element.AttachedProperties["AutomationProperties.ControlTypeOverride"] = value;
             return element;
@@ -325,7 +325,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.HeadingLevel attached property.
         /// </summary>
-        public static StyledElement AutomationProperties_HeadingLevel(this StyledElement element, int value)
+        public static TElement AutomationProperties_HeadingLevel<TElement>(this TElement element, int value) where TElement : StyledElement
         {
             element.AttachedProperties["AutomationProperties.HeadingLevel"] = value;
             return element;
@@ -333,7 +333,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.HelpText attached property.
         /// </summary>
-        public static StyledElement AutomationProperties_HelpText(this StyledElement element, string value)
+        public static TElement AutomationProperties_HelpText<TElement>(this TElement element, string value) where TElement : StyledElement
         {
             element.AttachedProperties["AutomationProperties.HelpText"] = value;
             return element;
@@ -341,7 +341,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.IsColumnHeader attached property.
         /// </summary>
-        public static StyledElement AutomationProperties_IsColumnHeader(this StyledElement element, bool value)
+        public static TElement AutomationProperties_IsColumnHeader<TElement>(this TElement element, bool value) where TElement : StyledElement
         {
             element.AttachedProperties["AutomationProperties.IsColumnHeader"] = value;
             return element;
@@ -349,7 +349,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.IsControlElementOverride attached property.
         /// </summary>
-        public static StyledElement AutomationProperties_IsControlElementOverride(this StyledElement element, Nullable<bool> value)
+        public static TElement AutomationProperties_IsControlElementOverride<TElement>(this TElement element, Nullable<bool> value) where TElement : StyledElement
         {
             element.AttachedProperties["AutomationProperties.IsControlElementOverride"] = value;
             return element;
@@ -357,7 +357,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.IsOffscreenBehavior attached property.
         /// </summary>
-        public static StyledElement AutomationProperties_IsOffscreenBehavior(this StyledElement element, AA.IsOffscreenBehavior value)
+        public static TElement AutomationProperties_IsOffscreenBehavior<TElement>(this TElement element, AA.IsOffscreenBehavior value) where TElement : StyledElement
         {
             element.AttachedProperties["AutomationProperties.IsOffscreenBehavior"] = value;
             return element;
@@ -365,7 +365,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.IsRequiredForForm attached property.
         /// </summary>
-        public static StyledElement AutomationProperties_IsRequiredForForm(this StyledElement element, bool value)
+        public static TElement AutomationProperties_IsRequiredForForm<TElement>(this TElement element, bool value) where TElement : StyledElement
         {
             element.AttachedProperties["AutomationProperties.IsRequiredForForm"] = value;
             return element;
@@ -373,7 +373,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.IsRowHeader attached property.
         /// </summary>
-        public static StyledElement AutomationProperties_IsRowHeader(this StyledElement element, bool value)
+        public static TElement AutomationProperties_IsRowHeader<TElement>(this TElement element, bool value) where TElement : StyledElement
         {
             element.AttachedProperties["AutomationProperties.IsRowHeader"] = value;
             return element;
@@ -381,7 +381,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.ItemStatus attached property.
         /// </summary>
-        public static StyledElement AutomationProperties_ItemStatus(this StyledElement element, string value)
+        public static TElement AutomationProperties_ItemStatus<TElement>(this TElement element, string value) where TElement : StyledElement
         {
             element.AttachedProperties["AutomationProperties.ItemStatus"] = value;
             return element;
@@ -389,7 +389,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.ItemType attached property.
         /// </summary>
-        public static StyledElement AutomationProperties_ItemType(this StyledElement element, string value)
+        public static TElement AutomationProperties_ItemType<TElement>(this TElement element, string value) where TElement : StyledElement
         {
             element.AttachedProperties["AutomationProperties.ItemType"] = value;
             return element;
@@ -397,7 +397,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.LabeledBy attached property.
         /// </summary>
-        public static StyledElement AutomationProperties_LabeledBy(this StyledElement element, AC.Control value)
+        public static TElement AutomationProperties_LabeledBy<TElement>(this TElement element, AC.Control value) where TElement : StyledElement
         {
             element.AttachedProperties["AutomationProperties.LabeledBy"] = value;
             return element;
@@ -405,7 +405,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.LandmarkType attached property.
         /// </summary>
-        public static StyledElement AutomationProperties_LandmarkType(this StyledElement element, Nullable<AA.Peers.AutomationLandmarkType> value)
+        public static TElement AutomationProperties_LandmarkType<TElement>(this TElement element, Nullable<AA.Peers.AutomationLandmarkType> value) where TElement : StyledElement
         {
             element.AttachedProperties["AutomationProperties.LandmarkType"] = value;
             return element;
@@ -413,7 +413,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.LiveSetting attached property.
         /// </summary>
-        public static StyledElement AutomationProperties_LiveSetting(this StyledElement element, AA.AutomationLiveSetting value)
+        public static TElement AutomationProperties_LiveSetting<TElement>(this TElement element, AA.AutomationLiveSetting value) where TElement : StyledElement
         {
             element.AttachedProperties["AutomationProperties.LiveSetting"] = value;
             return element;
@@ -421,7 +421,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.Name attached attached property.
         /// </summary>
-        public static StyledElement AutomationProperties_Name(this StyledElement element, string value)
+        public static TElement AutomationProperties_Name<TElement>(this TElement element, string value) where TElement : StyledElement
         {
             element.AttachedProperties["AutomationProperties.Name"] = value;
             return element;
@@ -429,7 +429,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.PositionInSet attached property.
         /// </summary>
-        public static StyledElement AutomationProperties_PositionInSet(this StyledElement element, int value)
+        public static TElement AutomationProperties_PositionInSet<TElement>(this TElement element, int value) where TElement : StyledElement
         {
             element.AttachedProperties["AutomationProperties.PositionInSet"] = value;
             return element;
@@ -437,7 +437,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.SizeOfSet attached property.
         /// </summary>
-        public static StyledElement AutomationProperties_SizeOfSet(this StyledElement element, int value)
+        public static TElement AutomationProperties_SizeOfSet<TElement>(this TElement element, int value) where TElement : StyledElement
         {
             element.AttachedProperties["AutomationProperties.SizeOfSet"] = value;
             return element;

@@ -34,7 +34,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="F:Avalonia.Controls.TabbedPage.IsTabEnabledProperty" /> attached property.
         /// </summary>
-        public static Page TabbedPage_IsTabEnabled(this Page element, bool value)
+        public static TElement TabbedPage_IsTabEnabled<TElement>(this TElement element, bool value) where TElement : Page
         {
             element.AttachedProperties["TabbedPage.IsTabEnabled"] = value;
             return element;

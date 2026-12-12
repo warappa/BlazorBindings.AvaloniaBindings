@@ -34,7 +34,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
     public static partial class DragDropExtensions
     {
-        public static global::BlazorBindings.AvaloniaBindings.Elements.Interactivity.Interactive DragDrop_AllowDrop(this global::BlazorBindings.AvaloniaBindings.Elements.Interactivity.Interactive element, bool value)
+        public static TElement DragDrop_AllowDrop<TElement>(this TElement element, bool value) where TElement : global::BlazorBindings.AvaloniaBindings.Elements.Interactivity.Interactive
         {
             element.AttachedProperties["DragDrop.AllowDrop"] = value;
             return element;

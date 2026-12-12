@@ -94,7 +94,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// DependencyProperty for <see cref="P:Avalonia.Controls.TextBlock.BaselineOffset" /> property.
         /// </summary>
-        public static Control TextBlock_BaselineOffset(this Control element, double value)
+        public static TElement TextBlock_BaselineOffset<TElement>(this TElement element, double value) where TElement : Control
         {
             element.AttachedProperties["TextBlock.BaselineOffset"] = value;
             return element;
@@ -102,7 +102,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.TextBlock.LineHeight" /> property.
         /// </summary>
-        public static Control TextBlock_LineHeight(this Control element, double value)
+        public static TElement TextBlock_LineHeight<TElement>(this TElement element, double value) where TElement : Control
         {
             element.AttachedProperties["TextBlock.LineHeight"] = value;
             return element;
@@ -110,7 +110,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.TextBlock.MaxLines" /> property.
         /// </summary>
-        public static Control TextBlock_MaxLines(this Control element, int value)
+        public static TElement TextBlock_MaxLines<TElement>(this TElement element, int value) where TElement : Control
         {
             element.AttachedProperties["TextBlock.MaxLines"] = value;
             return element;
@@ -118,7 +118,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.TextBlock.TextAlignment" /> property.
         /// </summary>
-        public static Control TextBlock_TextAlignment(this Control element, global::Avalonia.Media.TextAlignment value)
+        public static TElement TextBlock_TextAlignment<TElement>(this TElement element, global::Avalonia.Media.TextAlignment value) where TElement : Control
         {
             element.AttachedProperties["TextBlock.TextAlignment"] = value;
             return element;
@@ -126,7 +126,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.TextBlock.TextTrimming" /> property.
         /// </summary>
-        public static Control TextBlock_TextTrimming(this Control element, global::Avalonia.Media.TextTrimming value)
+        public static TElement TextBlock_TextTrimming<TElement>(this TElement element, global::Avalonia.Media.TextTrimming value) where TElement : Control
         {
             element.AttachedProperties["TextBlock.TextTrimming"] = value;
             return element;
@@ -134,7 +134,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.TextBlock.TextWrapping" /> property.
         /// </summary>
-        public static Control TextBlock_TextWrapping(this Control element, global::Avalonia.Media.TextWrapping value)
+        public static TElement TextBlock_TextWrapping<TElement>(this TElement element, global::Avalonia.Media.TextWrapping value) where TElement : Control
         {
             element.AttachedProperties["TextBlock.TextWrapping"] = value;
             return element;

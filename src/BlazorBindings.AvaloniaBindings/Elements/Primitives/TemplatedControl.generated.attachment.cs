@@ -37,7 +37,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the IsTemplateFocusTarget attached property.
         /// </summary>
-        public static Control TemplatedControl_IsTemplateFocusTarget(this Control element, bool value)
+        public static TElement TemplatedControl_IsTemplateFocusTarget<TElement>(this TElement element, bool value) where TElement : Control
         {
             element.AttachedProperties["TemplatedControl.IsTemplateFocusTarget"] = value;
             return element;

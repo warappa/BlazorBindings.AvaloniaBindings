@@ -154,12 +154,12 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the ToolTip.BetweenShowDelay property.
         /// </summary>
-        public static Control ToolTip_BetweenShowDelay(this Control element, int value)
+        public static TElement ToolTip_BetweenShowDelay<TElement>(this TElement element, int value) where TElement : Control
         {
             element.AttachedProperties["ToolTip.BetweenShowDelay"] = value;
             return element;
         }
-        public static Control ToolTip_CustomPopupPlacementCallback(this Control element, AC.Primitives.PopupPositioning.CustomPopupPlacementCallback value)
+        public static TElement ToolTip_CustomPopupPlacementCallback<TElement>(this TElement element, AC.Primitives.PopupPositioning.CustomPopupPlacementCallback value) where TElement : Control
         {
             element.AttachedProperties["ToolTip.CustomPopupPlacementCallback"] = value;
             return element;
@@ -167,7 +167,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the ToolTip.HorizontalOffset property.
         /// </summary>
-        public static Control ToolTip_HorizontalOffset(this Control element, double value)
+        public static TElement ToolTip_HorizontalOffset<TElement>(this TElement element, double value) where TElement : Control
         {
             element.AttachedProperties["ToolTip.HorizontalOffset"] = value;
             return element;
@@ -175,7 +175,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the ToolTip.IsOpen attached property.
         /// </summary>
-        public static Control ToolTip_IsOpen(this Control element, bool value)
+        public static TElement ToolTip_IsOpen<TElement>(this TElement element, bool value) where TElement : Control
         {
             element.AttachedProperties["ToolTip.IsOpen"] = value;
             return element;
@@ -183,7 +183,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the ToolTip.Placement property.
         /// </summary>
-        public static Control ToolTip_Placement(this Control element, AC.PlacementMode value)
+        public static TElement ToolTip_Placement<TElement>(this TElement element, AC.PlacementMode value) where TElement : Control
         {
             element.AttachedProperties["ToolTip.Placement"] = value;
             return element;
@@ -191,12 +191,12 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the ToolTip.ServiceEnabled property.
         /// </summary>
-        public static Control ToolTip_ServiceEnabled(this Control element, bool value)
+        public static TElement ToolTip_ServiceEnabled<TElement>(this TElement element, bool value) where TElement : Control
         {
             element.AttachedProperties["ToolTip.ServiceEnabled"] = value;
             return element;
         }
-        public static Control ToolTip_ShouldUseOverlayLayer(this Control element, bool value)
+        public static TElement ToolTip_ShouldUseOverlayLayer<TElement>(this TElement element, bool value) where TElement : Control
         {
             element.AttachedProperties["ToolTip.ShouldUseOverlayLayer"] = value;
             return element;
@@ -204,7 +204,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the ToolTip.ShowDelay property.
         /// </summary>
-        public static Control ToolTip_ShowDelay(this Control element, int value)
+        public static TElement ToolTip_ShowDelay<TElement>(this TElement element, int value) where TElement : Control
         {
             element.AttachedProperties["ToolTip.ShowDelay"] = value;
             return element;
@@ -212,7 +212,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the ToolTip.ShowOnDisabled property.
         /// </summary>
-        public static Control ToolTip_ShowOnDisabled(this Control element, bool value)
+        public static TElement ToolTip_ShowOnDisabled<TElement>(this TElement element, bool value) where TElement : Control
         {
             element.AttachedProperties["ToolTip.ShowOnDisabled"] = value;
             return element;
@@ -220,7 +220,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the ToolTip.Tip attached property.
         /// </summary>
-        public static Control ToolTip_Tip(this Control element, object value)
+        public static TElement ToolTip_Tip<TElement>(this TElement element, object value) where TElement : Control
         {
             element.AttachedProperties["ToolTip.Tip"] = value;
             return element;
@@ -228,7 +228,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the ToolTip.VerticalOffset property.
         /// </summary>
-        public static Control ToolTip_VerticalOffset(this Control element, double value)
+        public static TElement ToolTip_VerticalOffset<TElement>(this TElement element, double value) where TElement : Control
         {
             element.AttachedProperties["ToolTip.VerticalOffset"] = value;
             return element;

@@ -37,7 +37,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// AvaloniaProperty for <see cref="P:Avalonia.Controls.Documents.Inline.TextDecorations" /> property.
         /// </summary>
-        public static Control Inline_TextDecorations(this Control element, global::Avalonia.Media.TextDecorationCollection value)
+        public static TElement Inline_TextDecorations<TElement>(this TElement element, global::Avalonia.Media.TextDecorationCollection value) where TElement : Control
         {
             element.AttachedProperties["Inline.TextDecorations"] = value;
             return element;

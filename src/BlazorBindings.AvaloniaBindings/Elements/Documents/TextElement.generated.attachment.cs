@@ -133,7 +133,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.Documents.TextElement.FontFamily" /> property.
         /// </summary>
-        public static Control TextElement_FontFamily(this Control element, global::Avalonia.Media.FontFamily value)
+        public static TElement TextElement_FontFamily<TElement>(this TElement element, global::Avalonia.Media.FontFamily value) where TElement : Control
         {
             element.AttachedProperties["TextElement.FontFamily"] = value;
             return element;
@@ -141,7 +141,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.Documents.TextElement.FontFeatures" /> property.
         /// </summary>
-        public static Control TextElement_FontFeatures(this Control element, global::Avalonia.Media.FontFeatureCollection value)
+        public static TElement TextElement_FontFeatures<TElement>(this TElement element, global::Avalonia.Media.FontFeatureCollection value) where TElement : Control
         {
             element.AttachedProperties["TextElement.FontFeatures"] = value;
             return element;
@@ -149,7 +149,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.Documents.TextElement.FontSize" /> property.
         /// </summary>
-        public static Control TextElement_FontSize(this Control element, double value)
+        public static TElement TextElement_FontSize<TElement>(this TElement element, double value) where TElement : Control
         {
             element.AttachedProperties["TextElement.FontSize"] = value;
             return element;
@@ -157,7 +157,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.Documents.TextElement.FontStretch" /> property.
         /// </summary>
-        public static Control TextElement_FontStretch(this Control element, global::Avalonia.Media.FontStretch value)
+        public static TElement TextElement_FontStretch<TElement>(this TElement element, global::Avalonia.Media.FontStretch value) where TElement : Control
         {
             element.AttachedProperties["TextElement.FontStretch"] = value;
             return element;
@@ -165,7 +165,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.Documents.TextElement.FontStyle" /> property.
         /// </summary>
-        public static Control TextElement_FontStyle(this Control element, global::Avalonia.Media.FontStyle value)
+        public static TElement TextElement_FontStyle<TElement>(this TElement element, global::Avalonia.Media.FontStyle value) where TElement : Control
         {
             element.AttachedProperties["TextElement.FontStyle"] = value;
             return element;
@@ -173,7 +173,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.Documents.TextElement.FontVariations" /> property.
         /// </summary>
-        public static Control TextElement_FontVariations(this Control element, global::Avalonia.Media.FontVariationSettings value)
+        public static TElement TextElement_FontVariations<TElement>(this TElement element, global::Avalonia.Media.FontVariationSettings value) where TElement : Control
         {
             element.AttachedProperties["TextElement.FontVariations"] = value;
             return element;
@@ -181,7 +181,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.Documents.TextElement.FontWeight" /> property.
         /// </summary>
-        public static Control TextElement_FontWeight(this Control element, global::Avalonia.Media.FontWeight value)
+        public static TElement TextElement_FontWeight<TElement>(this TElement element, global::Avalonia.Media.FontWeight value) where TElement : Control
         {
             element.AttachedProperties["TextElement.FontWeight"] = value;
             return element;
@@ -189,7 +189,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.Documents.TextElement.Foreground" /> property.
         /// </summary>
-        public static Control TextElement_Foreground(this Control element, global::Avalonia.Media.IBrush value)
+        public static TElement TextElement_Foreground<TElement>(this TElement element, global::Avalonia.Media.IBrush value) where TElement : Control
         {
             element.AttachedProperties["TextElement.Foreground"] = value;
             return element;
@@ -197,7 +197,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.Documents.TextElement.LetterSpacing" /> property.
         /// </summary>
-        public static Control TextElement_LetterSpacing(this Control element, double value)
+        public static TElement TextElement_LetterSpacing<TElement>(this TElement element, double value) where TElement : Control
         {
             element.AttachedProperties["TextElement.LetterSpacing"] = value;
             return element;

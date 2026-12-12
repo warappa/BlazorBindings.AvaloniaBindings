@@ -49,7 +49,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the IsHoldingEnabled attached property.
         /// </summary>
-        public static StyledElement InputElement_IsHoldingEnabled(this StyledElement element, bool value)
+        public static TElement InputElement_IsHoldingEnabled<TElement>(this TElement element, bool value) where TElement : StyledElement
         {
             element.AttachedProperties["InputElement.IsHoldingEnabled"] = value;
             return element;
@@ -57,7 +57,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the IsHoldWithMouseEnabled attached property.
         /// </summary>
-        public static StyledElement InputElement_IsHoldWithMouseEnabled(this StyledElement element, bool value)
+        public static TElement InputElement_IsHoldWithMouseEnabled<TElement>(this TElement element, bool value) where TElement : StyledElement
         {
             element.AttachedProperties["InputElement.IsHoldWithMouseEnabled"] = value;
             return element;
