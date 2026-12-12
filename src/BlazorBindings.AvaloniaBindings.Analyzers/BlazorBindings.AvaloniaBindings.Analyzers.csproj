@@ -1,0 +1,32 @@
+<!-- TreatAsLocalProperty: `dotnet publish -p:PublishAot=true` of an app reaches this project as a global property. -->
+<Project Sdk="Microsoft.NET.Sdk" TreatAsLocalProperty="PublishAot">
+
+	<PropertyGroup>
+		<!-- A Roslyn analyzer: loaded by the compiler, so it must target netstandard2.0 and must not depend on anything
+		     the compiler doesn't provide. Separate from the ComponentGenerator because same-project mode removes the
+		     generator from the real compilation, where this analyzer has to run. -->
+		<TargetFramework>netstandard2.0</TargetFramework>
+		<LangVersion>latest</LangVersion>
+		<EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
+		<IsRoslynComponent>true</IsRoslynComponent>
+		<!-- Shipped inside the BlazorBindings.AvaloniaBindings package (analyzers/dotnet/cs), not as a package of its own. -->
+		<IsPackable>false</IsPackable>
+		<PublishAot>false</PublishAot>
+		<Description>Roslyn analyzer that checks the attributes of BlazorBindings.AvaloniaBindings components in .razor files.</Description>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- Don't raise this above the Roslyn version of the oldest supported .NET SDK, or the analyzer won't load there. -->
+		<PackageReference Include="Microsoft.CodeAnalysis.CSharp" PrivateAssets="all" />
+		<PackageReference Include="Microsoft.CodeAnalysis.Analyzers" PrivateAssets="all" />
+		<PackageReference Include="PolySharp" PrivateAssets="all" />
+		<PackageReference Update="Nerdbank.GitVersioning" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- Release tracking of the diagnostics (RS2008). -->
+		<AdditionalFiles Include="AnalyzerReleases.Shipped.md" />
+		<AdditionalFiles Include="AnalyzerReleases.Unshipped.md" />
+	</ItemGroup>
+
+</Project>

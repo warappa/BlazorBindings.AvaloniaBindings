@@ -5,7 +5,8 @@
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
 	<ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <Nullable>enable</Nullable>
-    <WarningsAsErrors>$(WarningsAsErrors);nullable</WarningsAsErrors>
+    <!-- RZ10012: unknown tag (component), BBAR001: unknown component attribute. Both only fail at runtime otherwise. -->
+    <WarningsAsErrors>$(WarningsAsErrors);nullable;RZ10012;BBAR001</WarningsAsErrors>
   </PropertyGroup>
 
   <ItemGroup>

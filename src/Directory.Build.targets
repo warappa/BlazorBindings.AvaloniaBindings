@@ -2,4 +2,9 @@
   <PropertyGroup Condition=" '$(IsTestProject)' == 'true' ">
     <Exclude>[xunit.*]*</Exclude>
   </PropertyGroup>
+  <!-- Checks component attributes in .razor files (BBAR001); consumers get it from the package. -->
+  <ItemGroup Condition=" '$(UsingMicrosoftNETSdkRazor)' == 'true' ">
+    <ProjectReference Include="$(MSBuildThisFileDirectory)BlazorBindings.AvaloniaBindings.Analyzers/BlazorBindings.AvaloniaBindings.Analyzers.csproj"
+                      OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  </ItemGroup>
 </Project>

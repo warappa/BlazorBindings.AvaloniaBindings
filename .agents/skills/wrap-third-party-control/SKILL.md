@@ -34,6 +34,9 @@ Built-in Avalonia control instead? Use skill `add-avalonia-control`.
 8. **Attached properties** → register handlers in the static constructor via `RegisterAdditionalHandlers()`
    using `AttachedPropertyRegistry.RegisterAttachedPropertyHandler("Owner.Property", ...)` (pattern:
    `Canvas.generated.attachment.cs`, `Grid.generated.attachment.cs`).
+   The analyzer `BBAR001` accepts such a name in `.razor` files of the same project (it reads literal
+   registrations in source), but not in other projects (it can't see method bodies of referenced assemblies):
+   prefer the generator (`GenerateComponent` on the owner type), which also creates an `Owner_Attachment` component.
 9. Make the namespace available in the consuming app's `_Imports.razor`.
 
 ## Verify

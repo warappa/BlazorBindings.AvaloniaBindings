@@ -18,6 +18,8 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="AwesomeAssertions" />
+    <!-- Analyzers/: compiles C# snippets and runs the analyzer on them. -->
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
     <PackageReference Include="nunit" />
     <PackageReference Include="NUnit3TestAdapter" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
@@ -26,6 +28,8 @@
   <ItemGroup>
     <ProjectReference Include="..\BlazorBindings.AvaloniaBindings\BlazorBindings.AvaloniaBindings.csproj" />
     <ProjectReference Include="..\BlazorBindings.AvaloniaBindings.DataGrid\BlazorBindings.AvaloniaBindings.DataGrid.csproj" />
+    <!-- As a library, for Analyzers/ (src/Directory.Build.targets also adds it as analyzer of this project). -->
+    <ProjectReference Include="..\BlazorBindings.AvaloniaBindings.Analyzers\BlazorBindings.AvaloniaBindings.Analyzers.csproj" />
   </ItemGroup>
 	
 </Project>

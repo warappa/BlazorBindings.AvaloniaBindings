@@ -1,2 +1,7 @@
 <Project>
+  <!-- Checks component attributes in .razor files (BBAR001); consumers get it from the package. -->
+  <ItemGroup Condition=" '$(UsingMicrosoftNETSdkRazor)' == 'true' ">
+    <ProjectReference Include="$(MSBuildThisFileDirectory)../src/BlazorBindings.AvaloniaBindings.Analyzers/BlazorBindings.AvaloniaBindings.Analyzers.csproj"
+                      OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  </ItemGroup>
 </Project>
