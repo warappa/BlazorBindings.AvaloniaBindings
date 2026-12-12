@@ -212,9 +212,11 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
 
+                    default:
+                        throw new NotImplementedException($"{GetType().FullName} doesn't recognize parameter '{parameterValue.Name}'");
                 }
             }
-        
+
             TryUpdateParent(_parent);
             return base.SetParametersAsync(ParameterView.Empty);
         }
