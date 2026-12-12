@@ -1,4 +1,6 @@
 using System.ComponentModel;
+using Avalonia;
+using Avalonia.Styling;
 
 namespace XamlHosting.ViewModels;
 
@@ -11,6 +13,10 @@ public class MainWindowViewModel : ViewModelBase
         Pages = [Todos, new AboutViewModel()];
         _currentPage = Todos;
         Todos.PropertyChanged += OnTodosPropertyChanged;
+
+        // Also when the theme changes elsewhere, e.g. the OS theme while it is followed (RequestedThemeVariant="Default").
+        if (Application.Current is { } app)
+            app.ActualThemeVariantChanged += (_, _) => OnPropertyChanged(nameof(IsDarkTheme));
     }
 
     public TodoListViewModel Todos { get; } = new();
@@ -24,6 +30,19 @@ public class MainWindowViewModel : ViewModelBase
         {
             if (SetProperty(ref _currentPage, value))
                 OnPropertyChanged(nameof(StatusText));
+        }
+    }
+
+    /// <summary>The app's theme variant; a real app would keep this in a settings or theme service.</summary>
+    public bool IsDarkTheme
+    {
+        get => Application.Current?.ActualThemeVariant == ThemeVariant.Dark;
+        set
+        {
+            if (Application.Current is not { } app || value == IsDarkTheme)
+                return;
+
+            app.RequestedThemeVariant = value ? ThemeVariant.Dark : ThemeVariant.Light;
         }
     }
 
