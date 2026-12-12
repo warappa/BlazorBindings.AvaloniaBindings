@@ -64,7 +64,9 @@ using Avalonia.Controls.Primitives;
 [assembly: GenerateComponent(typeof(DockPanel))]
 [assembly: GenerateComponent(typeof(DragDrop))]
 [assembly: GenerateComponent(typeof(DropDownButton))]
-[assembly: GenerateComponent(typeof(Expander))]
+[assembly: GenerateComponent(typeof(Expander),
+    // The inferred bind event (Expanded) misses collapsing.
+    PropertyChangedEvents = new[] { nameof(Expander.IsExpanded) })]
 [assembly: GenerateComponent(typeof(Flex))]
 [assembly: GenerateComponent(typeof(FlexPanel))]
 [assembly: GenerateComponent(typeof(Flyout),
@@ -228,7 +230,8 @@ using Avalonia.Controls.Primitives;
     ContentProperties = new[]
     {
         nameof(SplitView.PaneTemplate)
-    })]
+    },
+    PropertyChangedEvents = new[] { nameof(SplitView.IsPaneOpen) })]
 [assembly: GenerateComponent(typeof(SolidColorBrush))]
 [assembly: GenerateComponent(typeof(Span))]
 [assembly: GenerateComponent(typeof(SplitButton))]

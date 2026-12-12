@@ -57,6 +57,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// Gets or sets the data template used to display the header content of the control.
         /// </summary>
         [Parameter] public RenderFragment PaneTemplate { get; set; }
+        [Parameter] public EventCallback<bool?> IsPaneOpenChanged { get; set; }
         [Parameter] public EventCallback<global::Avalonia.Interactivity.RoutedEventArgs> OnPaneClosed { get; set; }
         [Parameter] public EventCallback<global::Avalonia.Interactivity.CancelRoutedEventArgs> OnPaneClosing { get; set; }
         [Parameter] public EventCallback<global::Avalonia.Interactivity.RoutedEventArgs> OnPaneOpened { get; set; }
@@ -128,6 +129,24 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     break;
                 case nameof(PaneTemplate):
                     PaneTemplate = (RenderFragment)value;
+                    break;
+                case nameof(IsPaneOpenChanged):
+                    if (!Equals(IsPaneOpenChanged, value))
+                    {
+                        void NativeControlPropertyChanged(object sender, global::Avalonia.AvaloniaPropertyChangedEventArgs e)
+                        {
+                            if (e.Property == AC.SplitView.IsPaneOpenProperty)
+                            {
+                                var value = NativeControl.IsPaneOpen is bool item ? item : default(bool?);
+                                IsPaneOpen = value;
+                                InvokeEventCallback(IsPaneOpenChanged, value);
+                            }
+                        }
+
+                        IsPaneOpenChanged = (EventCallback<bool?>)value;
+                        NativeControl.PropertyChanged -= NativeControlPropertyChanged;
+                        NativeControl.PropertyChanged += NativeControlPropertyChanged;
+                    }
                     break;
                 case nameof(OnPaneClosed):
                     if (!Equals(OnPaneClosed, value))

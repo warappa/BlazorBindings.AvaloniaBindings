@@ -18,7 +18,9 @@ public class GenerateComponentAttribute : Attribute
     public string[]? Include { get; set; }
 
     /// <summary>
-    /// Generate EventCallback for property based on PropertyChanged event.
+    /// Properties that get an <c>XChanged</c> EventCallback (enabling <c>@bind-X</c>) raised from
+    /// <c>AvaloniaObject.PropertyChanged</c>. Use it for properties that have no CLR change event of their own,
+    /// or whose inferred change event misses some changes.
     /// </summary>
     public string[]? PropertyChangedEvents { get; set; }
 

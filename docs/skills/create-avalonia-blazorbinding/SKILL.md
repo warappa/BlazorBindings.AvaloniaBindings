@@ -83,9 +83,10 @@ Attribute options (all optional):
 | `Include` | Members that are skipped by default, e.g. inherited members of a base that has no wrapper. |
 | `Aliases` | Rename a parameter: `"AvaloniaName:BlazorName"`. |
 | `GenericProperties`, `IsGeneric` | Item-typed properties (`ItemsSource`, `ItemTemplate`): generate a generic component `<MyList T="Item">`. |
+| `PropertyChangedEvents` | Properties that need `@bind-` but have no `XChanged` CLR event: generates `XChanged` from `AvaloniaObject.PropertyChanged`. Prefer the naming convention in step 6 for your own controls. |
 
-`PropertyChangedEvents` exists on the attribute but doesn't work with Avalonia controls (it generates code for
-`INotifyPropertyChanged`). For two-way binding, follow the naming convention in step 6 instead.
+Generator versions from before December 2026 generate non-compiling code for `PropertyChangedEvents`. If yours
+does (`CS1061` on `PropertyName`), update the tool or use the naming convention in step 6.
 
 ## 5. Generate
 

@@ -33,9 +33,10 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// Gets or sets a value indicating whether the <see cref="T:Avalonia.Controls.Expander" /> content area is open and visible.
         /// </summary>
         [Parameter] public bool? IsExpanded { get; set; }
+        [Parameter] public EventCallback<bool?> IsExpandedChanged { get; set; }
         [Parameter] public EventCallback<global::Avalonia.Interactivity.RoutedEventArgs> OnCollapsed { get; set; }
         [Parameter] public EventCallback<global::Avalonia.Interactivity.CancelRoutedEventArgs> OnCollapsing { get; set; }
-        [Parameter] public EventCallback<bool?> IsExpandedChanged { get; set; }
+        [Parameter] public EventCallback<global::Avalonia.Interactivity.RoutedEventArgs> OnExpanded { get; set; }
         [Parameter] public EventCallback<global::Avalonia.Interactivity.CancelRoutedEventArgs> OnExpanding { get; set; }
 
         public new AC.Expander NativeControl => (AC.Expander)((AvaloniaObject)this).NativeControl;
@@ -67,6 +68,24 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         NativeControl.IsExpanded = IsExpanded ?? (bool)AC.Expander.IsExpandedProperty.GetDefaultValue(AC.Expander.IsExpandedProperty.OwnerType);
                     }
                     break;
+                case nameof(IsExpandedChanged):
+                    if (!Equals(IsExpandedChanged, value))
+                    {
+                        void NativeControlPropertyChanged(object sender, global::Avalonia.AvaloniaPropertyChangedEventArgs e)
+                        {
+                            if (e.Property == AC.Expander.IsExpandedProperty)
+                            {
+                                var value = NativeControl.IsExpanded is bool item ? item : default(bool?);
+                                IsExpanded = value;
+                                InvokeEventCallback(IsExpandedChanged, value);
+                            }
+                        }
+
+                        IsExpandedChanged = (EventCallback<bool?>)value;
+                        NativeControl.PropertyChanged -= NativeControlPropertyChanged;
+                        NativeControl.PropertyChanged += NativeControlPropertyChanged;
+                    }
+                    break;
                 case nameof(OnCollapsed):
                     if (!Equals(OnCollapsed, value))
                     {
@@ -87,17 +106,12 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         NativeControl.Collapsing += NativeControlCollapsing;
                     }
                     break;
-                case nameof(IsExpandedChanged):
-                    if (!Equals(IsExpandedChanged, value))
+                case nameof(OnExpanded):
+                    if (!Equals(OnExpanded, value))
                     {
-                        void NativeControlExpanded(object sender, global::Avalonia.Interactivity.RoutedEventArgs e)
-                        {
-                            var value = NativeControl.IsExpanded is bool item ? item : default(bool?);
-                            IsExpanded = value;
-                            InvokeEventCallback(IsExpandedChanged, value);
-                        }
+                        void NativeControlExpanded(object sender, global::Avalonia.Interactivity.RoutedEventArgs e) => InvokeEventCallback(OnExpanded, e);
 
-                        IsExpandedChanged = (EventCallback<bool?>)value;
+                        OnExpanded = (EventCallback<global::Avalonia.Interactivity.RoutedEventArgs>)value;
                         NativeControl.Expanded -= NativeControlExpanded;
                         NativeControl.Expanded += NativeControlExpanded;
                     }
