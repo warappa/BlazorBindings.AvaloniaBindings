@@ -34,6 +34,28 @@ public static class RenderTreeBuilderHelper
         }
     }
 
+    internal static void AddInlineContentProperty<TControl>(
+        RenderTreeBuilder builder,
+        int sequence,
+        RenderFragment? content,
+        Func<TControl, Avalonia.Controls.Documents.InlineCollection> inlinesAccessor,
+        Action<TControl, string?> setTextAction)
+        where TControl : class
+    {
+        if (content is not null)
+        {
+            builder.OpenRegion(sequence);
+
+            builder.OpenComponent<InlineContentComponent<TControl>>(0);
+            builder.AddAttribute(1, nameof(InlineContentComponent<TControl>.ChildContent), content);
+            builder.AddAttribute(2, nameof(InlineContentComponent<TControl>.InlinesAccessor), inlinesAccessor);
+            builder.AddAttribute(3, nameof(InlineContentComponent<TControl>.SetTextAction), setTextAction);
+            builder.CloseComponent();
+
+            builder.CloseRegion();
+        }
+    }
+
     public static void AddListContentProperty<TControl, TItem>(
         RenderTreeBuilder builder,
         int sequence,

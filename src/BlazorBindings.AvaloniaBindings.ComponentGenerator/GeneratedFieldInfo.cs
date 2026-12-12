@@ -150,7 +150,13 @@ public partial class GeneratedFieldInfo
         const string indent = "        ";
         var xmlDocContents = _fieldInfo is null ? "" : ComponentWrapperGenerator.GetXmlDocContents(_fieldInfo, indent);
 
-        var effectiveBindingHostType = HostType.Name;
+        // The extension method extends the component that wraps the host type. The attachment file sits in the root
+        // components namespace, so a component from a sub-namespace (e.g. Elements.Input) needs qualifying.
+        // An interface host (e.g. IInputElement) has no component: extend the root component instead.
+        var hostComponentNamespace = ComponentWrapperGenerator.GetComponentNamespace(HostType);
+        var effectiveBindingHostType = HostType.TypeKind == TypeKind.Interface ? "AvaloniaObject"
+            : hostComponentNamespace == "BlazorBindings.AvaloniaBindings.Elements" ? HostType.Name
+            : $"global::{hostComponentNamespace}.{HostType.Name}";
 
         return $$"""
             {{xmlDocContents}}{{indent}}public static {{effectiveBindingHostType}} {{ComponentName}}{{ComponentFieldName}}(this {{effectiveBindingHostType}} element, {{GetAttachedPropertyType()}} value)
