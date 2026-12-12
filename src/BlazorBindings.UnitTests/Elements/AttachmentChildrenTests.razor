@@ -76,4 +76,62 @@
                 </ProgressBar>),
             Throws.TypeOf<NotSupportedException>().With.Message.Contains("doesn't support adding a child"));
     }
+
+    [AvaloniaTest]
+    public async Task SwappingAttachmentsInControlWithoutContent()
+    {
+        var swapped = false;
+        var progressBar = await Render<AC.ProgressBar>(
+            @<ProgressBar>
+                @if (!swapped)
+                {
+                    <TextElement_Attachment FontSize="9" />
+                    <ToolTip_Attachment Tip="@("tip")" />
+                }
+                else
+                {
+                    <ToolTip_Attachment Tip="@("tip")" />
+                    <TextElement_Attachment FontSize="9" />
+                }
+            </ProgressBar>);
+
+        Assert.That(AC.ToolTip.GetTip(progressBar), Is.EqualTo("tip"));
+        Assert.That(AC.Documents.TextElement.GetFontSize(progressBar), Is.EqualTo(9));
+
+        swapped = true;
+        StateHasChanged();
+        Assert.That(AC.ToolTip.GetTip(progressBar), Is.EqualTo("tip"));
+        Assert.That(AC.Documents.TextElement.GetFontSize(progressBar), Is.EqualTo(9));
+
+        swapped = false;
+        StateHasChanged();
+        Assert.That(AC.ToolTip.GetTip(progressBar), Is.EqualTo("tip"));
+        Assert.That(AC.Documents.TextElement.GetFontSize(progressBar), Is.EqualTo(9));
+    }
+
+    [AvaloniaTest]
+    public async Task SwappingAttachmentsInControlWithContent()
+    {
+        var swapped = false;
+        var button = await Render<AC.Button>(
+            @<Button>
+                @if (!swapped)
+                {
+                    <TextElement_Attachment FontSize="9" />
+                    <ToolTip_Attachment Tip="@("tip")" />
+                }
+                else
+                {
+                    <ToolTip_Attachment Tip="@("tip")" />
+                    <TextElement_Attachment FontSize="9" />
+                }
+                Text
+            </Button>);
+
+        swapped = true;
+        StateHasChanged();
+        Assert.That(AC.ToolTip.GetTip(button), Is.EqualTo("tip"));
+        Assert.That(AC.Documents.TextElement.GetFontSize(button), Is.EqualTo(9));
+        Assert.That(button.Content, Is.EqualTo("Text"));
+    }
 }

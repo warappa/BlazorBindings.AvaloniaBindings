@@ -127,6 +127,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             {
                 if (_setParameters.Contains(nameof(IsHoldingEnabled)))
                 {
+                    AttachedPropertyOwners.Claim((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Input.InputElement.IsHoldingEnabledProperty, this);
                     if (IsHoldingEnabled == global::Avalonia.Input.InputElement.IsHoldingEnabledProperty.GetDefaultValue(parentElement.GetType()))
                     {
                         ((global::Avalonia.StyledElement)parentElement).ClearValue(global::Avalonia.Input.InputElement.IsHoldingEnabledProperty);
@@ -138,6 +139,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 }
                 if (_setParameters.Contains(nameof(IsHoldWithMouseEnabled)))
                 {
+                    AttachedPropertyOwners.Claim((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Input.InputElement.IsHoldWithMouseEnabledProperty, this);
                     if (IsHoldWithMouseEnabled == global::Avalonia.Input.InputElement.IsHoldWithMouseEnabledProperty.GetDefaultValue(parentElement.GetType()))
                     {
                         ((global::Avalonia.StyledElement)parentElement).ClearValue(global::Avalonia.Input.InputElement.IsHoldWithMouseEnabledProperty);
@@ -160,15 +162,19 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             _parent = (global::Avalonia.StyledElement)parentElement;
         }
 
+        // Clears only what this attachment still owns: Blazor may add a new attachment (e.g. at another position)
+        // before it removes this one, and that one's values must stay.
         public void RemoveFromParent(object parentElement)
         {
             if (parentElement is not null)
             {
-                if (_setParameters.Contains(nameof(IsHoldingEnabled)))
+                if (_setParameters.Contains(nameof(IsHoldingEnabled))
+                    && AttachedPropertyOwners.Release((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Input.InputElement.IsHoldingEnabledProperty, this))
                 {
                     ((global::Avalonia.StyledElement)parentElement).ClearValue(global::Avalonia.Input.InputElement.IsHoldingEnabledProperty);
                 }
-                if (_setParameters.Contains(nameof(IsHoldWithMouseEnabled)))
+                if (_setParameters.Contains(nameof(IsHoldWithMouseEnabled))
+                    && AttachedPropertyOwners.Release((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Input.InputElement.IsHoldWithMouseEnabledProperty, this))
                 {
                     ((global::Avalonia.StyledElement)parentElement).ClearValue(global::Avalonia.Input.InputElement.IsHoldWithMouseEnabledProperty);
                 }

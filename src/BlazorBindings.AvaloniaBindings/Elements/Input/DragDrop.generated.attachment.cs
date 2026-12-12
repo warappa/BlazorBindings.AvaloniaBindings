@@ -90,6 +90,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             {
                 if (_setParameters.Contains(nameof(AllowDrop)))
                 {
+                    AttachedPropertyOwners.Claim((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Input.DragDrop.AllowDropProperty, this);
                     if (AllowDrop == global::Avalonia.Input.DragDrop.AllowDropProperty.GetDefaultValue(parentElement.GetType()))
                     {
                         ((global::Avalonia.Interactivity.Interactive)parentElement).ClearValue(global::Avalonia.Input.DragDrop.AllowDropProperty);
@@ -112,11 +113,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             _parent = (global::Avalonia.Interactivity.Interactive)parentElement;
         }
 
+        // Clears only what this attachment still owns: Blazor may add a new attachment (e.g. at another position)
+        // before it removes this one, and that one's values must stay.
         public void RemoveFromParent(object parentElement)
         {
             if (parentElement is not null)
             {
-                if (_setParameters.Contains(nameof(AllowDrop)))
+                if (_setParameters.Contains(nameof(AllowDrop))
+                    && AttachedPropertyOwners.Release((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Input.DragDrop.AllowDropProperty, this))
                 {
                     ((global::Avalonia.Interactivity.Interactive)parentElement).ClearValue(global::Avalonia.Input.DragDrop.AllowDropProperty);
                 }

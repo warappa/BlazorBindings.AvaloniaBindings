@@ -249,6 +249,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             {
                 if (_setParameters.Contains(nameof(BaselineOffset)))
                 {
+                    AttachedPropertyOwners.Claim((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.TextBlock.BaselineOffsetProperty, this);
                     if (BaselineOffset == global::Avalonia.Controls.TextBlock.BaselineOffsetProperty.GetDefaultValue(parentElement.GetType()))
                     {
                         ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TextBlock.BaselineOffsetProperty);
@@ -260,6 +261,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 }
                 if (_setParameters.Contains(nameof(LineHeight)))
                 {
+                    AttachedPropertyOwners.Claim((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.TextBlock.LineHeightProperty, this);
                     if (LineHeight == global::Avalonia.Controls.TextBlock.LineHeightProperty.GetDefaultValue(parentElement.GetType()))
                     {
                         ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TextBlock.LineHeightProperty);
@@ -271,6 +273,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 }
                 if (_setParameters.Contains(nameof(MaxLines)))
                 {
+                    AttachedPropertyOwners.Claim((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.TextBlock.MaxLinesProperty, this);
                     if (MaxLines == global::Avalonia.Controls.TextBlock.MaxLinesProperty.GetDefaultValue(parentElement.GetType()))
                     {
                         ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TextBlock.MaxLinesProperty);
@@ -282,6 +285,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 }
                 if (_setParameters.Contains(nameof(TextAlignment)))
                 {
+                    AttachedPropertyOwners.Claim((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.TextBlock.TextAlignmentProperty, this);
                     if (TextAlignment == global::Avalonia.Controls.TextBlock.TextAlignmentProperty.GetDefaultValue(parentElement.GetType()))
                     {
                         ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TextBlock.TextAlignmentProperty);
@@ -293,6 +297,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 }
                 if (_setParameters.Contains(nameof(TextTrimming)))
                 {
+                    AttachedPropertyOwners.Claim((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.TextBlock.TextTrimmingProperty, this);
                     if (TextTrimming == global::Avalonia.Controls.TextBlock.TextTrimmingProperty.GetDefaultValue(parentElement.GetType()))
                     {
                         ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TextBlock.TextTrimmingProperty);
@@ -304,6 +309,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 }
                 if (_setParameters.Contains(nameof(TextWrapping)))
                 {
+                    AttachedPropertyOwners.Claim((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.TextBlock.TextWrappingProperty, this);
                     if (TextWrapping == global::Avalonia.Controls.TextBlock.TextWrappingProperty.GetDefaultValue(parentElement.GetType()))
                     {
                         ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TextBlock.TextWrappingProperty);
@@ -326,31 +332,39 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             _parent = (global::Avalonia.Controls.Control)parentElement;
         }
 
+        // Clears only what this attachment still owns: Blazor may add a new attachment (e.g. at another position)
+        // before it removes this one, and that one's values must stay.
         public void RemoveFromParent(object parentElement)
         {
             if (parentElement is not null)
             {
-                if (_setParameters.Contains(nameof(BaselineOffset)))
+                if (_setParameters.Contains(nameof(BaselineOffset))
+                    && AttachedPropertyOwners.Release((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.TextBlock.BaselineOffsetProperty, this))
                 {
                     ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TextBlock.BaselineOffsetProperty);
                 }
-                if (_setParameters.Contains(nameof(LineHeight)))
+                if (_setParameters.Contains(nameof(LineHeight))
+                    && AttachedPropertyOwners.Release((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.TextBlock.LineHeightProperty, this))
                 {
                     ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TextBlock.LineHeightProperty);
                 }
-                if (_setParameters.Contains(nameof(MaxLines)))
+                if (_setParameters.Contains(nameof(MaxLines))
+                    && AttachedPropertyOwners.Release((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.TextBlock.MaxLinesProperty, this))
                 {
                     ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TextBlock.MaxLinesProperty);
                 }
-                if (_setParameters.Contains(nameof(TextAlignment)))
+                if (_setParameters.Contains(nameof(TextAlignment))
+                    && AttachedPropertyOwners.Release((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.TextBlock.TextAlignmentProperty, this))
                 {
                     ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TextBlock.TextAlignmentProperty);
                 }
-                if (_setParameters.Contains(nameof(TextTrimming)))
+                if (_setParameters.Contains(nameof(TextTrimming))
+                    && AttachedPropertyOwners.Release((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.TextBlock.TextTrimmingProperty, this))
                 {
                     ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TextBlock.TextTrimmingProperty);
                 }
-                if (_setParameters.Contains(nameof(TextWrapping)))
+                if (_setParameters.Contains(nameof(TextWrapping))
+                    && AttachedPropertyOwners.Release((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.TextBlock.TextWrappingProperty, this))
                 {
                     ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TextBlock.TextWrappingProperty);
                 }

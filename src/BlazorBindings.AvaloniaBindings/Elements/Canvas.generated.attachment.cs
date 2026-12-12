@@ -187,6 +187,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             {
                 if (_setParameters.Contains(nameof(Bottom)))
                 {
+                    AttachedPropertyOwners.Claim((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.Canvas.BottomProperty, this);
                     if (Bottom == global::Avalonia.Controls.Canvas.BottomProperty.GetDefaultValue(parentElement.GetType()))
                     {
                         ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.Canvas.BottomProperty);
@@ -198,6 +199,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 }
                 if (_setParameters.Contains(nameof(Left)))
                 {
+                    AttachedPropertyOwners.Claim((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.Canvas.LeftProperty, this);
                     if (Left == global::Avalonia.Controls.Canvas.LeftProperty.GetDefaultValue(parentElement.GetType()))
                     {
                         ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.Canvas.LeftProperty);
@@ -209,6 +211,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 }
                 if (_setParameters.Contains(nameof(Right)))
                 {
+                    AttachedPropertyOwners.Claim((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.Canvas.RightProperty, this);
                     if (Right == global::Avalonia.Controls.Canvas.RightProperty.GetDefaultValue(parentElement.GetType()))
                     {
                         ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.Canvas.RightProperty);
@@ -220,6 +223,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 }
                 if (_setParameters.Contains(nameof(Top)))
                 {
+                    AttachedPropertyOwners.Claim((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.Canvas.TopProperty, this);
                     if (Top == global::Avalonia.Controls.Canvas.TopProperty.GetDefaultValue(parentElement.GetType()))
                     {
                         ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.Canvas.TopProperty);
@@ -242,23 +246,29 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             _parent = (global::Avalonia.AvaloniaObject)parentElement;
         }
 
+        // Clears only what this attachment still owns: Blazor may add a new attachment (e.g. at another position)
+        // before it removes this one, and that one's values must stay.
         public void RemoveFromParent(object parentElement)
         {
             if (parentElement is not null)
             {
-                if (_setParameters.Contains(nameof(Bottom)))
+                if (_setParameters.Contains(nameof(Bottom))
+                    && AttachedPropertyOwners.Release((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.Canvas.BottomProperty, this))
                 {
                     ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.Canvas.BottomProperty);
                 }
-                if (_setParameters.Contains(nameof(Left)))
+                if (_setParameters.Contains(nameof(Left))
+                    && AttachedPropertyOwners.Release((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.Canvas.LeftProperty, this))
                 {
                     ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.Canvas.LeftProperty);
                 }
-                if (_setParameters.Contains(nameof(Right)))
+                if (_setParameters.Contains(nameof(Right))
+                    && AttachedPropertyOwners.Release((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.Canvas.RightProperty, this))
                 {
                     ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.Canvas.RightProperty);
                 }
-                if (_setParameters.Contains(nameof(Top)))
+                if (_setParameters.Contains(nameof(Top))
+                    && AttachedPropertyOwners.Release((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.Canvas.TopProperty, this))
                 {
                     ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.Canvas.TopProperty);
                 }

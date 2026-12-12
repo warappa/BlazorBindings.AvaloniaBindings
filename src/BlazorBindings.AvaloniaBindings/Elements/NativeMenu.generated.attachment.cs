@@ -88,6 +88,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             {
                 if (_setParameters.Contains(nameof(Menu)))
                 {
+                    AttachedPropertyOwners.Claim((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.NativeMenu.MenuProperty, this);
                     if (Menu == global::Avalonia.Controls.NativeMenu.MenuProperty.GetDefaultValue(parentElement.GetType()))
                     {
                         ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.NativeMenu.MenuProperty);
@@ -110,11 +111,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             _parent = (global::Avalonia.AvaloniaObject)parentElement;
         }
 
+        // Clears only what this attachment still owns: Blazor may add a new attachment (e.g. at another position)
+        // before it removes this one, and that one's values must stay.
         public void RemoveFromParent(object parentElement)
         {
             if (parentElement is not null)
             {
-                if (_setParameters.Contains(nameof(Menu)))
+                if (_setParameters.Contains(nameof(Menu))
+                    && AttachedPropertyOwners.Release((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.NativeMenu.MenuProperty, this))
                 {
                     ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.NativeMenu.MenuProperty);
                 }

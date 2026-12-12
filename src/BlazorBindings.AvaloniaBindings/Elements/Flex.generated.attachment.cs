@@ -218,6 +218,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             {
                 if (_setParameters.Contains(nameof(AlignSelf)))
                 {
+                    AttachedPropertyOwners.Claim((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.Flex.AlignSelfProperty, this);
                     if (AlignSelf == global::Avalonia.Controls.Flex.AlignSelfProperty.GetDefaultValue(parentElement.GetType()))
                     {
                         ((global::Avalonia.Layout.Layoutable)parentElement).ClearValue(global::Avalonia.Controls.Flex.AlignSelfProperty);
@@ -229,6 +230,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 }
                 if (_setParameters.Contains(nameof(Basis)))
                 {
+                    AttachedPropertyOwners.Claim((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.Flex.BasisProperty, this);
                     if (Basis == global::Avalonia.Controls.Flex.BasisProperty.GetDefaultValue(parentElement.GetType()))
                     {
                         ((global::Avalonia.Layout.Layoutable)parentElement).ClearValue(global::Avalonia.Controls.Flex.BasisProperty);
@@ -240,6 +242,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 }
                 if (_setParameters.Contains(nameof(Grow)))
                 {
+                    AttachedPropertyOwners.Claim((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.Flex.GrowProperty, this);
                     if (Grow == global::Avalonia.Controls.Flex.GrowProperty.GetDefaultValue(parentElement.GetType()))
                     {
                         ((global::Avalonia.Layout.Layoutable)parentElement).ClearValue(global::Avalonia.Controls.Flex.GrowProperty);
@@ -251,6 +254,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 }
                 if (_setParameters.Contains(nameof(Order)))
                 {
+                    AttachedPropertyOwners.Claim((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.Flex.OrderProperty, this);
                     if (Order == global::Avalonia.Controls.Flex.OrderProperty.GetDefaultValue(parentElement.GetType()))
                     {
                         ((global::Avalonia.Layout.Layoutable)parentElement).ClearValue(global::Avalonia.Controls.Flex.OrderProperty);
@@ -262,6 +266,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 }
                 if (_setParameters.Contains(nameof(Shrink)))
                 {
+                    AttachedPropertyOwners.Claim((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.Flex.ShrinkProperty, this);
                     if (Shrink == global::Avalonia.Controls.Flex.ShrinkProperty.GetDefaultValue(parentElement.GetType()))
                     {
                         ((global::Avalonia.Layout.Layoutable)parentElement).ClearValue(global::Avalonia.Controls.Flex.ShrinkProperty);
@@ -284,27 +289,34 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             _parent = (global::Avalonia.Layout.Layoutable)parentElement;
         }
 
+        // Clears only what this attachment still owns: Blazor may add a new attachment (e.g. at another position)
+        // before it removes this one, and that one's values must stay.
         public void RemoveFromParent(object parentElement)
         {
             if (parentElement is not null)
             {
-                if (_setParameters.Contains(nameof(AlignSelf)))
+                if (_setParameters.Contains(nameof(AlignSelf))
+                    && AttachedPropertyOwners.Release((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.Flex.AlignSelfProperty, this))
                 {
                     ((global::Avalonia.Layout.Layoutable)parentElement).ClearValue(global::Avalonia.Controls.Flex.AlignSelfProperty);
                 }
-                if (_setParameters.Contains(nameof(Basis)))
+                if (_setParameters.Contains(nameof(Basis))
+                    && AttachedPropertyOwners.Release((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.Flex.BasisProperty, this))
                 {
                     ((global::Avalonia.Layout.Layoutable)parentElement).ClearValue(global::Avalonia.Controls.Flex.BasisProperty);
                 }
-                if (_setParameters.Contains(nameof(Grow)))
+                if (_setParameters.Contains(nameof(Grow))
+                    && AttachedPropertyOwners.Release((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.Flex.GrowProperty, this))
                 {
                     ((global::Avalonia.Layout.Layoutable)parentElement).ClearValue(global::Avalonia.Controls.Flex.GrowProperty);
                 }
-                if (_setParameters.Contains(nameof(Order)))
+                if (_setParameters.Contains(nameof(Order))
+                    && AttachedPropertyOwners.Release((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.Flex.OrderProperty, this))
                 {
                     ((global::Avalonia.Layout.Layoutable)parentElement).ClearValue(global::Avalonia.Controls.Flex.OrderProperty);
                 }
-                if (_setParameters.Contains(nameof(Shrink)))
+                if (_setParameters.Contains(nameof(Shrink))
+                    && AttachedPropertyOwners.Release((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.Flex.ShrinkProperty, this))
                 {
                     ((global::Avalonia.Layout.Layoutable)parentElement).ClearValue(global::Avalonia.Controls.Flex.ShrinkProperty);
                 }

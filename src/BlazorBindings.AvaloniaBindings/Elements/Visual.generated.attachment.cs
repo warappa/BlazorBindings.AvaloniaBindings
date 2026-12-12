@@ -95,6 +95,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             {
                 if (_setParameters.Contains(nameof(FlowDirection)))
                 {
+                    AttachedPropertyOwners.Claim((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Visual.FlowDirectionProperty, this);
                     if (FlowDirection == global::Avalonia.Visual.FlowDirectionProperty.GetDefaultValue(parentElement.GetType()))
                     {
                         ((global::Avalonia.Visual)parentElement).ClearValue(global::Avalonia.Visual.FlowDirectionProperty);
@@ -117,11 +118,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             _parent = (global::Avalonia.Visual)parentElement;
         }
 
+        // Clears only what this attachment still owns: Blazor may add a new attachment (e.g. at another position)
+        // before it removes this one, and that one's values must stay.
         public void RemoveFromParent(object parentElement)
         {
             if (parentElement is not null)
             {
-                if (_setParameters.Contains(nameof(FlowDirection)))
+                if (_setParameters.Contains(nameof(FlowDirection))
+                    && AttachedPropertyOwners.Release((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Visual.FlowDirectionProperty, this))
                 {
                     ((global::Avalonia.Visual)parentElement).ClearValue(global::Avalonia.Visual.FlowDirectionProperty);
                 }
