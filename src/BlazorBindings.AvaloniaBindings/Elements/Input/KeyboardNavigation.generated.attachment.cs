@@ -158,6 +158,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             {
                 if (_setParameters.Contains(nameof(IsTabStop)))
                 {
+                    AttachedPropertyOwners.Claim((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Input.KeyboardNavigation.IsTabStopProperty, this);
                     if (IsTabStop == global::Avalonia.Input.KeyboardNavigation.IsTabStopProperty.GetDefaultValue(parentElement.GetType()))
                     {
                         ((global::Avalonia.Input.InputElement)parentElement).ClearValue(global::Avalonia.Input.KeyboardNavigation.IsTabStopProperty);
@@ -169,6 +170,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 }
                 if (_setParameters.Contains(nameof(TabIndex)))
                 {
+                    AttachedPropertyOwners.Claim((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Input.KeyboardNavigation.TabIndexProperty, this);
                     if (TabIndex == global::Avalonia.Input.KeyboardNavigation.TabIndexProperty.GetDefaultValue(parentElement.GetType()))
                     {
                         ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Input.KeyboardNavigation.TabIndexProperty);
@@ -180,6 +182,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 }
                 if (_setParameters.Contains(nameof(TabNavigation)))
                 {
+                    AttachedPropertyOwners.Claim((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Input.KeyboardNavigation.TabNavigationProperty, this);
                     if (TabNavigation == global::Avalonia.Input.KeyboardNavigation.TabNavigationProperty.GetDefaultValue(parentElement.GetType()))
                     {
                         ((global::Avalonia.Input.InputElement)parentElement).ClearValue(global::Avalonia.Input.KeyboardNavigation.TabNavigationProperty);
@@ -202,19 +205,24 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             _parent = (global::Avalonia.Input.InputElement)parentElement;
         }
 
+        // Clears only what this attachment still owns: Blazor may add a new attachment (e.g. at another position)
+        // before it removes this one, and that one's values must stay.
         public void RemoveFromParent(object parentElement)
         {
             if (parentElement is not null)
             {
-                if (_setParameters.Contains(nameof(IsTabStop)))
+                if (_setParameters.Contains(nameof(IsTabStop))
+                    && AttachedPropertyOwners.Release((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Input.KeyboardNavigation.IsTabStopProperty, this))
                 {
                     ((global::Avalonia.Input.InputElement)parentElement).ClearValue(global::Avalonia.Input.KeyboardNavigation.IsTabStopProperty);
                 }
-                if (_setParameters.Contains(nameof(TabIndex)))
+                if (_setParameters.Contains(nameof(TabIndex))
+                    && AttachedPropertyOwners.Release((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Input.KeyboardNavigation.TabIndexProperty, this))
                 {
                     ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Input.KeyboardNavigation.TabIndexProperty);
                 }
-                if (_setParameters.Contains(nameof(TabNavigation)))
+                if (_setParameters.Contains(nameof(TabNavigation))
+                    && AttachedPropertyOwners.Release((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Input.KeyboardNavigation.TabNavigationProperty, this))
                 {
                     ((global::Avalonia.Input.InputElement)parentElement).ClearValue(global::Avalonia.Input.KeyboardNavigation.TabNavigationProperty);
                 }

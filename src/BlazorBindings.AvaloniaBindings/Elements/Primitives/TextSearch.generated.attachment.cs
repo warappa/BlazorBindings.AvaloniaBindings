@@ -127,6 +127,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             {
                 if (_setParameters.Contains(nameof(TextBinding)))
                 {
+                    AttachedPropertyOwners.Claim((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.Primitives.TextSearch.TextBindingProperty, this);
                     if (TextBinding == global::Avalonia.Controls.Primitives.TextSearch.TextBindingProperty.GetDefaultValue(parentElement.GetType()))
                     {
                         ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.Primitives.TextSearch.TextBindingProperty);
@@ -138,6 +139,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 }
                 if (_setParameters.Contains(nameof(Text)))
                 {
+                    AttachedPropertyOwners.Claim((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.Primitives.TextSearch.TextProperty, this);
                     if (Text == global::Avalonia.Controls.Primitives.TextSearch.TextProperty.GetDefaultValue(parentElement.GetType()))
                     {
                         ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.Primitives.TextSearch.TextProperty);
@@ -160,15 +162,19 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             _parent = (global::Avalonia.AvaloniaObject)parentElement;
         }
 
+        // Clears only what this attachment still owns: Blazor may add a new attachment (e.g. at another position)
+        // before it removes this one, and that one's values must stay.
         public void RemoveFromParent(object parentElement)
         {
             if (parentElement is not null)
             {
-                if (_setParameters.Contains(nameof(TextBinding)))
+                if (_setParameters.Contains(nameof(TextBinding))
+                    && AttachedPropertyOwners.Release((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.Primitives.TextSearch.TextBindingProperty, this))
                 {
                     ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.Primitives.TextSearch.TextBindingProperty);
                 }
-                if (_setParameters.Contains(nameof(Text)))
+                if (_setParameters.Contains(nameof(Text))
+                    && AttachedPropertyOwners.Release((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.Primitives.TextSearch.TextProperty, this))
                 {
                     ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.Primitives.TextSearch.TextProperty);
                 }

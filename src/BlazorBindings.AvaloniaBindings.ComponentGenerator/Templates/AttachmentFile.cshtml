@@ -178,6 +178,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
     {
 <text>                if (_setParameters.Contains(nameof(@property.Name)))
                 {
+                    AttachedPropertyOwners.Claim((global::Avalonia.AvaloniaObject)parentElement, @(Model.AvaloniaType).@(property.Name)Property, this);
                     if (@property.Name == @(Model.AvaloniaType).@(property.Name)Property.GetDefaultValue(parentElement.GetType()))
                     {
                         ((@property.ClearValueHostType)parentElement).ClearValue(@(Model.AvaloniaType).@(property.Name)Property);
@@ -206,6 +207,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
 <text>                if (@property.Name is null && _setParameters.Contains(nameof(@property.ContentValueName)))
                 {
+                    AttachedPropertyOwners.Claim((global::Avalonia.AvaloniaObject)parentElement, @property.AvaloniaField, this);
                     if (@property.ContentValueName is null)
                     {
                         ((@property.ClearValueHostType)parentElement).ClearValue(@property.AvaloniaField);
@@ -237,6 +239,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             _parent = (@Model.ParentType)parentElement;
         }
 
+        // Clears only what this attachment still owns: Blazor may add a new attachment (e.g. at another position)
+        // before it removes this one, and that one's values must stay.
         public void RemoveFromParent(object parentElement)
         {
 </text>
@@ -245,7 +249,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         foreach (var property in contentProperties)
         {
             var setByValue = property.ContentValueName is null ? "" : $" || _setParameters.Contains(nameof({property.ContentValueName}))";
-<text>            if (_parent is not null && (@property.Name is not null@(setByValue)))
+<text>            if (_parent is not null && (@property.Name is not null@(setByValue))
+                && AttachedPropertyOwners.Release(_parent, @property.AvaloniaField, this))
             {
                 @(Model.AvaloniaType).Set@(property.AvaloniaName)(_parent, default);
             }
@@ -258,7 +263,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 </text>
     foreach (var property in valueProperties)
     {
-<text>                if (_setParameters.Contains(nameof(@property.Name)))
+<text>                if (_setParameters.Contains(nameof(@property.Name))
+                    && AttachedPropertyOwners.Release((global::Avalonia.AvaloniaObject)parentElement, @(Model.AvaloniaType).@(property.Name)Property, this))
                 {
                     ((@property.ClearValueHostType)parentElement).ClearValue(@(Model.AvaloniaType).@(property.Name)Property);
                 }
@@ -288,6 +294,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 {
                     if (_parent is not null)
                     {
+                        AttachedPropertyOwners.Claim(_parent, @property.AvaloniaField, this);
                         @(Model.AvaloniaType).Set@(property.AvaloniaName)(_parent, value);
                     }
                 });

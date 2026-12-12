@@ -94,6 +94,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             {
                 if (_setParameters.Contains(nameof(IsTabEnabled)))
                 {
+                    AttachedPropertyOwners.Claim((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.TabbedPage.IsTabEnabledProperty, this);
                     if (IsTabEnabled == global::Avalonia.Controls.TabbedPage.IsTabEnabledProperty.GetDefaultValue(parentElement.GetType()))
                     {
                         ((global::Avalonia.Controls.Page)parentElement).ClearValue(global::Avalonia.Controls.TabbedPage.IsTabEnabledProperty);
@@ -116,11 +117,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             _parent = (global::Avalonia.Controls.Page)parentElement;
         }
 
+        // Clears only what this attachment still owns: Blazor may add a new attachment (e.g. at another position)
+        // before it removes this one, and that one's values must stay.
         public void RemoveFromParent(object parentElement)
         {
             if (parentElement is not null)
             {
-                if (_setParameters.Contains(nameof(IsTabEnabled)))
+                if (_setParameters.Contains(nameof(IsTabEnabled))
+                    && AttachedPropertyOwners.Release((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.TabbedPage.IsTabEnabledProperty, this))
                 {
                     ((global::Avalonia.Controls.Page)parentElement).ClearValue(global::Avalonia.Controls.TabbedPage.IsTabEnabledProperty);
                 }

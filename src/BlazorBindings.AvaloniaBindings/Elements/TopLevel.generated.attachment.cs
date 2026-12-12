@@ -125,6 +125,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             {
                 if (_setParameters.Contains(nameof(AutoSafeAreaPadding)))
                 {
+                    AttachedPropertyOwners.Claim((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.TopLevel.AutoSafeAreaPaddingProperty, this);
                     if (AutoSafeAreaPadding == global::Avalonia.Controls.TopLevel.AutoSafeAreaPaddingProperty.GetDefaultValue(parentElement.GetType()))
                     {
                         ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TopLevel.AutoSafeAreaPaddingProperty);
@@ -136,6 +137,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 }
                 if (_setParameters.Contains(nameof(SystemBarColor)))
                 {
+                    AttachedPropertyOwners.Claim((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.TopLevel.SystemBarColorProperty, this);
                     if (SystemBarColor == global::Avalonia.Controls.TopLevel.SystemBarColorProperty.GetDefaultValue(parentElement.GetType()))
                     {
                         ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TopLevel.SystemBarColorProperty);
@@ -158,15 +160,19 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             _parent = (global::Avalonia.Controls.Control)parentElement;
         }
 
+        // Clears only what this attachment still owns: Blazor may add a new attachment (e.g. at another position)
+        // before it removes this one, and that one's values must stay.
         public void RemoveFromParent(object parentElement)
         {
             if (parentElement is not null)
             {
-                if (_setParameters.Contains(nameof(AutoSafeAreaPadding)))
+                if (_setParameters.Contains(nameof(AutoSafeAreaPadding))
+                    && AttachedPropertyOwners.Release((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.TopLevel.AutoSafeAreaPaddingProperty, this))
                 {
                     ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TopLevel.AutoSafeAreaPaddingProperty);
                 }
-                if (_setParameters.Contains(nameof(SystemBarColor)))
+                if (_setParameters.Contains(nameof(SystemBarColor))
+                    && AttachedPropertyOwners.Release((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.TopLevel.SystemBarColorProperty, this))
                 {
                     ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TopLevel.SystemBarColorProperty);
                 }

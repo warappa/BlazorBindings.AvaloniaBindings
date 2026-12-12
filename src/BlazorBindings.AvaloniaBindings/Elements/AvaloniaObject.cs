@@ -19,6 +19,12 @@ public abstract class AvaloniaObject : NativeControlComponentBase, IElementHandl
 
     private AvaloniaBindableObject? _nativeControl;
 
+    // Content between the tags of a wrapper without a content property of its own (ProgressBar, Slider, TextBox, an
+    // app's templated control, ...): it can hold attachments such as <ToolTip_Attachment>, like a <ToolTip.Tip>
+    // property element works on any control in XAML. A visual child in there fails when it is added
+    // (ElementManager: "doesn't support adding a child").
+    private RenderFragment? _attachmentContent;
+
     public AvaloniaBindableObject NativeControl => _nativeControl ??= CreateNativeElement();
 
     public override async Task SetParametersAsync(ParameterView parameters)
@@ -82,6 +88,13 @@ public abstract class AvaloniaObject : NativeControlComponentBase, IElementHandl
         if (HandleAdditionalParameter(name, value))
             return;
 
+        // Wrappers with content handle ChildContent themselves (generated code or HandleAdditionalParameter).
+        if (name == "ChildContent")
+        {
+            _attachmentContent = value as RenderFragment;
+            return;
+        }
+
         if (AttachedPropertyRegistry.AttachedPropertyHandlers.TryGetValue(name, out var handler))
         {
             handler(NativeControl, value);
@@ -100,6 +113,8 @@ public abstract class AvaloniaObject : NativeControlComponentBase, IElementHandl
     protected virtual void RenderAdditionalPartialElementContent(RenderTreeBuilder builder, ref int sequence) { }
 
     protected virtual bool HandleAdditionalParameter(string name, object? value) => false;
+
+    protected override RenderFragment? GetChildContent() => _attachmentContent;
 
     protected abstract AvaloniaBindableObject CreateNativeElement();
 

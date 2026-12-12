@@ -96,6 +96,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             {
                 if (_setParameters.Contains(nameof(TakesFocusFromNativeControl)))
                 {
+                    AttachedPropertyOwners.Claim((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.Primitives.Popup.TakesFocusFromNativeControlProperty, this);
                     if (TakesFocusFromNativeControl == global::Avalonia.Controls.Primitives.Popup.TakesFocusFromNativeControlProperty.GetDefaultValue(parentElement.GetType()))
                     {
                         ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.Primitives.Popup.TakesFocusFromNativeControlProperty);
@@ -118,11 +119,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             _parent = (global::Avalonia.Controls.Control)parentElement;
         }
 
+        // Clears only what this attachment still owns: Blazor may add a new attachment (e.g. at another position)
+        // before it removes this one, and that one's values must stay.
         public void RemoveFromParent(object parentElement)
         {
             if (parentElement is not null)
             {
-                if (_setParameters.Contains(nameof(TakesFocusFromNativeControl)))
+                if (_setParameters.Contains(nameof(TakesFocusFromNativeControl))
+                    && AttachedPropertyOwners.Release((global::Avalonia.AvaloniaObject)parentElement, global::Avalonia.Controls.Primitives.Popup.TakesFocusFromNativeControlProperty, this))
                 {
                     ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.Primitives.Popup.TakesFocusFromNativeControlProperty);
                 }
