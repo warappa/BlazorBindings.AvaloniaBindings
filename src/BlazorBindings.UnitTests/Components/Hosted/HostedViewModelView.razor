@@ -1,0 +1,10 @@
+@inherits DataContextComponent<TestViewModel>
+
+<TextBlock Text="@DataContext.Title" />
+
+@code
+{
+    public int InitializedCount { get; private set; }
+
+    protected override void OnInitialized() => InitializedCount++;
+}

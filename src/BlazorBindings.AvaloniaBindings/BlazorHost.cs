@@ -1,3 +1,4 @@
+using System.Reflection;
 using BlazorBindings.AvaloniaBindings.Elements.Handlers;
 
 namespace BlazorBindings.AvaloniaBindings;
@@ -15,6 +16,12 @@ namespace BlazorBindings.AvaloniaBindings;
 /// detached. Attaching it again renders a new component instance.
 /// </para>
 /// <para>
+/// If the component has a <c>DataContext</c> parameter (e.g. it derives from <see cref="DataContextComponent{TDataContext}"/>),
+/// the host passes its own, usually inherited, Avalonia <c>DataContext</c> into it, as a view gets its view model in
+/// Avalonia. Then the component is rendered only while the data context is not <see langword="null"/>, and gets the
+/// new value when it changes. A <c>DataContext</c> in <see cref="Parameters"/> takes precedence.
+/// </para>
+/// <para>
 /// The application must be set up with <c>UseAvaloniaBlazorBindings</c> and implement
 /// <see cref="IAvaloniaBlazorApplication"/> (e.g. derive from <see cref="BlazorBindingsApplication"/>, which renders
 /// no root component of its own if <see cref="BlazorBindingsApplication.ComponentType"/> is not set).
@@ -26,9 +33,12 @@ namespace BlazorBindings.AvaloniaBindings;
 /// </remarks>
 public class BlazorHost : AC.Panel
 {
+    private const string DataContextParameterName = "DataContext";
+
     [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)]
     private Type? _componentType;
     private IReadOnlyDictionary<string, object?>? _parameters;
+    private bool _hasDataContextParameter;
 
     private BlazorHostHandler? _handler;
     private IComponent? _component;
@@ -47,9 +57,7 @@ public class BlazorHost : AC.Panel
             if (_componentType == value)
                 return;
 
-            _componentType = value;
-            RemoveComponent();
-            RenderComponent();
+            SetComponent(value, _parameters);
         }
     }
 
@@ -67,7 +75,7 @@ public class BlazorHost : AC.Panel
                 return;
 
             _parameters = value;
-            UpdateParameters();
+            Update();
         }
     }
 
@@ -78,6 +86,7 @@ public class BlazorHost : AC.Panel
     {
         RemoveComponent();
         _componentType = componentType;
+        _hasDataContextParameter = HasDataContextParameter(componentType);
         _parameters = parameters;
         RenderComponent();
     }
@@ -99,6 +108,26 @@ public class BlazorHost : AC.Panel
         base.OnDetachedFromLogicalTree(e);
     }
 
+    protected override void OnDataContextChanged(EventArgs e)
+    {
+        base.OnDataContextChanged(e);
+
+        if (UsesOwnDataContext)
+            Update();
+    }
+
+    private static bool HasDataContextParameter([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] Type? componentType)
+    {
+        // GetProperties rather than GetProperty: a component may hide an inherited DataContext with 'new'.
+        return componentType?.GetProperties(BindingFlags.Public | BindingFlags.Instance)
+            .Any(p => p.Name == DataContextParameterName && p.IsDefined(typeof(ParameterAttribute))) == true;
+    }
+
+    /// <summary>Whether the component gets the host's DataContext (not one given in <see cref="Parameters"/>).</summary>
+    private bool UsesOwnDataContext => _hasDataContextParameter && _parameters?.ContainsKey(DataContextParameterName) != true;
+
+    private bool CanRender => _isAttached && _componentType is not null && !(UsesOwnDataContext && DataContext is null);
+
     private static AvaloniaBlazorBindingsRenderer GetRenderer()
     {
         if (global::Avalonia.Application.Current is not IAvaloniaBlazorApplication application)
@@ -112,20 +141,43 @@ public class BlazorHost : AC.Panel
         return application.ServiceProvider.GetRequiredService<AvaloniaBlazorBindingsRenderer>();
     }
 
-    private Dictionary<string, object?>? GetParameterDictionary() => _parameters is null ? null : new(_parameters);
+    private Dictionary<string, object?>? GetParameterDictionary()
+    {
+        var parameters = _parameters is null ? null : new Dictionary<string, object?>(_parameters);
+
+        if (UsesOwnDataContext)
+        {
+            parameters ??= new();
+            parameters[DataContextParameterName] = DataContext;
+        }
+
+        return parameters;
+    }
+
+    /// <summary>Brings the rendered component in line with the parameters and the data context.</summary>
+    private void Update()
+    {
+        if (!CanRender)
+            RemoveComponent();
+        else if (_handler is null)
+            RenderComponent();
+        else
+            UpdateParameters();
+    }
 
     private async void RenderComponent()
     {
-        if (!_isAttached || _componentType is null || _handler is not null)
+        if (!CanRender || _handler is not null)
             return;
 
         var handler = new BlazorHostHandler(this);
         _handler = handler;
         var parameters = _parameters;
+        var dataContext = DataContext;
 
         // The task completes after the first render, including async initialization; the component's elements
         // are added to the host while it renders.
-        var component = await GetRenderer().AddComponent(_componentType, handler, GetParameterDictionary());
+        var component = await GetRenderer().AddComponent(_componentType!, handler, GetParameterDictionary());
 
         if (component is null)
             return; // Rendering failed and the renderer's exception handling didn't rethrow.
@@ -139,12 +191,14 @@ public class BlazorHost : AC.Panel
 
         _component = component;
 
-        if (!ReferenceEquals(parameters, _parameters))
+        // Parameters or data context changed while rendering.
+        if (!ReferenceEquals(parameters, _parameters) || (UsesOwnDataContext && !ReferenceEquals(dataContext, DataContext)))
             UpdateParameters();
     }
 
     private async void UpdateParameters()
     {
+        // While the first render is pending, RenderComponent applies changes when it completes.
         if (_component is not null)
             await GetRenderer().SetRootComponentParametersAsync(_component, GetParameterDictionary());
     }

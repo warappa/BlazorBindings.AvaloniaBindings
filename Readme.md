@@ -145,18 +145,30 @@ at a time:
 </UserControl>
 ```
 
+Like an Avalonia view, a component gets its view model from the host's (inherited) `DataContext` if it has a
+`DataContext` parameter. `DataContextComponent<T>` provides a typed one, like `x:DataType`, and re-renders when the
+view model raises `PropertyChanged`:
+
+```razor
+@* SuppliesView.razor *@
+@inherits DataContextComponent<SuppliesViewModel>
+
+<StackPanel>
+    <TextBlock Text="@DataContext.Title" />
+    <Button OnClick="@(() => DataContext.AddCommand.Execute(null))" Content="@("Add")" />
+</StackPanel>
+```
+
 ```csharp
-// e.g. in a ViewLocator
-var view = new BlazorHost
-{
-    ComponentType = typeof(SuppliesView),
-    Parameters = new Dictionary<string, object?> { ["ViewModel"] = viewModel },
-};
+// e.g. in a ViewLocator: the ContentControl showing the view sets its DataContext, as usual
+public Control Build(object? data) => new BlazorHost { ComponentType = typeof(SuppliesView) };
 ```
 
 - The app must derive from `BlazorBindingsApplication` (without a `ComponentType`, it renders no root component of its own) and be set up with `UseAvaloniaBlazorBindings`.
-- The component is rendered while the host is in the logical tree and disposed when it's removed.
-- Assigning a new `Parameters` dictionary updates the component, which keeps its state. To change the component type and its parameters together, use `SetComponent(type, parameters)`.
+- The component is rendered while the host is in the logical tree and disposed when it's removed. With a `DataContext` parameter, it's rendered only while the `DataContext` isn't `null`, and a new `DataContext` is passed to the running component.
+- Other parameters go into `Parameters` (a `DataContext` there takes precedence). Assigning a new dictionary updates the component, which keeps its state. To change the component type and its parameters together, use `SetComponent(type, parameters)`.
+- Inside Razor, `DataContext` is a parameter like any other, e.g. for item view models: `<ItemTemplate><SupplyRow DataContext="context" /></ItemTemplate>`.
+- `DataContextComponent<T>` re-renders the whole component on any property change and watches only its own `DataContext`: give nested view models their own `DataContextComponent`. To release resources, override `Dispose(bool)`; don't use `@implements IDisposable`.
 
 ## ⚡ Blazor
 Blazor was originally a technology for interactive web apps. But the authors imagined from the start that it could also be used on-top of any UI framework. This architecture allows us to use Blazor to drive Avalonia controls.

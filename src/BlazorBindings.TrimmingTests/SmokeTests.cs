@@ -86,6 +86,16 @@ internal static class SmokeTests
 
         var hosted = host.Children.OfType<TextBlock>().FirstOrDefault();
         Check(hosted?.Text == "Hosted 7", $"BlazorHost renders a component with parameters inside native controls (got: {hosted?.Text ?? "nothing"})");
+
+        var viewModel = new HostedViewModel();
+        var viewModelHost = new BlazorHost { ComponentType = typeof(HostedViewModelView) };
+        window.Content = new ContentControl { DataContext = viewModel, Content = viewModelHost };
+        await Settle();
+        viewModel.Title = "changed";
+        await Settle();
+
+        var title = viewModelHost.Children.OfType<TextBlock>().FirstOrDefault();
+        Check(title?.Text == "changed", $"BlazorHost passes its DataContext, DataContextComponent re-renders on PropertyChanged (got: {title?.Text ?? "nothing"})");
     }
 
     /// <summary>The window the renderer put the root component into; shown so templates materialize.</summary>
