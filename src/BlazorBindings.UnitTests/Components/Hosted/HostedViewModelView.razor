@@ -1,6 +1,7 @@
 @inherits DataContextComponent<TestViewModel>
 
-<TextBlock Text="@DataContext.Title" />
+@* Shown without a DataContext too: a BlazorHost passes null. *@
+<TextBlock Text="@(DataContext?.Title ?? "(none)")" />
 
 @code
 {

@@ -8,23 +8,23 @@ namespace BlazorBindings.AvaloniaBindings;
 /// </summary>
 /// <remarks>
 /// <para>
-/// A <see cref="BlazorHost"/> passes its (inherited) Avalonia <c>DataContext</c> into this parameter. Inside Razor,
-/// pass it like any parameter: <c>&lt;SupplyRow DataContext="context" /&gt;</c>.
+/// A <see cref="BlazorHost"/> passes its (inherited) Avalonia <c>DataContext</c> into this parameter, also when it is
+/// <see langword="null"/>. Inside Razor, pass it like any parameter: <c>&lt;SupplyRow DataContext="context" /&gt;</c>.
 /// </para>
 /// <para>
-/// To release resources, override <see cref="Dispose(bool)"/> and call the base method; don't re-implement
-/// <see cref="IDisposable"/> (<c>@implements IDisposable</c>), which would skip unsubscribing.
+/// The subscription to <see cref="INotifyPropertyChanged.PropertyChanged"/> is weak, like Avalonia's bindings: the
+/// data context doesn't keep the component alive, so a component may implement <see cref="IDisposable"/> itself.
 /// </para>
 /// </remarks>
 /// <typeparam name="TDataContext">The type of the data context.</typeparam>
 public abstract class DataContextComponent<TDataContext> : ComponentBase, IDisposable
     where TDataContext : class
 {
-    private INotifyPropertyChanged? _subscribed;
+    private WeakPropertyChangedSubscription<DataContextComponent<TDataContext>>? _subscription;
 
     /// <summary>The data context, e.g. a view model.</summary>
-    // Required: a BlazorHost only renders the component once it has a data context, and Razor reports a missing
-    // EditorRequired parameter.
+    // Not nullable for convenient use in views (@DataContext.Title). A BlazorHost passes its DataContext even if it
+    // is null; a view that can be shown without one has to check for it.
     [Parameter, EditorRequired] public TDataContext DataContext { get; set; } = default!;
 
     public override Task SetParametersAsync(ParameterView parameters)
@@ -36,31 +36,22 @@ public abstract class DataContextComponent<TDataContext> : ComponentBase, IDispo
 
     private void Subscribe(INotifyPropertyChanged? dataContext)
     {
-        if (ReferenceEquals(dataContext, _subscribed))
+        if (ReferenceEquals(dataContext, _subscription?.Source))
             return;
 
-        if (_subscribed is not null)
-            _subscribed.PropertyChanged -= OnDataContextPropertyChanged;
-
-        _subscribed = dataContext;
-
-        if (_subscribed is not null)
-            _subscribed.PropertyChanged += OnDataContextPropertyChanged;
+        _subscription?.Dispose();
+        _subscription = dataContext is null
+            ? null
+            : new(dataContext, this, static component => component.OnDataContextPropertyChanged());
     }
 
     // View models may raise PropertyChanged from any thread: InvokeAsync re-renders on the renderer's dispatcher.
-    private void OnDataContextPropertyChanged(object? sender, PropertyChangedEventArgs e) => _ = InvokeAsync(StateHasChanged);
+    // After the component was removed, Blazor ignores the render request.
+    private void OnDataContextPropertyChanged() => _ = InvokeAsync(StateHasChanged);
 
-    public void Dispose()
+    // Explicit, so a component's own @implements IDisposable doesn't hide it (it may replace it: the subscription is weak).
+    void IDisposable.Dispose()
     {
-        Dispose(disposing: true);
-        GC.SuppressFinalize(this);
-    }
-
-    /// <summary>Unsubscribes from the data context. Override to release resources of your own.</summary>
-    protected virtual void Dispose(bool disposing)
-    {
-        if (disposing)
-            Subscribe(null);
+        Subscribe(null);
     }
 }

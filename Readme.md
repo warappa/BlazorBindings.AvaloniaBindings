@@ -165,10 +165,10 @@ public Control Build(object? data) => new BlazorHost { ComponentType = typeof(Su
 ```
 
 - The app must derive from `BlazorBindingsApplication` (without a `ComponentType`, it renders no root component of its own) and be set up with `UseAvaloniaBlazorBindings`.
-- The component is rendered while the host is in the logical tree and disposed when it's removed. With a `DataContext` parameter, it's rendered only while the `DataContext` isn't `null`, and a new `DataContext` is passed to the running component.
+- The component is rendered while the host is in the logical tree and disposed when it's removed. The host passes its `DataContext` even when it's `null` (check for it in views that can be shown without one), and passes a new one to the running component.
 - Other parameters go into `Parameters` (a `DataContext` there takes precedence). Assigning a new dictionary updates the component, which keeps its state. To change the component type and its parameters together, use `SetComponent(type, parameters)`.
 - Inside Razor, `DataContext` is a parameter like any other, e.g. for item view models: `<ItemTemplate><SupplyRow DataContext="context" /></ItemTemplate>`.
-- `DataContextComponent<T>` re-renders the whole component on any property change and watches only its own `DataContext`: give nested view models their own `DataContextComponent`. To release resources, override `Dispose(bool)`; don't use `@implements IDisposable`.
+- `DataContextComponent<T>` re-renders the whole component on any property change and watches only its own `DataContext`: give nested view models their own `DataContextComponent`. It subscribes weakly, like Avalonia's bindings, so the view model never keeps a component alive.
 
 ## ⚡ Blazor
 Blazor was originally a technology for interactive web apps. But the authors imagined from the start that it could also be used on-top of any UI framework. This architecture allows us to use Blazor to drive Avalonia controls.

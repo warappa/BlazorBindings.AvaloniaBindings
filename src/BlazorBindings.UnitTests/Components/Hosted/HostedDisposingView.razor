@@ -1,0 +1,12 @@
+@* Implements IDisposable itself, which replaces DataContextComponent's Dispose. *@
+@inherits DataContextComponent<TestViewModel>
+@implements IDisposable
+
+<TextBlock Text="@DataContext.Title" />
+
+@code
+{
+    [Parameter] public Action? Disposed { get; set; }
+
+    public void Dispose() => Disposed?.Invoke();
+}

@@ -71,20 +71,20 @@ public class BlazorHostDataContextTests
     }
 
     [AvaloniaTest]
-    public void RendersOnlyWithDataContext()
+    public void RendersWithNullDataContext()
     {
         var host = new BlazorHost { ComponentType = typeof(HostedViewModelView) };
         _window.Content = host;
 
-        Assert.That(host.Component, Is.Null);
-        Assert.That(host.Children, Is.Empty);
+        Assert.That(HostedText(host), Is.EqualTo("(none)"));
+        var component = host.Component;
 
         host.DataContext = new TestViewModel("a");
         Assert.That(HostedText(host), Is.EqualTo("a"));
 
         host.DataContext = null;
-        Assert.That(host.Component, Is.Null);
-        Assert.That(host.Children, Is.Empty);
+        Assert.That(HostedText(host), Is.EqualTo("(none)"));
+        Assert.That(host.Component, Is.SameAs(component));
     }
 
     [AvaloniaTest]
@@ -143,5 +143,27 @@ public class BlazorHostDataContextTests
             renderer.ThrowExceptions = true;
             renderer.Exceptions.Clear();
         }
+    }
+
+    [AvaloniaTest]
+    public void ComponentWithOwnDisposeIgnoresEventsAfterRemoval()
+    {
+        var viewModel = new TestViewModel("a");
+        var disposed = false;
+        var host = new BlazorHost
+        {
+            ComponentType = typeof(HostedDisposingView),
+            DataContext = viewModel,
+            Parameters = new Dictionary<string, object?> { ["Disposed"] = (Action)(() => disposed = true) },
+        };
+        _window.Content = host;
+        _window.Content = null;
+        Assert.That(disposed, Is.True);
+
+        // The component's own Dispose replaced the base class's, so the (weak) subscription is still there:
+        // an event must not fail.
+        Assert.DoesNotThrow(() => viewModel.Title = "b");
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+        Assert.That(host.Children, Is.Empty);
     }
 }

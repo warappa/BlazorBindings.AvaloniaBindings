@@ -17,9 +17,9 @@ namespace BlazorBindings.AvaloniaBindings;
 /// </para>
 /// <para>
 /// If the component has a <c>DataContext</c> parameter (e.g. it derives from <see cref="DataContextComponent{TDataContext}"/>),
-/// the host passes its own, usually inherited, Avalonia <c>DataContext</c> into it, as a view gets its view model in
-/// Avalonia. Then the component is rendered only while the data context is not <see langword="null"/>, and gets the
-/// new value when it changes. A <c>DataContext</c> in <see cref="Parameters"/> takes precedence.
+/// the host passes its own, usually inherited, Avalonia <c>DataContext</c> into it (also <see langword="null"/>), as a
+/// view gets its view model in Avalonia, and passes the new value when it changes. A <c>DataContext</c> in
+/// <see cref="Parameters"/> takes precedence.
 /// </para>
 /// <para>
 /// The application must be set up with <c>UseAvaloniaBlazorBindings</c> and implement
@@ -126,7 +126,7 @@ public class BlazorHost : AC.Panel
     /// <summary>Whether the component gets the host's DataContext (not one given in <see cref="Parameters"/>).</summary>
     private bool UsesOwnDataContext => _hasDataContextParameter && _parameters?.ContainsKey(DataContextParameterName) != true;
 
-    private bool CanRender => _isAttached && _componentType is not null && !(UsesOwnDataContext && DataContext is null);
+    private bool CanRender => _isAttached && _componentType is not null;
 
     private static AvaloniaBlazorBindingsRenderer GetRenderer()
     {
