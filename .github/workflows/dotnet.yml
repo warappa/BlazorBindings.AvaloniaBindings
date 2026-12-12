@@ -55,7 +55,10 @@ jobs:
         name: packages
         path: packages
 
+  # Disabled until the package feed and package naming are decided. Packages are still built and uploaded as the
+  # `packages` artifact of the build job.
   publish-to-myget:
+    if: false
     runs-on: windows-2022
     needs: [build]
     steps:
