@@ -200,9 +200,9 @@ namespace {componentNamespace}
 
         if (attachedProperties.Any())
         {
-            var lowestHostType = attachedProperties[0].HostType;
+            var lowestHostType = attachedProperties[0].HostType.GetGlobalFullName();
 
-            var fullTypeName = generatedInfo.TypeSymbol.GetFullName();
+            var fullTypeName = generatedInfo.TypeSymbol.GetGlobalFullName();
 
             var containsContent = attachedProperties.Any(x => x.IsRenderFragmentProperty);
             if (containsContent || generatedInfo.TypeSymbol.Name == "ToolTip")
@@ -211,8 +211,12 @@ namespace {componentNamespace}
             }
 
 
+            // AttachedPropertyRegistry and RenderTreeBuilderHelper are [RequiresPreviewFeatures]. CA2252 only fires in another
+            // assembly (a consumer generating wrappers for its own controls), but disable it like component files do.
             handleAttachedPopertiesBuilder.AppendLine($$"""
             {{usingsText}}
+
+            #pragma warning disable CA2252
 
             namespace BlazorBindings.AvaloniaBindings.Elements
             {
@@ -260,7 +264,7 @@ namespace {componentNamespace}
         return (GetComponentGroup(typeToGenerate), componentName, handleAttachedPoperties);
     }
 
-    private static void GenerateAttachedPropertyElements(GeneratedFieldInfo[] attachedProperties, StringBuilder handleAttachedPopertiesBuilder, ITypeSymbol lowestHostType, string fullTypeName, bool containsContent, INamedTypeSymbol typeToGenerate)
+    private static void GenerateAttachedPropertyElements(GeneratedFieldInfo[] attachedProperties, StringBuilder handleAttachedPopertiesBuilder, string lowestHostType, string fullTypeName, bool containsContent, INamedTypeSymbol typeToGenerate)
     {
         handleAttachedPopertiesBuilder.AppendLine($$"""
 
@@ -327,11 +331,11 @@ namespace {componentNamespace}
             handleAttachedPopertiesBuilder.AppendLine($$"""
                                     if ({{attached.ComponentFieldName}} == {{avaloniaAttachedPropertyName}}.GetDefaultValue(parentElement.GetType()))
                                     {
-                                        (({{(attached.HostType.TypeKind == TypeKind.Interface ? "Avalonia.AvaloniaObject" : attached.HostType.ToString())}})parentElement).ClearValue({{avaloniaAttachedPropertyName}});
+                                        (({{(attached.HostType.TypeKind == TypeKind.Interface ? "global::Avalonia.AvaloniaObject" : attached.HostType.GetGlobalFullName())}})parentElement).ClearValue({{avaloniaAttachedPropertyName}});
                                     }
                                     else
                                     {
-                                        {{fullTypeName}}.Set{{attached.ComponentFieldName}}(({{attached.HostType}})parentElement, {{attached.ComponentFieldName}});
+                                        {{fullTypeName}}.Set{{attached.ComponentFieldName}}(({{attached.HostType.GetGlobalFullName()}})parentElement, {{attached.ComponentFieldName}});
                                     }
                                     
                     """);

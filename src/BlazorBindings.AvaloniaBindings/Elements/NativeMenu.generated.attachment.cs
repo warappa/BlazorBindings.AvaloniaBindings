@@ -7,6 +7,8 @@
 
 
 
+#pragma warning disable CA2252
+
 namespace BlazorBindings.AvaloniaBindings.Elements
 {
     
@@ -24,7 +26,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.NativeMenu.SetMenu((Avalonia.AvaloniaObject)element, (AC.NativeMenu)Convert.ChangeType(value, typeof(AC.NativeMenu)));
+                        global::Avalonia.Controls.NativeMenu.SetMenu((global::Avalonia.AvaloniaObject)element, (AC.NativeMenu)Convert.ChangeType(value, typeof(AC.NativeMenu)));
                     }
                 });
         }
@@ -44,7 +46,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
     {
         [Parameter] public AC.NativeMenu Menu { get; set; }
 
-        private Avalonia.AvaloniaObject _parent;
+        private global::Avalonia.AvaloniaObject _parent;
 
         // Names of the parameters the component was given explicitly; the others fall back to the
         // attached property's default when attached (a value equal to the CLR default can be intended).
@@ -79,13 +81,13 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             if (parentElement is not null)
             {
-                if (Menu == Avalonia.Controls.NativeMenu.MenuProperty.GetDefaultValue(parentElement.GetType()))
+                if (Menu == global::Avalonia.Controls.NativeMenu.MenuProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.AvaloniaObject)parentElement).ClearValue(Avalonia.Controls.NativeMenu.MenuProperty);
+                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.NativeMenu.MenuProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.NativeMenu.SetMenu((Avalonia.AvaloniaObject)parentElement, Menu);
+                    global::Avalonia.Controls.NativeMenu.SetMenu((global::Avalonia.AvaloniaObject)parentElement, Menu);
                 }
                 
             }
@@ -96,12 +98,12 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                Menu = _setParameters.Contains(nameof(Menu)) ? Menu : Avalonia.Controls.NativeMenu.MenuProperty.GetDefaultValue(parentType);
+                Menu = _setParameters.Contains(nameof(Menu)) ? Menu : global::Avalonia.Controls.NativeMenu.MenuProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }
 
-            _parent = (Avalonia.AvaloniaObject)parentElement;
+            _parent = (global::Avalonia.AvaloniaObject)parentElement;
         }
         
         
@@ -110,7 +112,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                Menu = Avalonia.Controls.NativeMenu.MenuProperty.GetDefaultValue(parentType);
+                Menu = global::Avalonia.Controls.NativeMenu.MenuProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }

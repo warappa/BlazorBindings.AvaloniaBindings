@@ -8,6 +8,8 @@
 using ACP = Avalonia.Controls.Primitives;
 using BlazorBindings.AvaloniaBindings.Elements;
 
+#pragma warning disable CA2252
+
 namespace BlazorBindings.AvaloniaBindings.Elements
 {
     
@@ -25,7 +27,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.Primitives.TextSearch.SetTextBinding((Avalonia.AvaloniaObject)element, (global::Avalonia.Data.BindingBase)Convert.ChangeType(value, typeof(global::Avalonia.Data.BindingBase)));
+                        global::Avalonia.Controls.Primitives.TextSearch.SetTextBinding((global::Avalonia.AvaloniaObject)element, (global::Avalonia.Data.BindingBase)Convert.ChangeType(value, typeof(global::Avalonia.Data.BindingBase)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("TextSearch.Text",
@@ -37,7 +39,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.Primitives.TextSearch.SetText((Avalonia.AvaloniaObject)element, (string)Convert.ChangeType(value, typeof(string)));
+                        global::Avalonia.Controls.Primitives.TextSearch.SetText((global::Avalonia.AvaloniaObject)element, (string)Convert.ChangeType(value, typeof(string)));
                     }
                 });
         }
@@ -77,7 +79,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// </summary>
         [Parameter] public string Text { get; set; }
 
-        private Avalonia.AvaloniaObject _parent;
+        private global::Avalonia.AvaloniaObject _parent;
 
         // Names of the parameters the component was given explicitly; the others fall back to the
         // attached property's default when attached (a value equal to the CLR default can be intended).
@@ -120,22 +122,22 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             if (parentElement is not null)
             {
-                if (TextBinding == Avalonia.Controls.Primitives.TextSearch.TextBindingProperty.GetDefaultValue(parentElement.GetType()))
+                if (TextBinding == global::Avalonia.Controls.Primitives.TextSearch.TextBindingProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.AvaloniaObject)parentElement).ClearValue(Avalonia.Controls.Primitives.TextSearch.TextBindingProperty);
+                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.Primitives.TextSearch.TextBindingProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.Primitives.TextSearch.SetTextBinding((Avalonia.AvaloniaObject)parentElement, TextBinding);
+                    global::Avalonia.Controls.Primitives.TextSearch.SetTextBinding((global::Avalonia.AvaloniaObject)parentElement, TextBinding);
                 }
                 
-                if (Text == Avalonia.Controls.Primitives.TextSearch.TextProperty.GetDefaultValue(parentElement.GetType()))
+                if (Text == global::Avalonia.Controls.Primitives.TextSearch.TextProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.AvaloniaObject)parentElement).ClearValue(Avalonia.Controls.Primitives.TextSearch.TextProperty);
+                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.Primitives.TextSearch.TextProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.Primitives.TextSearch.SetText((Avalonia.AvaloniaObject)parentElement, Text);
+                    global::Avalonia.Controls.Primitives.TextSearch.SetText((global::Avalonia.AvaloniaObject)parentElement, Text);
                 }
                 
             }
@@ -146,13 +148,13 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                TextBinding = _setParameters.Contains(nameof(TextBinding)) ? TextBinding : Avalonia.Controls.Primitives.TextSearch.TextBindingProperty.GetDefaultValue(parentType);
-                Text = _setParameters.Contains(nameof(Text)) ? Text : Avalonia.Controls.Primitives.TextSearch.TextProperty.GetDefaultValue(parentType);
+                TextBinding = _setParameters.Contains(nameof(TextBinding)) ? TextBinding : global::Avalonia.Controls.Primitives.TextSearch.TextBindingProperty.GetDefaultValue(parentType);
+                Text = _setParameters.Contains(nameof(Text)) ? Text : global::Avalonia.Controls.Primitives.TextSearch.TextProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }
 
-            _parent = (Avalonia.AvaloniaObject)parentElement;
+            _parent = (global::Avalonia.AvaloniaObject)parentElement;
         }
         
         
@@ -161,8 +163,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                TextBinding = Avalonia.Controls.Primitives.TextSearch.TextBindingProperty.GetDefaultValue(parentType);
-                Text = Avalonia.Controls.Primitives.TextSearch.TextProperty.GetDefaultValue(parentType);
+                TextBinding = global::Avalonia.Controls.Primitives.TextSearch.TextBindingProperty.GetDefaultValue(parentType);
+                Text = global::Avalonia.Controls.Primitives.TextSearch.TextProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }

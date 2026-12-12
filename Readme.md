@@ -184,7 +184,9 @@ Just run `BlazorBindings.AvaloniaBindings.ComponentGenerator` - all wrapper clas
 ```
 
 ### ✍️ Blazorize Your Own Avalonia Controls
-If you use **3rd party Avalonia controls** or have **self-made Avalonia controls**, you can write a Blazor wrapper class yourself **by hand** - you don't need the generator for this.
+If you use **3rd party Avalonia controls** or have **self-made Avalonia controls**, the easiest way is to **generate** their wrappers with the component generator tool (`BlazorBindings.AvaloniaBindings.ComponentGenerator`): register them with `[assembly: GenerateComponent(typeof(MyControl))]` in your project and run the tool for it. Step-by-step instructions (also usable by AI coding agents - copy the folder into your repository's `.agents/skills/`) are in [docs/skills/create-avalonia-blazorbinding](docs/skills/create-avalonia-blazorbinding/SKILL.md).
+
+You can also write a Blazor wrapper class yourself **by hand**:
 
 1) Ensure the **Avalonia base class** of your component is **already blazorized** - if not, handle that one first following these steps
 2) Create a class **named like your Avalonia control**, eg. `Button`

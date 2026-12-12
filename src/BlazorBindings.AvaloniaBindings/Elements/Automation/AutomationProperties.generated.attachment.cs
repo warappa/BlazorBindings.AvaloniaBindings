@@ -8,6 +8,8 @@
 using AA = Avalonia.Automation;
 using BlazorBindings.AvaloniaBindings.Elements;
 
+#pragma warning disable CA2252
+
 namespace BlazorBindings.AvaloniaBindings.Elements
 {
     
@@ -25,7 +27,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Automation.AutomationProperties.SetAcceleratorKey((Avalonia.StyledElement)element, (string)Convert.ChangeType(value, typeof(string)));
+                        global::Avalonia.Automation.AutomationProperties.SetAcceleratorKey((global::Avalonia.StyledElement)element, (string)Convert.ChangeType(value, typeof(string)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.AccessibilityView",
@@ -37,7 +39,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Automation.AutomationProperties.SetAccessibilityView((Avalonia.StyledElement)element, (AA.AccessibilityView)Convert.ChangeType(value, typeof(AA.AccessibilityView)));
+                        global::Avalonia.Automation.AutomationProperties.SetAccessibilityView((global::Avalonia.StyledElement)element, (AA.AccessibilityView)Convert.ChangeType(value, typeof(AA.AccessibilityView)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.AccessKey",
@@ -49,7 +51,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Automation.AutomationProperties.SetAccessKey((Avalonia.StyledElement)element, (string)Convert.ChangeType(value, typeof(string)));
+                        global::Avalonia.Automation.AutomationProperties.SetAccessKey((global::Avalonia.StyledElement)element, (string)Convert.ChangeType(value, typeof(string)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.AutomationId",
@@ -61,7 +63,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Automation.AutomationProperties.SetAutomationId((Avalonia.StyledElement)element, (string)Convert.ChangeType(value, typeof(string)));
+                        global::Avalonia.Automation.AutomationProperties.SetAutomationId((global::Avalonia.StyledElement)element, (string)Convert.ChangeType(value, typeof(string)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.ClassNameOverride",
@@ -73,7 +75,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Automation.AutomationProperties.SetClassNameOverride((Avalonia.StyledElement)element, (string)Convert.ChangeType(value, typeof(string)));
+                        global::Avalonia.Automation.AutomationProperties.SetClassNameOverride((global::Avalonia.StyledElement)element, (string)Convert.ChangeType(value, typeof(string)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.ControlTypeOverride",
@@ -85,7 +87,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Automation.AutomationProperties.SetControlTypeOverride((Avalonia.StyledElement)element, value is null ? null : (Nullable<AA.Peers.AutomationControlType>)Convert.ChangeType(value, typeof(AA.Peers.AutomationControlType)));
+                        global::Avalonia.Automation.AutomationProperties.SetControlTypeOverride((global::Avalonia.StyledElement)element, value is null ? null : (Nullable<AA.Peers.AutomationControlType>)Convert.ChangeType(value, typeof(AA.Peers.AutomationControlType)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.HeadingLevel",
@@ -97,7 +99,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Automation.AutomationProperties.SetHeadingLevel((Avalonia.StyledElement)element, (int)Convert.ChangeType(value, typeof(int)));
+                        global::Avalonia.Automation.AutomationProperties.SetHeadingLevel((global::Avalonia.StyledElement)element, (int)Convert.ChangeType(value, typeof(int)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.HelpText",
@@ -109,7 +111,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Automation.AutomationProperties.SetHelpText((Avalonia.StyledElement)element, (string)Convert.ChangeType(value, typeof(string)));
+                        global::Avalonia.Automation.AutomationProperties.SetHelpText((global::Avalonia.StyledElement)element, (string)Convert.ChangeType(value, typeof(string)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.IsColumnHeader",
@@ -121,7 +123,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Automation.AutomationProperties.SetIsColumnHeader((Avalonia.StyledElement)element, (bool)Convert.ChangeType(value, typeof(bool)));
+                        global::Avalonia.Automation.AutomationProperties.SetIsColumnHeader((global::Avalonia.StyledElement)element, (bool)Convert.ChangeType(value, typeof(bool)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.IsControlElementOverride",
@@ -133,7 +135,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Automation.AutomationProperties.SetIsControlElementOverride((Avalonia.StyledElement)element, value is null ? null : (Nullable<bool>)Convert.ChangeType(value, typeof(bool)));
+                        global::Avalonia.Automation.AutomationProperties.SetIsControlElementOverride((global::Avalonia.StyledElement)element, value is null ? null : (Nullable<bool>)Convert.ChangeType(value, typeof(bool)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.IsOffscreenBehavior",
@@ -145,7 +147,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Automation.AutomationProperties.SetIsOffscreenBehavior((Avalonia.StyledElement)element, (AA.IsOffscreenBehavior)Convert.ChangeType(value, typeof(AA.IsOffscreenBehavior)));
+                        global::Avalonia.Automation.AutomationProperties.SetIsOffscreenBehavior((global::Avalonia.StyledElement)element, (AA.IsOffscreenBehavior)Convert.ChangeType(value, typeof(AA.IsOffscreenBehavior)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.IsRequiredForForm",
@@ -157,7 +159,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Automation.AutomationProperties.SetIsRequiredForForm((Avalonia.StyledElement)element, (bool)Convert.ChangeType(value, typeof(bool)));
+                        global::Avalonia.Automation.AutomationProperties.SetIsRequiredForForm((global::Avalonia.StyledElement)element, (bool)Convert.ChangeType(value, typeof(bool)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.IsRowHeader",
@@ -169,7 +171,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Automation.AutomationProperties.SetIsRowHeader((Avalonia.StyledElement)element, (bool)Convert.ChangeType(value, typeof(bool)));
+                        global::Avalonia.Automation.AutomationProperties.SetIsRowHeader((global::Avalonia.StyledElement)element, (bool)Convert.ChangeType(value, typeof(bool)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.ItemStatus",
@@ -181,7 +183,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Automation.AutomationProperties.SetItemStatus((Avalonia.StyledElement)element, (string)Convert.ChangeType(value, typeof(string)));
+                        global::Avalonia.Automation.AutomationProperties.SetItemStatus((global::Avalonia.StyledElement)element, (string)Convert.ChangeType(value, typeof(string)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.ItemType",
@@ -193,7 +195,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Automation.AutomationProperties.SetItemType((Avalonia.StyledElement)element, (string)Convert.ChangeType(value, typeof(string)));
+                        global::Avalonia.Automation.AutomationProperties.SetItemType((global::Avalonia.StyledElement)element, (string)Convert.ChangeType(value, typeof(string)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.LabeledBy",
@@ -205,7 +207,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Automation.AutomationProperties.SetLabeledBy((Avalonia.StyledElement)element, (AC.Control)Convert.ChangeType(value, typeof(AC.Control)));
+                        global::Avalonia.Automation.AutomationProperties.SetLabeledBy((global::Avalonia.StyledElement)element, (AC.Control)Convert.ChangeType(value, typeof(AC.Control)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.LandmarkType",
@@ -217,7 +219,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Automation.AutomationProperties.SetLandmarkType((Avalonia.StyledElement)element, value is null ? null : (Nullable<AA.Peers.AutomationLandmarkType>)Convert.ChangeType(value, typeof(AA.Peers.AutomationLandmarkType)));
+                        global::Avalonia.Automation.AutomationProperties.SetLandmarkType((global::Avalonia.StyledElement)element, value is null ? null : (Nullable<AA.Peers.AutomationLandmarkType>)Convert.ChangeType(value, typeof(AA.Peers.AutomationLandmarkType)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.LiveSetting",
@@ -229,7 +231,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Automation.AutomationProperties.SetLiveSetting((Avalonia.StyledElement)element, (AA.AutomationLiveSetting)Convert.ChangeType(value, typeof(AA.AutomationLiveSetting)));
+                        global::Avalonia.Automation.AutomationProperties.SetLiveSetting((global::Avalonia.StyledElement)element, (AA.AutomationLiveSetting)Convert.ChangeType(value, typeof(AA.AutomationLiveSetting)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.Name",
@@ -241,7 +243,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Automation.AutomationProperties.SetName((Avalonia.StyledElement)element, (string)Convert.ChangeType(value, typeof(string)));
+                        global::Avalonia.Automation.AutomationProperties.SetName((global::Avalonia.StyledElement)element, (string)Convert.ChangeType(value, typeof(string)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.PositionInSet",
@@ -253,7 +255,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Automation.AutomationProperties.SetPositionInSet((Avalonia.StyledElement)element, (int)Convert.ChangeType(value, typeof(int)));
+                        global::Avalonia.Automation.AutomationProperties.SetPositionInSet((global::Avalonia.StyledElement)element, (int)Convert.ChangeType(value, typeof(int)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.SizeOfSet",
@@ -265,7 +267,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Automation.AutomationProperties.SetSizeOfSet((Avalonia.StyledElement)element, (int)Convert.ChangeType(value, typeof(int)));
+                        global::Avalonia.Automation.AutomationProperties.SetSizeOfSet((global::Avalonia.StyledElement)element, (int)Convert.ChangeType(value, typeof(int)));
                     }
                 });
         }
@@ -571,7 +573,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// </summary>
         [Parameter] public int SizeOfSet { get; set; }
 
-        private Avalonia.StyledElement _parent;
+        private global::Avalonia.StyledElement _parent;
 
         // Names of the parameters the component was given explicitly; the others fall back to the
         // attached property's default when attached (a value equal to the CLR default can be intended).
@@ -766,193 +768,193 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             if (parentElement is not null)
             {
-                if (AcceleratorKey == Avalonia.Automation.AutomationProperties.AcceleratorKeyProperty.GetDefaultValue(parentElement.GetType()))
+                if (AcceleratorKey == global::Avalonia.Automation.AutomationProperties.AcceleratorKeyProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.StyledElement)parentElement).ClearValue(Avalonia.Automation.AutomationProperties.AcceleratorKeyProperty);
+                    ((global::Avalonia.StyledElement)parentElement).ClearValue(global::Avalonia.Automation.AutomationProperties.AcceleratorKeyProperty);
                 }
                 else
                 {
-                    Avalonia.Automation.AutomationProperties.SetAcceleratorKey((Avalonia.StyledElement)parentElement, AcceleratorKey);
+                    global::Avalonia.Automation.AutomationProperties.SetAcceleratorKey((global::Avalonia.StyledElement)parentElement, AcceleratorKey);
                 }
                 
-                if (AccessibilityView == Avalonia.Automation.AutomationProperties.AccessibilityViewProperty.GetDefaultValue(parentElement.GetType()))
+                if (AccessibilityView == global::Avalonia.Automation.AutomationProperties.AccessibilityViewProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.StyledElement)parentElement).ClearValue(Avalonia.Automation.AutomationProperties.AccessibilityViewProperty);
+                    ((global::Avalonia.StyledElement)parentElement).ClearValue(global::Avalonia.Automation.AutomationProperties.AccessibilityViewProperty);
                 }
                 else
                 {
-                    Avalonia.Automation.AutomationProperties.SetAccessibilityView((Avalonia.StyledElement)parentElement, AccessibilityView);
+                    global::Avalonia.Automation.AutomationProperties.SetAccessibilityView((global::Avalonia.StyledElement)parentElement, AccessibilityView);
                 }
                 
-                if (AccessKey == Avalonia.Automation.AutomationProperties.AccessKeyProperty.GetDefaultValue(parentElement.GetType()))
+                if (AccessKey == global::Avalonia.Automation.AutomationProperties.AccessKeyProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.StyledElement)parentElement).ClearValue(Avalonia.Automation.AutomationProperties.AccessKeyProperty);
+                    ((global::Avalonia.StyledElement)parentElement).ClearValue(global::Avalonia.Automation.AutomationProperties.AccessKeyProperty);
                 }
                 else
                 {
-                    Avalonia.Automation.AutomationProperties.SetAccessKey((Avalonia.StyledElement)parentElement, AccessKey);
+                    global::Avalonia.Automation.AutomationProperties.SetAccessKey((global::Avalonia.StyledElement)parentElement, AccessKey);
                 }
                 
-                if (AutomationId == Avalonia.Automation.AutomationProperties.AutomationIdProperty.GetDefaultValue(parentElement.GetType()))
+                if (AutomationId == global::Avalonia.Automation.AutomationProperties.AutomationIdProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.StyledElement)parentElement).ClearValue(Avalonia.Automation.AutomationProperties.AutomationIdProperty);
+                    ((global::Avalonia.StyledElement)parentElement).ClearValue(global::Avalonia.Automation.AutomationProperties.AutomationIdProperty);
                 }
                 else
                 {
-                    Avalonia.Automation.AutomationProperties.SetAutomationId((Avalonia.StyledElement)parentElement, AutomationId);
+                    global::Avalonia.Automation.AutomationProperties.SetAutomationId((global::Avalonia.StyledElement)parentElement, AutomationId);
                 }
                 
-                if (ClassNameOverride == Avalonia.Automation.AutomationProperties.ClassNameOverrideProperty.GetDefaultValue(parentElement.GetType()))
+                if (ClassNameOverride == global::Avalonia.Automation.AutomationProperties.ClassNameOverrideProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.StyledElement)parentElement).ClearValue(Avalonia.Automation.AutomationProperties.ClassNameOverrideProperty);
+                    ((global::Avalonia.StyledElement)parentElement).ClearValue(global::Avalonia.Automation.AutomationProperties.ClassNameOverrideProperty);
                 }
                 else
                 {
-                    Avalonia.Automation.AutomationProperties.SetClassNameOverride((Avalonia.StyledElement)parentElement, ClassNameOverride);
+                    global::Avalonia.Automation.AutomationProperties.SetClassNameOverride((global::Avalonia.StyledElement)parentElement, ClassNameOverride);
                 }
                 
-                if (ControlTypeOverride == Avalonia.Automation.AutomationProperties.ControlTypeOverrideProperty.GetDefaultValue(parentElement.GetType()))
+                if (ControlTypeOverride == global::Avalonia.Automation.AutomationProperties.ControlTypeOverrideProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.StyledElement)parentElement).ClearValue(Avalonia.Automation.AutomationProperties.ControlTypeOverrideProperty);
+                    ((global::Avalonia.StyledElement)parentElement).ClearValue(global::Avalonia.Automation.AutomationProperties.ControlTypeOverrideProperty);
                 }
                 else
                 {
-                    Avalonia.Automation.AutomationProperties.SetControlTypeOverride((Avalonia.StyledElement)parentElement, ControlTypeOverride);
+                    global::Avalonia.Automation.AutomationProperties.SetControlTypeOverride((global::Avalonia.StyledElement)parentElement, ControlTypeOverride);
                 }
                 
-                if (HeadingLevel == Avalonia.Automation.AutomationProperties.HeadingLevelProperty.GetDefaultValue(parentElement.GetType()))
+                if (HeadingLevel == global::Avalonia.Automation.AutomationProperties.HeadingLevelProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.StyledElement)parentElement).ClearValue(Avalonia.Automation.AutomationProperties.HeadingLevelProperty);
+                    ((global::Avalonia.StyledElement)parentElement).ClearValue(global::Avalonia.Automation.AutomationProperties.HeadingLevelProperty);
                 }
                 else
                 {
-                    Avalonia.Automation.AutomationProperties.SetHeadingLevel((Avalonia.StyledElement)parentElement, HeadingLevel);
+                    global::Avalonia.Automation.AutomationProperties.SetHeadingLevel((global::Avalonia.StyledElement)parentElement, HeadingLevel);
                 }
                 
-                if (HelpText == Avalonia.Automation.AutomationProperties.HelpTextProperty.GetDefaultValue(parentElement.GetType()))
+                if (HelpText == global::Avalonia.Automation.AutomationProperties.HelpTextProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.StyledElement)parentElement).ClearValue(Avalonia.Automation.AutomationProperties.HelpTextProperty);
+                    ((global::Avalonia.StyledElement)parentElement).ClearValue(global::Avalonia.Automation.AutomationProperties.HelpTextProperty);
                 }
                 else
                 {
-                    Avalonia.Automation.AutomationProperties.SetHelpText((Avalonia.StyledElement)parentElement, HelpText);
+                    global::Avalonia.Automation.AutomationProperties.SetHelpText((global::Avalonia.StyledElement)parentElement, HelpText);
                 }
                 
-                if (IsColumnHeader == Avalonia.Automation.AutomationProperties.IsColumnHeaderProperty.GetDefaultValue(parentElement.GetType()))
+                if (IsColumnHeader == global::Avalonia.Automation.AutomationProperties.IsColumnHeaderProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.StyledElement)parentElement).ClearValue(Avalonia.Automation.AutomationProperties.IsColumnHeaderProperty);
+                    ((global::Avalonia.StyledElement)parentElement).ClearValue(global::Avalonia.Automation.AutomationProperties.IsColumnHeaderProperty);
                 }
                 else
                 {
-                    Avalonia.Automation.AutomationProperties.SetIsColumnHeader((Avalonia.StyledElement)parentElement, IsColumnHeader);
+                    global::Avalonia.Automation.AutomationProperties.SetIsColumnHeader((global::Avalonia.StyledElement)parentElement, IsColumnHeader);
                 }
                 
-                if (IsControlElementOverride == Avalonia.Automation.AutomationProperties.IsControlElementOverrideProperty.GetDefaultValue(parentElement.GetType()))
+                if (IsControlElementOverride == global::Avalonia.Automation.AutomationProperties.IsControlElementOverrideProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.StyledElement)parentElement).ClearValue(Avalonia.Automation.AutomationProperties.IsControlElementOverrideProperty);
+                    ((global::Avalonia.StyledElement)parentElement).ClearValue(global::Avalonia.Automation.AutomationProperties.IsControlElementOverrideProperty);
                 }
                 else
                 {
-                    Avalonia.Automation.AutomationProperties.SetIsControlElementOverride((Avalonia.StyledElement)parentElement, IsControlElementOverride);
+                    global::Avalonia.Automation.AutomationProperties.SetIsControlElementOverride((global::Avalonia.StyledElement)parentElement, IsControlElementOverride);
                 }
                 
-                if (IsOffscreenBehavior == Avalonia.Automation.AutomationProperties.IsOffscreenBehaviorProperty.GetDefaultValue(parentElement.GetType()))
+                if (IsOffscreenBehavior == global::Avalonia.Automation.AutomationProperties.IsOffscreenBehaviorProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.StyledElement)parentElement).ClearValue(Avalonia.Automation.AutomationProperties.IsOffscreenBehaviorProperty);
+                    ((global::Avalonia.StyledElement)parentElement).ClearValue(global::Avalonia.Automation.AutomationProperties.IsOffscreenBehaviorProperty);
                 }
                 else
                 {
-                    Avalonia.Automation.AutomationProperties.SetIsOffscreenBehavior((Avalonia.StyledElement)parentElement, IsOffscreenBehavior);
+                    global::Avalonia.Automation.AutomationProperties.SetIsOffscreenBehavior((global::Avalonia.StyledElement)parentElement, IsOffscreenBehavior);
                 }
                 
-                if (IsRequiredForForm == Avalonia.Automation.AutomationProperties.IsRequiredForFormProperty.GetDefaultValue(parentElement.GetType()))
+                if (IsRequiredForForm == global::Avalonia.Automation.AutomationProperties.IsRequiredForFormProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.StyledElement)parentElement).ClearValue(Avalonia.Automation.AutomationProperties.IsRequiredForFormProperty);
+                    ((global::Avalonia.StyledElement)parentElement).ClearValue(global::Avalonia.Automation.AutomationProperties.IsRequiredForFormProperty);
                 }
                 else
                 {
-                    Avalonia.Automation.AutomationProperties.SetIsRequiredForForm((Avalonia.StyledElement)parentElement, IsRequiredForForm);
+                    global::Avalonia.Automation.AutomationProperties.SetIsRequiredForForm((global::Avalonia.StyledElement)parentElement, IsRequiredForForm);
                 }
                 
-                if (IsRowHeader == Avalonia.Automation.AutomationProperties.IsRowHeaderProperty.GetDefaultValue(parentElement.GetType()))
+                if (IsRowHeader == global::Avalonia.Automation.AutomationProperties.IsRowHeaderProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.StyledElement)parentElement).ClearValue(Avalonia.Automation.AutomationProperties.IsRowHeaderProperty);
+                    ((global::Avalonia.StyledElement)parentElement).ClearValue(global::Avalonia.Automation.AutomationProperties.IsRowHeaderProperty);
                 }
                 else
                 {
-                    Avalonia.Automation.AutomationProperties.SetIsRowHeader((Avalonia.StyledElement)parentElement, IsRowHeader);
+                    global::Avalonia.Automation.AutomationProperties.SetIsRowHeader((global::Avalonia.StyledElement)parentElement, IsRowHeader);
                 }
                 
-                if (ItemStatus == Avalonia.Automation.AutomationProperties.ItemStatusProperty.GetDefaultValue(parentElement.GetType()))
+                if (ItemStatus == global::Avalonia.Automation.AutomationProperties.ItemStatusProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.StyledElement)parentElement).ClearValue(Avalonia.Automation.AutomationProperties.ItemStatusProperty);
+                    ((global::Avalonia.StyledElement)parentElement).ClearValue(global::Avalonia.Automation.AutomationProperties.ItemStatusProperty);
                 }
                 else
                 {
-                    Avalonia.Automation.AutomationProperties.SetItemStatus((Avalonia.StyledElement)parentElement, ItemStatus);
+                    global::Avalonia.Automation.AutomationProperties.SetItemStatus((global::Avalonia.StyledElement)parentElement, ItemStatus);
                 }
                 
-                if (ItemType == Avalonia.Automation.AutomationProperties.ItemTypeProperty.GetDefaultValue(parentElement.GetType()))
+                if (ItemType == global::Avalonia.Automation.AutomationProperties.ItemTypeProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.StyledElement)parentElement).ClearValue(Avalonia.Automation.AutomationProperties.ItemTypeProperty);
+                    ((global::Avalonia.StyledElement)parentElement).ClearValue(global::Avalonia.Automation.AutomationProperties.ItemTypeProperty);
                 }
                 else
                 {
-                    Avalonia.Automation.AutomationProperties.SetItemType((Avalonia.StyledElement)parentElement, ItemType);
+                    global::Avalonia.Automation.AutomationProperties.SetItemType((global::Avalonia.StyledElement)parentElement, ItemType);
                 }
                 
-                if (LabeledBy == Avalonia.Automation.AutomationProperties.LabeledByProperty.GetDefaultValue(parentElement.GetType()))
+                if (LabeledBy == global::Avalonia.Automation.AutomationProperties.LabeledByProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.StyledElement)parentElement).ClearValue(Avalonia.Automation.AutomationProperties.LabeledByProperty);
+                    ((global::Avalonia.StyledElement)parentElement).ClearValue(global::Avalonia.Automation.AutomationProperties.LabeledByProperty);
                 }
                 else
                 {
-                    Avalonia.Automation.AutomationProperties.SetLabeledBy((Avalonia.StyledElement)parentElement, LabeledBy);
+                    global::Avalonia.Automation.AutomationProperties.SetLabeledBy((global::Avalonia.StyledElement)parentElement, LabeledBy);
                 }
                 
-                if (LandmarkType == Avalonia.Automation.AutomationProperties.LandmarkTypeProperty.GetDefaultValue(parentElement.GetType()))
+                if (LandmarkType == global::Avalonia.Automation.AutomationProperties.LandmarkTypeProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.StyledElement)parentElement).ClearValue(Avalonia.Automation.AutomationProperties.LandmarkTypeProperty);
+                    ((global::Avalonia.StyledElement)parentElement).ClearValue(global::Avalonia.Automation.AutomationProperties.LandmarkTypeProperty);
                 }
                 else
                 {
-                    Avalonia.Automation.AutomationProperties.SetLandmarkType((Avalonia.StyledElement)parentElement, LandmarkType);
+                    global::Avalonia.Automation.AutomationProperties.SetLandmarkType((global::Avalonia.StyledElement)parentElement, LandmarkType);
                 }
                 
-                if (LiveSetting == Avalonia.Automation.AutomationProperties.LiveSettingProperty.GetDefaultValue(parentElement.GetType()))
+                if (LiveSetting == global::Avalonia.Automation.AutomationProperties.LiveSettingProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.StyledElement)parentElement).ClearValue(Avalonia.Automation.AutomationProperties.LiveSettingProperty);
+                    ((global::Avalonia.StyledElement)parentElement).ClearValue(global::Avalonia.Automation.AutomationProperties.LiveSettingProperty);
                 }
                 else
                 {
-                    Avalonia.Automation.AutomationProperties.SetLiveSetting((Avalonia.StyledElement)parentElement, LiveSetting);
+                    global::Avalonia.Automation.AutomationProperties.SetLiveSetting((global::Avalonia.StyledElement)parentElement, LiveSetting);
                 }
                 
-                if (Name == Avalonia.Automation.AutomationProperties.NameProperty.GetDefaultValue(parentElement.GetType()))
+                if (Name == global::Avalonia.Automation.AutomationProperties.NameProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.StyledElement)parentElement).ClearValue(Avalonia.Automation.AutomationProperties.NameProperty);
+                    ((global::Avalonia.StyledElement)parentElement).ClearValue(global::Avalonia.Automation.AutomationProperties.NameProperty);
                 }
                 else
                 {
-                    Avalonia.Automation.AutomationProperties.SetName((Avalonia.StyledElement)parentElement, Name);
+                    global::Avalonia.Automation.AutomationProperties.SetName((global::Avalonia.StyledElement)parentElement, Name);
                 }
                 
-                if (PositionInSet == Avalonia.Automation.AutomationProperties.PositionInSetProperty.GetDefaultValue(parentElement.GetType()))
+                if (PositionInSet == global::Avalonia.Automation.AutomationProperties.PositionInSetProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.StyledElement)parentElement).ClearValue(Avalonia.Automation.AutomationProperties.PositionInSetProperty);
+                    ((global::Avalonia.StyledElement)parentElement).ClearValue(global::Avalonia.Automation.AutomationProperties.PositionInSetProperty);
                 }
                 else
                 {
-                    Avalonia.Automation.AutomationProperties.SetPositionInSet((Avalonia.StyledElement)parentElement, PositionInSet);
+                    global::Avalonia.Automation.AutomationProperties.SetPositionInSet((global::Avalonia.StyledElement)parentElement, PositionInSet);
                 }
                 
-                if (SizeOfSet == Avalonia.Automation.AutomationProperties.SizeOfSetProperty.GetDefaultValue(parentElement.GetType()))
+                if (SizeOfSet == global::Avalonia.Automation.AutomationProperties.SizeOfSetProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.StyledElement)parentElement).ClearValue(Avalonia.Automation.AutomationProperties.SizeOfSetProperty);
+                    ((global::Avalonia.StyledElement)parentElement).ClearValue(global::Avalonia.Automation.AutomationProperties.SizeOfSetProperty);
                 }
                 else
                 {
-                    Avalonia.Automation.AutomationProperties.SetSizeOfSet((Avalonia.StyledElement)parentElement, SizeOfSet);
+                    global::Avalonia.Automation.AutomationProperties.SetSizeOfSet((global::Avalonia.StyledElement)parentElement, SizeOfSet);
                 }
                 
             }
@@ -963,32 +965,32 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                AcceleratorKey = _setParameters.Contains(nameof(AcceleratorKey)) ? AcceleratorKey : Avalonia.Automation.AutomationProperties.AcceleratorKeyProperty.GetDefaultValue(parentType);
-                AccessibilityView = _setParameters.Contains(nameof(AccessibilityView)) ? AccessibilityView : Avalonia.Automation.AutomationProperties.AccessibilityViewProperty.GetDefaultValue(parentType);
-                AccessKey = _setParameters.Contains(nameof(AccessKey)) ? AccessKey : Avalonia.Automation.AutomationProperties.AccessKeyProperty.GetDefaultValue(parentType);
-                AutomationId = _setParameters.Contains(nameof(AutomationId)) ? AutomationId : Avalonia.Automation.AutomationProperties.AutomationIdProperty.GetDefaultValue(parentType);
-                ClassNameOverride = _setParameters.Contains(nameof(ClassNameOverride)) ? ClassNameOverride : Avalonia.Automation.AutomationProperties.ClassNameOverrideProperty.GetDefaultValue(parentType);
-                ControlTypeOverride = _setParameters.Contains(nameof(ControlTypeOverride)) ? ControlTypeOverride : Avalonia.Automation.AutomationProperties.ControlTypeOverrideProperty.GetDefaultValue(parentType);
-                HeadingLevel = _setParameters.Contains(nameof(HeadingLevel)) ? HeadingLevel : Avalonia.Automation.AutomationProperties.HeadingLevelProperty.GetDefaultValue(parentType);
-                HelpText = _setParameters.Contains(nameof(HelpText)) ? HelpText : Avalonia.Automation.AutomationProperties.HelpTextProperty.GetDefaultValue(parentType);
-                IsColumnHeader = _setParameters.Contains(nameof(IsColumnHeader)) ? IsColumnHeader : Avalonia.Automation.AutomationProperties.IsColumnHeaderProperty.GetDefaultValue(parentType);
-                IsControlElementOverride = _setParameters.Contains(nameof(IsControlElementOverride)) ? IsControlElementOverride : Avalonia.Automation.AutomationProperties.IsControlElementOverrideProperty.GetDefaultValue(parentType);
-                IsOffscreenBehavior = _setParameters.Contains(nameof(IsOffscreenBehavior)) ? IsOffscreenBehavior : Avalonia.Automation.AutomationProperties.IsOffscreenBehaviorProperty.GetDefaultValue(parentType);
-                IsRequiredForForm = _setParameters.Contains(nameof(IsRequiredForForm)) ? IsRequiredForForm : Avalonia.Automation.AutomationProperties.IsRequiredForFormProperty.GetDefaultValue(parentType);
-                IsRowHeader = _setParameters.Contains(nameof(IsRowHeader)) ? IsRowHeader : Avalonia.Automation.AutomationProperties.IsRowHeaderProperty.GetDefaultValue(parentType);
-                ItemStatus = _setParameters.Contains(nameof(ItemStatus)) ? ItemStatus : Avalonia.Automation.AutomationProperties.ItemStatusProperty.GetDefaultValue(parentType);
-                ItemType = _setParameters.Contains(nameof(ItemType)) ? ItemType : Avalonia.Automation.AutomationProperties.ItemTypeProperty.GetDefaultValue(parentType);
-                LabeledBy = _setParameters.Contains(nameof(LabeledBy)) ? LabeledBy : Avalonia.Automation.AutomationProperties.LabeledByProperty.GetDefaultValue(parentType);
-                LandmarkType = _setParameters.Contains(nameof(LandmarkType)) ? LandmarkType : Avalonia.Automation.AutomationProperties.LandmarkTypeProperty.GetDefaultValue(parentType);
-                LiveSetting = _setParameters.Contains(nameof(LiveSetting)) ? LiveSetting : Avalonia.Automation.AutomationProperties.LiveSettingProperty.GetDefaultValue(parentType);
-                Name = _setParameters.Contains(nameof(Name)) ? Name : Avalonia.Automation.AutomationProperties.NameProperty.GetDefaultValue(parentType);
-                PositionInSet = _setParameters.Contains(nameof(PositionInSet)) ? PositionInSet : Avalonia.Automation.AutomationProperties.PositionInSetProperty.GetDefaultValue(parentType);
-                SizeOfSet = _setParameters.Contains(nameof(SizeOfSet)) ? SizeOfSet : Avalonia.Automation.AutomationProperties.SizeOfSetProperty.GetDefaultValue(parentType);
+                AcceleratorKey = _setParameters.Contains(nameof(AcceleratorKey)) ? AcceleratorKey : global::Avalonia.Automation.AutomationProperties.AcceleratorKeyProperty.GetDefaultValue(parentType);
+                AccessibilityView = _setParameters.Contains(nameof(AccessibilityView)) ? AccessibilityView : global::Avalonia.Automation.AutomationProperties.AccessibilityViewProperty.GetDefaultValue(parentType);
+                AccessKey = _setParameters.Contains(nameof(AccessKey)) ? AccessKey : global::Avalonia.Automation.AutomationProperties.AccessKeyProperty.GetDefaultValue(parentType);
+                AutomationId = _setParameters.Contains(nameof(AutomationId)) ? AutomationId : global::Avalonia.Automation.AutomationProperties.AutomationIdProperty.GetDefaultValue(parentType);
+                ClassNameOverride = _setParameters.Contains(nameof(ClassNameOverride)) ? ClassNameOverride : global::Avalonia.Automation.AutomationProperties.ClassNameOverrideProperty.GetDefaultValue(parentType);
+                ControlTypeOverride = _setParameters.Contains(nameof(ControlTypeOverride)) ? ControlTypeOverride : global::Avalonia.Automation.AutomationProperties.ControlTypeOverrideProperty.GetDefaultValue(parentType);
+                HeadingLevel = _setParameters.Contains(nameof(HeadingLevel)) ? HeadingLevel : global::Avalonia.Automation.AutomationProperties.HeadingLevelProperty.GetDefaultValue(parentType);
+                HelpText = _setParameters.Contains(nameof(HelpText)) ? HelpText : global::Avalonia.Automation.AutomationProperties.HelpTextProperty.GetDefaultValue(parentType);
+                IsColumnHeader = _setParameters.Contains(nameof(IsColumnHeader)) ? IsColumnHeader : global::Avalonia.Automation.AutomationProperties.IsColumnHeaderProperty.GetDefaultValue(parentType);
+                IsControlElementOverride = _setParameters.Contains(nameof(IsControlElementOverride)) ? IsControlElementOverride : global::Avalonia.Automation.AutomationProperties.IsControlElementOverrideProperty.GetDefaultValue(parentType);
+                IsOffscreenBehavior = _setParameters.Contains(nameof(IsOffscreenBehavior)) ? IsOffscreenBehavior : global::Avalonia.Automation.AutomationProperties.IsOffscreenBehaviorProperty.GetDefaultValue(parentType);
+                IsRequiredForForm = _setParameters.Contains(nameof(IsRequiredForForm)) ? IsRequiredForForm : global::Avalonia.Automation.AutomationProperties.IsRequiredForFormProperty.GetDefaultValue(parentType);
+                IsRowHeader = _setParameters.Contains(nameof(IsRowHeader)) ? IsRowHeader : global::Avalonia.Automation.AutomationProperties.IsRowHeaderProperty.GetDefaultValue(parentType);
+                ItemStatus = _setParameters.Contains(nameof(ItemStatus)) ? ItemStatus : global::Avalonia.Automation.AutomationProperties.ItemStatusProperty.GetDefaultValue(parentType);
+                ItemType = _setParameters.Contains(nameof(ItemType)) ? ItemType : global::Avalonia.Automation.AutomationProperties.ItemTypeProperty.GetDefaultValue(parentType);
+                LabeledBy = _setParameters.Contains(nameof(LabeledBy)) ? LabeledBy : global::Avalonia.Automation.AutomationProperties.LabeledByProperty.GetDefaultValue(parentType);
+                LandmarkType = _setParameters.Contains(nameof(LandmarkType)) ? LandmarkType : global::Avalonia.Automation.AutomationProperties.LandmarkTypeProperty.GetDefaultValue(parentType);
+                LiveSetting = _setParameters.Contains(nameof(LiveSetting)) ? LiveSetting : global::Avalonia.Automation.AutomationProperties.LiveSettingProperty.GetDefaultValue(parentType);
+                Name = _setParameters.Contains(nameof(Name)) ? Name : global::Avalonia.Automation.AutomationProperties.NameProperty.GetDefaultValue(parentType);
+                PositionInSet = _setParameters.Contains(nameof(PositionInSet)) ? PositionInSet : global::Avalonia.Automation.AutomationProperties.PositionInSetProperty.GetDefaultValue(parentType);
+                SizeOfSet = _setParameters.Contains(nameof(SizeOfSet)) ? SizeOfSet : global::Avalonia.Automation.AutomationProperties.SizeOfSetProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }
 
-            _parent = (Avalonia.StyledElement)parentElement;
+            _parent = (global::Avalonia.StyledElement)parentElement;
         }
         
         
@@ -997,27 +999,27 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                AcceleratorKey = Avalonia.Automation.AutomationProperties.AcceleratorKeyProperty.GetDefaultValue(parentType);
-                AccessibilityView = Avalonia.Automation.AutomationProperties.AccessibilityViewProperty.GetDefaultValue(parentType);
-                AccessKey = Avalonia.Automation.AutomationProperties.AccessKeyProperty.GetDefaultValue(parentType);
-                AutomationId = Avalonia.Automation.AutomationProperties.AutomationIdProperty.GetDefaultValue(parentType);
-                ClassNameOverride = Avalonia.Automation.AutomationProperties.ClassNameOverrideProperty.GetDefaultValue(parentType);
-                ControlTypeOverride = Avalonia.Automation.AutomationProperties.ControlTypeOverrideProperty.GetDefaultValue(parentType);
-                HeadingLevel = Avalonia.Automation.AutomationProperties.HeadingLevelProperty.GetDefaultValue(parentType);
-                HelpText = Avalonia.Automation.AutomationProperties.HelpTextProperty.GetDefaultValue(parentType);
-                IsColumnHeader = Avalonia.Automation.AutomationProperties.IsColumnHeaderProperty.GetDefaultValue(parentType);
-                IsControlElementOverride = Avalonia.Automation.AutomationProperties.IsControlElementOverrideProperty.GetDefaultValue(parentType);
-                IsOffscreenBehavior = Avalonia.Automation.AutomationProperties.IsOffscreenBehaviorProperty.GetDefaultValue(parentType);
-                IsRequiredForForm = Avalonia.Automation.AutomationProperties.IsRequiredForFormProperty.GetDefaultValue(parentType);
-                IsRowHeader = Avalonia.Automation.AutomationProperties.IsRowHeaderProperty.GetDefaultValue(parentType);
-                ItemStatus = Avalonia.Automation.AutomationProperties.ItemStatusProperty.GetDefaultValue(parentType);
-                ItemType = Avalonia.Automation.AutomationProperties.ItemTypeProperty.GetDefaultValue(parentType);
-                LabeledBy = Avalonia.Automation.AutomationProperties.LabeledByProperty.GetDefaultValue(parentType);
-                LandmarkType = Avalonia.Automation.AutomationProperties.LandmarkTypeProperty.GetDefaultValue(parentType);
-                LiveSetting = Avalonia.Automation.AutomationProperties.LiveSettingProperty.GetDefaultValue(parentType);
-                Name = Avalonia.Automation.AutomationProperties.NameProperty.GetDefaultValue(parentType);
-                PositionInSet = Avalonia.Automation.AutomationProperties.PositionInSetProperty.GetDefaultValue(parentType);
-                SizeOfSet = Avalonia.Automation.AutomationProperties.SizeOfSetProperty.GetDefaultValue(parentType);
+                AcceleratorKey = global::Avalonia.Automation.AutomationProperties.AcceleratorKeyProperty.GetDefaultValue(parentType);
+                AccessibilityView = global::Avalonia.Automation.AutomationProperties.AccessibilityViewProperty.GetDefaultValue(parentType);
+                AccessKey = global::Avalonia.Automation.AutomationProperties.AccessKeyProperty.GetDefaultValue(parentType);
+                AutomationId = global::Avalonia.Automation.AutomationProperties.AutomationIdProperty.GetDefaultValue(parentType);
+                ClassNameOverride = global::Avalonia.Automation.AutomationProperties.ClassNameOverrideProperty.GetDefaultValue(parentType);
+                ControlTypeOverride = global::Avalonia.Automation.AutomationProperties.ControlTypeOverrideProperty.GetDefaultValue(parentType);
+                HeadingLevel = global::Avalonia.Automation.AutomationProperties.HeadingLevelProperty.GetDefaultValue(parentType);
+                HelpText = global::Avalonia.Automation.AutomationProperties.HelpTextProperty.GetDefaultValue(parentType);
+                IsColumnHeader = global::Avalonia.Automation.AutomationProperties.IsColumnHeaderProperty.GetDefaultValue(parentType);
+                IsControlElementOverride = global::Avalonia.Automation.AutomationProperties.IsControlElementOverrideProperty.GetDefaultValue(parentType);
+                IsOffscreenBehavior = global::Avalonia.Automation.AutomationProperties.IsOffscreenBehaviorProperty.GetDefaultValue(parentType);
+                IsRequiredForForm = global::Avalonia.Automation.AutomationProperties.IsRequiredForFormProperty.GetDefaultValue(parentType);
+                IsRowHeader = global::Avalonia.Automation.AutomationProperties.IsRowHeaderProperty.GetDefaultValue(parentType);
+                ItemStatus = global::Avalonia.Automation.AutomationProperties.ItemStatusProperty.GetDefaultValue(parentType);
+                ItemType = global::Avalonia.Automation.AutomationProperties.ItemTypeProperty.GetDefaultValue(parentType);
+                LabeledBy = global::Avalonia.Automation.AutomationProperties.LabeledByProperty.GetDefaultValue(parentType);
+                LandmarkType = global::Avalonia.Automation.AutomationProperties.LandmarkTypeProperty.GetDefaultValue(parentType);
+                LiveSetting = global::Avalonia.Automation.AutomationProperties.LiveSettingProperty.GetDefaultValue(parentType);
+                Name = global::Avalonia.Automation.AutomationProperties.NameProperty.GetDefaultValue(parentType);
+                PositionInSet = global::Avalonia.Automation.AutomationProperties.PositionInSetProperty.GetDefaultValue(parentType);
+                SizeOfSet = global::Avalonia.Automation.AutomationProperties.SizeOfSetProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }

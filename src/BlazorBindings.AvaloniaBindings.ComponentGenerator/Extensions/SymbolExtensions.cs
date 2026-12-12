@@ -96,6 +96,16 @@ internal static class SymbolExtensions
         }
     }
 
+    /// <summary>
+    /// The full name with a <c>global::</c> prefix. Use it in generated code that sits inside a components namespace:
+    /// a consumer type such as <c>MyApp.Controls.Badge</c> would otherwise resolve <c>MyApp</c> to the generated
+    /// sibling namespace <c>BlazorBindings.AvaloniaBindings.Elements.MyApp</c>.
+    /// </summary>
+    public static string GetGlobalFullName(this INamespaceOrTypeSymbol namespaceOrType)
+    {
+        return "global::" + namespaceOrType.GetFullName();
+    }
+
     public static bool IsHidingMember(this ISymbol symbol)
     {
         var currentType = symbol.ContainingType?.BaseType;

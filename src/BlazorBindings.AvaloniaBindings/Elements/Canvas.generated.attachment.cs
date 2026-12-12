@@ -7,6 +7,8 @@
 
 
 
+#pragma warning disable CA2252
+
 namespace BlazorBindings.AvaloniaBindings.Elements
 {
     
@@ -24,7 +26,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.Canvas.SetBottom((Avalonia.AvaloniaObject)element, (double)Convert.ChangeType(value, typeof(double)));
+                        global::Avalonia.Controls.Canvas.SetBottom((global::Avalonia.AvaloniaObject)element, (double)Convert.ChangeType(value, typeof(double)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("Canvas.Left",
@@ -36,7 +38,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.Canvas.SetLeft((Avalonia.AvaloniaObject)element, (double)Convert.ChangeType(value, typeof(double)));
+                        global::Avalonia.Controls.Canvas.SetLeft((global::Avalonia.AvaloniaObject)element, (double)Convert.ChangeType(value, typeof(double)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("Canvas.Right",
@@ -48,7 +50,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.Canvas.SetRight((Avalonia.AvaloniaObject)element, (double)Convert.ChangeType(value, typeof(double)));
+                        global::Avalonia.Controls.Canvas.SetRight((global::Avalonia.AvaloniaObject)element, (double)Convert.ChangeType(value, typeof(double)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("Canvas.Top",
@@ -60,7 +62,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.Canvas.SetTop((Avalonia.AvaloniaObject)element, (double)Convert.ChangeType(value, typeof(double)));
+                        global::Avalonia.Controls.Canvas.SetTop((global::Avalonia.AvaloniaObject)element, (double)Convert.ChangeType(value, typeof(double)));
                     }
                 });
         }
@@ -128,7 +130,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// </summary>
         [Parameter] public double Top { get; set; }
 
-        private Avalonia.AvaloniaObject _parent;
+        private global::Avalonia.AvaloniaObject _parent;
 
         // Names of the parameters the component was given explicitly; the others fall back to the
         // attached property's default when attached (a value equal to the CLR default can be intended).
@@ -187,40 +189,40 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             if (parentElement is not null)
             {
-                if (Bottom == Avalonia.Controls.Canvas.BottomProperty.GetDefaultValue(parentElement.GetType()))
+                if (Bottom == global::Avalonia.Controls.Canvas.BottomProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.AvaloniaObject)parentElement).ClearValue(Avalonia.Controls.Canvas.BottomProperty);
+                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.Canvas.BottomProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.Canvas.SetBottom((Avalonia.AvaloniaObject)parentElement, Bottom);
+                    global::Avalonia.Controls.Canvas.SetBottom((global::Avalonia.AvaloniaObject)parentElement, Bottom);
                 }
                 
-                if (Left == Avalonia.Controls.Canvas.LeftProperty.GetDefaultValue(parentElement.GetType()))
+                if (Left == global::Avalonia.Controls.Canvas.LeftProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.AvaloniaObject)parentElement).ClearValue(Avalonia.Controls.Canvas.LeftProperty);
+                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.Canvas.LeftProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.Canvas.SetLeft((Avalonia.AvaloniaObject)parentElement, Left);
+                    global::Avalonia.Controls.Canvas.SetLeft((global::Avalonia.AvaloniaObject)parentElement, Left);
                 }
                 
-                if (Right == Avalonia.Controls.Canvas.RightProperty.GetDefaultValue(parentElement.GetType()))
+                if (Right == global::Avalonia.Controls.Canvas.RightProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.AvaloniaObject)parentElement).ClearValue(Avalonia.Controls.Canvas.RightProperty);
+                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.Canvas.RightProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.Canvas.SetRight((Avalonia.AvaloniaObject)parentElement, Right);
+                    global::Avalonia.Controls.Canvas.SetRight((global::Avalonia.AvaloniaObject)parentElement, Right);
                 }
                 
-                if (Top == Avalonia.Controls.Canvas.TopProperty.GetDefaultValue(parentElement.GetType()))
+                if (Top == global::Avalonia.Controls.Canvas.TopProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.AvaloniaObject)parentElement).ClearValue(Avalonia.Controls.Canvas.TopProperty);
+                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.Canvas.TopProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.Canvas.SetTop((Avalonia.AvaloniaObject)parentElement, Top);
+                    global::Avalonia.Controls.Canvas.SetTop((global::Avalonia.AvaloniaObject)parentElement, Top);
                 }
                 
             }
@@ -231,15 +233,15 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                Bottom = _setParameters.Contains(nameof(Bottom)) ? Bottom : Avalonia.Controls.Canvas.BottomProperty.GetDefaultValue(parentType);
-                Left = _setParameters.Contains(nameof(Left)) ? Left : Avalonia.Controls.Canvas.LeftProperty.GetDefaultValue(parentType);
-                Right = _setParameters.Contains(nameof(Right)) ? Right : Avalonia.Controls.Canvas.RightProperty.GetDefaultValue(parentType);
-                Top = _setParameters.Contains(nameof(Top)) ? Top : Avalonia.Controls.Canvas.TopProperty.GetDefaultValue(parentType);
+                Bottom = _setParameters.Contains(nameof(Bottom)) ? Bottom : global::Avalonia.Controls.Canvas.BottomProperty.GetDefaultValue(parentType);
+                Left = _setParameters.Contains(nameof(Left)) ? Left : global::Avalonia.Controls.Canvas.LeftProperty.GetDefaultValue(parentType);
+                Right = _setParameters.Contains(nameof(Right)) ? Right : global::Avalonia.Controls.Canvas.RightProperty.GetDefaultValue(parentType);
+                Top = _setParameters.Contains(nameof(Top)) ? Top : global::Avalonia.Controls.Canvas.TopProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }
 
-            _parent = (Avalonia.AvaloniaObject)parentElement;
+            _parent = (global::Avalonia.AvaloniaObject)parentElement;
         }
         
         
@@ -248,10 +250,10 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                Bottom = Avalonia.Controls.Canvas.BottomProperty.GetDefaultValue(parentType);
-                Left = Avalonia.Controls.Canvas.LeftProperty.GetDefaultValue(parentType);
-                Right = Avalonia.Controls.Canvas.RightProperty.GetDefaultValue(parentType);
-                Top = Avalonia.Controls.Canvas.TopProperty.GetDefaultValue(parentType);
+                Bottom = global::Avalonia.Controls.Canvas.BottomProperty.GetDefaultValue(parentType);
+                Left = global::Avalonia.Controls.Canvas.LeftProperty.GetDefaultValue(parentType);
+                Right = global::Avalonia.Controls.Canvas.RightProperty.GetDefaultValue(parentType);
+                Top = global::Avalonia.Controls.Canvas.TopProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }

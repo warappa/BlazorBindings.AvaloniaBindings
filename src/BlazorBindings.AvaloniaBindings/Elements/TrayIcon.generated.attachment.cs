@@ -7,6 +7,8 @@
 
 
 
+#pragma warning disable CA2252
+
 namespace BlazorBindings.AvaloniaBindings.Elements
 {
     
@@ -24,7 +26,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.TrayIcon.SetIcons((Avalonia.Application)element, (AC.TrayIcons)Convert.ChangeType(value, typeof(AC.TrayIcons)));
+                        global::Avalonia.Controls.TrayIcon.SetIcons((global::Avalonia.Application)element, (AC.TrayIcons)Convert.ChangeType(value, typeof(AC.TrayIcons)));
                     }
                 });
         }
@@ -50,7 +52,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// </summary>
         [Parameter] public AC.TrayIcons Icons { get; set; }
 
-        private Avalonia.Application _parent;
+        private global::Avalonia.Application _parent;
 
         // Names of the parameters the component was given explicitly; the others fall back to the
         // attached property's default when attached (a value equal to the CLR default can be intended).
@@ -85,13 +87,13 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             if (parentElement is not null)
             {
-                if (Icons == Avalonia.Controls.TrayIcon.IconsProperty.GetDefaultValue(parentElement.GetType()))
+                if (Icons == global::Avalonia.Controls.TrayIcon.IconsProperty.GetDefaultValue(parentElement.GetType()))
                 {
-                    ((Avalonia.Application)parentElement).ClearValue(Avalonia.Controls.TrayIcon.IconsProperty);
+                    ((global::Avalonia.Application)parentElement).ClearValue(global::Avalonia.Controls.TrayIcon.IconsProperty);
                 }
                 else
                 {
-                    Avalonia.Controls.TrayIcon.SetIcons((Avalonia.Application)parentElement, Icons);
+                    global::Avalonia.Controls.TrayIcon.SetIcons((global::Avalonia.Application)parentElement, Icons);
                 }
                 
             }
@@ -102,12 +104,12 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                Icons = _setParameters.Contains(nameof(Icons)) ? Icons : Avalonia.Controls.TrayIcon.IconsProperty.GetDefaultValue(parentType);
+                Icons = _setParameters.Contains(nameof(Icons)) ? Icons : global::Avalonia.Controls.TrayIcon.IconsProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }
 
-            _parent = (Avalonia.Application)parentElement;
+            _parent = (global::Avalonia.Application)parentElement;
         }
         
         
@@ -116,7 +118,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             var parentType = parentElement?.GetType();
             if (parentType is not null)
             {
-                Icons = Avalonia.Controls.TrayIcon.IconsProperty.GetDefaultValue(parentType);
+                Icons = global::Avalonia.Controls.TrayIcon.IconsProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
             }
