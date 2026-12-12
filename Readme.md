@@ -134,6 +134,42 @@ Put a `NavigationPage` into your app, e.g. as the root component, and navigate w
 - Navigation pages can be nested, e.g. a `TabbedPage` with one `NavigationPage` per tab: `INavigation` and the back button apply to the innermost active one (the selected tab's).
 - `NavigateToAsync("/route")` navigates to components with an `@page` route.
 
+## 🧩 Components Inside XAML Views
+`BlazorHost` is an Avalonia control that renders a Blazor component, so existing XAML apps can adopt Blazor one view
+at a time:
+
+```xml
+<UserControl xmlns:bb="using:BlazorBindings.AvaloniaBindings"
+             xmlns:views="using:MyApp.Views">
+    <bb:BlazorHost ComponentType="{x:Type views:SuppliesView}" />
+</UserControl>
+```
+
+Like an Avalonia view, a component gets its view model from the host's (inherited) `DataContext` if it has a
+`DataContext` parameter. `DataContextComponent<T>` provides a typed one, like `x:DataType`, and re-renders when the
+view model raises `PropertyChanged`:
+
+```razor
+@* SuppliesView.razor *@
+@inherits DataContextComponent<SuppliesViewModel>
+
+<StackPanel>
+    <TextBlock Text="@DataContext.Title" />
+    <Button OnClick="@(() => DataContext.AddCommand.Execute(null))" Content="@("Add")" />
+</StackPanel>
+```
+
+```csharp
+// e.g. in a ViewLocator: the ContentControl showing the view sets its DataContext, as usual
+public Control Build(object? data) => new BlazorHost { ComponentType = typeof(SuppliesView) };
+```
+
+- The app must derive from `BlazorBindingsApplication` (without a `ComponentType`, it renders no root component of its own) and be set up with `UseAvaloniaBlazorBindings`.
+- The component is rendered while the host is in the logical tree and disposed when it's removed. The host passes its `DataContext` even when it's `null` (check for it in views that can be shown without one), and passes a new one to the running component.
+- Other parameters go into `Parameters` (a `DataContext` there takes precedence). Assigning a new dictionary updates the component, which keeps its state. To change the component type and its parameters together, use `SetComponent(type, parameters)`.
+- Inside Razor, `DataContext` is a parameter like any other, e.g. for item view models: `<ItemTemplate><SupplyRow DataContext="context" /></ItemTemplate>`.
+- `DataContextComponent<T>` re-renders the whole component on any property change and watches only its own `DataContext`: give nested view models their own `DataContextComponent`. It subscribes weakly, like Avalonia's bindings, so the view model never keeps a component alive.
+
 ## ⚡ Blazor
 Blazor was originally a technology for interactive web apps. But the authors imagined from the start that it could also be used on-top of any UI framework. This architecture allows us to use Blazor to drive Avalonia controls.
 

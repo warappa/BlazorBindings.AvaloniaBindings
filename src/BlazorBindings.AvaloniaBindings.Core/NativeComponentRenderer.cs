@@ -79,10 +79,35 @@ public abstract class NativeComponentRenderer : Renderer
     /// Removes the specified component from the renderer, causing the component and its
     /// descendants to be disposed.
     /// </summary>
+    /// <exception cref="ArgumentException"><paramref name="component"/> is not a root component of this renderer.</exception>
     public void RemoveRootComponent(IComponent component)
     {
-        var componentId = _rootComponents.LastOrDefault(c => c.Component == component).Id;
+        var componentId = GetRootComponentId(component);
+        _rootComponents.RemoveAll(c => c.Component == component);
         RemoveRootComponent(componentId);
+    }
+
+    /// <summary>
+    /// Supplies new parameters to a root component added with <see cref="AddComponent(Type, IElementHandler, Dictionary{string, object?}?)"/>,
+    /// which then re-renders and keeps its state. Parameters that are not supplied keep their values.
+    /// </summary>
+    /// <exception cref="ArgumentException"><paramref name="component"/> is not a root component of this renderer.</exception>
+    public Task SetRootComponentParametersAsync(IComponent component, Dictionary<string, object?>? parameters)
+    {
+        var componentId = GetRootComponentId(component);
+        var parameterView = parameters?.Count > 0 ? ParameterView.FromDictionary(parameters) : ParameterView.Empty;
+        return Dispatcher.InvokeAsync(() => RenderRootComponentAsync(componentId, parameterView));
+    }
+
+    private int GetRootComponentId(IComponent component)
+    {
+        foreach (var (id, rootComponent) in _rootComponents)
+        {
+            if (rootComponent == component)
+                return id;
+        }
+
+        throw new ArgumentException("The component is not a root component of this renderer.", nameof(component));
     }
 
     protected override Task UpdateDisplayAsync(in RenderBatch renderBatch)

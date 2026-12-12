@@ -1,0 +1,4 @@
+@* Gets its view model from a BlazorHost's inherited DataContext: the host finds the DataContext parameter by reflection. *@
+@inherits DataContextComponent<HostedViewModel>
+
+<TextBlock Tag="@("viewmodel")" Text="@DataContext.Title" />

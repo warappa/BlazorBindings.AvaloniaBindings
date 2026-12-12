@@ -18,6 +18,7 @@ internal static class SmokeTests
 
         await ControlsAsync(app, lifetime, renderer);
         await NavigationAsync(app, lifetime, renderer);
+        await HostAsync(lifetime);
 
         Console.WriteLine(_failures == 0 ? "PASS" : $"FAIL ({_failures} check(s) failed)");
         return _failures == 0 ? 0 : 1;
@@ -67,6 +68,34 @@ internal static class SmokeTests
         var page = ShowMainWindow(lifetime)?.GetLogicalDescendants().OfType<NavigationPage>().FirstOrDefault()?.NavigationStack.LastOrDefault();
         var details = page is null ? null : Find<TextBlock>(page, "details");
         Check(details?.Text == "Details 42", $"URI navigation finds a route-only page and parses its parameter (got: {details?.Text ?? "nothing"})");
+    }
+
+    private static async Task HostAsync(IClassicDesktopStyleApplicationLifetime lifetime)
+    {
+        var host = new BlazorHost
+        {
+            ComponentType = typeof(HostedRoot),
+            Parameters = new Dictionary<string, object?> { [nameof(HostedRoot.Value)] = 7 },
+        };
+        var window = ShowMainWindow(lifetime);
+        if (window is null)
+            return;
+
+        window.Content = new StackPanel { Children = { host } };
+        await Settle();
+
+        var hosted = host.Children.OfType<TextBlock>().FirstOrDefault();
+        Check(hosted?.Text == "Hosted 7", $"BlazorHost renders a component with parameters inside native controls (got: {hosted?.Text ?? "nothing"})");
+
+        var viewModel = new HostedViewModel();
+        var viewModelHost = new BlazorHost { ComponentType = typeof(HostedViewModelView) };
+        window.Content = new ContentControl { DataContext = viewModel, Content = viewModelHost };
+        await Settle();
+        viewModel.Title = "changed";
+        await Settle();
+
+        var title = viewModelHost.Children.OfType<TextBlock>().FirstOrDefault();
+        Check(title?.Text == "changed", $"BlazorHost passes its DataContext, DataContextComponent re-renders on PropertyChanged (got: {title?.Text ?? "nothing"})");
     }
 
     /// <summary>The window the renderer put the root component into; shown so templates materialize.</summary>
