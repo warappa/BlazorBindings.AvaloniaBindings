@@ -9,6 +9,7 @@ using System.Runtime.CompilerServices;
 using Avalonia.Controls.Documents;
 using Avalonia.Controls.Shapes;
 using Avalonia.Animation;
+using Avalonia.Automation;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Controls.Primitives;
@@ -17,6 +18,8 @@ using Avalonia.Controls.Primitives;
 
 [assembly: GenerateComponent(typeof(Application))]
 [assembly: GenerateComponent(typeof(Animatable))]
+// Static class with attached properties only: generates just the attachment file (extension methods + element).
+[assembly: GenerateComponent(typeof(AutomationProperties))]
 //[assembly: GenerateComponent(typeof(AttachedLayout))]
 [assembly: GenerateComponent(typeof(AutoCompleteBox),
     ContentProperties = new[]

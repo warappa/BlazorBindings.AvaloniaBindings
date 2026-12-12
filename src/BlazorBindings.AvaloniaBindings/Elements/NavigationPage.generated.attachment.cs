@@ -36,7 +36,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.NavigationPage.SetBarHeightOverride((Avalonia.Controls.Page)element, (Nullable<double>)Convert.ChangeType(value, typeof(Nullable<double>)));
+                        Avalonia.Controls.NavigationPage.SetBarHeightOverride((Avalonia.Controls.Page)element, value is null ? null : (Nullable<double>)Convert.ChangeType(value, typeof(double)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("NavigationPage.BarLayoutBehavior",
@@ -48,7 +48,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        Avalonia.Controls.NavigationPage.SetBarLayoutBehavior((Avalonia.Controls.Page)element, (Nullable<AC.BarLayoutBehavior>)Convert.ChangeType(value, typeof(Nullable<AC.BarLayoutBehavior>)));
+                        Avalonia.Controls.NavigationPage.SetBarLayoutBehavior((Avalonia.Controls.Page)element, value is null ? null : (Nullable<AC.BarLayoutBehavior>)Convert.ChangeType(value, typeof(AC.BarLayoutBehavior)));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("NavigationPage.BottomCommandBar",
