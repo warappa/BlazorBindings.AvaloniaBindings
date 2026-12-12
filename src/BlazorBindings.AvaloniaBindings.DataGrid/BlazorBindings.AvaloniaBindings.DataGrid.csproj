@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
 		<TargetFrameworks>net10.0</TargetFrameworks>
@@ -25,5 +25,8 @@
 		     this package still get BlazorBindings.AvaloniaBindings' buildTransitive trimming targets. -->
 		<ProjectReference Include="..\BlazorBindings.AvaloniaBindings\BlazorBindings.AvaloniaBindings.csproj" PrivateAssets="none" />
 	</ItemGroup>
+
+	<!-- Generates Elements/**/*.generated*.cs from Properties/AttributeInfo.cs, see the file. -->
+	<Import Project="..\BlazorBindings.AvaloniaBindings.ComponentGenerator\build\GeneratedWrappers.targets" />
 
 </Project>

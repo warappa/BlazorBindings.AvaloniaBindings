@@ -60,7 +60,6 @@ using Avalonia.Controls.Primitives;
     {
         nameof(Decorator.Child)
     })]
-[assembly: GenerateComponent(typeof(DatePicker))]
 [assembly: GenerateComponent(typeof(DockPanel))]
 [assembly: GenerateComponent(typeof(DragDrop))]
 [assembly: GenerateComponent(typeof(DropDownButton))]

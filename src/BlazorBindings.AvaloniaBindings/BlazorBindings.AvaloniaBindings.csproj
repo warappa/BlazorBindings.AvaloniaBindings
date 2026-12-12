@@ -38,7 +38,14 @@
 	<ItemGroup>
 		<!-- Trimming support for consuming apps (keeps @page components for URI navigation), see the file. -->
 		<None Include="buildTransitive\BlazorBindings.AvaloniaBindings.targets" Pack="true" PackagePath="buildTransitive" />
+		<!-- The component generator for apps that wrap their own controls, and its MSBuild support. -->
+		<None Include="buildTransitive\BlazorBindings.AvaloniaBindings.ComponentGenerator.targets" Pack="true" PackagePath="buildTransitive" />
+		<None Include="..\BlazorBindings.AvaloniaBindings.ComponentGenerator\bin\$(Configuration)\netstandard2.0\BlazorBindings.AvaloniaBindings.ComponentGenerator.dll"
+		      Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
 	</ItemGroup>
+
+	<!-- Generates Elements/**/*.generated*.cs from Properties/AttributeInfo.cs, see the file. -->
+	<Import Project="..\BlazorBindings.AvaloniaBindings.ComponentGenerator\build\GeneratedWrappers.targets" />
 	
 	<ItemGroup>
 	  <Folder Include="Elements\Documents\" />

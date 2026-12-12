@@ -39,7 +39,6 @@ dotnet nuget add source ~/NugetLocal --name BlazorBindingsLocal   # once
 |---|---|
 | `BlazorBindings.AvaloniaBindings` | The library: Blazor components for Avalonia's built-in controls |
 | `BlazorBindings.AvaloniaBindings.DataGrid` | Optional: component for `Avalonia.Controls.DataGrid` |
-| `BlazorBindings.AvaloniaBindings.ComponentGenerator` | Optional .NET tool (`dotnet-generate-avalonia-blazor-components`) that generates components for your own controls; use the same version as the library |
 
 ## 🔬 Example: Counter Component
 This is an example on how you use the Blazor UI model to create a **component** (aka. "Blazor UI control").
@@ -175,12 +174,12 @@ The library is trim- and Native AOT-compatible (`PublishTrimmed`, `PublishAot`);
 This repository ships vendor-neutral instructions for AI coding agents ([`AGENTS.md`](AGENTS.md) and skills in [`.agents/skills/`](.agents/skills/)) - see [docs/ai-agents.md](docs/ai-agents.md).
 
 ### 🪛 (Re-)Generate Blazor Wrappers
-Just run `BlazorBindings.AvaloniaBindings.ComponentGenerator` - all wrapper classes in `BlazorBindings.AvaloniaBindings` get updated. Controls from separate Avalonia packages have their own project with its own `Properties/AttributeInfo.cs` (currently `BlazorBindings.AvaloniaBindings.DataGrid`); run the generator for that project too.
+Just build. A source generator (`BlazorBindings.AvaloniaBindings.ComponentGenerator`) creates the wrapper classes on every build of `BlazorBindings.AvaloniaBindings` and writes them to `Elements/**/*.generated*.cs`. Those files are committed, so changes show up in diffs - commit them with the change that caused them (CI checks they are up to date). Controls from separate Avalonia packages have their own project with its own `Properties/AttributeInfo.cs` (currently `BlazorBindings.AvaloniaBindings.DataGrid`).
 
 #### 🌟 Register A New Avalonia Control With The Generator
-- Open `src/BlazorBindings.AvaloniaBindings/AttributeInfo.cs`
+- Open `src/BlazorBindings.AvaloniaBindings/Properties/AttributeInfo.cs`
 - Add new `GenerateComponent` attribute for new UI controls that are not yet supported
-- Run the generator
+- Build
 
 ```csharp
 // Generate `Button` wrapper without further special customizations
@@ -196,7 +195,7 @@ Just run `BlazorBindings.AvaloniaBindings.ComponentGenerator` - all wrapper clas
 ```
 
 ### ✍️ Blazorize Your Own Avalonia Controls
-If you use **3rd party Avalonia controls** or have **self-made Avalonia controls**, the easiest way is to **generate** their wrappers with the component generator tool (`BlazorBindings.AvaloniaBindings.ComponentGenerator`): register them with `[assembly: GenerateComponent(typeof(MyControl))]` in your project and run the tool for it. Step-by-step instructions (also usable by AI coding agents - copy the folder into your repository's `.agents/skills/`) are in [docs/skills/create-avalonia-blazorbinding](docs/skills/create-avalonia-blazorbinding/SKILL.md).
+If you use **3rd party Avalonia controls** or have **self-made Avalonia controls**, the easiest way is to **generate** their wrappers with the component generator, a source generator included in the `BlazorBindings.AvaloniaBindings` package: register them with `[assembly: GenerateComponent(typeof(MyControl))]` in your project and build. If the controls and the `.razor` pages that use them are in the same project, also set `<BlazorBindingsWrappersBeforeCompile>true</BlazorBindingsWrappersBeforeCompile>`. Step-by-step instructions (also usable by AI coding agents - copy the folder into your repository's `.agents/skills/`) are in [docs/skills/create-avalonia-blazorbinding](docs/skills/create-avalonia-blazorbinding/SKILL.md).
 
 You can also write a Blazor wrapper class yourself **by hand**:
 

@@ -1,0 +1,28 @@
+namespace BlazorBindings.AvaloniaBindings.ComponentGenerator.Model;
+
+/// <summary>
+/// An Avalonia attached property (e.g. <c>Canvas.Left</c>) as used by Templates/AttachmentFile.cshtml.
+/// </summary>
+// IsHidden: Hides an attached property of a base type: no handler, extension method or parameter declaration.
+// OwnerName: The owner's name as used in <c>"Owner.Property"</c> keys (e.g. <c>Canvas</c>).
+// Name: The component parameter name (e.g. <c>Left</c>, or <c>ChildContent</c>).
+// Type: The component parameter type.
+// AvaloniaField: The <c>AvaloniaProperty</c> field, qualified (e.g. <c>AC.Canvas.LeftProperty</c>).
+// AvaloniaName: The attached property name without the <c>Property</c> suffix, used for <c>Set&lt;Name&gt;</c>.
+// HostType: The type the attached property can be set on, fully qualified.
+// ClearValueHostType: The type to cast to for <c>ClearValue</c> (<c>AvaloniaObject</c> for interface hosts).
+// ExtensionHostType: The component type the extension method extends.
+// ConvertedValue: Converts the registry's <c>object value</c> to the attached property's type.
+public sealed record AttachedPropertyModel(
+    bool IsHidden,
+    XmlDocModel? XmlDoc,
+    string OwnerName,
+    string Name,
+    string Type,
+    bool IsRenderFragment,
+    string AvaloniaField,
+    string AvaloniaName,
+    string HostType,
+    string ClearValueHostType,
+    string ExtensionHostType,
+    string ConvertedValue);

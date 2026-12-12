@@ -1,6 +1,6 @@
 ---
 name: create-avalonia-blazorbinding
-description: Generate Blazor component wrappers for your own (custom) or third-party Avalonia controls with the BlazorBindings.AvaloniaBindings component generator, so they can be used in .razor files - parameters, events, @bind, RenderFragment content and attached properties. Use in an app or library that references BlazorBindings.AvaloniaBindings when a custom Avalonia control has no Blazor component yet, when a control's wrapper must be regenerated after the control changed, or when generated wrappers fail to compile.
+description: Generate Blazor component wrappers for your own (custom) or third-party Avalonia controls with the BlazorBindings.AvaloniaBindings component generator, so they can be used in .razor files - parameters, events, @bind, RenderFragment content and attached properties. Use in an app or library that references BlazorBindings.AvaloniaBindings when a custom Avalonia control has no Blazor component yet, when a generated component is missing in .razor files (RZ10012), or when generated wrappers fail to compile.
 license: MIT
 ---
 
@@ -8,8 +8,9 @@ license: MIT
 
 [BlazorBindings.AvaloniaBindings](https://github.com/warappa/BlazorBindings.AvaloniaBindings) renders real
 Avalonia controls from Razor components. Every Avalonia control needs a Blazor *wrapper* component. The library
-ships wrappers for Avalonia's built-in controls. For your own controls, its **component generator** (a dotnet tool)
-writes the wrappers from `[assembly: GenerateComponent(typeof(MyControl))]` attributes in your project.
+ships wrappers for Avalonia's built-in controls. For your own controls, its **component generator** (a Roslyn source
+generator in the library package) generates the wrappers on every build from
+`[assembly: GenerateComponent(typeof(MyControl))]` attributes in your project. There is no tool to run.
 
 A complete worked example (control, attributes, usage, headless check) is in
 [references/example.md](references/example.md).
@@ -26,21 +27,25 @@ A complete worked example (control, attributes, usage, headless check) is in
 - Static classes that only declare attached properties (`AvaloniaProperty.RegisterAttached`) are supported: they
   get attachment code only, no component.
 
-## 2. Install the generator
+## 2. Decide where the wrappers are generated
 
-Install it as a local tool, with **the same version as the `BlazorBindings.AvaloniaBindings` package**. The generated
-code calls library APIs, so a mismatched generator can emit code that doesn't compile against your library version.
+Wrappers are generated in the project that has the `GenerateComponent` attributes. Razor can't see components that a
+source generator creates in the same project, so pick one of these:
 
-```sh
-dotnet new tool-manifest            # once per repository, if .config/dotnet-tools.json doesn't exist yet
-dotnet tool install BlazorBindings.AvaloniaBindings.ComponentGenerator --version <library version>
-```
+- **Same project as the `.razor` pages** (typical for an app): enable same-project mode in the project file. The
+  generator then runs before the compilation, and its files are added as normal sources:
 
-Take it from the same NuGet feed your library package comes from (add `--add-source <feed>` if that feed isn't
-in `nuget.config`). The packages aren't on nuget.org yet; projects usually use a local feed built with
-`dotnet pack` from the library repository, which contains the tool too. If the tool isn't on any feed, run it from a source checkout of the library instead,
-on the tag/commit that matches your package version:
-`dotnet run --project <checkout>/src/BlazorBindings.AvaloniaBindings.ComponentGenerator --no-launch-profile -- <args>`.
+  ```xml
+  <PropertyGroup>
+    <BlazorBindingsWrappersBeforeCompile>true</BlazorBindingsWrappersBeforeCompile>
+  </PropertyGroup>
+  ```
+
+- **A class library** with the controls (and attributes), referenced by the projects with the `.razor` pages: nothing
+  to set. If that library is a Razor project itself (`Microsoft.NET.Sdk.Razor`) but has no pages that use the
+  wrappers, set the property to `false` to silence the hint BBAG002.
+
+The generator ships in the `BlazorBindings.AvaloniaBindings` package, so it always matches the library version.
 
 ## 3. Add the global usings the generated code needs
 
@@ -63,7 +68,7 @@ ambiguous (CS0104). Generated files import that namespace themselves.
 
 ## 4. Register the controls
 
-Add `Properties/BlazorWrappers.cs` (any file name works) with one attribute per control:
+In the project chosen in step 2, add `Properties/BlazorWrappers.cs` (any file name works) with one attribute per control:
 
 ```csharp
 using BlazorBindings.AvaloniaBindings.ComponentGenerator;
@@ -86,27 +91,26 @@ Attribute options (all optional):
 | `GenericProperties`, `IsGeneric` | Item-typed properties (`ItemsSource`, `ItemTemplate`): generate a generic component `<MyList T="Item">`. |
 | `PropertyChangedEvents` | Properties that need `@bind-` but have no `XChanged` CLR event: generates `XChanged` from `AvaloniaObject.PropertyChanged`. Prefer the naming convention in step 6 for your own controls. |
 
-Generator versions from before December 2026 generate non-compiling code for `PropertyChangedEvents`. If yours
-does (`CS1061` on `PropertyName`), update the tool or use the naming convention in step 6.
-
-## 5. Generate
+## 5. Build
 
 ```sh
-dotnet restore
-dotnet tool run dotnet-generate-avalonia-blazor-components MyApp.csproj -o Elements
+dotnet build
 ```
 
-- The tool loads the project with MSBuild/Roslyn and writes wrappers for **the types registered in that project
-  only**. Expected output ends with `Generating <n> files.`
-- Output: `<out>/<Group>/<Control>.generated.cs` (component) and `<Control>.generated.attachment.cs` (attached
+- The generator writes wrappers for **the types registered in that project only**. Errors are reported as `BBAG001`
+  (e.g. a type registered twice).
+- The wrappers are part of the compilation, not files in your project. To look at them: in the IDE, under
+  Dependencies > Analyzers > BlazorBindings.AvaloniaBindings.ComponentGenerator; in same-project mode in
+  `obj/<Configuration>/<TargetFramework>/bbwrappers/`; otherwise set
+  `<EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>` and look in `obj/.../generated/`.
+- Each control gets `<Group>/<Control>.generated.cs` (component) and/or `<Control>.generated.attachment.cs` (attached
   properties). `<Group>` is the control's namespace without the segments `Avalonia`, `Controls`, `Views`, `UI` and
   `Microsoft`. Components get the namespace `BlazorBindings.AvaloniaBindings.Elements.<Group>`. Example:
-  `MyApp.Controls.Card` becomes `Elements/MyApp/Card.generated.cs` with the component
-  `BlazorBindings.AvaloniaBindings.Elements.MyApp.Card`.
-- Use a dedicated output folder. The tool doesn't delete wrappers of controls you unregistered or renamed, so
-  delete the folder before regenerating.
-- **Never edit `*.generated*.cs` by hand.** Change the control or the attribute and regenerate. Commit the
-  generated files.
+  `MyApp.Controls.Card` becomes the component `BlazorBindings.AvaloniaBindings.Elements.MyApp.Card`.
+- Changing a control or an attribute updates the wrappers with the next build. Wrappers of unregistered controls
+  disappear.
+- In same-project mode the IDE's Razor tooling knows the components from the last build: build once after adding or
+  changing a registration.
 
 ## 6. Use the wrappers
 
@@ -173,15 +177,14 @@ generated file. See the library's README, section "Blazorize Your Own Avalonia C
 
 | Symptom | Cause and fix |
 |---|---|
-| Tool: `Avalonia.Visual not found` | The project isn't restored, or doesn't reference Avalonia. Run `dotnet restore`. |
-| Tool: no usable .NET SDK / MSBuild | Install the .NET 10+ SDK. The tool runs on the newest installed runtime. |
+| RZ10012 `Found markup element with unexpected name 'MyControl'` | The wrappers are generated in the same project as the page: enable same-project mode (step 2), or the `@using` for the component namespace is missing (step 6). |
+| BBAG002 warning | A Razor project generates wrappers without same-project mode. Set `BlazorBindingsWrappersBeforeCompile` to `true` (pages in this project use them) or `false` (only other projects do), step 2. |
+| BBAG001 `... is already generated` | The type is registered twice, or two types share a name and group: remove the duplicate. |
 | An option (`ContentProperties`, `Exclude`, …) has no effect | Names that don't exist on the control are ignored silently. Use `nameof(MyControl.Property)` instead of strings where possible. |
 | CS0104 `'Control' is an ambiguous reference` | `global using BlazorBindings.AvaloniaBindings.Elements;` in a project with native controls. Remove it (step 3). |
 | CS0246 `NativeControlComponentBase` / `INonPhysicalChild` not found | `global using BlazorBindings.Core;` is missing (step 3). |
 | CS0246 `RenderFragment` / `Parameter` / `EventCallback` not found | `global using Microsoft.AspNetCore.Components;` is missing (step 3). |
 | CS0104 `'Dispatcher' is ambiguous` in your own code | The global `Microsoft.AspNetCore.Components` using brings its `Dispatcher`. Alias it: `using Dispatcher = Avalonia.Threading.Dispatcher;`. |
-| CS0234 `'Controls' does not exist in the namespace 'BlazorBindings.AvaloniaBindings.Elements.MyApp'` in an attachment file | Generator too old: it emitted unqualified names that resolve to the generated namespace. Update the tool. |
-| CA2252 (preview feature) in an attachment file | Generator too old. Update the tool, or add `<NoWarn>$(NoWarn);CA2252</NoWarn>`. |
 | CS1503 `EventCallback<int>` → `EventCallback` on `@bind-X` | Bind to a nullable field (`int?`). |
 | Generated class derives from a missing `Elements.<Base>` type | The base class has no wrapper. Register the base class too (step 1). |
 | A property is missing | It has no public setter, is `[Obsolete]` or `[EditorBrowsable(Never)]`, or its type can't be mapped. Expose a settable property, or use `Include`. |
