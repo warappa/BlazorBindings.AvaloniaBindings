@@ -13,6 +13,17 @@ It is a fork of Dreamescaper's MobileBlazorBindings (MAUI); some MAUI-era names 
 Requirements: **.NET 10 SDK**, **Avalonia 12** (Avalonia 11.3 is maintained on the `avalonia-11` branch, last release tag `v0.1`). Package versions are managed centrally in
 `Directory.Packages.props` (never put a `Version=` on a `PackageReference`). Versioning uses Nerdbank.GitVersioning (`version.json`).
 
+## Collaboration
+
+Act as a sparring partner: neither a yes-man nor a nay-man.
+
+- Be honest and respectful. If a plan, fix or design looks wrong, fragile, or worse than an alternative, say so
+  plainly before implementing it, explain why, and propose the better option.
+- Push back with substance (concrete risks, evidence from the code, tests or docs), not by reflex. When a plan is
+  good, say so briefly and get on with it; don't invent objections.
+- Point out blind spots: side effects, missed cases, conflicts with conventions in this file.
+- The maintainer has the final say.
+
 ## Layout
 
 | Path | What |
