@@ -6,7 +6,7 @@
         <TextBlock TextWrapping="TextWrapping.Wrap" Text="Avalonia raises gestures as routed events on every control: tap, double tap, hold, and pointer drag." />
 
         <Border Background="Brushes.LightCoral" Padding="new(12)" Cursor="handCursor"
-                InputElement.IsHoldWithMouseEnabled="true"
+                Gestures.IsHoldWithMouseEnabled="true"
                 OnTapped="() => taps++"
                 OnDoubleTapped="() => doubleTaps++"
                 OnHolding="OnHolding">

@@ -72,6 +72,7 @@ using Avalonia.Controls.Primitives;
         nameof(Flyout.Content)
     ])]
 [assembly: GenerateComponent(typeof(FlyoutBase))]
+[assembly: GenerateComponent(typeof(Gestures))] // Avalonia 11: owns IsHoldingEnabled/IsHoldWithMouseEnabled (InputElement in 12)
 [assembly: GenerateComponent(typeof(GradientBrush))]
 [assembly: GenerateComponent(typeof(GradientStop))]
 [assembly: GenerateComponent(typeof(Grid))]

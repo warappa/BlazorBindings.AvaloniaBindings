@@ -4,7 +4,7 @@
 <ContentControl Tag="@("Dynamic")">
     <Grid RowDefinitions="@(new("Auto,*"))">
         <Grid Grid.Row="0" ColumnDefinitions="@(new("*,Auto,Auto"))" ColumnSpacing="6" Margin="new(6)">
-            <TextBox Grid.Column="0" @bind-Text="enteredText" PlaceholderText="Type something and press Add text" />
+            <TextBox Grid.Column="0" @bind-Text="enteredText" Watermark="Type something and press Add text" />
             <Button Grid.Column="1" OnClick="AddText">Add text</Button>
             <Button Grid.Column="2" OnClick="AddImage">Add image</Button>
         </Grid>

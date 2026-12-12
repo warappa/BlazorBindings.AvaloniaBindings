@@ -82,6 +82,15 @@
     }
 
     [AvaloniaTest]
+    public async Task GesturesAttachedProperty()
+    {
+        // Avalonia 11: the hold properties belong to Gestures (InputElement in Avalonia 12).
+        var border = await Render<AC.Border>(@<Border Gestures.IsHoldWithMouseEnabled="true" />);
+
+        Assert.That(Avalonia.Input.Gestures.GetIsHoldWithMouseEnabled(border), Is.True);
+    }
+
+    [AvaloniaTest]
     public async Task ItemContainers()
     {
         var panel = await Render<AC.StackPanel>(

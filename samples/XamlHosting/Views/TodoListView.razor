@@ -17,7 +17,7 @@
 
         <DockPanel>
             <Button DockPanel.Dock="Right" Margin="new(8, 0, 0, 0)" Command="DataContext.AddCommand">Add</Button>
-            <TextBox PlaceholderText="New todo" @bind-Text="DataContext.NewTitle" @bind-Text:event="TextChanged" />
+            <TextBox Watermark="New todo" @bind-Text="DataContext.NewTitle" @bind-Text:event="TextChanged" />
         </DockPanel>
     </StackPanel>
 
