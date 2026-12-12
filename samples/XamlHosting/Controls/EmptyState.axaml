@@ -1,0 +1,18 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="XamlHosting.Controls.EmptyState"
+             x:Name="Root">
+    <!-- A XAML control of the app: layout in XAML, properties in code-behind (EmptyState.axaml.cs). -->
+    <Border Padding="24" CornerRadius="8"
+            BorderThickness="1"
+            BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
+        <StackPanel Spacing="6" HorizontalAlignment="Center">
+            <TextBlock HorizontalAlignment="Center" FontSize="28" Text="✓"
+                       Foreground="{DynamicResource SystemAccentColor}" />
+            <TextBlock HorizontalAlignment="Center" FontWeight="SemiBold" Text="{Binding #Root.Message}" />
+            <TextBlock HorizontalAlignment="Center" Text="{Binding #Root.Hint}"
+                       Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}" />
+            <TextBlock>What's next?</TextBlock>
+        </StackPanel>
+    </Border>
+</UserControl>

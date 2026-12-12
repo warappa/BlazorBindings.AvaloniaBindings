@@ -16,9 +16,7 @@
             <Setter Property="Template">
                 <ControlTemplate>
                     <StackPanel Spacing="4">
-                        <ProgressBar Minimum="0"
-                                     Maximum="{TemplateBinding Total}"
-                                     Value="{TemplateBinding Done}" />
+                        <ProgressBar Minimum="0" Maximum="1" Value="{TemplateBinding Fraction}" />
                         <TextBlock Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"
                                    Text="{TemplateBinding Caption}" />
                     </StackPanel>

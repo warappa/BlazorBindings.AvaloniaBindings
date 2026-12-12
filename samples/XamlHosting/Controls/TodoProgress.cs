@@ -18,7 +18,11 @@ public class TodoProgress : TemplatedControl
     public static readonly DirectProperty<TodoProgress, string> CaptionProperty =
         AvaloniaProperty.RegisterDirect<TodoProgress, string>(nameof(Caption), o => o.Caption);
 
+    public static readonly DirectProperty<TodoProgress, double> FractionProperty =
+        AvaloniaProperty.RegisterDirect<TodoProgress, double>(nameof(Fraction), o => o.Fraction);
+
     private string _caption = "0 of 0 done";
+    private double _fraction;
 
     /// <summary>The number of finished items.</summary>
     public int Done
@@ -41,11 +45,21 @@ public class TodoProgress : TemplatedControl
         private set => SetAndRaise(CaptionProperty, ref _caption, value);
     }
 
+    /// <summary>Done / Total from 0 to 1; 0 without items (a 0..0 progress bar would show as full).</summary>
+    public double Fraction
+    {
+        get => _fraction;
+        private set => SetAndRaise(FractionProperty, ref _fraction, value);
+    }
+
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
 
         if (change.Property == DoneProperty || change.Property == TotalProperty)
+        {
             Caption = $"{Done} of {Total} done";
+            Fraction = Total > 0 ? Math.Clamp((double)Done / Total, 0, 1) : 0;
+        }
     }
 }

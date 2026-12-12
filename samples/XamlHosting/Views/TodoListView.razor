@@ -24,12 +24,21 @@
     <Button DockPanel.Dock="Bottom" HorizontalAlignment="HorizontalAlignment.Left" Margin="new(0, 8, 0, 0)"
             Command="DataContext.ClearDoneCommand">Clear done</Button>
 
-    <ScrollViewer Margin="new(0, 8, 0, 0)">
-        <ItemsControl ItemsSource="DataContext.Items">
-            <ItemTemplate>
-                @* Each row gets its own item view model, like a DataTemplate with x:DataType. *@
-                <TodoItemView DataContext="context" />
-            </ItemTemplate>
-        </ItemsControl>
-    </ScrollViewer>
+    @if (DataContext.Items.Count == 0)
+    {
+        @* The app's own XAML control (Controls/EmptyState.axaml), also wrapped in this project. *@
+        <EmptyState Margin="new(0, 16, 0, 0)" VerticalAlignment="VerticalAlignment.Top"
+                    Message="Nothing to do" Hint="Add a todo above." />
+    }
+    else
+    {
+        <ScrollViewer Margin="new(0, 8, 0, 0)">
+            <ItemsControl ItemsSource="DataContext.Items">
+                <ItemTemplate>
+                    @* Each row gets its own item view model, like a DataTemplate with x:DataType. *@
+                    <TodoItemView DataContext="context" />
+                </ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    }
 </DockPanel>
