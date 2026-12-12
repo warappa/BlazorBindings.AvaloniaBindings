@@ -155,6 +155,10 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// </summary>
         [Parameter] public AC.Primitives.ScrollBarVisibility? VerticalScrollBarVisibility { get; set; }
         /// <summary>
+        /// Gets a collection that contains all the columns in the control.
+        /// </summary>
+        [Parameter] public RenderFragment Columns { get; set; }
+        /// <summary>
         /// Gets or sets the template that is used when rendering the column headers.
         /// </summary>
         [Parameter] public RenderFragment DropLocationIndicatorTemplate { get; set; }
@@ -426,6 +430,9 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         NativeControl.VerticalScrollBarVisibility = VerticalScrollBarVisibility ?? (AC.Primitives.ScrollBarVisibility)AC.DataGrid.VerticalScrollBarVisibilityProperty.GetDefaultValue(AC.DataGrid.VerticalScrollBarVisibilityProperty.OwnerType);
                     }
                     break;
+                case nameof(Columns):
+                    Columns = (RenderFragment)value;
+                    break;
                 case nameof(DropLocationIndicatorTemplate):
                     DropLocationIndicatorTemplate = (RenderFragment)value;
                     break;
@@ -682,6 +689,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         protected override void RenderAdditionalElementContent(RenderTreeBuilder builder, ref int sequence)
         {
             base.RenderAdditionalElementContent(builder, ref sequence);
+            RenderTreeBuilderHelper.AddListContentProperty<AC.DataGrid, AC.DataGridColumn>(builder, sequence++, Columns,
+                nativeControl => nativeControl.Columns);
             RenderTreeBuilderHelper.AddControlTemplateProperty<AC.DataGrid, Avalonia.Controls.ITemplate<Avalonia.Controls.Control>>(builder, sequence++, DropLocationIndicatorTemplate,
                 (nativeControl, nativeTemplate) => nativeControl.DropLocationIndicatorTemplate = nativeTemplate);
             RenderTreeBuilderHelper.AddDataTemplateProperty<AC.DataGrid, T>(builder, sequence++, RowDetailsTemplate,

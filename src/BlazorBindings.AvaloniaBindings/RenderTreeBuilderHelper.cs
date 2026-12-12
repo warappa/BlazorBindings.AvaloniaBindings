@@ -100,7 +100,8 @@ public static class RenderTreeBuilderHelper
         int sequence,
         RenderFragment? template,
         Action<T, AvaloniaDataTemplate> setDataTemplateAction)
-        where T : AC.Control
+        // AvaloniaObject, not Control: templates also live on non-control objects, e.g. DataGridColumn.HeaderTemplate.
+        where T : AvaloniaObject
     {
         if (template is not null)
         {

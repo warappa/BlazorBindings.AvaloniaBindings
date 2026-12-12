@@ -170,6 +170,26 @@ public Control Build(object? data) => new BlazorHost { ComponentType = typeof(Su
 - Inside Razor, `DataContext` is a parameter like any other, e.g. for item view models: `<ItemTemplate><SupplyRow DataContext="context" /></ItemTemplate>`.
 - `DataContextComponent<T>` re-renders the whole component on any property change and watches only its own `DataContext`: give nested view models their own `DataContextComponent`. It subscribes weakly, like Avalonia's bindings, so the view model never keeps a component alive.
 
+## 📊 DataGrid
+The optional package `BlazorBindings.AvaloniaBindings.DataGrid` wraps Avalonia's `DataGrid`. Columns go into `<Columns>`, like `<DataGrid.Columns>` in XAML; they get the row type from the grid's `T`:
+
+```razor
+<DataGrid T="Person" ItemsSource="people" @bind-SelectedItem="selected">
+    <Columns>
+        <DataGridTextColumn Header="@("Name")" Property="p => p.Name" />
+        <DataGridTextColumn Header="@("City")" Property="p => p.Address.City" IsReadOnly="true" />
+        <DataGridCheckBoxColumn Header="@("Active")" Property="p => p.IsActive" />
+        <DataGridTemplateColumn Header="@("Actions")" CanUserSort="false">
+            <Button OnClick="() => Remove(context)">Remove</Button>
+        </DataGridTemplateColumn>
+    </Columns>
+</DataGrid>
+```
+
+- **`Property`** takes a typed property path (`p => p.Name`, `p => p.Address.City`) and turns it into a compiled, two-way binding; the column sorts by the same path unless `SortMemberPath` is given. Anything else (converters, string formats) goes into Avalonia's own `Binding` parameter instead - one or the other, not both.
+- **Template columns:** the content of `<DataGridTemplateColumn>` is the cell template (`context` is the row), as in XAML; `<CellEditingTemplate>` and a column's `<HeaderTemplate>` work the same way.
+- Columns can be added and removed with `@if` / `@foreach`, and all of Avalonia's column properties (`Width`, `IsReadOnly`, `CanUserSort`, ...) are parameters.
+
 ## ⚡ Blazor
 Blazor was originally a technology for interactive web apps. But the authors imagined from the start that it could also be used on-top of any UI framework. This architecture allows us to use Blazor to drive Avalonia controls.
 
@@ -199,7 +219,7 @@ The library is trim- and Native AOT-compatible (`PublishTrimmed`, `PublishAot`);
     </ItemGroup>
   </Target>
   ```
-- **`DataGrid` is a separate package:** `BlazorBindings.AvaloniaBindings.DataGrid`. Avalonia's `DataGrid` binds columns via reflection and is itself not trim-safe, so only apps that use it should depend on it.
+- **`DataGrid` is a separate package:** `BlazorBindings.AvaloniaBindings.DataGrid`. Avalonia's `DataGrid` itself is not trim-safe (it generates columns and sorts via reflection), so only apps that use it should depend on it. Columns with `Property` use compiled bindings and add no trim warnings of their own.
 
 ## 📦 Using This Repository
 ### 🛠️ Building
