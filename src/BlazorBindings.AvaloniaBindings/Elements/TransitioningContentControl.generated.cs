@@ -5,10 +5,19 @@
 //     the code is regenerated.
 // </auto-generated>
 
+using Avalonia;
+using BlazorBindings.Core;
+using Microsoft.AspNetCore.Components;
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+
 #pragma warning disable CA2252
 
 namespace BlazorBindings.AvaloniaBindings.Elements
 {
+    using AC = global::Avalonia.Controls;
+
     /// <summary>
     /// Displays <see cref="P:Avalonia.Controls.ContentControl.Content" /> according to an <see cref="T:Avalonia.Controls.Templates.IDataTemplate" />, using a <see cref="P:Avalonia.Controls.TransitioningContentControl.PageTransition" /> to move between the old and new content.
     /// </summary>

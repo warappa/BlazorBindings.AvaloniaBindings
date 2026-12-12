@@ -1,4 +1,4 @@
-namespace BlazorBindings.AvaloniaBindings.ComponentGenerator.Model;
+﻿namespace BlazorBindings.AvaloniaBindings.ComponentGenerator.Model;
 
 /// <summary>
 /// A generated <c>&lt;Name&gt;.generated.attachment.cs</c>: registers attached property handlers and, optionally,
@@ -9,6 +9,7 @@ namespace BlazorBindings.AvaloniaBindings.ComponentGenerator.Model;
 public sealed record AttachmentFileModel(
     string Header,
     EquatableArray<string> Usings,
+    EquatableArray<string> AliasUsings,
     string Name,
     string AvaloniaType,
     string ParentType,

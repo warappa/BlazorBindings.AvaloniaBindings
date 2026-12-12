@@ -1,4 +1,4 @@
-@inherits RazorBlade.PlainTextTemplate<ComponentFileModel>
+﻿@inherits RazorBlade.PlainTextTemplate<ComponentFileModel>
 @using BlazorBindings.AvaloniaBindings.ComponentGenerator.Model
 @*
     The Blazor component that wraps an Avalonia control (<Name>.generated.cs).
@@ -18,6 +18,14 @@
 
 namespace @Model.Namespace
 {
+@if (!Model.AliasUsings.IsEmpty)
+{
+    foreach (var usingLine in Model.AliasUsings)
+    {
+@:    @usingLine
+    }
+@:
+}
 @if (Model.XmlDoc?.Summary is { } classSummary)
 {<text>    /// <summary>
     /// @classSummary

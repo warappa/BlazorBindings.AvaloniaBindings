@@ -5,12 +5,20 @@
 //     the code is regenerated.
 // </auto-generated>
 
+using Avalonia;
+using BlazorBindings.Core;
+using Microsoft.AspNetCore.Components;
+using System;
+using System.Collections.Generic;
 using System.Globalization;
+using System.Threading.Tasks;
 
 #pragma warning disable CA2252
 
 namespace BlazorBindings.AvaloniaBindings.Elements
 {
+    using AC = global::Avalonia.Controls;
+
     /// <summary>
     /// A date selection control that allows the user to select dates from a drop down calendar.
     /// </summary>

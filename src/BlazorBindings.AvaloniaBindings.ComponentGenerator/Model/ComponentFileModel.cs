@@ -1,4 +1,4 @@
-namespace BlazorBindings.AvaloniaBindings.ComponentGenerator.Model;
+﻿namespace BlazorBindings.AvaloniaBindings.ComponentGenerator.Model;
 
 // Plain data for the templates (Templates/*.cshtml). All type names are already resolved to C# code (with aliases or
 // global:: prefixes), so the template only arranges them. No Roslyn symbols: the models stay comparable and cacheable.
@@ -11,6 +11,7 @@ namespace BlazorBindings.AvaloniaBindings.ComponentGenerator.Model;
 public sealed record ComponentFileModel(
     string Header,
     EquatableArray<string> Usings,
+    EquatableArray<string> AliasUsings,
     string Namespace,
     XmlDocModel? XmlDoc,
     bool IsAbstract,

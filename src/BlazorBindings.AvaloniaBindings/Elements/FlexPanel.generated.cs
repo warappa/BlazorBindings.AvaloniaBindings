@@ -5,10 +5,19 @@
 //     the code is regenerated.
 // </auto-generated>
 
+using Avalonia;
+using BlazorBindings.Core;
+using Microsoft.AspNetCore.Components;
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+
 #pragma warning disable CA2252
 
 namespace BlazorBindings.AvaloniaBindings.Elements
 {
+    using AC = global::Avalonia.Controls;
+
     /// <summary>
     /// A panel that arranges child controls using CSS FlexBox principles. It organizes child items in one or more lines along a main-axis (either row or column) and provides advanced control over their sizing and layout.
     /// </summary>

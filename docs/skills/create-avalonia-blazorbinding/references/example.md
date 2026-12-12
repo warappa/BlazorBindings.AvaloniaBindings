@@ -80,7 +80,7 @@ public static class Badge
 }
 ```
 
-## Project file, registration and global usings
+## Project file and registration
 
 `MyApp.csproj` (the controls and the `.razor` pages are in the same project, so same-project mode is on):
 
@@ -112,15 +112,6 @@ using MyApp.Controls;
 [assembly: GenerateComponent(typeof(Card),
     ContentProperties = new[] { nameof(Card.Header) })]
 [assembly: GenerateComponent(typeof(Badge))]
-```
-
-`Usings.cs` (the project also has `<ImplicitUsings>enable</ImplicitUsings>`, which covers the `System` usings):
-
-```csharp
-global using Microsoft.AspNetCore.Components;
-global using BlazorBindings.Core;
-global using Avalonia;
-global using AC = Avalonia.Controls;
 ```
 
 ## Build
@@ -198,11 +189,12 @@ public sealed class App : BlazorBindingsApplication
 `Program.cs`:
 
 ```csharp
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Headless;
+using Avalonia.Threading;
 using BlazorBindings.AvaloniaBindings;
-using Dispatcher = Avalonia.Threading.Dispatcher;   // Microsoft.AspNetCore.Components has a Dispatcher too
 using MyApp.Controls;
 using Microsoft.Extensions.DependencyInjection;
 
