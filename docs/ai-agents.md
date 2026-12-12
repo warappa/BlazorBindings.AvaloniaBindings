@@ -67,6 +67,12 @@ Without it, everything still works, except that Claude Code and Cline won't see 
 4. Add the skill to the list at the end of `AGENTS.md`.
 5. Write steps that agents can verify (commands, expected output) and check them against the real repo.
 
+## Portable skills for library users
+
+[`docs/skills/`](skills/) holds skills meant for **other** repositories (apps that use this library), e.g.
+`generate-avalonia-blazor-wrappers`. They are deliberately outside `.agents/skills/` so agents working on this
+repository don't load them. Users copy the folder into their own `.agents/skills/` (or `.claude/skills/`).
+
 ## Changing `AGENTS.md`
 
 - Keep it short and limited to what every session needs. Move procedures into skills.
