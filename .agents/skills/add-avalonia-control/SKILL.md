@@ -1,6 +1,6 @@
 ---
 name: add-avalonia-control
-description: Expose a built-in Avalonia control (or change an existing generated wrapper) as a Blazor component via the repository's Roslyn component generator - register a GenerateComponent attribute, regenerate Elements/*.generated.cs, add hand-written hooks, test, and showcase. Use when a control from Avalonia itself is missing, a generated property/event/template is wrong, or wrappers must be regenerated.
+description: Expose a built-in Avalonia control (or change an existing generated wrapper) as a Blazor component via the repository's Roslyn source generator - register a GenerateComponent attribute, build to regenerate Elements/*.generated.cs, add hand-written hooks, test, and showcase. Use when a control from Avalonia itself is missing, a generated property/event/template is wrong, or generated wrappers changed unexpectedly.
 license: MIT
 ---
 
@@ -8,7 +8,8 @@ license: MIT
 
 Generated wrappers live in `src/BlazorBindings.AvaloniaBindings/Elements/**` as
 `<Name>.generated.cs` (component) and `<Name>.generated.attachment.cs` (attached properties + extension methods).
-**Never edit them by hand.** Change the input, then regenerate.
+**Never edit them by hand.** Change the input, then build: a source generator regenerates them on every build (they
+are committed for reviewable diffs, but not compiled).
 
 For controls from 3rd-party packages or your own app, use skill `wrap-third-party-control` instead.
 
@@ -41,29 +42,32 @@ Options (see `src/BlazorBindings.AvaloniaBindings/ComponentGenerator/GenerateCom
 | `ContentProperties` | Properties that take child content / templates → `RenderFragment` (e.g. `Content`, `ItemTemplate`, `Child`) |
 | `GenericProperties` + `IsGeneric` | Item-typed properties (`ItemsSource`, `ItemTemplate`) → generic component `<ListBox T="...">` |
 | `Exclude` / `Include` | Drop a member that doesn't map well / force-include one normally skipped |
-| `PropertyChangedEvents` | Generate `EventCallback` (enables `@bind-`) for a property based on its changed event |
+| `PropertyChangedEvents` | Generate an `XChanged` `EventCallback` (enables `@bind-X`) from `AvaloniaObject.PropertyChanged`, for properties without a CLR change event (or whose inferred one misses changes, e.g. `Expander.IsExpanded`) |
 | `Aliases` | Rename a parameter: `"AvaloniaName:GeneratedName"` |
 
-Existing entries for `DataGrid`, `ItemsControl`, `ListBox` show the more complex combinations.
+Existing entries for `ItemsControl`, `ListBox` (and `DataGrid` in its own project, see below) show the more complex combinations.
+
+**Control from a separate Avalonia package** (not the `Avalonia` package itself, e.g. `Avalonia.Controls.DataGrid`):
+don't add that package to the core library. It gets its own project like
+`src/BlazorBindings.AvaloniaBindings.DataGrid` (own `Properties/AttributeInfo.cs`, `Usings.cs`, `IsAotCompatible`,
+`PrivateAssets="none"` on the library reference, and the import of
+`../BlazorBindings.AvaloniaBindings.ComponentGenerator/build/GeneratedWrappers.targets` that runs the generator).
 
 ## 3. Regenerate
 
-The generator loads the library project through MSBuild/Roslyn and rewrites **all** wrappers:
+Build the project: the source generator rewrites **all** its wrappers in `Elements/`.
 
 ```sh
-dotnet run --project src/BlazorBindings.AvaloniaBindings.ComponentGenerator --no-launch-profile -- \
-  src/BlazorBindings.AvaloniaBindings/BlazorBindings.AvaloniaBindings.csproj \
-  -o src/BlazorBindings.AvaloniaBindings/Elements
+dotnet build src/BlazorBindings.AvaloniaBindings     # or the separate package's project
 ```
 
-(The bundled `launchSettings.json` profile is for Visual Studio on Windows, so skip it with `--no-launch-profile`.)
-
-- It prints `Using MSBuild from .NET SDK x.y.z` first. The project uses `RollForward=LatestMajor` so it runs on the
-  newest installed runtime and can load the newest SDK's MSBuild. If it reports that no usable SDK was found,
-  stop and tell the user. Don't work around it by hand-writing generated files.
-- A run on an unchanged tree must produce **no diff** (ignoring line endings). If it does, the committed wrappers
-  had drifted from the Avalonia version. Commit that regeneration separately from your feature.
-- Grouped controls are written to sub-folders (e.g. `Elements/Shapes/`). New files may appear there.
+- Errors from the generator are reported as `BBAG001` (e.g. a type registered twice, or an exception while
+  generating a type). Fix the registration; don't work around it by hand-writing generated files.
+- A build of an unchanged tree must produce **no diff** in `Elements/`. If it does, the committed wrappers had
+  drifted (e.g. from the Avalonia version). Commit that regeneration separately from your feature.
+- Grouped controls are written to sub-folders (e.g. `Elements/Shapes/`). New files may appear there; files of
+  unregistered controls are deleted.
+- IDE (design-time) builds don't update `Elements/`; a real build does.
 
 ## 4. Review the diff
 

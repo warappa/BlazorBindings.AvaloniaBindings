@@ -1,0 +1,51 @@
+<Project>
+  <!--
+    Repository-only: imported by the projects of this repository that generate wrappers (the library and DataGrid).
+    Consumers get the generator from the package instead.
+
+    - Runs the component generator from source (as an analyzer project reference).
+    - Mirrors the generated files into Elements/ (as <Name>.generated.cs / <Name>.generated.attachment.cs, next to the
+      hand-written partials). They are committed, so changes to the wrappers show up as normal diffs, but not compiled:
+      the compiler already has the generated sources. Generated files that are no longer generated are deleted.
+      CI fails if a build changes them, so commit them together with the change that caused it.
+
+    The compiler writes generated files to <path>/<generator assembly>/<generator type>/, which is too deep for
+    Windows' path limit inside the repository, hence obj/ plus a mirror with short paths.
+  -->
+  <PropertyGroup>
+    <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
+    <CompilerGeneratedFilesOutputPath>$(BaseIntermediateOutputPath)generated-wrappers</CompilerGeneratedFilesOutputPath>
+    <GeneratedWrappersPath>$(MSBuildProjectDirectory)/Elements/</GeneratedWrappersPath>
+    <!-- The generator then lists the files it generated (WrapperManifest.g.cs): obj/ can contain files of earlier builds. -->
+    <BlazorBindingsWrapperManifest>true</BlazorBindingsWrapperManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(MSBuildThisFileDirectory)../BlazorBindings.AvaloniaBindings.ComponentGenerator.csproj"
+                      OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+    <Compile Remove="Elements/**/*.generated.cs;Elements/**/*.generated.attachment.cs" />
+  </ItemGroup>
+
+  <Import Project="$(MSBuildThisFileDirectory)../../BlazorBindings.AvaloniaBindings/buildTransitive/BlazorBindings.AvaloniaBindings.ComponentGenerator.targets" />
+
+  <PropertyGroup>
+    <_GeneratedWrappersSource>$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(CompilerGeneratedFilesOutputPath)', 'BlazorBindings.AvaloniaBindings.ComponentGenerator', 'BlazorBindings.AvaloniaBindings.ComponentGenerator.WrapperGenerator'))</_GeneratedWrappersSource>
+  </PropertyGroup>
+
+  <!-- Not in design-time builds (the IDE): the compiler doesn't run there, and an empty source must not delete the generated files. -->
+  <Target Name="MirrorGeneratedWrappers" AfterTargets="CoreCompile"
+          Condition="'$(DesignTimeBuild)' != 'true' and '$(SkipCompilerExecution)' != 'true' and Exists('$(_GeneratedWrappersSource)WrapperManifest.g.cs')">
+    <ReadLinesFromFile File="$(_GeneratedWrappersSource)WrapperManifest.g.cs">
+      <Output TaskParameter="Lines" ItemName="_GeneratedWrapperManifestLine" />
+    </ReadLinesFromFile>
+    <ItemGroup>
+      <_GeneratedWrapperName Include="@(_GeneratedWrapperManifestLine)" Condition="'%(Identity)' != '/*' and '%(Identity)' != '*/'" />
+      <_GeneratedWrapper Include="@(_GeneratedWrapperName->'$(_GeneratedWrappersSource)%(Identity)')" />
+      <_GeneratedWrapperMirror Include="@(_GeneratedWrapperName->'$(GeneratedWrappersPath)%(Identity)')" />
+      <_StaleGeneratedWrapper Include="$(GeneratedWrappersPath)**/*.generated.cs;$(GeneratedWrappersPath)**/*.generated.attachment.cs"
+                              Exclude="@(_GeneratedWrapperMirror)" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_GeneratedWrapper)" DestinationFiles="@(_GeneratedWrapperMirror)" SkipUnchangedFiles="true" />
+    <Delete Files="@(_StaleGeneratedWrapper)" />
+  </Target>
+</Project>

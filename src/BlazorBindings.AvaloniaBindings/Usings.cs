@@ -1,4 +1,4 @@
-﻿global using System;
+global using System;
 global using System.Linq;
 global using System.Collections.Generic;
 global using System.Threading.Tasks;
@@ -16,3 +16,4 @@ global using BlazorBindings.AvaloniaBindings;
 global using BlazorBindings.AvaloniaBindings.Extensions;
 global using AvaloniaPage = Avalonia.Controls.Control;
 global using AvaloniaControl = Avalonia.Controls.Control;
+global using System.Diagnostics.CodeAnalysis;

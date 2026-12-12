@@ -1,38 +1,35 @@
 <Project>
   <ItemGroup>
     <PackageVersion Include="Avalonia" Version="11.3.23" />
-    <PackageVersion Include="Avalonia.Controls.ColorPicker" Version="11.3.23" />
     <PackageVersion Include="Avalonia.Controls.DataGrid" Version="11.3.13" />
     <!--<PackageVersion Include="Avalonia.Controls.ItemsRepeater" Version="11.3.23" />-->
     <PackageVersion Include="Avalonia.Desktop" Version="11.3.23" />
-    <PackageVersion Include="Avalonia.Diagnostics" Version="11.3.23" />
+    <PackageVersion Include="Avalonia.Headless" Version="11.3.23" />
     <PackageVersion Include="Avalonia.Headless.NUnit" Version="11.3.23" />
     <PackageVersion Include="Blazored.FluentValidation" Version="2.1.0" />
     <PackageVersion Include="Avalonia.Fonts.Inter" Version="11.3.23" />
     <PackageVersion Include="Avalonia.Themes.Fluent" Version="11.3.23" />
+    <PackageVersion Include="Avalonia.Diagnostics" Version="11.3.23" />
     <PackageVersion Include="AwesomeAssertions" Version="9.6.0" />
-    <PackageVersion Include="CommandLineParser" Version="2.9.1" />
     <!--<PackageVersion Include="CommunityToolkit.Maui" Version="7.0.1" />-->
     <PackageVersion Include="coverlet.collector" Version="10.1.1" />
     <PackageVersion Include="DotNet.ReproducibleBuilds" Version="2.0.5" />
     <PackageVersion Include="Microsoft.AspNetCore.Components" Version="10.0.16" />
     <!--<PackageVersion Include="Microsoft.AspNetCore.Components.WebView.Maui" Version="8.0.6" />-->
-    <!-- Compile-only references for the ComponentGenerator (Roslyn's minimum MSBuild version); at runtime the
-         installed SDK's MSBuild is used. Keep them on the newest version that still ships a net10.0 lib (18.10+
-         target net11.0 only), otherwise the generator no longer matches the .NET 10 SDK used by CI. -->
-    <PackageVersion Include="Microsoft.Build.Framework" Version="18.9.6" />
-    <PackageVersion Include="Microsoft.Build.Locator" Version="1.11.2" />
-    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="5.12.0" />
-    <PackageVersion Include="Microsoft.CodeAnalysis.Workspaces.MSBuild" Version="5.12.0" />
+    <!-- The ComponentGenerator is a source generator: its Roslyn must not be newer than the compiler of the oldest
+         supported .NET SDK (4.14 shipped with the .NET 9.0.300 SDK; .NET 10 ships 5.0). -->
+    <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="3.11.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="4.14.0" />
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16" />
     <PackageVersion Include="Microsoft.Extensions.Logging" Version="10.0.16" />
     <PackageVersion Include="Microsoft.Extensions.Http" Version="10.0.16" />
     <PackageVersion Include="Microsoft.Extensions.Logging.Debug" Version="10.0.16" />
-    <PackageVersion Include="Microsoft.NET.StringTools" Version="18.9.6" /><!-- see Microsoft.Build.Framework -->
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="10.0.405" />
     <PackageVersion Include="Nerdbank.GitVersioning" Version="3.10.94" />
-    <PackageVersion Include="nunit" Version="4.0.1" />
+    <PackageVersion Include="nunit" Version="4.5.1" />
+    <PackageVersion Include="PolySharp" Version="1.17.1" />
+    <PackageVersion Include="RazorBlade" Version="1.0.0" />
     <PackageVersion Include="NUnit3TestAdapter" Version="4.5.0" />
     <PackageVersion Include="sqlite-net-pcl" Version="1.8.116" />
     <PackageVersion Include="SQLitePCLRaw.core" Version="2.1.8" />

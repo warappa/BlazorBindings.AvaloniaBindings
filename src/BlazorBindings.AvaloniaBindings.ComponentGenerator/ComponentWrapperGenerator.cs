@@ -2,12 +2,12 @@
 // Licensed under the MIT license.
 
 using BlazorBindings.AvaloniaBindings.ComponentGenerator.Extensions;
+using BlazorBindings.AvaloniaBindings.ComponentGenerator.Model;
+using BlazorBindings.AvaloniaBindings.ComponentGenerator.XmlDocs;
 using Microsoft.CodeAnalysis;
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
-using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml;
 
@@ -17,13 +17,8 @@ public partial class ComponentWrapperGenerator
 {
     const string AvaloniaComponentsNamespace = "BlazorBindings.AvaloniaBindings.Elements";
 
-    public (string GroupName, string Name, string Source) GenerateComponentFile(Compilation compilation, GenerateComponentSettings generatedInfo)
+    internal static ComponentFileModel BuildComponentModel(Compilation compilation, GenerateComponentSettings generatedInfo, XmlDocProvider xmlDocs)
     {
-        //if (!System.Diagnostics.Debugger.IsAttached)
-        //{
-        //    System.Diagnostics.Debugger.Launch();
-        //}
-
         var typeToGenerate = generatedInfo.TypeSymbol;
         var componentName = generatedInfo.TypeAlias ?? typeToGenerate.Name;
         var componentNamespace = GetComponentNamespace(typeToGenerate);
@@ -34,128 +29,54 @@ public partial class ComponentWrapperGenerator
         if (componentNamespace != GetComponentNamespace(baseType))
             componentBaseName = $"{GetComponentNamespace(baseType)}.{componentBaseName}";
 
-        // header
-        var headerText = generatedInfo.FileHeader;
-
-        // usings
+        // Type names are resolved through generatedType, which records the usings they need: compute every name
+        // before reading the usings.
         var usings = GetDefaultUsings(typeToGenerate, componentNamespace);
-        var generatedType = new GeneratedTypeInfo(compilation, generatedInfo, componentName, componentBaseName, typeToGenerate, usings);
+        var generatedType = new GeneratedTypeInfo(compilation, generatedInfo, componentName, componentBaseName, typeToGenerate, usings, xmlDocs);
 
         var avaloniaTypeName = generatedType.GetTypeNameAndAddNamespace(typeToGenerate);
 
-        // props
         var valueProperties = GeneratedPropertyInfo.GetValueProperties(generatedType);
         var contentProperties = GeneratedPropertyInfo.GetContentProperties(generatedType);
         var eventCallbackProperties = GeneratedPropertyInfo.GetEventCallbackProperties(generatedType);
-        var attachedProperties = GeneratedFieldInfo.GetAttachedProperties(generatedType);
+        // Not rendered here, but resolving their names can add usings. Kept so the output doesn't change.
+        _ = GeneratedFieldInfo.GetAttachedProperties(generatedType);
 
-        var allProperties = valueProperties.Concat(contentProperties).Concat(eventCallbackProperties);
-        var propertyDeclarationBuilder = new StringBuilder();
-        if (allProperties.Any())
-        {
-            propertyDeclarationBuilder.AppendLine();
-        }
-        foreach (var prop in allProperties)
-        {
-            propertyDeclarationBuilder.Append(prop.GetPropertyDeclaration());
-        }
-        var propertyDeclarations = propertyDeclarationBuilder.ToString();
-
-        var handlePropertiesBuilder = new StringBuilder();
-        foreach (var prop in valueProperties)
-        {
-            handlePropertiesBuilder.Append(prop.GetHandleValueProperty());
-        }
-        foreach (var prop in contentProperties)
-        {
-            handlePropertiesBuilder.Append(prop.GetHandleContentProperty());
-        }
-        foreach (var prop in eventCallbackProperties)
-        {
-            handlePropertiesBuilder.Append(prop.GetHandleEventCallbackProperty());
-        }
-        var handleProperties = handlePropertiesBuilder.ToString();
+        var parameters = valueProperties.Concat(contentProperties).Concat(eventCallbackProperties)
+            .Select(prop => prop.ToParameterModel())
+            .OfType<ParameterModel>()
+            .ToEquatableArray();
+        var valueParameters = valueProperties.Select(prop => prop.ToValueParameterModel()).ToEquatableArray();
+        var contentParameters = contentProperties.Select(prop => prop.ToContentParameterModel()).ToEquatableArray();
+        var eventCallbacks = eventCallbackProperties.Select(prop => prop.ToEventCallbackModel()).ToEquatableArray();
 
         var isComponentAbstract = typeToGenerate.IsAbstract || !typeToGenerate.Constructors.Any(c => c.DeclaredAccessibility == Accessibility.Public && c.Parameters.Length == 0);
-        var classModifiers = string.Empty;
-        if (isComponentAbstract)
-        {
-            classModifiers += "abstract ";
-        }
 
-        var staticConstructorBody = "\r\n            RegisterAdditionalHandlers();";
+        var renderTreeBuilderType = contentParameters.IsEmpty
+            ? null
+            : generatedType.GetTypeNameAndAddNamespace("Microsoft.AspNetCore.Components.Rendering", "RenderTreeBuilder");
 
-        var createNativeElement = isComponentAbstract ? "" : $@"
-        protected override {generatedType.GetTypeNameAndAddNamespace(typeToGenerate)} CreateNativeElement() => new();";
-
-        var handleParameter = !allProperties.Any() ? "" : $@"
-        protected override void HandleParameter(string name, object value)
-        {{
-            switch (name)
-            {{
-                {handleProperties.Trim()}
-
-                default:
-                    base.HandleParameter(name, value);
-                    break;
-            }}
-        }}";
-
-        var renderAdditionalElementContent = !contentProperties.Any() ? "" : $@"
-
-        protected override void RenderAdditionalElementContent({generatedType.GetTypeNameAndAddNamespace("Microsoft.AspNetCore.Components.Rendering", "RenderTreeBuilder")} builder, ref int sequence)
-        {{
-            base.RenderAdditionalElementContent(builder, ref sequence);{string.Concat(contentProperties.Select(prop => prop.RenderContentProperty()))}
-        }}";
-
-
-        var usingsText = string.Join(
-            Environment.NewLine,
-            usings
-                .Distinct()
-                .Where(u => u.Namespace != componentNamespace)
-                .Where(u => u.IsUsed)
-                .Where(u => !u.IsGlobalUsing)
-                .OrderBy(u => u.ComparableString)
-                .Select(u => u.UsingText));
-
-        var genericModifier = generatedInfo.IsGeneric ? "<T>" : "";
-        var baseGenericModifier = generatedInfo.IsBaseTypeGeneric ? "<T>" : "";
-
-        var xmlDoc = GetXmlDocContents(typeToGenerate, "    ");
-
-        var content = $@"{headerText}
-{usingsText}
-
-#pragma warning disable CA2252
-
-namespace {componentNamespace}
-{{
-{xmlDoc}    public {classModifiers}partial class {componentName}{genericModifier} : {componentBaseName}{baseGenericModifier}
-    {{
-        static {componentName}()
-        {{
-            {staticConstructorBody.Trim()}
-        }}
-{propertyDeclarations}
-        public new {avaloniaTypeName} NativeControl => ({avaloniaTypeName})((AvaloniaObject)this).NativeControl;
-{createNativeElement}
-{handleParameter}{renderAdditionalElementContent}
-
-        static partial void RegisterAdditionalHandlers();
-    }}
-}}
-";
-
-        return (GetComponentGroup(typeToGenerate), componentName, content);
+        return new ComponentFileModel(
+            Header: generatedInfo.FileHeader,
+            Usings: GetUsingLines(usings, componentNamespace, aliases: false),
+            AliasUsings: GetUsingLines(usings, componentNamespace, aliases: true),
+            Namespace: componentNamespace,
+            XmlDoc: generatedType.GetXmlDoc(typeToGenerate),
+            IsAbstract: isComponentAbstract,
+            Name: componentName,
+            GenericModifier: generatedInfo.IsGeneric ? "<T>" : "",
+            BaseName: componentBaseName,
+            BaseGenericModifier: generatedInfo.IsBaseTypeGeneric ? "<T>" : "",
+            AvaloniaTypeName: avaloniaTypeName,
+            Parameters: parameters,
+            ValueParameters: valueParameters,
+            ContentParameters: contentParameters,
+            EventCallbacks: eventCallbacks,
+            RenderTreeBuilderType: renderTreeBuilderType);
     }
 
-
-
-
-
-
-    public (string GroupName, string Name, string Source) GenerateAttachmentFile(Compilation compilation, GenerateComponentSettings generatedInfo)
+    /// <returns><see langword="null"/> if the type has no attached properties.</returns>
+    internal static AttachmentFileModel? BuildAttachmentModel(Compilation compilation, GenerateComponentSettings generatedInfo, XmlDocProvider xmlDocs)
     {
         var typeToGenerate = generatedInfo.TypeSymbol;
         var componentName = generatedInfo.TypeAlias ?? typeToGenerate.Name;
@@ -167,337 +88,69 @@ namespace {componentNamespace}
         if (componentNamespace != GetComponentNamespace(baseType))
             componentBaseName = $"{GetComponentNamespace(baseType)}.{componentBaseName}";
 
-        // header
-        var headerText = generatedInfo.FileHeader;
-
-        // usings
         var usings = GetDefaultUsings(typeToGenerate, componentNamespace);
-        var generatedType = new GeneratedTypeInfo(compilation, generatedInfo, componentName, componentBaseName, typeToGenerate, usings);
+        var generatedType = new GeneratedTypeInfo(compilation, generatedInfo, componentName, componentBaseName, typeToGenerate, usings, xmlDocs);
 
-        var avaloniaTypeName = generatedType.GetTypeNameAndAddNamespace(typeToGenerate);
-
-        // props
+        _ = generatedType.GetTypeNameAndAddNamespace(typeToGenerate);
 
         var attachedProperties = GeneratedFieldInfo.GetAttachedProperties(generatedType);
+        if (attachedProperties.Length == 0)
+            return null;
 
+        // Unlike component files, the usings are taken before the property models resolve their type names.
+        // Those use global:: names or namespaces covered by the library's global usings.
+        var usingLines = GetUsingLines(usings, componentNamespace, aliases: false);
+        var aliasUsingLines = GetUsingLines(usings, componentNamespace, aliases: true);
 
-        var usingsText = string.Join(
-            Environment.NewLine,
-            usings
-                .Distinct()
-                .Where(u => u.Namespace != componentNamespace)
-                .Where(u => u.IsUsed)
-                .Where(u => !u.IsGlobalUsing)
-                .OrderBy(u => u.ComparableString)
-                .Select(u => u.UsingText));
-
-
-
-
-
-
-        var handleAttachedPopertiesBuilder = new StringBuilder();
-
-        if (attachedProperties.Any())
-        {
-            var lowestHostType = attachedProperties[0].HostType;
-
-            var fullTypeName = generatedInfo.TypeSymbol.GetFullName();
-
-            var containsContent = attachedProperties.Any(x => x.IsRenderFragmentProperty);
-            if (containsContent || generatedInfo.TypeSymbol.Name == "ToolTip")
-            {
-
-            }
-
-
-            handleAttachedPopertiesBuilder.AppendLine($$"""
-            {{usingsText}}
-
-            namespace BlazorBindings.AvaloniaBindings.Elements
-            {
-                
-                internal static class {{typeToGenerate.Name}}Initializer
-                {
-                    [System.Runtime.CompilerServices.ModuleInitializer]
-                    internal static void RegisterAdditionalHandlers()
-                    {
-            """);
-
-            foreach (var attached in attachedProperties)
-            {
-                var declaration = attached.GetRegisterAttachedPropertyDeclaration();
-                if (!string.IsNullOrEmpty(declaration))
-                {
-                    handleAttachedPopertiesBuilder.AppendLine(declaration);
-                }
-            }
-
-            handleAttachedPopertiesBuilder.AppendLine($$"""
-                         }
-                     }
-                 """);
-
-            if (generatedInfo.AttachedPropertyGeneration.HasFlag(AttachedPropertyGeneration.ExtensionMethods))
-            {
-                GenerateAttachedPropertyExtensionMethods(typeToGenerate, attachedProperties, handleAttachedPopertiesBuilder);
-            }
-
-            if (generatedInfo.AttachedPropertyGeneration.HasFlag(AttachedPropertyGeneration.Elements))
-            {
-                GenerateAttachedPropertyElements(attachedProperties, handleAttachedPopertiesBuilder, lowestHostType, fullTypeName, containsContent, typeToGenerate);
-            }
-
-            handleAttachedPopertiesBuilder.AppendLine($$"""
-                }
-                """);
-        }
-
-        var handleAttachedPoperties = handleAttachedPopertiesBuilder.Length == 0
-            ? ""
-            : headerText + Environment.NewLine + handleAttachedPopertiesBuilder.ToString();
-
-        return (GetComponentGroup(typeToGenerate), componentName, handleAttachedPoperties);
+        return new AttachmentFileModel(
+            Header: generatedInfo.FileHeader,
+            Usings: usingLines,
+            AliasUsings: aliasUsingLines,
+            Name: typeToGenerate.Name,
+            AvaloniaType: typeToGenerate.GetGlobalFullName(),
+            ParentType: attachedProperties[0].HostType.GetGlobalFullName(),
+            GenerateExtensionMethods: generatedInfo.AttachedPropertyGeneration.HasFlag(AttachedPropertyGeneration.ExtensionMethods),
+            GenerateElements: generatedInfo.AttachedPropertyGeneration.HasFlag(AttachedPropertyGeneration.Elements),
+            Properties: attachedProperties.Select(prop => prop.ToAttachedPropertyModel()).ToEquatableArray());
     }
 
-    private static void GenerateAttachedPropertyElements(GeneratedFieldInfo[] attachedProperties, StringBuilder handleAttachedPopertiesBuilder, ITypeSymbol lowestHostType, string fullTypeName, bool containsContent, INamedTypeSymbol typeToGenerate)
+    /// <summary>
+    /// Namespaces the templates use by simple name (<c>HashSet</c>, <c>AvaloniaProperty.UnsetValue</c>) that must not
+    /// take part in type name resolution: with <c>Avalonia</c> there, <c>Avalonia.Application</c> would be written as
+    /// <c>Application</c>, which is the Blazor wrapper.
+    /// </summary>
+    private static readonly string[] EmitOnlyNamespaces = ["Avalonia", "System.Collections.Generic"];
+
+    // Generated files are self-contained: they declare every using they need, so the project generating them needs no
+    // global usings.
+    private static EquatableArray<string> GetUsingLines(IEnumerable<UsingStatement> usings, string componentNamespace, bool aliases)
     {
-        handleAttachedPopertiesBuilder.AppendLine($$"""
+        var used = usings
+            .Where(u => (u.Alias is not null) == aliases)
+            .Where(u => u.Alias is not null || u.Namespace != componentNamespace)
+            .Where(u => u.IsUsed);
 
-                public class {{typeToGenerate.Name}}_Attachment : NativeControlComponentBase{{(true ? ", INonPhysicalChild, IContainerElementHandler" : "")}}
-                {
-            """);
+        if (!aliases)
+            used = used.Concat(EmitOnlyNamespaces.Select(ns => new UsingStatement { Namespace = ns, IsUsed = true }));
 
-        foreach (var attached in attachedProperties)
-        {
-            handleAttachedPopertiesBuilder.AppendLine(attached.GetFieldDeclaration());
-        }
-
-        if (containsContent)
-        {
-            handleAttachedPopertiesBuilder.AppendLine($$"""
-
-                            protected override RenderFragment GetChildContent() => ChildContent;
-
-                    """);
-        }
-
-        handleAttachedPopertiesBuilder.AppendLine($$"""
-                        private {{lowestHostType}} _parent;
-
-                        public object TargetElement => _parent;
-
-                """);
-
-        handleAttachedPopertiesBuilder.AppendLine("""
-                        public override Task SetParametersAsync(ParameterView parameters)
-                        {
-                            foreach (var parameterValue in parameters)
-                            {
-                                var value = parameterValue.Value;
-                                switch (parameterValue.Name)
-                                {
-                """);
-
-        foreach (var attached in attachedProperties)
-        {
-            handleAttachedPopertiesBuilder.AppendLine($$"""
-                                        {{attached.GetHandleValueField()}}
-                    """);
-        }
-
-        handleAttachedPopertiesBuilder.AppendLine("""
-                                }
-                            }
-                        
-                            TryUpdateParent(_parent);
-                            return base.SetParametersAsync(ParameterView.Empty);
-                        }
-
-                        private void TryUpdateParent(object parentElement)
-                        {
-                            if (parentElement is not null)
-                            {
-                """);
-
-        foreach (var attached in attachedProperties.Where(x => !x.IsRenderFragmentProperty))
-        {
-            var avaloniaAttachedPropertyName = $"{fullTypeName}.{attached.ComponentFieldName}Property";
-
-            handleAttachedPopertiesBuilder.AppendLine($$"""
-                                    if ({{attached.ComponentFieldName}} == {{avaloniaAttachedPropertyName}}.GetDefaultValue(parentElement.GetType()))
-                                    {
-                                        (({{attached.HostType}})parentElement).ClearValue({{avaloniaAttachedPropertyName}});
-                                    }
-                                    else
-                                    {
-                                        {{fullTypeName}}.Set{{attached.ComponentFieldName}}(({{attached.HostType}})parentElement, {{attached.ComponentFieldName}});
-                                    }
-                                    
-                    """);
-        }
-
-        handleAttachedPopertiesBuilder.AppendLine($$"""
-                            }
-                        }
-                """);
-
-        if (true)
-        {
-            handleAttachedPopertiesBuilder.AppendLine($$"""
-                    
-                        void INonPhysicalChild.SetParent(object parentElement)
-                        {
-                            var parentType = parentElement?.GetType();
-                            if (parentType is not null)
-                            {
-                """);
-
-            foreach (var attached in attachedProperties.Where(x => !x.IsRenderFragmentProperty))
-            {
-                var avaloniaAttachedPropertyName = $"{fullTypeName}.{attached.ComponentFieldName}Property";
-
-                handleAttachedPopertiesBuilder.AppendLine($$"""
-                                        {{attached.ComponentFieldName}} = {{attached.ComponentFieldName}} != default ? {{attached.ComponentFieldName}} : {{avaloniaAttachedPropertyName}}.GetDefaultValue(parentType);
-                        """);
-            }
-
-
-            handleAttachedPopertiesBuilder.AppendLine($$"""
-
-                                TryUpdateParent(parentElement);
-                            }
-
-                            _parent = ({{lowestHostType}})parentElement;
-                        }
-                        
-                        
-                """);
-
-
-            handleAttachedPopertiesBuilder.AppendLine($$"""
-                        public void RemoveFromParent(object parentElement)
-                        {
-                """);
-
-            var renderFragmentProperties = attachedProperties.Where(x => x.IsRenderFragmentProperty);
-            if (renderFragmentProperties.Any())
-            {
-                handleAttachedPopertiesBuilder.AppendLine($$"""
-                                if (_parent is not null)
-                                {
-                    """);
-            }
-
-            foreach (var contentProperty in attachedProperties.Where(x => x.IsRenderFragmentProperty))
-            {
-                handleAttachedPopertiesBuilder.AppendLine($$"""
-                                    {{fullTypeName}}.Set{{contentProperty.AvaloniaFieldName[..^8]}}(_parent, default);
-                    """);
-            }
-
-            if (renderFragmentProperties.Any())
-            {
-                handleAttachedPopertiesBuilder.AppendLine($$"""
-                                }
-
-                    """);
-            }
-
-            handleAttachedPopertiesBuilder.AppendLine($$"""
-                            var parentType = parentElement?.GetType();
-                            if (parentType is not null)
-                            {
-                """);
-
-            foreach (var attached in attachedProperties.Where(x => !x.IsRenderFragmentProperty))
-            {
-                var avaloniaAttachedPropertyName = $"{fullTypeName}.{attached.ComponentFieldName}Property";
-
-                handleAttachedPopertiesBuilder.AppendLine($$"""
-                                        {{attached.ComponentFieldName}} = {{avaloniaAttachedPropertyName}}.GetDefaultValue(parentType);
-                        """);
-            }
-
-
-            handleAttachedPopertiesBuilder.AppendLine($$"""
-
-                                TryUpdateParent(parentElement);
-                            }
-
-                            _parent = null;
-                        }
-
-                        public void AddChild(object child, int physicalSiblingIndex)
-                        {
-                        }
-
-                        public void RemoveChild(object child, int physicalSiblingIndex)
-                        {
-                        }
-
-                        protected override void RenderAdditionalElementContent(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder builder, ref int sequence)
-                        {
-                            base.RenderAdditionalElementContent(builder, ref sequence);
-                """);
-
-            foreach (var contentProperty in attachedProperties.Where(x => x.IsRenderFragmentProperty))
-            {
-                handleAttachedPopertiesBuilder.AppendLine($$"""
-                                RenderTreeBuilderHelper.AddContentProperty<{{lowestHostType}}>(builder, sequence++, {{contentProperty.ComponentFieldName}},
-                                    (nativeControl, value) =>
-                                    {
-                                        if (_parent is not null)
-                                        {
-                                            {{fullTypeName}}.Set{{contentProperty.AvaloniaFieldName[..^8]}}(_parent, value);
-                                        }
-                                    });
-                    """);
-
-            }
-            handleAttachedPopertiesBuilder.AppendLine($$"""
-                                }
-                        """);
-        }
-
-        handleAttachedPopertiesBuilder.AppendLine($$"""
-                }
-            """);
-    }
-
-    private static void GenerateAttachedPropertyExtensionMethods(INamedTypeSymbol typeToGenerate, GeneratedFieldInfo[] attachedProperties, StringBuilder handleAttachedPopertiesBuilder)
-    {
-        handleAttachedPopertiesBuilder.Append($$"""
-
-                public static partial class {{typeToGenerate.Name}}Extensions
-                {
-
-            """);
-
-        foreach (var attached in attachedProperties)
-        {
-            var declaration = attached.GetExtensionMethodDeclaration();
-            if (!string.IsNullOrEmpty(declaration))
-            {
-                handleAttachedPopertiesBuilder.AppendLine(declaration);
-            }
-        }
-
-        handleAttachedPopertiesBuilder.AppendLine($$"""
-                    }
-                """);
+        return used
+            .OrderBy(u => u.ComparableString, StringComparer.Ordinal)
+            .Select(u => u.UsingText)
+            .Distinct() // e.g. the assembly alias AC for Avalonia.Controls.Documents is also the default AC
+            .ToEquatableArray();
     }
 
     private static List<UsingStatement> GetDefaultUsings(INamedTypeSymbol typeToGenerate, string componentNamespace)
     {
+        // Also used to resolve type names (GeneratedTypeInfo.GetTypeNameAndAddNamespace): a type in one of these
+        // namespaces is written by its simple name. See EmitOnlyNamespaces for the rest of what the templates need.
         var usings = new List<UsingStatement>
             {
-                new UsingStatement { Namespace = "System", IsGlobalUsing = true },
-                new UsingStatement { Namespace = "Microsoft.AspNetCore.Components", IsUsed = true, IsGlobalUsing = true },
-                new UsingStatement { Namespace = "BlazorBindings.AvaloniaBindings.Core", IsUsed = true, IsGlobalUsing = true },
-                new UsingStatement { Namespace = "System.Threading.Tasks", IsUsed = true, IsGlobalUsing = true },
-                new UsingStatement { Namespace = "Avalonia.Controls", Alias = "AC", IsUsed = true, IsGlobalUsing = true },
-                //new UsingStatement { Namespace = "Avalonia.Templ", Alias = "MMP" }
+                new UsingStatement { Namespace = "System", IsUsed = true },
+                new UsingStatement { Namespace = "Microsoft.AspNetCore.Components", IsUsed = true },
+                new UsingStatement { Namespace = "BlazorBindings.Core", IsUsed = true },
+                new UsingStatement { Namespace = "System.Threading.Tasks", IsUsed = true },
+                new UsingStatement { Namespace = "Avalonia.Controls", Alias = "AC", IsUsed = true },
             };
 
         var typeNamespace = typeToGenerate.ContainingNamespace.GetFullName();
@@ -513,21 +166,22 @@ namespace {componentNamespace}
         }
 
         var assemblyName = typeToGenerate.ContainingAssembly.Name;
-        if (assemblyName.Contains('.') && typeNamespace != assemblyName && typeNamespace.StartsWith(assemblyName))
+        if (assemblyName.Contains(".") && typeNamespace != assemblyName && typeNamespace.StartsWith(assemblyName))
         {
-            usings.Add(new UsingStatement { Namespace = assemblyName, IsUsed = true, IsGlobalUsing = true, Alias = GetNamespaceAlias(assemblyName) });
+            usings.Add(new UsingStatement { Namespace = assemblyName, IsUsed = true, Alias = GetNamespaceAlias(assemblyName) });
         }
 
         return usings;
     }
 
-    internal static string GetXmlDocContents(ISymbol symbol, string indent)
+    /// <summary>
+    /// The summary and value of an XML doc comment, or <see langword="null"/> if it has neither.
+    /// </summary>
+    internal static XmlDocModel? ParseXmlDoc(string? xmlDocString)
     {
-        var xmlDocString = symbol.GetDocumentationCommentXml();
-
-        if (string.IsNullOrEmpty(xmlDocString))
+        if (xmlDocString is null or "")
         {
-            return string.Empty;
+            return null;
         }
 
         var xmlDoc = new XmlDocument();
@@ -542,44 +196,23 @@ namespace {componentNamespace}
             xmlDoc.LoadXml($"<member>{xmlDocString}</member>");
         }
 
-        var xmlDocNode = xmlDoc.FirstChild;
-
-        var xmlDocContents = string.Empty;
         // Format of XML docs we're looking for in a given property:
-        // <member name="P:Xamarin.Forms.ActivityIndicator.Color">
-        //     <summary>Gets or sets the <see cref="T:Xamarin.Forms.Color" /> of the ActivityIndicator. This is a bindable property.</summary>
-        //     <value>A <see cref="T:Xamarin.Forms.Color" /> used to display the ActivityIndicator. Default is <see cref="P:Xamarin.Forms.Color.Default" />.</value>
-        //     <remarks />
+        // <member name="P:Avalonia.Controls.ContentControl.Content">
+        //     <summary>Gets or sets the content to display.</summary>
+        //     <value>...</value>
         // </member>
-
+        var xmlDocNode = xmlDoc.FirstChild;
         var summaryText = GetXmlDocText(xmlDocNode?["summary"]);
         var valueText = GetXmlDocText(xmlDocNode?["value"]);
 
-        if (summaryText is not null || valueText is not null)
-        {
-            var xmlDocContentBuilder = new StringBuilder();
-            if (summaryText is not null)
-            {
-                xmlDocContentBuilder.AppendLine($"{indent}/// <summary>");
-                xmlDocContentBuilder.AppendLine($"{indent}/// {summaryText}");
-                xmlDocContentBuilder.AppendLine($"{indent}/// </summary>");
-            }
-            if (valueText is not null)
-            {
-                xmlDocContentBuilder.AppendLine($"{indent}/// <value>");
-                xmlDocContentBuilder.AppendLine($"{indent}/// {valueText}");
-                xmlDocContentBuilder.AppendLine($"{indent}/// </value>");
-            }
-            xmlDocContents = xmlDocContentBuilder.ToString();
-        }
-        return xmlDocContents;
+        return summaryText is null && valueText is null ? null : new XmlDocModel(summaryText, valueText);
 
         static string? GetXmlDocText(XmlElement? xmlDocElement)
         {
             var allText = xmlDocElement?.InnerXml;
             allText = allText?.Replace("To be added.", "").Replace("This is a bindable property.", "");
             allText = allText is null ? null : Regex.Replace(allText, @"\s+", " ");
-            return string.IsNullOrWhiteSpace(allText) ? null : allText.Trim();
+            return allText is null || string.IsNullOrWhiteSpace(allText) ? null : allText.Trim();
         }
     }
 
@@ -609,16 +242,16 @@ namespace {componentNamespace}
     private static readonly List<string> ReservedKeywords = new List<string>
         { "class", };
 
-    private string GetComponentGroup(INamedTypeSymbol typeToGenerate)
+    internal static string GetComponentGroup(INamespaceOrTypeSymbol typeToGenerate)
     {
         var nsName = typeToGenerate.ContainingNamespace.GetFullName();
         var parts = nsName.Split('.')
             .Except(["Avalonia", "Controls", "Views", "UI", "Microsoft"], StringComparer.OrdinalIgnoreCase);
 
-        return string.Join('.', parts);
+        return string.Join(".", parts);
     }
 
-    private string GetComponentNamespace(INamedTypeSymbol typeToGenerate)
+    internal static string GetComponentNamespace(INamespaceOrTypeSymbol typeToGenerate)
     {
         var group = GetComponentGroup(typeToGenerate);
         return string.IsNullOrEmpty(group) ? "BlazorBindings.AvaloniaBindings.Elements" : $"BlazorBindings.AvaloniaBindings.Elements.{group}";

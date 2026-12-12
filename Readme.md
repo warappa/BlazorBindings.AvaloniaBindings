@@ -1,7 +1,5 @@
 # 🪢 BlazorBindings.AvaloniaBindings
 
-[![Nuget](https://img.shields.io/nuget/v/BlazorBindings.AvaloniaBindings)](https://www.nuget.org/packages/BlazorBindings.AvaloniaBindings/)
-
 ## ⏱️ TL;DR
 - Use <a href="https://dotnet.microsoft.com/en-us/apps/aspnet/web-apps/blazor">⚡ Blazor</a> syntax for <a href="https://avaloniaui.net/">Avalonia</a> apps
 - 😎 Simpler syntax than XAML
@@ -27,7 +25,20 @@ And as this library builds on-top of the same foundation as the regular Blazor i
 
 ## 📋 Requirements
 - **.NET 10** (earlier releases targeted .NET 8)
-- **Avalonia 11.3**
+- **Avalonia 11.3** (this branch; for Avalonia 12 use `main`)
+
+## 📥 Installation
+The packages are **not on nuget.org yet**. Build them from this repository and use the output folder as a NuGet source:
+
+```sh
+dotnet pack BlazorBindings.AvaloniaBindings.sln -c Release -o ~/NugetLocal
+dotnet nuget add source ~/NugetLocal --name BlazorBindingsLocal   # once
+```
+
+| Package | What |
+|---|---|
+| `BlazorBindings.AvaloniaBindings` | The library: Blazor components for Avalonia's built-in controls |
+| `BlazorBindings.AvaloniaBindings.DataGrid` | Optional: component for `Avalonia.Controls.DataGrid` |
 
 ## 🔬 Example: Counter Component
 This is an example on how you use the Blazor UI model to create a **component** (aka. "Blazor UI control").
@@ -98,6 +109,63 @@ The `"/"` part is a route. It is useful if you want use routing in your applicat
 > [!TIP]
 > For a (somewhat) complete example please look at the `MainPage.razor` and `SubPage.razor` pages in `BlazorBindings.AvaloniaBindings.HelloWorld` sample.
 
+## 🧩 Components Inside XAML Views
+`BlazorHost` is an Avalonia control that renders a Blazor component, so existing XAML apps can adopt Blazor one view
+at a time (runnable example: [`samples/XamlHosting`](samples/XamlHosting), a XAML MVVM app
+with one Razor page, a Razor status bar, a ViewLocator and two of its own controls, code-only and XAML, wrapped in same-project mode):
+
+```xml
+<UserControl xmlns:bb="using:BlazorBindings.AvaloniaBindings"
+             xmlns:views="using:MyApp.Views">
+    <bb:BlazorHost ComponentType="{x:Type views:SuppliesView}" />
+</UserControl>
+```
+
+Like an Avalonia view, a component gets its view model from the host's (inherited) `DataContext` if it has a
+`DataContext` parameter. `DataContextComponent<T>` provides a typed one, like `x:DataType`, and re-renders when the
+view model raises `PropertyChanged`:
+
+```razor
+@* SuppliesView.razor *@
+@inherits DataContextComponent<SuppliesViewModel>
+
+<StackPanel>
+    <TextBlock Text="@DataContext.Title" />
+    <Button OnClick="@(() => DataContext.AddCommand.Execute(null))" Content="@("Add")" />
+</StackPanel>
+```
+
+```csharp
+// e.g. in a ViewLocator: the ContentControl showing the view sets its DataContext, as usual
+public Control Build(object? data) => new BlazorHost { ComponentType = typeof(SuppliesView) };
+```
+
+- The app must derive from `BlazorBindingsApplication` (without a `ComponentType`, it renders no root component of its own) and be set up with `UseAvaloniaBlazorBindings`.
+- The component is rendered while the host is in the logical tree and disposed when it's removed. The host passes its `DataContext` even when it's `null` (check for it in views that can be shown without one), and passes a new one to the running component.
+- Other parameters go into `Parameters` (a `DataContext` there takes precedence). Assigning a new dictionary updates the component, which keeps its state. To change the component type and its parameters together, use `SetComponent(type, parameters)`.
+- Inside Razor, `DataContext` is a parameter like any other, e.g. for item view models: `<ItemTemplate><SupplyRow DataContext="context" /></ItemTemplate>`.
+- `DataContextComponent<T>` re-renders the whole component on any property change and watches only its own `DataContext`: give nested view models their own `DataContextComponent`. It subscribes weakly, like Avalonia's bindings, so the view model never keeps a component alive.
+
+## 📊 DataGrid
+The optional package `BlazorBindings.AvaloniaBindings.DataGrid` wraps Avalonia's `DataGrid`. Columns go into `<Columns>`, like `<DataGrid.Columns>` in XAML; they get the row type from the grid's `T`:
+
+```razor
+<DataGrid T="Person" ItemsSource="people" @bind-SelectedItem="selected">
+    <Columns>
+        <DataGridTextColumn Header="@("Name")" Property="p => p.Name" />
+        <DataGridTextColumn Header="@("City")" Property="p => p.Address.City" IsReadOnly="true" />
+        <DataGridCheckBoxColumn Header="@("Active")" Property="p => p.IsActive" />
+        <DataGridTemplateColumn Header="@("Actions")" CanUserSort="false">
+            <Button OnClick="() => Remove(context)">Remove</Button>
+        </DataGridTemplateColumn>
+    </Columns>
+</DataGrid>
+```
+
+- **`Property`** takes a typed property path (`p => p.Name`, `p => p.Address.City`) and turns it into a compiled, two-way binding; the column sorts by the same path unless `SortMemberPath` is given. Anything else (converters, string formats) goes into Avalonia's own `Binding` parameter instead - one or the other, not both.
+- **Template columns:** the content of `<DataGridTemplateColumn>` is the cell template (`context` is the row), as in XAML; `<CellEditingTemplate>` and a column's `<HeaderTemplate>` work the same way.
+- Columns can be added and removed with `@if` / `@foreach`, and all of Avalonia's column properties (`Width`, `IsReadOnly`, `CanUserSort`, ...) are parameters.
+
 ## ⚡ Blazor
 Blazor was originally a technology for interactive web apps. But the authors imagined from the start that it could also be used on-top of any UI framework. This architecture allows us to use Blazor to drive Avalonia controls.
 
@@ -108,6 +176,27 @@ To see how Hot Reload in action, here's a video of how well it integrates in .NE
 
 <a href="https://www.youtube.com/watch?v=H5vVVyrqdH8">📺 Hot Reload in .NET 6 In 10 Minutes or Less</a>
 
+## ✂️ Trimming & Native AOT
+The library is trim- and Native AOT-compatible (`PublishTrimmed`, `PublishAot`); CI publishes and runs a smoke-test app both ways ([`src/BlazorBindings.TrimmingTests`](src/BlazorBindings.TrimmingTests)).
+
+- **Pages for URI navigation stay.** `NavigateToAsync("/route")` finds `@page` components by reflection over your app assembly, which a trimmed app would otherwise drop. The package therefore roots your app assembly when trimming. Opt out with `<BlazorBindingsTrimmerRootAppAssembly>false</BlazorBindingsTrimmerRootAppAssembly>`.
+- **Expect warnings from Blazor itself.** `Microsoft.AspNetCore.Components` reports a few `IL2072` warnings (`GetType()` on component instances). They are false positives: component types are created through annotated paths, which keep their members. To keep detailed warnings for everything else, collapse just that assembly, as the smoke test's project file does, and suppress its summary warning (`IL2104`; `IL3053` with AOT):
+
+  ```xml
+  <PropertyGroup>
+    <TrimmerSingleWarn>false</TrimmerSingleWarn>
+    <NoWarn>$(NoWarn);IL2104;IL3053</NoWarn>
+  </PropertyGroup>
+  <Target Name="CollapseAspNetCoreComponentsTrimWarnings" AfterTargets="PrepareForILLink">
+    <ItemGroup>
+      <_AspNetCoreComponentsAssembly Include="@(ManagedAssemblyToLink)" Condition="'%(Filename)' == 'Microsoft.AspNetCore.Components'" />
+      <ManagedAssemblyToLink Remove="@(_AspNetCoreComponentsAssembly)" />
+      <ManagedAssemblyToLink Include="@(_AspNetCoreComponentsAssembly)" TrimmerSingleWarn="true" />
+    </ItemGroup>
+  </Target>
+  ```
+- **`DataGrid` is a separate package:** `BlazorBindings.AvaloniaBindings.DataGrid`. Avalonia's `DataGrid` itself is not trim-safe (it generates columns and sorts via reflection), so only apps that use it should depend on it. Columns with `Property` use compiled bindings and add no trim warnings of their own.
+
 ## 📦 Using This Repository
 ### 🛠️ Building
 - Open `BlazorBindings.AvaloniaBindings.sln` in Visual Studio 2022
@@ -117,12 +206,12 @@ To see how Hot Reload in action, here's a video of how well it integrates in .NE
 This repository ships vendor-neutral instructions for AI coding agents ([`AGENTS.md`](AGENTS.md) and skills in [`.agents/skills/`](.agents/skills/)) - see [docs/ai-agents.md](docs/ai-agents.md).
 
 ### 🪛 (Re-)Generate Blazor Wrappers
-Just run `BlazorBindings.AvaloniaBindings.ComponentGenerator` - all wrapper classes in `BlazorBindings.AvaloniaBindings` get updated.
+Just build. A source generator (`BlazorBindings.AvaloniaBindings.ComponentGenerator`) creates the wrapper classes on every build of `BlazorBindings.AvaloniaBindings` and writes them to `Elements/**/*.generated*.cs`. Those files are committed, so changes show up in diffs - commit them with the change that caused them (CI checks they are up to date). Controls from separate Avalonia packages have their own project with its own `Properties/AttributeInfo.cs` (currently `BlazorBindings.AvaloniaBindings.DataGrid`).
 
 #### 🌟 Register A New Avalonia Control With The Generator
-- Open `src/BlazorBindings.AvaloniaBindings/AttributeInfo.cs`
+- Open `src/BlazorBindings.AvaloniaBindings/Properties/AttributeInfo.cs`
 - Add new `GenerateComponent` attribute for new UI controls that are not yet supported
-- Run the generator
+- Build
 
 ```csharp
 // Generate `Button` wrapper without further special customizations
@@ -138,7 +227,9 @@ Just run `BlazorBindings.AvaloniaBindings.ComponentGenerator` - all wrapper clas
 ```
 
 ### ✍️ Blazorize Your Own Avalonia Controls
-If you use **3rd party Avalonia controls** or have **self-made Avalonia controls**, you can write a Blazor wrapper class yourself **by hand** - you don't need the generator for this.
+If you use **3rd party Avalonia controls** or have **self-made Avalonia controls**, the easiest way is to **generate** their wrappers with the component generator, a source generator included in the `BlazorBindings.AvaloniaBindings` package: register them with `[assembly: GenerateComponent(typeof(MyControl))]` in your project and build. If the controls and the `.razor` pages that use them are in the same project, also set `<BlazorBindingsWrappersBeforeCompile>true</BlazorBindingsWrappersBeforeCompile>` (example: `TodoProgress` and the XAML `UserControl` `EmptyState` in [`samples/XamlHosting`](samples/XamlHosting)). Step-by-step instructions (also usable by AI coding agents - copy the folder into your repository's `.agents/skills/`) are in [docs/skills/create-avalonia-blazorbinding](docs/skills/create-avalonia-blazorbinding/SKILL.md).
+
+You can also write a Blazor wrapper class yourself **by hand**:
 
 1) Ensure the **Avalonia base class** of your component is **already blazorized** - if not, handle that one first following these steps
 2) Create a class **named like your Avalonia control**, eg. `Button`

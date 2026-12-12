@@ -1,0 +1,108 @@
+@inherits ElementTestBase
+
+@using BlazorBindings.AvaloniaBindings.Elements.Documents
+@using ACD = Avalonia.Controls.Documents
+
+@code
+{
+    [AvaloniaTest]
+    public async Task PlainTextStillSetsText()
+    {
+        var textBlock = await Render<AC.TextBlock>(@<TextBlock>Hello</TextBlock>);
+
+        Assert.That(textBlock.Text, Is.EqualTo("Hello"));
+    }
+
+    [AvaloniaTest]
+    public async Task InlineElementsGoToInlines()
+    {
+        var textBlock = await Render<AC.TextBlock>(
+            @<TextBlock>
+                <Run>Hello </Run>
+                <Bold>bold</Bold>
+                <LineBreak />
+                <Italic><Run Text="italic" /></Italic>
+            </TextBlock>);
+
+        var inlines = textBlock.Inlines!;
+        Assert.That(inlines, Has.Count.EqualTo(4));
+        Assert.That(((ACD.Run)inlines[0]).Text, Is.EqualTo("Hello"));
+
+        var bold = (ACD.Bold)inlines[1];
+        Assert.That(((ACD.Run)bold.Inlines.Single()).Text, Is.EqualTo("bold"));
+
+        Assert.That(inlines[2], Is.InstanceOf<ACD.LineBreak>());
+
+        var italic = (ACD.Italic)inlines[3];
+        Assert.That(((ACD.Run)italic.Inlines.Single()).Text, Is.EqualTo("italic"));
+    }
+
+    [AvaloniaTest]
+    public async Task InlinesCanBeAddedAndRemoved()
+    {
+        var showBold = false;
+        var textBlock = await Render<AC.TextBlock>(
+            @<TextBlock>
+                <Run Text="a" />
+                @if (showBold)
+                {
+                    <Bold>b</Bold>
+                }
+                <Run Text="c" />
+            </TextBlock>);
+
+        Assert.That(textBlock.Inlines!.Select(Describe), Is.EqualTo(new[] { "a", "c" }));
+
+        showBold = true;
+        StateHasChanged();
+        Assert.That(textBlock.Inlines!.Select(Describe), Is.EqualTo(new[] { "a", "Bold:b", "c" }));
+
+        showBold = false;
+        StateHasChanged();
+        Assert.That(textBlock.Inlines!.Select(Describe), Is.EqualTo(new[] { "a", "c" }));
+
+        static string Describe(ACD.Inline inline) => inline switch
+        {
+            ACD.Run run => run.Text ?? "",
+            ACD.Span span => $"{span.GetType().Name}:{string.Concat(span.Inlines.Select(Describe))}",
+            _ => inline.GetType().Name
+        };
+    }
+
+    [AvaloniaTest]
+    public async Task DynamicRunTextIsUpdated()
+    {
+        var name = "World";
+        var textBlock = await Render<AC.TextBlock>(
+            @<TextBlock>
+                <Bold>Hello @name</Bold>
+            </TextBlock>);
+
+        var bold = (ACD.Bold)textBlock.Inlines!.Single();
+        Assert.That(((ACD.Run)bold.Inlines.Single()).Text, Is.EqualTo("Hello World"));
+
+        name = "Avalonia";
+        StateHasChanged();
+        Assert.That(((ACD.Run)bold.Inlines.Single()).Text, Is.EqualTo("Hello Avalonia"));
+    }
+
+    [AvaloniaTest]
+    public void MixingTextAndInlinesThrows()
+    {
+        var exception = Assert.ThrowsAsync<NotSupportedException>(() => Render<AC.TextBlock>(
+            @<TextBlock>Hello <Bold>world</Bold></TextBlock>));
+
+        Assert.That(exception!.Message, Does.Contain("<Run>"));
+    }
+
+    [AvaloniaTest]
+    public async Task SelectableTextBlockSupportsInlines()
+    {
+        var textBlock = await Render<AC.SelectableTextBlock>(
+            @<SelectableTextBlock>
+                <Underline>underlined</Underline>
+            </SelectableTextBlock>);
+
+        Assert.That(textBlock.Inlines!.Single(), Is.InstanceOf<ACD.Underline>());
+    }
+}

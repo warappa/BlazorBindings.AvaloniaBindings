@@ -35,7 +35,8 @@ public static class ControlsExtensions
     public static T GetTemplateContent<T>(this TemplateResult<Control> templateResult)
         where T : Control
     {
-        return (T)templateResult.Result;
+        // Control templates wrap their content into a template root (a ContentControl).
+        return (T)((ContentControl)templateResult.Result).Content!;
     }
 
     public static void RaiseEvent<T>(this Avalonia.AvaloniaObject bindableObject, string eventName, T args)

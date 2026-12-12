@@ -23,8 +23,30 @@ jobs:
       run: dotnet restore BlazorBindings.AvaloniaBindings.sln
     - name: Build
       run: dotnet build BlazorBindings.AvaloniaBindings.sln -c Release --no-restore
+    # The build regenerates the committed Elements/**/*.generated*.cs (see
+    # src/BlazorBindings.AvaloniaBindings.ComponentGenerator/build/GeneratedWrappers.targets): they must match.
+    - name: Check generated wrappers are up to date
+      shell: bash
+      run: |
+        changes=$(git status --porcelain -- '*.generated.cs' '*.generated.attachment.cs')
+        if [ -n "$changes" ]; then
+          echo "::error::The build changed generated wrappers. Build locally and commit the Elements/**/*.generated*.cs changes."
+          echo "$changes"
+          git diff --stat
+          exit 1
+        fi
     - name: Run tests
       run: dotnet test src/BlazorBindings.UnitTests -c Release --no-build --verbosity normal --collect:"XPlat Code Coverage"
+    # Trimming/NativeAOT smoke test: publishing fails on any trim/AOT warning, running fails if trimmed-away
+    # metadata breaks a component feature (exit code 1). See src/BlazorBindings.TrimmingTests.
+    - name: Publish trimming smoke test (trimmed)
+      run: dotnet publish src/BlazorBindings.TrimmingTests -c Release -r win-x64 -o artifacts/trimmed
+    - name: Run trimming smoke test (trimmed)
+      run: ./artifacts/trimmed/BlazorBindings.TrimmingTests.exe
+    - name: Publish trimming smoke test (NativeAOT)
+      run: dotnet publish src/BlazorBindings.TrimmingTests -c Release -r win-x64 -p:PublishAot=true -o artifacts/aot
+    - name: Run trimming smoke test (NativeAOT)
+      run: ./artifacts/aot/BlazorBindings.TrimmingTests.exe
     - name: Pack nugets
       run: dotnet pack BlazorBindings.AvaloniaBindings.sln -o ./packages -c Release --no-build
     - name: Upload a Build Artifact
@@ -33,7 +55,10 @@ jobs:
         name: packages
         path: packages
 
+  # Disabled until the package feed and package naming are decided. Packages are still built and uploaded as the
+  # `packages` artifact of the build job.
   publish-to-myget:
+    if: false
     runs-on: windows-2022
     needs: [build]
     steps:

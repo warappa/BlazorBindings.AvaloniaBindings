@@ -71,7 +71,7 @@ public partial class BlazorNavigation
 
     // This method is only needed for backward-compatibility - to allow assigning non-string parameters without 
     // specifying Route constraints. It should probably be removed in future versions.
-    private static Dictionary<string, object?> ConvertParameters(Type componentType, IReadOnlyDictionary<string, object?> parameters)
+    private static Dictionary<string, object?> ConvertParameters([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] Type componentType, IReadOnlyDictionary<string, object?> parameters)
     {
         var convertedParameters = new Dictionary<string, object?>();
 
@@ -99,6 +99,12 @@ public partial class BlazorNavigation
         return convertedParameters;
     }
 
+    // Router's parameters are set through the renderer (reflection). The only annotated one, NotFoundPage, always
+    // gets NotFoundMarker, which the DynamicDependency keeps, so the requirement of its setter (IL2111, analyzer)
+    // and backing field (IL2110, ILLink) is met.
+    [DynamicDependency(DynamicallyAccessedMemberTypes.All, typeof(NotFoundMarker))]
+    [UnconditionalSuppressMessage("Trimming", "IL2111", Justification = "Router.NotFoundPage is always NotFoundMarker, which is preserved via DynamicDependency.")]
+    [UnconditionalSuppressMessage("Trimming", "IL2110", Justification = "Router.NotFoundPage is always NotFoundMarker, which is preserved via DynamicDependency.")]
     private async Task<Router> RenderRouter()
     {
         // An unmatched route renders Found with the NotFoundPage type: map it back to "not found".

@@ -15,4 +15,177 @@
 
         Assert.That(clicked, Is.True);
     }
+
+    [AvaloniaTest]
+    public async Task ContentViaAttribute()
+    {
+        // Regression: Content="..." threw "doesn't recognize parameter 'Content'"; it must work like child content.
+        var button = await Render<AC.Button>(@<Button Content="@("×")" />);
+
+        Assert.That(button.Content, Is.EqualTo("×"));
+    }
+
+    [AvaloniaTest]
+    public async Task ContentViaChildContent()
+    {
+        var button = await Render<AC.Button>(@<Button>×</Button>);
+
+        Assert.That(button.Content, Is.EqualTo("×"));
+    }
+
+    [AvaloniaTest]
+    public async Task ContentViaAttributeIsUpdated()
+    {
+        var content = "First";
+        var button = await Render<AC.Button>(@<Button Content="@content" />);
+
+        content = "Second";
+        StateHasChanged();
+        await Task.Yield();
+
+        Assert.That(button.Content, Is.EqualTo("Second"));
+    }
+
+    [AvaloniaTest]
+    public async Task ControlAsContentViaAttribute()
+    {
+        var textBlock = new AC.TextBlock { Text = "Native" };
+        var button = await Render<AC.Button>(@<Button Content="@textBlock" />);
+
+        Assert.That(button.Content, Is.SameAs(textBlock));
+    }
+
+    [AvaloniaTest]
+    public async Task BorderChildViaAttribute()
+    {
+        var textBlock = new AC.TextBlock { Text = "Native" };
+        var border = await Render<AC.Border>(@<Border Child="@textBlock" />);
+
+        Assert.That(border.Child, Is.SameAs(textBlock));
+    }
+
+    [AvaloniaTest]
+    public async Task ContentViaAttributeWithAttachedProperties()
+    {
+        // Child content with only attached properties must not replace the content set by the attribute.
+        var button = await Render<AC.Button>(
+            @<Button Content="@("×")">
+                <Grid_Attachment Column="1" />
+            </Button>);
+
+        Assert.That(button.Content, Is.EqualTo("×"));
+        Assert.That(AC.Grid.GetColumn(button), Is.EqualTo(1));
+    }
+
+    [AvaloniaTest]
+    public async Task ChildTextRemovedEmptiesContent()
+    {
+        var showText = true;
+        var button = await Render<AC.Button>(
+            @<Button>
+                @if (showText)
+                {
+                    @("Text")
+                }
+            </Button>);
+        Assert.That(button.Content, Is.EqualTo("Text"));
+
+        showText = false;
+        StateHasChanged();
+        await Task.Yield();
+
+        Assert.That(button.Content, Is.Empty);
+    }
+
+    [AvaloniaTest]
+    public async Task ToolTipTextDoesNotChangeContent()
+    {
+        // Regression: text inside an attachment's content property was written to the parent's Content.
+        var button = await Render<AC.Button>(
+            @<Button Content="@("×")">
+                <ToolTip_Attachment>@("Close")</ToolTip_Attachment>
+            </Button>);
+
+        Assert.That(button.Content, Is.EqualTo("×"));
+        Assert.That(AC.ToolTip.GetTip(button), Is.EqualTo("Close"));
+    }
+
+    [AvaloniaTest]
+    public async Task ToolTipElementIsSetOnce()
+    {
+        var button = await Render<AC.Button>(
+            @<Button>
+                <ToolTip_Attachment><TextBlock Text="Close" /></ToolTip_Attachment>
+                Text
+            </Button>);
+
+        Assert.That(button.Content, Is.EqualTo("Text"));
+        Assert.That(AC.ToolTip.GetTip(button), Is.TypeOf<AC.TextBlock>().With.Property(nameof(AC.TextBlock.Text)).EqualTo("Close"));
+    }
+
+    [AvaloniaTest]
+    public async Task ToolTipViaAttribute()
+    {
+        // Regression: Tip="..." threw "doesn't recognize parameter 'Tip'"; it must work like child content.
+        var tip = "Close";
+        var attached = true;
+        var button = await Render<AC.Button>(
+            @<Button>
+                @if (attached)
+                {
+                    <ToolTip_Attachment Tip="tip" />
+                }
+            </Button>);
+
+        Assert.That(AC.ToolTip.GetTip(button), Is.EqualTo("Close"));
+
+        tip = "Open";
+        StateHasChanged();
+        Assert.That(AC.ToolTip.GetTip(button), Is.EqualTo("Open"));
+
+        attached = false;
+        StateHasChanged();
+        Assert.That(AC.ToolTip.GetTip(button), Is.Null);
+    }
+
+    [AvaloniaTest]
+    public async Task ToolTipAttachmentWithoutContentKeepsTipFromAttribute()
+    {
+        // Regression: detaching an attachment cleared ToolTip.Tip even though the attachment didn't set it.
+        var attached = true;
+        var button = await Render<AC.Button>(
+            @<Button ToolTip.Tip="Close">
+                @if (attached)
+                {
+                    <ToolTip_Attachment Placement="AC.PlacementMode.Bottom" />
+                }
+            </Button>);
+
+        Assert.That(AC.ToolTip.GetTip(button), Is.EqualTo("Close"));
+        Assert.That(AC.ToolTip.GetPlacement(button), Is.EqualTo(AC.PlacementMode.Bottom));
+
+        attached = false;
+        StateHasChanged();
+
+        Assert.That(AC.ToolTip.GetTip(button), Is.EqualTo("Close"));
+        Assert.That(AC.ToolTip.GetPlacement(button), Is.EqualTo(AC.ToolTip.PlacementProperty.GetDefaultValue(typeof(AC.Button))));
+    }
+
+    [AvaloniaTest]
+    public async Task ToolTipChildContentTakesPrecedenceOverAttribute()
+    {
+        var button = await Render<AC.Button>(
+            @<Button>
+                <ToolTip_Attachment Tip="@("Attribute")">@("Child")</ToolTip_Attachment>
+            </Button>);
+
+        Assert.That(AC.ToolTip.GetTip(button), Is.EqualTo("Child"));
+    }
+
+    [AvaloniaTest]
+    public void TextInElementOnlyContentPropertyThrows()
+    {
+        Assert.That(async () => await Render<AC.Border>(@<Border>Text</Border>),
+            Throws.InstanceOf<NotSupportedException>().With.Message.Contains("does not accept text"));
+    }
 }

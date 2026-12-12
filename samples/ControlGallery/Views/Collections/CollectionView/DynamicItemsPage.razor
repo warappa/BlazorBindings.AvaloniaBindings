@@ -1,22 +1,16 @@
-﻿@* @using System.Collections.ObjectModel;
-@using ControlGallery.Views.Collections.CollectionView.DynamicItems;
+@using System.Collections.ObjectModel
+@using ControlGallery.Views.Collections.CollectionView.DynamicItems
 
-<ContentControl Tag="Dynamic">
-    <Grid RowDefinitions="Auto, *">
-        <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6" Margin="6">
-
-            <TextBox Grid.Column="0" @bind-Text="enteredText"
-                   Watermark="Type something"
-                   OnTextInput="AddText"
-                   />
-
-            <Button Grid.Column="1" OnTapped="CapturePhoto" Background="Colors.LightBlue">Camera</Button>
-            <Button Grid.Column="2" OnTapped="SelectPhoto" Background="Colors.LightBlue">Images</Button>
-
+<ContentControl Tag="@("Dynamic")">
+    <Grid RowDefinitions="@(new("Auto,*"))">
+        <Grid Grid.Row="0" ColumnDefinitions="@(new("*,Auto,Auto"))" ColumnSpacing="6" Margin="new(6)">
+            <TextBox Grid.Column="0" @bind-Text="enteredText" PlaceholderText="Type something and press Add text" />
+            <Button Grid.Column="1" OnClick="AddText">Add text</Button>
+            <Button Grid.Column="2" OnClick="AddImage">Add image</Button>
         </Grid>
 
-        <ListBox Grid.Row="1" ItemsSource="items">
-
+        @* Items of different types: the template picks a component per item type. *@
+        <ListBox T="ItemModel" Grid.Row="1" ItemsSource="items">
             <ItemTemplate>
                 @if (context is TextItemModel text)
                 {
@@ -27,37 +21,26 @@
                     <ImageItem Item="image" />
                 }
             </ItemTemplate>
-
         </ListBox>
     </Grid>
 </ContentControl>
 
 @code {
-    [Inject] private IMediaPicker MediaPicker { get; set; }
-
-    ObservableCollection<ItemModel> items = new(Items.GetItems());
-    string enteredText;
-
-    async Task SelectPhoto()
-    {
-        var photo = await MediaPicker.PickPhotoAsync();
-
-        if (photo is not null)
-            items.Insert(0, new ImageItemModel(ImageSource.FromFile(photo.FullPath)));
-    }
-
-    async Task CapturePhoto()
-    {
-        var photo = await MediaPicker.CapturePhotoAsync();
-
-        if (photo is not null)
-            items.Insert(0, new ImageItemModel(ImageSource.FromFile(photo.FullPath)));
-    }
+    readonly ObservableCollection<ItemModel> items = new(Items.GetItems());
+    string? enteredText;
+    int nextImage;
 
     void AddText()
     {
+        if (string.IsNullOrWhiteSpace(enteredText))
+            return;
+
         items.Insert(0, new TextItemModel(enteredText));
         enteredText = "";
     }
+
+    void AddImage()
+    {
+        items.Insert(0, new ImageItemModel(Items.Images[nextImage++ % Items.Images.Length]));
+    }
 }
- *@

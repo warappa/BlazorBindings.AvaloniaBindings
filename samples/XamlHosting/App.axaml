@@ -1,0 +1,31 @@
+<bb:BlazorBindingsApplication xmlns="https://github.com/avaloniaui"
+                              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                              xmlns:bb="using:BlazorBindings.AvaloniaBindings"
+                              xmlns:local="using:XamlHosting"
+                              xmlns:controls="using:XamlHosting.Controls"
+                              x:Class="XamlHosting.App"
+                              RequestedThemeVariant="Default">
+    <!-- The ViewLocator picks a view for each page view model: XAML views and Blazor components alike. -->
+    <bb:BlazorBindingsApplication.DataTemplates>
+        <local:ViewLocator />
+    </bb:BlazorBindingsApplication.DataTemplates>
+
+    <bb:BlazorBindingsApplication.Resources>
+        <!-- The look of the app's own TodoProgress control; theme brushes, so it follows light/dark. -->
+        <ControlTheme x:Key="{x:Type controls:TodoProgress}" TargetType="controls:TodoProgress">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <StackPanel Spacing="4">
+                        <ProgressBar Minimum="0" Maximum="1" Value="{TemplateBinding Fraction}" />
+                        <TextBlock Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                                   Text="{TemplateBinding Caption}" />
+                    </StackPanel>
+                </ControlTemplate>
+            </Setter>
+        </ControlTheme>
+    </bb:BlazorBindingsApplication.Resources>
+
+    <bb:BlazorBindingsApplication.Styles>
+        <FluentTheme />
+    </bb:BlazorBindingsApplication.Styles>
+</bb:BlazorBindingsApplication>

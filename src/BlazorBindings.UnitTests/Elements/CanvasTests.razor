@@ -9,9 +9,9 @@
     {
         var layout = await Render<AC.Canvas>(
             @<Canvas>
-                <Rectangle Fill="Avalonia.Media.Brushes.Silver" Attached="((Rectangle r) => r.CanvasBottom(5))" />
+                <Rectangle Fill="Avalonia.Media.Brushes.Silver" Attached="((Rectangle r) => r.Canvas_Bottom(5))" />
 
-                <Label ChildContent="@(b => b.AddContent(0, "Label text"))" Attached="@((Label l) => l.CanvasLeft(10).CanvasTop(20))" />
+                <Label ChildContent="@(b => b.AddContent(0, "Label text"))" Attached="@((Label l) => l.Canvas_Left(10).Canvas_Top(20))" />
             </Canvas>
             );
 
@@ -22,6 +22,33 @@
 
         Assert.That(AC.Canvas.GetLeft(label), Is.EqualTo(10));
         Assert.That(AC.Canvas.GetTop(label), Is.EqualTo(20));
+    }
+
+    [AvaloniaTest]
+    public void AttachedExceptionIsNotWrapped()
+    {
+        // Attached delegates are invoked via Delegate.DynamicInvoke (trim/AOT-safe): the original exception must
+        // surface, not a TargetInvocationException.
+        Assert.ThrowsAsync<InvalidOperationException>(() => Render<AC.Canvas>(
+            @<Canvas>
+                <Rectangle Attached="@((Action<Rectangle>)(r => throw new InvalidOperationException("from Attached")))" />
+            </Canvas>
+            ));
+    }
+
+    [AvaloniaTest]
+    public void AttachmentThrowsOnUnknownParameter()
+    {
+        // Like elements, attachments must not silently ignore a parameter they don't know.
+        var ex = Assert.ThrowsAsync<NotImplementedException>(() => Render<AC.Canvas>(
+            @<Canvas>
+                <Label>
+                    <Canvas_Attachment Left="10" @attributes="@(new Dictionary<string, object> { ["Bogus"] = 1 })" />
+                </Label>
+            </Canvas>
+            ));
+
+        Assert.That(ex!.Message, Does.Contain("'Bogus'"));
     }
 
     [AvaloniaTest]
@@ -43,7 +70,7 @@
     {
         var layout = await Render<AC.Canvas>(
             @<Canvas>
-                <Rectangle Fill="Avalonia.Media.Brushes.Silver" Attached="((Rectangle r) => r.CanvasBottom(1))" />
+                <Rectangle Fill="Avalonia.Media.Brushes.Silver" Attached="((Rectangle r) => r.Canvas_Bottom(1))" />
             </Canvas>
             );
 
@@ -57,12 +84,58 @@
     {
         var layout = await Render<AC.Canvas>(
             @<Canvas>
-                <Rectangle Fill="Avalonia.Media.Brushes.Silver" Attached="((Rectangle r) => r.CanvasTop(2))" />
+                <Rectangle Fill="Avalonia.Media.Brushes.Silver" Attached="((Rectangle r) => r.Canvas_Top(2))" />
             </Canvas>
             );
 
         var rectangle = (AC.Shapes.Rectangle)layout.Children[0];
         var top = AC.Canvas.GetTop(rectangle);
         Assert.That(top, Is.EqualTo(2));
+    }
+
+    [AvaloniaTest]
+    public async Task AttachmentDoesNotClearPropertiesItWasNotGiven()
+    {
+        // Regression: <Canvas_Attachment Top="30" /> cleared Canvas.Left set by Attached (and by attributes).
+        var attached = true;
+        var layout = await Render<AC.Canvas>(
+            @<Canvas>
+                <TextBlock Attached="@((TextBlock t) => t.Canvas_Left(22))">
+                    Text
+                    @if (attached)
+                    {
+                        <Canvas_Attachment Top="30" />
+                    }
+                </TextBlock>
+                <TextBlock Canvas.Right="5"><Canvas_Attachment Bottom="7" /></TextBlock>
+            </Canvas>);
+
+        var first = layout.Children[0];
+        Assert.That(AC.Canvas.GetLeft(first), Is.EqualTo(22));
+        Assert.That(AC.Canvas.GetTop(first), Is.EqualTo(30));
+        Assert.That(AC.Canvas.GetRight(layout.Children[1]), Is.EqualTo(5));
+        Assert.That(AC.Canvas.GetBottom(layout.Children[1]), Is.EqualTo(7));
+
+        attached = false;
+        StateHasChanged();
+
+        Assert.That(AC.Canvas.GetLeft(first), Is.EqualTo(22));
+        Assert.That(AC.Canvas.GetTop(first), Is.NaN);
+    }
+
+    [AvaloniaTest]
+    public async Task ExtensionMethodsChainAcrossOwnerTypes()
+    {
+        // Regression: Canvas_Left returned AvaloniaObject, so ToolTip_Tip (which extends Control) didn't compile after it.
+        var layout = await Render<AC.Canvas>(
+            @<Canvas>
+                <TextBlock Attached="@((TextBlock t) => t.Canvas_Left(12).ToolTip_Tip("aaa").Canvas_All(1, 2, 3, 4).Grid_Row(1))" />
+            </Canvas>);
+
+        var textBlock = layout.Children[0];
+        Assert.That(AC.ToolTip.GetTip(textBlock), Is.EqualTo("aaa"));
+        Assert.That(AC.Canvas.GetLeft(textBlock), Is.EqualTo(1));
+        Assert.That(AC.Canvas.GetBottom(textBlock), Is.EqualTo(4));
+        Assert.That(AC.Grid.GetRow(textBlock), Is.EqualTo(1));
     }
 }

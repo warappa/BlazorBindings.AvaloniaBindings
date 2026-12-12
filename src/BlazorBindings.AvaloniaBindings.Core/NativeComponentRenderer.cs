@@ -1,6 +1,7 @@
 ﻿// Copyright (c) Microsoft Corporation.
 // Licensed under the MIT license.
 
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.RenderTree;
 using Microsoft.Extensions.Logging;
@@ -31,7 +32,7 @@ public abstract class NativeComponentRenderer : Renderer
     /// <param name="parent"></param>
     /// <param name="parameters"></param>
     /// <returns></returns>
-    public async Task<TComponent?> AddComponent<TComponent>(IElementHandler parent, Dictionary<string, object?>? parameters = null) where TComponent : IComponent
+    public async Task<TComponent?> AddComponent<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] TComponent>(IElementHandler parent, Dictionary<string, object?>? parameters = null) where TComponent : IComponent
     {
         return (TComponent?)await AddComponent(typeof(TComponent), parent, parameters);
     }
@@ -44,7 +45,7 @@ public abstract class NativeComponentRenderer : Renderer
     /// <param name="parameters"></param>
     /// <returns></returns>
     /// <returns>The component, or <c>null</c> if rendering it failed and <see cref="Renderer.HandleException"/> did not rethrow.</returns>
-    public async Task<IComponent?> AddComponent(Type componentType, IElementHandler parent, Dictionary<string, object?>? parameters = null)
+    public async Task<IComponent?> AddComponent([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] Type componentType, IElementHandler parent, Dictionary<string, object?>? parameters = null)
     {
         try
         {
@@ -78,10 +79,35 @@ public abstract class NativeComponentRenderer : Renderer
     /// Removes the specified component from the renderer, causing the component and its
     /// descendants to be disposed.
     /// </summary>
+    /// <exception cref="ArgumentException"><paramref name="component"/> is not a root component of this renderer.</exception>
     public void RemoveRootComponent(IComponent component)
     {
-        var componentId = _rootComponents.LastOrDefault(c => c.Component == component).Id;
+        var componentId = GetRootComponentId(component);
+        _rootComponents.RemoveAll(c => c.Component == component);
         RemoveRootComponent(componentId);
+    }
+
+    /// <summary>
+    /// Supplies new parameters to a root component added with <see cref="AddComponent(Type, IElementHandler, Dictionary{string, object?}?)"/>,
+    /// which then re-renders and keeps its state. Parameters that are not supplied keep their values.
+    /// </summary>
+    /// <exception cref="ArgumentException"><paramref name="component"/> is not a root component of this renderer.</exception>
+    public Task SetRootComponentParametersAsync(IComponent component, Dictionary<string, object?>? parameters)
+    {
+        var componentId = GetRootComponentId(component);
+        var parameterView = parameters?.Count > 0 ? ParameterView.FromDictionary(parameters) : ParameterView.Empty;
+        return Dispatcher.InvokeAsync(() => RenderRootComponentAsync(componentId, parameterView));
+    }
+
+    private int GetRootComponentId(IComponent component)
+    {
+        foreach (var (id, rootComponent) in _rootComponents)
+        {
+            if (rootComponent == component)
+                return id;
+        }
+
+        throw new ArgumentException("The component is not a root component of this renderer.", nameof(component));
     }
 
     protected override Task UpdateDisplayAsync(in RenderBatch renderBatch)
