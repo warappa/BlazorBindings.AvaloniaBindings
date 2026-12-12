@@ -1,0 +1,47 @@
+@inherits ElementTestBase
+
+@using AA = Avalonia.Automation
+
+@code
+{
+    [AvaloniaTest]
+    public async Task AttributeSyntaxSetsAutomationProperties()
+    {
+        var button = await Render<AC.Button>(
+            @<Button AutomationProperties.AutomationId="@("SaveButton")" AutomationProperties.Name="@("Save")" />);
+
+        Assert.That(AA.AutomationProperties.GetAutomationId(button), Is.EqualTo("SaveButton"));
+        Assert.That(AA.AutomationProperties.GetName(button), Is.EqualTo("Save"));
+    }
+
+    [AvaloniaTest]
+    public async Task ExtensionMethodsSetAutomationProperties()
+    {
+        var button = await Render<AC.Button>(
+            @<Button Attached="@((Button b) => b.AutomationProperties_AutomationId("SaveButton").AutomationProperties_HelpText("Saves the file"))" />);
+
+        Assert.That(AA.AutomationProperties.GetAutomationId(button), Is.EqualTo("SaveButton"));
+        Assert.That(AA.AutomationProperties.GetHelpText(button), Is.EqualTo("Saves the file"));
+    }
+
+    [AvaloniaTest]
+    public async Task AttachmentElementSetsAutomationProperties()
+    {
+        var button = await Render<AC.Button>(
+            @<Button>
+                <AutomationProperties_Attachment AutomationId="SaveButton" LiveSetting="AA.AutomationLiveSetting.Polite" />
+            </Button>);
+
+        Assert.That(AA.AutomationProperties.GetAutomationId(button), Is.EqualTo("SaveButton"));
+        Assert.That(AA.AutomationProperties.GetLiveSetting(button), Is.EqualTo(AA.AutomationLiveSetting.Polite));
+    }
+
+    [AvaloniaTest]
+    public async Task NullablePropertyCanBeSet()
+    {
+        var button = await Render<AC.Button>(
+            @<Button AutomationProperties.ControlTypeOverride="@AA.Peers.AutomationControlType.Hyperlink" />);
+
+        Assert.That(AA.AutomationProperties.GetControlTypeOverride(button), Is.EqualTo(AA.Peers.AutomationControlType.Hyperlink));
+    }
+}

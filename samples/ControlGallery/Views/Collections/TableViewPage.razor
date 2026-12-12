@@ -1,43 +1,54 @@
-﻿<ContentControl Tag="@("TableView")">
-    <DataGrid T="object">
-       @*  <TableRoot>
-            <TableSection Title="Cells examples">
-                <TextCell Text="Click me" Detail="Tapping makes something happen." OnTapped="OnCellTapped" />
-                <EntryCell Label="Enter your name:" @bind-Text="entryText" />
-                <SwitchCell Text=@($"Switch is turned {(switchOn ? "on" : "off")}") @bind-On="switchOn" />
-            </TableSection>
+<ContentControl Tag="@("TableView")">
+    <Grid RowDefinitions="@(new("Auto,*,Auto"))" Margin="new(8)">
+        <StackPanel Grid.Row="0" Orientation="Orientation.Horizontal" Spacing="8" Margin="new(0, 0, 0, 8)">
+            <Button OnClick="AddPerson">Add row</Button>
+            <Button OnClick="RemoveSelected">Remove selected</Button>
+        </StackPanel>
 
-            <TableSection Title="ViewCells">
-                <ViewCell>
-                    <Label>Cell above was @tapped time(s).</Label>
-                </ViewCell>
-                <ViewCell>
-                    <ContextActions>
-                        <MenuItem Text="Stop" OnClick="StopTheIndicator" />
-                    </ContextActions>
+        <DataGrid T="Person" Grid.Row="1"
+                  ItemsSource="people"
+                  CanUserResizeColumns="true"
+                  CanUserSortColumns="true"
+                  GridLinesVisibility="AC.DataGridGridLinesVisibility.Horizontal"
+                  @bind-SelectedItem="selected">
+            <Columns>
+                <DataGridTextColumn Header="@("Name")" Property="p => p.Name" Width="@(new AC.DataGridLength(1, AC.DataGridLengthUnitType.Star))" />
+                <DataGridTextColumn Header="@("Age")" Property="p => p.Age" />
+                <DataGridCheckBoxColumn Header="@("Active")" Property="p => p.IsActive" />
+                <DataGridTemplateColumn Header="@("Actions")" CanUserSort="false">
+                    <Button Margin="new(4, 2)" OnClick="() => Remove(context)">Remove</Button>
+                </DataGridTemplateColumn>
+            </Columns>
+        </DataGrid>
 
-                    <ChildContent>
-                        <HorizontalStackLayout>
-                            <Label>This ViewCell has context actions.</Label>
-                            <ActivityIndicator IsRunning="indicatorEnabled" />
-                        </HorizontalStackLayout>
-                    </ChildContent>
-                </ViewCell>
-            </TableSection>
-
-        </TableRoot> *@
-    </DataGrid>
+        <Label Grid.Row="2" Margin="new(0, 8, 0, 0)">Selected: @(selected?.Name ?? "(none)")</Label>
+    </Grid>
 </ContentControl>
 
 @code {
-// Fields are used by the TableView markup above, which is commented out until it is ported.
-#pragma warning disable CS0169, CS0414
-int tapped = 0;
-string? entryText;
-bool switchOn;
-bool indicatorEnabled = true;
-#pragma warning restore CS0169, CS0414
+    readonly System.Collections.ObjectModel.ObservableCollection<Person> people =
+    [
+        new() { Name = "Ada Lovelace", Age = 36, IsActive = true },
+        new() { Name = "Alan Turing", Age = 41, IsActive = false },
+        new() { Name = "Grace Hopper", Age = 85, IsActive = true },
+        new() { Name = "Edsger Dijkstra", Age = 72, IsActive = false },
+    ];
 
-void OnCellTapped() => tapped++;
-void StopTheIndicator() => indicatorEnabled = false;
+    Person? selected;
+    int added;
+
+    void AddPerson() => people.Add(new() { Name = $"New person {++added}", Age = 20 + added });
+
+    void RemoveSelected()
+    {
+        if (selected is not null)
+            Remove(selected);
+    }
+
+    void Remove(Person person)
+    {
+        people.Remove(person);
+        if (ReferenceEquals(selected, person))
+            selected = null;
+    }
 }

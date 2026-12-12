@@ -1,0 +1,24 @@
+@implements IDisposable
+
+<TextBlock Text="@($"{Label}:{_count}")" />
+
+@code
+{
+    private int _count;
+
+    [Parameter] public string? Label { get; set; }
+
+    [Parameter] public Action? Disposed { get; set; }
+
+    public int InitializedCount { get; private set; }
+
+    protected override void OnInitialized() => InitializedCount++;
+
+    public void Increment()
+    {
+        _count++;
+        StateHasChanged();
+    }
+
+    public void Dispose() => Disposed?.Invoke();
+}

@@ -22,8 +22,10 @@ public class BlazorBindingsApplication : Application, IAvaloniaBlazorApplication
     /// <exception cref="InvalidOperationException">The application has not been initialized yet.</exception>
     public AvaloniaNavigation Navigation => _avaloniaNavigation ?? throw NotInitialized();
 
+    [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)]
     public Type? ComponentType { get; set; }
 
+    [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)]
     public Type? WrapperComponentType { get; set; }
 
     private static InvalidOperationException NotInitialized() => new(
@@ -63,6 +65,15 @@ public class BlazorBindingsApplication : Application, IAvaloniaBlazorApplication
         var navigationView = _navigationView ?? throw NotInitialized();
         var currentApplication = Avalonia.Application.Current
             ?? throw new InvalidOperationException("There is no current Avalonia application.");
+
+        // Without a root component the main window stays plain XAML (components only appear where a BlazorHost is):
+        // moving its content into the NavigationView would replace the content's inherited DataContext (the window's
+        // view model) with the AvaloniaNavigation.
+        if (ComponentType is null
+            && currentApplication.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime or ISingleViewApplicationLifetime)
+        {
+            return;
+        }
 
         if (currentApplication.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime classic)
         {
@@ -171,11 +182,11 @@ public class BlazorBindingsApplication : Application, IAvaloniaBlazorApplication
     /// </summary>
     protected virtual void Configure() { }
 
-    protected virtual (Type? ComponentType, Dictionary<string, object?>? Parameters) GetComponentToRender()
+    protected virtual ComponentToRender GetComponentToRender()
     {
         if (WrapperComponentType is null)
         {
-            return (ComponentType, null);
+            return new ComponentToRender(ComponentType, null);
         }
         else
         {
@@ -186,12 +197,12 @@ public class BlazorBindingsApplication : Application, IAvaloniaBlazorApplication
             {
                 ["ChildContent"] = RenderFragments.FromComponentType(ComponentType)
             };
-            return (WrapperComponentType, parameters);
+            return new ComponentToRender(WrapperComponentType, parameters);
         }
     }
 }
 
-public class BlazorBindingsApplication<T> : BlazorBindingsApplication
+public class BlazorBindingsApplication<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] T> : BlazorBindingsApplication
     where T : IComponent
 {
     public override void Initialize(IServiceProvider serviceProvider)

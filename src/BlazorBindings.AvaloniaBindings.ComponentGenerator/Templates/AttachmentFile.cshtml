@@ -1,0 +1,307 @@
+﻿@inherits RazorBlade.PlainTextTemplate<AttachmentFileModel>
+@using System.Linq
+@using BlazorBindings.AvaloniaBindings.ComponentGenerator.Model
+@*
+    Attached properties of an Avalonia type (<Name>.generated.attachment.cs): handler registration, extension methods
+    and the <Name>_Attachment component. See ComponentFile.cshtml for the Razor notes.
+*@
+@{
+    var properties = Model.Properties.Where(p => !p.IsHidden).ToList();
+    var valueProperties = Model.Properties.Where(p => !p.IsRenderFragment).ToList();
+    var contentProperties = Model.Properties.Where(p => p.IsRenderFragment).ToList();
+    var contentValueProperties = contentProperties.Where(p => p.ContentValueName is not null).ToList();
+}
+@Model.Header
+@if (!Model.Usings.IsEmpty)
+{
+    foreach (var usingLine in Model.Usings)
+    {
+@:@usingLine
+    }
+@:
+}
+@* AttachedPropertyRegistry and RenderTreeBuilderHelper are [RequiresPreviewFeatures]: CA2252 fires when a consumer
+   generates wrappers for its own controls. *@
+#pragma warning disable CA2252
+
+namespace BlazorBindings.AvaloniaBindings.Elements
+{
+@if (!Model.AliasUsings.IsEmpty)
+{
+    foreach (var usingLine in Model.AliasUsings)
+    {
+@:    @usingLine
+    }
+@:
+}
+    internal static class @(Model.Name)Initializer
+    {
+        [System.Runtime.CompilerServices.ModuleInitializer]
+        internal static void RegisterAdditionalHandlers()
+        {
+@foreach (var property in properties)
+{
+<text>            AttachedPropertyRegistry.RegisterAttachedPropertyHandler("@(property.OwnerName).@property.RegistryName",
+                (element, value) =>
+                {
+                    if (value?.Equals(AvaloniaProperty.UnsetValue) == true)
+                    {
+                        element.ClearValue(@property.AvaloniaField);
+                    }
+                    else
+                    {
+                        @(Model.AvaloniaType).Set@(property.AvaloniaName)((@property.HostType)element, @property.ConvertedValue);
+                    }
+                });
+</text>
+}
+        }
+    }
+@if (Model.GenerateExtensionMethods)
+{<text>
+    public static partial class @(Model.Name)Extensions
+    {
+</text>
+    foreach (var property in properties)
+    {
+        if (property.XmlDoc?.Summary is { } summary)
+        {<text>        /// <summary>
+        /// @summary
+        /// </summary>
+</text>}
+        if (property.XmlDoc?.Value is { } value)
+        {<text>        /// <value>
+        /// @value
+        /// </value>
+</text>}
+<text>        public static TElement @(property.OwnerName)_@(property.RegistryName)<TElement>(this TElement element, @property.ValueType value) where TElement : @property.ExtensionHostType
+        {
+            element.AttachedProperties["@(property.OwnerName).@property.RegistryName"] = value;
+            return element;
+        }
+</text>
+    }
+@:    }
+}
+@if (Model.GenerateElements)
+{<text>
+    public partial class @(Model.Name)_Attachment : NativeControlComponentBase, INonPhysicalChild, IContainerElementHandler
+    {
+</text>
+    foreach (var property in properties)
+    {
+        if (property.XmlDoc?.Summary is { } summary)
+        {<text>        /// <summary>
+        /// @summary
+        /// </summary>
+</text>}
+        if (property.XmlDoc?.Value is { } value)
+        {<text>        /// <value>
+        /// @value
+        /// </value>
+</text>}
+<text>        [Parameter] public @property.Type @property.Name { get; set; }
+
+</text>
+        if (property.ContentValueName is not null)
+        {
+            if (property.XmlDoc?.Summary is { } valueSummary)
+            {<text>        /// <summary>
+        /// @valueSummary
+        /// </summary>
+        /// <remarks>
+        /// A value for the content, as an alternative to <see cref="@property.Name" />, which takes precedence.
+        /// </remarks>
+</text>}
+<text>        [Parameter] public @property.ContentValueType @property.ContentValueName { get; set; }
+
+</text>
+        }
+    }
+<text>        private @Model.ParentType _parent;
+
+        // Names of the parameters the component was given explicitly. Only these are applied to and cleared from
+        // the parent: others may be set another way (Attached, attributes) and must stay untouched.
+        private readonly HashSet<string> _setParameters = new();
+
+        public object TargetElement => _parent;
+
+        public override Task SetParametersAsync(ParameterView parameters)
+        {
+            foreach (var parameterValue in parameters)
+            {
+                var value = parameterValue.Value;
+                _setParameters.Add(parameterValue.Name);
+                switch (parameterValue.Name)
+                {
+</text>
+    foreach (var property in Model.Properties)
+    {
+<text>                    case nameof(@property.Name):
+                        if (!Equals(@property.Name, value))
+                        {
+                            @property.Name = (@property.Type)value;
+                        }
+                        break;
+</text>
+        if (property.ContentValueName is not null)
+        {
+<text>                    case nameof(@property.ContentValueName):
+                        if (!Equals(@property.ContentValueName, value))
+                        {
+                            @property.ContentValueName = (@property.ContentValueType)value;
+                        }
+                        break;
+</text>
+        }
+    }
+<text>                    default:
+                        throw new NotImplementedException($"{GetType().FullName} doesn't recognize parameter '{parameterValue.Name}'");
+                }
+            }
+
+            TryUpdateParent(_parent);
+</text>
+    if (contentValueProperties.Count > 0)
+    {
+@:            TryUpdateParentContentValues(_parent);
+    }
+<text>            return base.SetParametersAsync(ParameterView.Empty);
+        }
+
+        private void TryUpdateParent(object parentElement)
+        {
+            if (parentElement is not null)
+            {
+</text>
+    foreach (var property in valueProperties)
+    {
+<text>                if (_setParameters.Contains(nameof(@property.Name)))
+                {
+                    AttachedPropertyOwners.Claim((global::Avalonia.AvaloniaObject)parentElement, @(Model.AvaloniaType).@(property.Name)Property, this);
+                    if (@property.Name == @(Model.AvaloniaType).@(property.Name)Property.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((@property.ClearValueHostType)parentElement).ClearValue(@(Model.AvaloniaType).@(property.Name)Property);
+                    }
+                    else
+                    {
+                        @(Model.AvaloniaType).Set@(property.Name)((@property.HostType)parentElement, @property.Name);
+                    }
+                }
+</text>
+    }
+<text>            }
+        }
+</text>
+    if (contentValueProperties.Count > 0)
+    {
+<text>
+        // Content values apply only without content markup (ChildContent takes precedence) and only while attached:
+        // RemoveFromParent clears the content.
+        private void TryUpdateParentContentValues(object parentElement)
+        {
+            if (parentElement is not null)
+            {
+</text>
+        foreach (var property in contentValueProperties)
+        {
+<text>                if (@property.Name is null && _setParameters.Contains(nameof(@property.ContentValueName)))
+                {
+                    AttachedPropertyOwners.Claim((global::Avalonia.AvaloniaObject)parentElement, @property.AvaloniaField, this);
+                    if (@property.ContentValueName is null)
+                    {
+                        ((@property.ClearValueHostType)parentElement).ClearValue(@property.AvaloniaField);
+                    }
+                    else
+                    {
+                        @(Model.AvaloniaType).Set@(property.AvaloniaName)((@property.HostType)parentElement, @property.ContentValueName);
+                    }
+                }
+</text>
+        }
+<text>            }
+        }
+</text>
+    }
+<text>
+        void INonPhysicalChild.SetParent(object parentElement)
+        {
+            if (parentElement is not null)
+            {
+                TryUpdateParent(parentElement);
+</text>
+    if (contentValueProperties.Count > 0)
+    {
+@:                TryUpdateParentContentValues(parentElement);
+    }
+<text>            }
+
+            _parent = (@Model.ParentType)parentElement;
+        }
+
+        // Clears only what this attachment still owns: Blazor may add a new attachment (e.g. at another position)
+        // before it removes this one, and that one's values must stay.
+        public void RemoveFromParent(object parentElement)
+        {
+</text>
+    if (contentProperties.Count > 0)
+    {
+        foreach (var property in contentProperties)
+        {
+            var setByValue = property.ContentValueName is null ? "" : $" || _setParameters.Contains(nameof({property.ContentValueName}))";
+<text>            if (_parent is not null && (@property.Name is not null@(setByValue))
+                && AttachedPropertyOwners.Release(_parent, @property.AvaloniaField, this))
+            {
+                @(Model.AvaloniaType).Set@(property.AvaloniaName)(_parent, default);
+            }
+
+</text>
+        }
+    }
+<text>            if (parentElement is not null)
+            {
+</text>
+    foreach (var property in valueProperties)
+    {
+<text>                if (_setParameters.Contains(nameof(@property.Name))
+                    && AttachedPropertyOwners.Release((global::Avalonia.AvaloniaObject)parentElement, @(Model.AvaloniaType).@(property.Name)Property, this))
+                {
+                    ((@property.ClearValueHostType)parentElement).ClearValue(@(Model.AvaloniaType).@(property.Name)Property);
+                }
+</text>
+    }
+<text>            }
+
+            _parent = null;
+        }
+
+        public void AddChild(object child, int physicalSiblingIndex)
+        {
+        }
+
+        public void RemoveChild(object child, int physicalSiblingIndex)
+        {
+        }
+
+        protected override void RenderAdditionalElementContent(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder builder, ref int sequence)
+        {
+            base.RenderAdditionalElementContent(builder, ref sequence);
+</text>
+    foreach (var property in contentProperties)
+    {
+<text>            RenderTreeBuilderHelper.AddContentProperty<@Model.ParentType>(builder, sequence++, @property.Name,
+                (nativeControl, value) =>
+                {
+                    if (_parent is not null)
+                    {
+                        AttachedPropertyOwners.Claim(_parent, @property.AvaloniaField, this);
+                        @(Model.AvaloniaType).Set@(property.AvaloniaName)(_parent, value);
+                    }
+                });
+</text>
+    }
+<text>        }
+    }
+</text>
+}
+}

@@ -10,8 +10,19 @@ Blazor/Razor component model. Blazor components wrap **real Avalonia controls** 
 It is a fork of Dreamescaper's MobileBlazorBindings (MAUI); some MAUI-era names and commented-out code remain
 (e.g. in `samples/ControlGallery`). Status: experimental.
 
-Requirements: **.NET 10 SDK**, **Avalonia 11.3**. Package versions are managed centrally in
+Requirements: **.NET 10 SDK**, **Avalonia 11.3** (this is the `avalonia-11` branch; Avalonia 12 is on `main`, which gets merged in here). Package versions are managed centrally in
 `Directory.Packages.props` (never put a `Version=` on a `PackageReference`). Versioning uses Nerdbank.GitVersioning (`version.json`).
+
+## Collaboration
+
+Act as a sparring partner: neither a yes-man nor a nay-man.
+
+- Be honest and respectful. If a plan, fix or design looks wrong, fragile, or worse than an alternative, say so
+  plainly before implementing it, explain why, and propose the better option.
+- Push back with substance (concrete risks, evidence from the code, tests or docs), not by reflex. When a plan is
+  good, say so briefly and get on with it; don't invent objections.
+- Point out blind spots: side effects, missed cases, conflicts with conventions in this file.
+- The maintainer has the final say.
 
 ## Layout
 
@@ -20,10 +31,13 @@ Requirements: **.NET 10 SDK**, **Avalonia 11.3**. Package versions are managed c
 | `src/BlazorBindings.AvaloniaBindings.Core` | Renderer-agnostic core: `NativeComponentRenderer`, `ElementManager`, element handler interfaces |
 | `src/BlazorBindings.AvaloniaBindings` | The library: `Elements/` (Blazor wrappers of Avalonia controls), renderer, navigation |
 | `src/BlazorBindings.AvaloniaBindings/Properties/AttributeInfo.cs` | `[assembly: GenerateComponent(...)]` list of which Avalonia controls get wrappers |
-| `src/BlazorBindings.AvaloniaBindings.ComponentGenerator` | Roslyn-based CLI that (re)generates `Elements/*.generated*.cs` (has its own `AGENTS.md`) |
+| `src/BlazorBindings.AvaloniaBindings.DataGrid` | Separate package: wrapper for `Avalonia.Controls.DataGrid` (own `Properties/AttributeInfo.cs`; keeps that non-trim-safe dependency out of the core package) |
+| `src/BlazorBindings.AvaloniaBindings.ComponentGenerator` | Roslyn source generator that generates the wrappers on every build; shipped in the library package for apps' own controls (has its own `AGENTS.md`) |
 | `src/BlazorBindings.AvaloniaBindings.HelloWorld` | Minimal runnable app for quick manual checks |
+| `src/BlazorBindings.TrimmingTests` | Headless smoke-test app, published trimmed and Native AOT in CI; exit code 0 = pass (see skill `build-and-test`) |
 | `src/BlazorBindings.UnitTests` | NUnit + `Avalonia.Headless.NUnit` + AwesomeAssertions (free FluentAssertions fork, same API); element tests are `.razor` files under `Elements/` |
 | `samples/ControlGallery` | Showcase app; one page per control, registered in `AppShell.razor` |
+| `samples/XamlHosting` | Vanilla XAML MVVM app hosting Razor views via `BlazorHost` (ViewLocator, `DataContextComponent`); its own controls (code-only `TodoProgress`, XAML `EmptyState`) are wrapped in same-project mode, so CI builds that mode |
 
 ## Commands
 
@@ -39,19 +53,28 @@ dotnet test src/BlazorBindings.UnitTests -c Release --no-build
 - If the machine only has a **newer** .NET runtime than the target framework (e.g. only .NET 11),
   prefix test/run commands with `DOTNET_ROLL_FORWARD=Major`.
 - A change is done only when the solution builds with **zero warnings** and all tests pass.
+- The libraries are `IsAotCompatible` (trim + AOT analyzers on): no `dynamic`, and a `Type` that reaches component
+  instantiation needs `[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)]` (same on generic `T`).
+  Library changes touching reflection, navigation or component types: also run the trimming smoke test (skill `build-and-test`).
 
 ## Generated code (important)
 
-- **Never hand-edit** `Elements/**/*.generated.cs` or `*.generated.attachment.cs`. They are overwritten by the generator.
+- **Never hand-edit** `Elements/**/*.generated.cs` or `*.generated.attachment.cs`. Every build of the library (and
+  DataGrid) regenerates them with the source generator and overwrites them. They are committed so changes show up as
+  diffs, but not compiled: the compiler uses the generator's output directly.
 - To change a wrapper: edit the `GenerateComponent` attribute in `Properties/AttributeInfo.cs` (or the generator
-  itself), then regenerate (see skill `add-avalonia-control`) and commit the regenerated files together with the change.
+  itself), build (see skill `add-avalonia-control`) and commit the regenerated files together with the change.
+  CI fails if a build changes the committed generated files.
 - Hand-written behavior goes into a sibling partial class without `.generated` (e.g. `Elements/Button.cs`,
   `Elements/Canvas.cs`), using the `partial` hooks such as `RegisterAdditionalHandlers()`.
 - In code, `AC` is the conventional alias for `Avalonia.Controls` to distinguish native controls from the Blazor wrappers of the same name.
 
 ## Code style
 
+- Avalonia 12 compiles XAML `{Binding}`s by default: every binding in `.axaml` needs an `x:DataType`. Verify with
+  `--no-incremental` builds; an incremental build can hide XAML compile errors (they show up as "No precompiled XAML found").
 - Follow `.editorconfig` (prefers file-scoped namespaces for new files; don't convert existing files just for style).
+- One type (class, record, struct, enum) per file, named after the type. Existing multi-type files are converted when touched, not just for style.
 - Nullable reference types are enabled everywhere and nullable warnings are errors. Annotate honestly: `?` where
   null is possible, plus a null check. In the library, use `= null!` only for `[Inject]`/lifecycle-initialized
   members, `= default!` only for required internal `[Parameter]`s, and `!` only when provably non-null (with a

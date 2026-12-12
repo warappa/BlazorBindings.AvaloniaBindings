@@ -8,6 +8,7 @@ public partial class BlazorNavigation : INavigation
 {
     private readonly AvaloniaBlazorBindingsRenderer _renderer;
     private readonly NavigationManager _navigationManager;
+    [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)]
     private Type? _wrapperComponentType;
 
     internal BlazorNavigation(IServiceProvider serviceProvider)
@@ -16,7 +17,7 @@ public partial class BlazorNavigation : INavigation
         _navigationManager = serviceProvider.GetRequiredService<NavigationManager>();
     }
 
-    internal void SetWrapperComponentType(Type wrapperComponentType)
+    internal void SetWrapperComponentType([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] Type wrapperComponentType)
     {
         _wrapperComponentType = wrapperComponentType;
     }
@@ -31,7 +32,7 @@ public partial class BlazorNavigation : INavigation
     /// <summary>
     /// Push page component <typeparamref name="T"/> to the Navigation Stack.
     /// </summary>
-    public Task PushAsync<T>(Dictionary<string, object?>? arguments = null, bool animated = true) where T : IComponent
+    public Task PushAsync<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] T>(Dictionary<string, object?>? arguments = null, bool animated = true) where T : IComponent
     {
         return Navigate(typeof(T), arguments, NavigationTarget.Navigation, animated);
     }
@@ -39,7 +40,7 @@ public partial class BlazorNavigation : INavigation
     /// <summary>
     /// Push page component <typeparamref name="T"/> to the Modal Stack.
     /// </summary>
-    public Task PushModalAsync<T>(Dictionary<string, object?>? arguments = null, bool animated = true) where T : IComponent
+    public Task PushModalAsync<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] T>(Dictionary<string, object?>? arguments = null, bool animated = true) where T : IComponent
     {
         return Navigate(typeof(T), arguments, NavigationTarget.Modal, animated);
     }
@@ -81,7 +82,7 @@ public partial class BlazorNavigation : INavigation
     /// </summary>
     /// <remarks>Experimental API, subject to change.</remarks>
     [RequiresPreviewFeatures]
-    public async Task<T> BuildElement<T>(Type componentType, Dictionary<string, object?>? arguments)
+    public async Task<T> BuildElement<T>([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] Type componentType, Dictionary<string, object?>? arguments)
         where T : AvaloniaControl
     {
         var (bindableObject, componentTask) = await _renderer.GetElementFromRenderedComponent(componentType, arguments);
@@ -112,7 +113,7 @@ public partial class BlazorNavigation : INavigation
         }, target, animated);
     }
 
-    private async Task Navigate(Type componentType, Dictionary<string, object?>? arguments, NavigationTarget target, bool animated)
+    private async Task Navigate([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] Type componentType, Dictionary<string, object?>? arguments, NavigationTarget target, bool animated)
     {
         if (_wrapperComponentType is not null)
         {

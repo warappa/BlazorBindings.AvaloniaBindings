@@ -1,4 +1,6 @@
 ﻿using BlazorBindings.AvaloniaBindings.ComponentGenerator.Extensions;
+using BlazorBindings.AvaloniaBindings.ComponentGenerator.Model;
+using BlazorBindings.AvaloniaBindings.ComponentGenerator.XmlDocs;
 using Microsoft.CodeAnalysis;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,7 +10,7 @@ namespace BlazorBindings.AvaloniaBindings.ComponentGenerator;
 
 public class GeneratedTypeInfo
 {
-    public GeneratedTypeInfo(Compilation compilation, GenerateComponentSettings settings, string typeName, string baseTypeName, ITypeSymbol avaloniaType, IList<UsingStatement> usings)
+    internal GeneratedTypeInfo(Compilation compilation, GenerateComponentSettings settings, string typeName, string baseTypeName, ITypeSymbol avaloniaType, IList<UsingStatement> usings, XmlDocProvider xmlDocs)
     {
         TypeName = typeName;
         BaseTypeName = baseTypeName;
@@ -17,6 +19,7 @@ public class GeneratedTypeInfo
         Usings = usings;
         Compilation = compilation;
         Settings = settings;
+        XmlDocs = xmlDocs;
     }
 
     public string TypeName { get; }
@@ -26,6 +29,12 @@ public class GeneratedTypeInfo
     public GenerateComponentSettings Settings { get; }
     public ITypeSymbol AvaloniaType { get; }
     public IList<UsingStatement> Usings { get; }
+    internal XmlDocProvider XmlDocs { get; }
+
+    /// <summary>
+    /// The doc comment of a wrapped member, copied to the generated parameter.
+    /// </summary>
+    public XmlDocModel? GetXmlDoc(ISymbol symbol) => ComponentWrapperGenerator.ParseXmlDoc(XmlDocs.GetXml(symbol));
 
     public string GetTypeNameAndAddNamespace(string @namespace, string typeName)
     {

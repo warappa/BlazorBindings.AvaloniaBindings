@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+	<!--
+	  A vanilla Avalonia MVVM app (XAML views, view models, a ViewLocator) that renders some of its views as Blazor
+	  components through BlazorHost: the way an existing app can move to Blazor one view at a time.
+	-->
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<OutputType>WinExe</OutputType>
+		<RootNamespace>XamlHosting</RootNamespace>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+		<!-- The app's own controls (Controls/) get Blazor wrappers (Properties/BlazorWrappers.cs) that .razor files of
+		     this same project use: generate them before the compilation. -->
+		<BlazorBindingsWrappersBeforeCompile>true</BlazorBindingsWrappersBeforeCompile>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Avalonia" />
+		<PackageReference Include="Avalonia.Desktop" />
+		<PackageReference Include="Avalonia.Themes.Fluent" />
+		<PackageReference Include="Avalonia.Fonts.Inter" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\src\BlazorBindings.AvaloniaBindings\BlazorBindings.AvaloniaBindings.csproj" />
+		<!-- The BlazorBindings.AvaloniaBindings package brings the component generator and its build targets; a project
+		     reference doesn't, so this sample adds both itself. Apps using the package need neither line. -->
+		<ProjectReference Include="..\..\src\BlazorBindings.AvaloniaBindings.ComponentGenerator\BlazorBindings.AvaloniaBindings.ComponentGenerator.csproj"
+		                  OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+	</ItemGroup>
+
+	<Import Project="..\..\src\BlazorBindings.AvaloniaBindings\buildTransitive\BlazorBindings.AvaloniaBindings.targets" />
+</Project>

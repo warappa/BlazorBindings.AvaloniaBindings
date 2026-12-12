@@ -1,0 +1,185 @@
+﻿@inherits RazorBlade.PlainTextTemplate<ComponentFileModel>
+@using BlazorBindings.AvaloniaBindings.ComponentGenerator.Model
+@*
+    The Blazor component that wraps an Avalonia control (<Name>.generated.cs).
+    Razor notes: text inside a code block (@if, @foreach) needs @: (one line) or <text>...</text> (several lines).
+    A newline right after <text> is emitted, which is used to put a blank line between members.
+*@
+@Model.Header
+@if (!Model.Usings.IsEmpty)
+{
+    foreach (var usingLine in Model.Usings)
+    {
+@:@usingLine
+    }
+@:
+}
+#pragma warning disable CA2252
+
+namespace @Model.Namespace
+{
+@if (!Model.AliasUsings.IsEmpty)
+{
+    foreach (var usingLine in Model.AliasUsings)
+    {
+@:    @usingLine
+    }
+@:
+}
+@if (Model.XmlDoc?.Summary is { } classSummary)
+{<text>    /// <summary>
+    /// @classSummary
+    /// </summary>
+</text>}
+@if (Model.XmlDoc?.Value is { } classValue)
+{<text>    /// <value>
+    /// @classValue
+    /// </value>
+</text>}
+    public @(Model.IsAbstract ? "abstract " : "")partial class @(Model.Name)@Model.GenericModifier : @(Model.BaseName)@Model.BaseGenericModifier
+    {
+        static @(Model.Name)()
+        {
+            RegisterAdditionalHandlers();
+        }
+@if (!Model.Parameters.IsEmpty)
+{
+@:
+    foreach (var parameter in Model.Parameters)
+    {
+        if (parameter.XmlDoc?.Summary is { } summary)
+        {<text>        /// <summary>
+        /// @summary
+        /// </summary>
+</text>}
+        if (parameter.XmlDoc?.Value is { } value)
+        {<text>        /// <value>
+        /// @value
+        /// </value>
+</text>}
+<text>        [Parameter] public @parameter.Type @parameter.Name { get; set; }
+</text>
+    }
+}
+
+        public new @Model.AvaloniaTypeName NativeControl => (@Model.AvaloniaTypeName)((AvaloniaObject)this).NativeControl;
+@if (!Model.IsAbstract)
+{<text>
+        protected override @Model.AvaloniaTypeName CreateNativeElement() => new();
+</text>}
+@if (Model.HasHandledParameters)
+{<text>
+        protected override void HandleParameter(string name, object value)
+        {
+            switch (name)
+            {
+</text>
+    foreach (var parameter in Model.ValueParameters)
+    {
+<text>                case nameof(@parameter.Name):
+                    if (!Equals(@parameter.Name, value))
+                    {
+                        @parameter.Name = (@parameter.Type)value;
+                        NativeControl.@parameter.AvaloniaName = @parameter.ConvertedValue;
+                    }
+                    break;
+</text>
+    }
+    foreach (var parameter in Model.ContentParameters)
+    {
+<text>                case nameof(@parameter.Name):
+                    @parameter.Name = (@parameter.Type)value;
+                    break;
+</text>
+    }
+    foreach (var callback in Model.EventCallbacks)
+    {
+        var handler = "NativeControl" + callback.EventName;
+<text>                case nameof(@callback.Name):
+                    if (!Equals(@callback.Name, value))
+                    {
+</text>
+        switch (callback.Kind)
+        {
+            case EventCallbackKind.Event when callback.Argument == "":
+@:                        void @(handler)(object sender, @callback.EventArgsType e) => InvokeEventCallback(@callback.Name);
+                break;
+            case EventCallbackKind.Event:
+@:                        void @(handler)(object sender, @callback.EventArgsType e) => InvokeEventCallback(@callback.Name, @callback.Argument);
+                break;
+            case EventCallbackKind.Bind:
+<text>                        void @(handler)(object sender, @callback.EventArgsType e)
+                        {
+                            var value = @callback.Argument;
+                            @callback.BoundPropertyName = value;
+                            InvokeEventCallback(@callback.Name, value);
+                        }
+</text>
+                break;
+            case EventCallbackKind.PropertyChangedBind:
+<text>                        void @(handler)(object sender, @callback.EventArgsType e)
+                        {
+                            if (@callback.Condition)
+                            {
+                                var value = @callback.Argument;
+                                @callback.BoundPropertyName = value;
+                                InvokeEventCallback(@callback.Name, value);
+                            }
+                        }
+</text>
+                break;
+        }
+<text>
+                        @callback.Name = (@callback.Type)value;
+                        NativeControl.@callback.EventName -= @handler;
+                        NativeControl.@callback.EventName += @handler;
+                    }
+                    break;
+</text>
+    }
+<text>
+                default:
+                    base.HandleParameter(name, value);
+                    break;
+            }
+        }
+</text>
+}
+@if (!Model.ContentParameters.IsEmpty)
+{<text>
+        protected override void RenderAdditionalElementContent(@Model.RenderTreeBuilderType builder, ref int sequence)
+        {
+            base.RenderAdditionalElementContent(builder, ref sequence);
+</text>
+    foreach (var content in Model.ContentParameters)
+    {
+        switch (content.Kind)
+        {
+            case ContentKind.ControlTemplate:
+<text>            RenderTreeBuilderHelper.AddControlTemplateProperty<@content.TypeArguments>(builder, sequence++, @content.Name,
+                (nativeControl, nativeTemplate) => nativeControl.@content.AvaloniaName = nativeTemplate);
+</text>
+                break;
+            case ContentKind.DataTemplate:
+<text>            RenderTreeBuilderHelper.AddDataTemplateProperty<@content.TypeArguments>(builder, sequence++, @content.Name,
+                (nativeControl, nativeTemplate) => nativeControl.@content.AvaloniaName = nativeTemplate);
+</text>
+                break;
+            case ContentKind.List:
+<text>            RenderTreeBuilderHelper.AddListContentProperty<@content.TypeArguments>(builder, sequence++, @content.Name,
+                nativeControl => nativeControl.@content.AvaloniaName);
+</text>
+                break;
+            case ContentKind.Content:
+<text>            RenderTreeBuilderHelper.AddContentProperty<@content.TypeArguments>(builder, sequence++, @content.Name,
+                (nativeControl, data) => nativeControl.@content.AvaloniaName = (@content.ContentCastType)data);
+</text>
+                break;
+        }
+    }
+@:        }
+}
+
+        static partial void RegisterAdditionalHandlers();
+    }
+}

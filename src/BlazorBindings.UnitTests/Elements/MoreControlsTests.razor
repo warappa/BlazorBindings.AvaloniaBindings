@@ -1,0 +1,158 @@
+@inherits ElementTestBase
+
+@using BlazorBindings.AvaloniaBindings.Elements.Primitives
+@using AM = Avalonia.Media
+@using ACP = Avalonia.Controls.Primitives
+@using ACS = Avalonia.Controls.Shapes
+
+@code
+{
+    private static readonly AM.Geometry Triangle = AM.Geometry.Parse("M 0,10 L 5,0 L 10,10 Z");
+
+    [AvaloniaTest]
+    public async Task Buttons()
+    {
+        var panel = await Render<AC.StackPanel>(
+            @<StackPanel>
+                <RepeatButton Delay="100" Interval="50">Repeat</RepeatButton>
+                <DropDownButton>Drop</DropDownButton>
+                <HyperlinkButton NavigateUri="@(new Uri("https://avaloniaui.net"))">Link</HyperlinkButton>
+            </StackPanel>);
+
+        var repeat = (AC.RepeatButton)panel.Children[0];
+        Assert.That(repeat.Delay, Is.EqualTo(100));
+        Assert.That(repeat.Interval, Is.EqualTo(50));
+        Assert.That(repeat.Content, Is.EqualTo("Repeat"));
+        Assert.That(((AC.DropDownButton)panel.Children[1]).Content, Is.EqualTo("Drop"));
+        Assert.That(((AC.HyperlinkButton)panel.Children[2]).NavigateUri, Is.EqualTo(new Uri("https://avaloniaui.net")));
+    }
+
+    [AvaloniaTest]
+    public async Task ThemeVariantScopeHostsChild()
+    {
+        var scope = await Render<AC.ThemeVariantScope>(
+            @<ThemeVariantScope RequestedThemeVariant="Avalonia.Styling.ThemeVariant.Dark">
+                <TextBlock>Dark</TextBlock>
+            </ThemeVariantScope>);
+
+        Assert.That(scope.RequestedThemeVariant, Is.EqualTo(Avalonia.Styling.ThemeVariant.Dark));
+        Assert.That(scope.Child, Is.InstanceOf<AC.TextBlock>());
+    }
+
+    [AvaloniaTest]
+    public async Task IconsAndShapes()
+    {
+        var panel = await Render<AC.StackPanel>(
+            @<StackPanel>
+                <PathIcon Data="Triangle" />
+                <Path Data="Triangle" Fill="AM.Brushes.Red" />
+                <Arc StartAngle="0" SweepAngle="90" Width="20" Height="20" />
+                <Sector StartAngle="45" SweepAngle="180" Width="20" Height="20" />
+            </StackPanel>);
+
+        Assert.That(((AC.PathIcon)panel.Children[0]).Data, Is.SameAs(Triangle));
+        Assert.That(((ACS.Path)panel.Children[1]).Data, Is.SameAs(Triangle));
+        Assert.That(((ACS.Arc)panel.Children[2]).SweepAngle, Is.EqualTo(90));
+        Assert.That(((ACS.Sector)panel.Children[3]).StartAngle, Is.EqualTo(45));
+    }
+
+    [AvaloniaTest]
+    public async Task Panels()
+    {
+        var panel = await Render<AC.StackPanel>(
+            @<StackPanel>
+                <UniformGrid Columns="2">
+                    <TextBlock>1</TextBlock>
+                    <TextBlock>2</TextBlock>
+                    <TextBlock>3</TextBlock>
+                </UniformGrid>
+                <ReversibleStackPanel ReverseOrder="true">
+                    <TextBlock>a</TextBlock>
+                </ReversibleStackPanel>
+                <VirtualizingStackPanel>
+                    <TextBlock>v</TextBlock>
+                </VirtualizingStackPanel>
+            </StackPanel>);
+
+        var uniformGrid = (ACP.UniformGrid)panel.Children[0];
+        Assert.That(uniformGrid.Columns, Is.EqualTo(2));
+        Assert.That(uniformGrid.Children, Has.Count.EqualTo(3));
+        Assert.That(((AC.ReversibleStackPanel)panel.Children[1]).ReverseOrder, Is.True);
+        Assert.That(((AC.VirtualizingStackPanel)panel.Children[2]).Children, Has.Count.EqualTo(1));
+    }
+
+    [AvaloniaTest]
+    public async Task GesturesAttachedProperty()
+    {
+        // Avalonia 11: the hold properties belong to Gestures (InputElement in Avalonia 12).
+        var border = await Render<AC.Border>(@<Border Gestures.IsHoldWithMouseEnabled="true" />);
+
+        Assert.That(Avalonia.Input.Gestures.GetIsHoldWithMouseEnabled(border), Is.True);
+    }
+
+    [AvaloniaTest]
+    public async Task ItemContainers()
+    {
+        var panel = await Render<AC.StackPanel>(
+            @<StackPanel>
+                <ListBox T="object">
+                    <ListBoxItem>One</ListBoxItem>
+                    <ListBoxItem IsSelected="true">Two</ListBoxItem>
+                </ListBox>
+                <ComboBox T="object">
+                    <ComboBoxItem>A</ComboBoxItem>
+                </ComboBox>
+            </StackPanel>);
+
+        var listBox = (AC.ListBox)panel.Children[0];
+        Assert.That(listBox.Items, Has.Count.EqualTo(2));
+        listBox.UpdateLayout(); // Avalonia 11 syncs a container's IsSelected into the selection only when the container is realized.
+        Assert.That(listBox.SelectedIndex, Is.EqualTo(1));
+        Assert.That(((AC.ComboBox)panel.Children[1]).Items.Single(), Is.InstanceOf<AC.ComboBoxItem>());
+    }
+
+    [AvaloniaTest]
+    public async Task MenuFlyoutHasMenuItems()
+    {
+        var flyout = await Render<AC.MenuFlyout>(
+            @<MenuFlyout>
+                <MenuItem T="object" Header="@("Copy")" />
+                <MenuItem T="object" Header="@("Paste")" />
+            </MenuFlyout>);
+
+        Assert.That(flyout.Items.Cast<AC.MenuItem>().Select(i => i.Header), Is.EqualTo(new[] { "Copy", "Paste" }));
+    }
+
+    [AvaloniaTest]
+    public async Task PopupHasChild()
+    {
+        var panel = await Render<AC.StackPanel>(
+            @<StackPanel>
+                <Popup IsLightDismissEnabled="true">
+                    <TextBlock>In popup</TextBlock>
+                </Popup>
+                <NativeControlHost />
+            </StackPanel>);
+
+        var popup = (ACP.Popup)panel.Children[0];
+        Assert.That(popup.IsLightDismissEnabled, Is.True);
+        Assert.That(((AC.TextBlock)popup.Child!).Text, Is.EqualTo("In popup"));
+        Assert.That(panel.Children[1], Is.InstanceOf<AC.NativeControlHost>());
+    }
+
+    [AvaloniaTest]
+    public async Task InputAttachedProperties()
+    {
+        var button = await Render<AC.Button>(
+            @<Button KeyboardNavigation.IsTabStop="false"
+                     DragDrop.AllowDrop="true"
+                     Attached="@((Button b) => b.KeyboardNavigation_TabIndex(3))">
+                <TextSearch_Attachment Text="Search me" />
+            </Button>);
+
+        Assert.That(Avalonia.Input.KeyboardNavigation.GetIsTabStop(button), Is.False);
+        Assert.That(Avalonia.Input.KeyboardNavigation.GetTabIndex(button), Is.EqualTo(3));
+        Assert.That(Avalonia.Input.DragDrop.GetAllowDrop(button), Is.True);
+        Assert.That(ACP.TextSearch.GetText(button), Is.EqualTo("Search me"));
+    }
+}

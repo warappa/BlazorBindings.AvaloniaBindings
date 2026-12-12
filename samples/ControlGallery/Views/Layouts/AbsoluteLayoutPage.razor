@@ -5,35 +5,35 @@
         <StackPanel Margin="new(8)" Spacing="12">
             <Label>Absolute Layout with absolute values</Label>
 
-            <Canvas Background="Brushes.DarkOrchid">
-                <Border Width="10" Height="10" Background="Brushes.LightBlue" Attached="(Border b) => b.CanvasAll(new (0, 10, 200, 5))" />
-                <Border Width="10" Height="10" Background="Brushes.LightBlue" Attached="(Border b) => b.CanvasAll(new (0, 20, 200, 5))" />
-                <Border Width="10" Height="10" Background="Brushes.LightBlue" Attached="(Border b) => b.CanvasAll(new (10, 0, 5, 65))" />
-                <Border Width="10" Height="10" Background="Brushes.LightBlue" Attached="(Border b) => b.CanvasAll(new (20, 10, 5, 65))" />
+            <Canvas Background="Brushes.DarkOrchid" Width="300" Height="75" HorizontalAlignment="HorizontalAlignment.Left">
+                @* A '#' made of four bars: Canvas positions by Left/Top, size comes from Width/Height. *@
+                <Border Width="200" Height="5" Background="Brushes.LightBlue" Attached="(Border b) => b.Canvas_Left(0).Canvas_Top(10)" />
+                <Border Width="200" Height="5" Background="Brushes.LightBlue" Attached="(Border b) => b.Canvas_Left(0).Canvas_Top(20)" />
+                <Border Width="5" Height="65" Background="Brushes.LightBlue" Attached="(Border b) => b.Canvas_Left(10).Canvas_Top(0)" />
+                <Border Width="5" Height="65" Background="Brushes.LightBlue" Attached="(Border b) => b.Canvas_Left(20).Canvas_Top(10)" />
 
-                <Label FontSize="24"
-                       CornerRadius="new(30)">
+                <Label FontSize="24" Foreground="Brushes.White" Canvas.Left="40" Canvas.Top="28">
                     Stylish Header
                 </Label>
             </Canvas>
 
-            <Label Padding="new(0, 30, 0, 0)">Absolute Layout with computed values</Label>
+            <Label Padding="new(0, 30, 0, 0)">Absolute Layout with computed values (move the slider)</Label>
 
-            <Canvas Height="200">
+            <Canvas Height="120" Background="Brushes.WhiteSmoke">
                 <Border Background="Brushes.Green"
-                        Width="200"
-                        Height="100"
+                        Width="40"
+                        Height="40"
                         CornerRadius="new(10)"
-                        Attached="(Border b) => b.CanvasAll(_greenX, _greenY, 20, 20)" />
+                        Attached="(Border b) => b.Canvas_Left(_greenX).Canvas_Top(_greenY)" />
 
                 <Border Background="Brushes.Blue"
-                        Width="200"
-                        Height="100"
+                        Width="40"
+                        Height="40"
                         CornerRadius="new(8)"
-                        Attached="(Border b) => b.CanvasAll(_blueX, _blueY, 16, 16)" />
+                        Attached="(Border b) => b.Canvas_Left(_blueX).Canvas_Top(_blueY)" />
             </Canvas>
 
-            <Slider Minimum="0" Maximum="200" ValueChanged="e => SliderValueChanged(e ?? 0)" />
+            <Slider Minimum="0" Maximum="500" ValueChanged="e => SliderValueChanged(e ?? 0)" />
 
         </StackPanel>
     </ScrollViewer>
@@ -45,12 +45,14 @@
     double _blueX;
     double _blueY;
 
+    protected override void OnInitialized() => SliderValueChanged(0);
+
     void SliderValueChanged(double value)
     {
         _blueX = value;
         _greenX = value;
 
-        _blueY = (-Math.Sin(_blueX / 25.0) + 1) * 10;
-        _greenY = (-Math.Cos(_greenX / 25.0) + 1) * 10;
+        _blueY = (-Math.Sin(_blueX / 40.0) + 1) * 40;
+        _greenY = (-Math.Cos(_greenX / 40.0) + 1) * 40;
     }
 }

@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <!--
+    Trimming / NativeAOT smoke test (not a unit test project): a headless console app that renders library
+    components, checks the resulting Avalonia controls and returns exit code 0 (pass) or 1 (fail).
+    Its value is in the PUBLISHED binary, where the trimmer has removed whatever looked unused:
+      dotnet publish src/BlazorBindings.TrimmingTests -c Release -r linux-x64 -o artifacts/trimmed
+      dotnet publish src/BlazorBindings.TrimmingTests -c Release -r linux-x64 -p:PublishAot=true -o artifacts/aot
+    then run the binaries. Trim/AOT warnings are errors, so a library change that is not trim-safe fails the publish.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PublishTrimmed>true</PublishTrimmed>
+    <EnableAotAnalyzer>true</EnableAotAnalyzer>
+    <!-- One warning per problem (not one per assembly), so the publish log names the offending member. -->
+    <TrimmerSingleWarn>false</TrimmerSingleWarn>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- IL2104 (trim) / IL3053 (AOT) are the one-line "assembly X produced warnings" summaries. Only
+         Microsoft.AspNetCore.Components is collapsed to them (target below); every other assembly, including this
+         library's, reports each warning in detail, so these two IDs cannot hide a library regression. -->
+    <NoWarn>$(NoWarn);IL2104;IL3053</NoWarn>
+  </PropertyGroup>
+
+  <!--
+    Microsoft.AspNetCore.Components is not warning-free under trimming: ComponentFactory, CascadingParameterState and
+    ComponentProperties call GetType() on component instances (IL2072). These are false positives: component types are
+    instantiated through annotated paths (OpenComponent<T>, Renderer.InstantiateComponent), so their members are kept.
+    Only this one assembly is collapsed to its summary warning. ILLink and the NativeAOT compiler both read this metadata.
+  -->
+  <Target Name="CollapseAspNetCoreComponentsTrimWarnings" AfterTargets="PrepareForILLink">
+    <ItemGroup>
+      <_AspNetCoreComponentsAssembly Include="@(ManagedAssemblyToLink)" Condition="'%(Filename)' == 'Microsoft.AspNetCore.Components'" />
+      <ManagedAssemblyToLink Remove="@(_AspNetCoreComponentsAssembly)" />
+      <ManagedAssemblyToLink Include="@(_AspNetCoreComponentsAssembly)" TrimmerSingleWarn="true" />
+    </ItemGroup>
+  </Target>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Headless" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BlazorBindings.AvaloniaBindings\BlazorBindings.AvaloniaBindings.csproj" />
+  </ItemGroup>
+
+  <!-- A package reference imports this automatically; a project reference does not. -->
+  <Import Project="..\BlazorBindings.AvaloniaBindings\buildTransitive\BlazorBindings.AvaloniaBindings.targets" />
+</Project>

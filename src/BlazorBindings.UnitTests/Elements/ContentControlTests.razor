@@ -72,13 +72,13 @@
     private void SingleTap(AC.ContentControl view)
     {
         var e = new PointerEventArgs(null!, null!, null!, null!, default, 0, default, default);
-        view.RaiseEvent(new TappedEventArgs(Gestures.TappedEvent, e));
+        view.RaiseEvent(new TappedEventArgs(InputElement.TappedEvent, e));
     }
 
     private void DoubleTap(AC.ContentControl view)
     {
         var e = new PointerEventArgs(null!, null!, null!, null!, default, 0, default, default);
-        view.RaiseEvent(new TappedEventArgs(Gestures.DoubleTappedEvent, e));
+        view.RaiseEvent(new TappedEventArgs(InputElement.DoubleTappedEvent, e));
     }
 
     // private void Swipe(AC.ContentControl view, SwipeDirection direction)

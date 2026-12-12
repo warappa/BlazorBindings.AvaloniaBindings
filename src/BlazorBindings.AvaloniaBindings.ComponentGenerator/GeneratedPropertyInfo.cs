@@ -1,4 +1,5 @@
 ﻿using BlazorBindings.AvaloniaBindings.ComponentGenerator.Extensions;
+using BlazorBindings.AvaloniaBindings.ComponentGenerator.Model;
 using Microsoft.CodeAnalysis;
 using System;
 using System.Collections.Generic;
@@ -30,13 +31,13 @@ public partial class GeneratedPropertyInfo
     public string ComponentPropertyName
     {
         get => _componentPropertyNameLazy.Value;
-        set => _componentPropertyNameLazy = new Lazy<string>(value);
+        set => _componentPropertyNameLazy = new Lazy<string>(() => value);
     }
 
     public string ComponentType
     {
         get => _componentTypeLazy.Value;
-        set => _componentTypeLazy = new Lazy<string>(value);
+        set => _componentTypeLazy = new Lazy<string>(() => value);
     }
 
     private GeneratedPropertyInfo(GeneratedTypeInfo typeInfo,
@@ -52,8 +53,8 @@ public partial class GeneratedPropertyInfo
         Kind = kind;
         AvaloniaPropertyName = avaloniaPropertyName;
         AvaloniaContainingTypeName = avaloniaContainingTypeName;
-        _componentTypeLazy = new Lazy<string>(componentType);
-        _componentPropertyNameLazy = new Lazy<string>(componentPropertyName);
+        _componentTypeLazy = new Lazy<string>(() => componentType);
+        _componentPropertyNameLazy = new Lazy<string>(() => componentPropertyName);
     }
 
     private GeneratedPropertyInfo(GeneratedTypeInfo typeInfo, IPropertySymbol propertyInfo, GeneratedPropertyKind kind)
@@ -94,34 +95,23 @@ public partial class GeneratedPropertyInfo
         }
     }
 
-    public string GetPropertyDeclaration()
+    /// <returns><see langword="null"/> for a property that hides a base member: the Razor compiler treats it as a duplicate.</returns>
+    public ParameterModel? ToParameterModel()
     {
-        // razor compiler doesn't allow 'new' properties, it considers them as duplicates.
         if (_propertyInfo is not null && _propertyInfo.IsHidingMember())
         {
-            return "";
+            return null;
         }
 
-        const string indent = "        ";
-
-        var xmlDocContents = _propertyInfo is null ? "" : ComponentWrapperGenerator.GetXmlDocContents(_propertyInfo, indent);
-
-        return $@"{xmlDocContents}{indent}[Parameter] public {ComponentType} {ComponentPropertyName} {{ get; set; }}
-";
+        var xmlDoc = _propertyInfo is null ? null : ContainingType.GetXmlDoc(_propertyInfo);
+        return new ParameterModel(xmlDoc, ComponentType, ComponentPropertyName);
     }
 
-    public string GetHandleValueProperty()
+    public ValueParameterModel ToValueParameterModel()
     {
         var propName = ComponentPropertyName;
 
-        return $@"                case nameof({propName}):
-                    if (!Equals({propName}, value))
-                    {{
-                        {propName} = ({ComponentType})value;
-                        NativeControl.{AvaloniaPropertyName} = {GetConvertedProperty(PropertyInfo.Type, propName)};
-                    }}
-                    break;
-";
+        return new ValueParameterModel(propName, ComponentType, AvaloniaPropertyName, GetConvertedProperty(PropertyInfo.Type, propName));
 
         string GetConvertedProperty(ITypeSymbol propertyType, string propName)
         {
@@ -165,11 +155,13 @@ public partial class GeneratedPropertyInfo
 
         var props = GetMembers<IPropertySymbol>(componentInfo.TypeSymbol, generatedType.Settings.Include)
             .Where(p => !componentInfo.Exclude.Contains(p.Name))
-            .Where(p => !componentInfo.ContentProperties.Contains(p.Name))
+            .Where(p => !componentInfo.ContentProperties.Contains(p.Name) || IsChildContentValueProperty(generatedType, p))
             .Where(IsPublicProperty)
             .Where(HasPublicSetter)
             .Where(prop => IsExplicitlyAllowed(prop, generatedType) || !DisallowedComponentTypes.Contains(prop.Type.GetFullName()))
-            .Where(prop => prop.Type.GetFullName() == "Avalonia.Media.Brush" || !IsRenderFragmentPropertySymbol(generatedType, prop))
+            .Where(prop => prop.Type.GetFullName() == "Avalonia.Media.Brush"
+                || !IsRenderFragmentPropertySymbol(generatedType, prop)
+                || IsChildContentValueProperty(generatedType, prop))
             .OrderBy(prop => prop.Name, StringComparer.OrdinalIgnoreCase);
 
         return props.Select(GeneratedPropertyInfo? (prop) =>

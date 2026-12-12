@@ -1,0 +1,11 @@
+@* Hosted directly in MainWindow.axaml; re-renders when MainWindowViewModel raises PropertyChanged. *@
+@inherits DataContextComponent<MainWindowViewModel>
+
+@{
+    // The host passes its DataContext also while it is null: at startup, before the window gets its view model, and
+    // while the page is being switched away.
+    if (DataContext is null)
+        return;
+}
+
+<TextBlock Text="@DataContext.StatusText" />

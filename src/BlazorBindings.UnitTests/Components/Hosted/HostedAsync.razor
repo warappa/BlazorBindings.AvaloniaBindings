@@ -1,0 +1,23 @@
+@implements IDisposable
+
+@if (_loaded)
+{
+    <TextBlock Text="loaded" />
+}
+
+@code
+{
+    private bool _loaded;
+
+    [Parameter, EditorRequired] public Task Gate { get; set; } = default!;
+
+    [Parameter] public Action? Disposed { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Gate;
+        _loaded = true;
+    }
+
+    public void Dispose() => Disposed?.Invoke();
+}

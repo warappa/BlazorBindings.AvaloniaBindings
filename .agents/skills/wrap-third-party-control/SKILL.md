@@ -6,8 +6,10 @@ license: MIT
 
 # Hand-write a wrapper for a 3rd-party / custom Avalonia control
 
-The component generator only covers controls registered in this repository. For anything else, write the wrapper
-by hand. It's the same shape the generator emits, so **generated files in `src/BlazorBindings.AvaloniaBindings/Elements/`
+Usually an app should **generate** wrappers for its own controls with the component generator (a source generator
+in the library package) instead: see
+the portable skill [`docs/skills/create-avalonia-blazorbinding`](../../../docs/skills/create-avalonia-blazorbinding/SKILL.md).
+Write a wrapper by hand when the generator can't express the control, or to explain how wrappers work. It's the same shape the generator emits, so **generated files in `src/BlazorBindings.AvaloniaBindings/Elements/`
 are the best reference**. A complete annotated example is in [references/example-wrapper.md](references/example-wrapper.md).
 
 Built-in Avalonia control instead? Use skill `add-avalonia-control`.
@@ -46,3 +48,6 @@ Built-in Avalonia control instead? Use skill `add-avalonia-control`.
 - Forgetting `!Equals(...)` guards causes re-entrancy or lost two-way bindings.
 - Forgetting to unsubscribe before subscribing causes duplicate event invocations on re-render.
 - Value-type parameters must be nullable so "not set" restores the Avalonia default.
+- Keep wrappers trim/AOT-safe (the library is `IsAotCompatible`): no `dynamic`, and annotate any `Type` parameter
+  that is used to create components with `[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)]`. A
+  wrapper library of your own can set `<IsAotCompatible>true</IsAotCompatible>` to get the same analyzer checks.

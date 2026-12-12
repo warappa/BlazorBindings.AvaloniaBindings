@@ -32,6 +32,23 @@ major version, tests fail with "framework not found". Prefix test/run commands:
 DOTNET_ROLL_FORWARD=Major dotnet test src/BlazorBindings.UnitTests -c Release --no-build
 ```
 
+### Trimming / Native AOT smoke test
+
+CI also publishes `src/BlazorBindings.TrimmingTests` trimmed and Native AOT and runs the binaries. Run it locally
+after library changes that touch reflection, navigation or component types (`linux-x64` here; CI uses `win-x64`):
+
+```sh
+dotnet publish src/BlazorBindings.TrimmingTests -c Release -r linux-x64 -o artifacts/trimmed && artifacts/trimmed/BlazorBindings.TrimmingTests
+dotnet publish src/BlazorBindings.TrimmingTests -c Release -r linux-x64 -p:PublishAot=true -o artifacts/aot && artifacts/aot/BlazorBindings.TrimmingTests
+```
+
+- The publish fails on any trim/AOT warning (`TreatWarningsAsErrors`). The binary prints one `ok`/`FAIL` line per
+  check and `PASS`, exit code 0. A self-contained run needs no installed runtime, so no roll-forward prefix.
+- A check that passes untrimmed (`dotnet run`) but fails published means trimmed-away metadata: find what the
+  feature reflects on and annotate it, don't suppress.
+- New library feature that relies on reflection (route discovery, parameters by name, …)? Add a check in
+  `SmokeTests.cs` for it.
+
 ## 2. Fast inner loop
 
 ```sh
@@ -84,5 +101,8 @@ Results land in `src/BlazorBindings.UnitTests/TestResults/<guid>/coverage.cobert
 |---|---|
 | `Application not initialized - did you use [AvaloniaTest]?` | Rendering test uses `[Test]` instead of `[AvaloniaTest]` |
 | `You must install or update .NET to run this application` | Missing net10 runtime, see roll-forward above |
-| Compile errors in `*.generated.cs` after editing `AttributeInfo.cs` | Wrappers not regenerated, see skill `add-avalonia-control` |
+| `BBAG001` / compile errors in generated code after editing `AttributeInfo.cs` | Invalid or duplicate registration, see skill `add-avalonia-control` |
+| CI step "Check generated wrappers are up to date" fails | `Elements/**/*.generated*.cs` changes weren't committed: build locally and commit them |
 | Flaky UI assertions | Missing `StateHasChanged()` or `Dispatcher.UIThread.RunJobs()` after state changes |
+| `No precompiled XAML found for ...` | XAML compile error (e.g. AVLN2100: `{Binding}` without `x:DataType`); incremental builds may hide it, rebuild with `--no-incremental` |
+| Animation/transition never completes in a test | A blocking wait loop starves the animation clock; `await Task.Delay(...)` in an `async` `[AvaloniaTest]` instead |

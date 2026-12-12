@@ -1,0 +1,11 @@
+@inherits DataContextComponent<TestViewModel>
+
+@* Shown without a DataContext too: a BlazorHost passes null. *@
+<TextBlock Text="@(DataContext?.Title ?? "(none)")" />
+
+@code
+{
+    public int InitializedCount { get; private set; }
+
+    protected override void OnInitialized() => InitializedCount++;
+}

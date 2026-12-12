@@ -30,7 +30,7 @@
             <Button class="bold" OnClick="@(async () => await navigation.PushModalAsync(GetModalFragment()))">Open Modal</Button>
 
             <Canvas Width="200" Height="100" Background="Brushes.DarkOrchid" ClipToBounds="true">
-                <TextBlock Attached="@((TextBlock x) => x.CanvasLeft(22))">Canvas positioned text block
+                <TextBlock Attached="@((TextBlock x) => x.Canvas_Left(22))">Canvas positioned text block
 
                     <Canvas_Attachment Top="30"></Canvas_Attachment>
                 </TextBlock>

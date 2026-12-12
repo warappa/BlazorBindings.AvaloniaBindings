@@ -1,7 +1,7 @@
 ﻿<ContentControl Tag="@("Sliders")">
     <StackPanel Margin="new(20)">
         <Slider Minimum="0" Maximum="20" @bind-Value="_sliderValue" />
-        <Label>Slider is @_sliderValue</Label>
+        <Label>Slider is @((_sliderValue ?? 0).ToString("0.0"))</Label>
     </StackPanel>
 </ContentControl>
 

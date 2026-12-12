@@ -1,0 +1,17 @@
+@inherits ElementTestBase
+
+@using BlazorBindings.UnitTests.Components.Hosted
+
+@code
+{
+    [AvaloniaTest]
+    public async Task DataContextParameterInRazorReRendersOnPropertyChanged()
+    {
+        var viewModel = new TestViewModel("a");
+        var textBlock = await Render<AC.TextBlock>(@<HostedViewModelView DataContext="viewModel" />);
+
+        viewModel.Title = "b";
+
+        Assert.That(textBlock.Text, Is.EqualTo("b"));
+    }
+}

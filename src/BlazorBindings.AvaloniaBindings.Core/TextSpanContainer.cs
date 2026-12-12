@@ -33,6 +33,12 @@ public class TextSpanContainer
             throw new ArgumentOutOfRangeException(nameof(index));
         }
 
+        if (!isAdd && text is null && index >= _textSpans.Count)
+        {
+            // Removal of a child that never had text at this position (e.g. a child element): nothing to remove.
+            return GetText();
+        }
+
         if ((isAdd && index > _textSpans.Count) ||
             (!isAdd && index >= _textSpans.Count))
         {
@@ -58,6 +64,11 @@ public class TextSpanContainer
             _textSpans.RemoveAt(index);
         }
 
+        return GetText();
+    }
+
+    private string GetText()
+    {
         var allText = string.Concat(_textSpans);
         return TrimWhitespace
             ? allText.Trim()

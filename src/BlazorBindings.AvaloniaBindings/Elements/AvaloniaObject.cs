@@ -2,7 +2,9 @@
 // Licensed under the MIT license.
 
 using Microsoft.AspNetCore.Components.Rendering;
+using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Runtime.ExceptionServices;
 
 namespace BlazorBindings.AvaloniaBindings.Elements;
 
@@ -16,6 +18,12 @@ public abstract class AvaloniaObject : NativeControlComponentBase, IElementHandl
     public Dictionary<string, object?> AdditionalProperties { get; set; } = new Dictionary<string, object?>();
 
     private AvaloniaBindableObject? _nativeControl;
+
+    // Content between the tags of a wrapper without a content property of its own (ProgressBar, Slider, TextBox, an
+    // app's templated control, ...): it can hold attachments such as <ToolTip_Attachment>, like a <ToolTip.Tip>
+    // property element works on any control in XAML. A visual child in there fails when it is added
+    // (ElementManager: "doesn't support adding a child").
+    private RenderFragment? _attachmentContent;
 
     public AvaloniaBindableObject NativeControl => _nativeControl ??= CreateNativeElement();
 
@@ -48,19 +56,25 @@ public abstract class AvaloniaObject : NativeControlComponentBase, IElementHandl
     [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "Delegate")]
     public static extern ref MulticastDelegate? GetDelegate<T>(EventCallback<T> component);
 
-    internal EventCallback AsUntypedEx(dynamic value)
-    {
-        return new EventCallback(GetReceiver(value) ?? GetDelegate(value)?.Target as IHandleEvent, GetDelegate(value));
-    }
-
     protected virtual void HandleParameter(string name, object? value)
     {
         if (name == "Attached")
         {
             var last = AttachedProperties;
             AttachedProperties = new Dictionary<string, object?>();
-            if (value is not null)
-                ((dynamic)value).Invoke((dynamic)this);
+            if (value is Delegate attached)
+            {
+                // The delegate is typed for the concrete component (e.g. Action<Label>), so it is invoked
+                // dynamically. DynamicInvoke (unlike 'dynamic') is trim- and NativeAOT-safe.
+                try
+                {
+                    attached.DynamicInvoke(this);
+                }
+                catch (TargetInvocationException ex) when (ex.InnerException is not null)
+                {
+                    ExceptionDispatchInfo.Throw(ex.InnerException);
+                }
+            }
 
             var toReset = last?.Keys.Except(AttachedProperties.Keys) ?? Array.Empty<string>();
             foreach (var reset in toReset)
@@ -73,6 +87,13 @@ public abstract class AvaloniaObject : NativeControlComponentBase, IElementHandl
 
         if (HandleAdditionalParameter(name, value))
             return;
+
+        // Wrappers with content handle ChildContent themselves (generated code or HandleAdditionalParameter).
+        if (name == "ChildContent")
+        {
+            _attachmentContent = value as RenderFragment;
+            return;
+        }
 
         if (AttachedPropertyRegistry.AttachedPropertyHandlers.TryGetValue(name, out var handler))
         {
@@ -92,6 +113,8 @@ public abstract class AvaloniaObject : NativeControlComponentBase, IElementHandl
     protected virtual void RenderAdditionalPartialElementContent(RenderTreeBuilder builder, ref int sequence) { }
 
     protected virtual bool HandleAdditionalParameter(string name, object? value) => false;
+
+    protected override RenderFragment? GetChildContent() => _attachmentContent;
 
     protected abstract AvaloniaBindableObject CreateNativeElement();
 

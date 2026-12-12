@@ -1,0 +1,7 @@
+@* A DataContext parameter of another type, without DataContextComponent. *@
+<TextBlock Text="@DataContext.ToString()" />
+
+@code
+{
+    [Parameter, EditorRequired] public Uri DataContext { get; set; } = default!;
+}

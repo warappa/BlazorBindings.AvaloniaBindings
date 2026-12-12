@@ -92,7 +92,7 @@ public partial class Button : ContentControl          // Blazor wrapper of the n
     //                 element.ClearValue(MyLib.MyPanel.ColumnProperty);
     //             else
     //                 MyLib.MyPanel.SetColumn((Avalonia.AvaloniaObject)element,
-    //                     (int)Convert.ChangeType(value, typeof(int)));
+    //                     AttachedPropertyRegistry.ConvertValue<int>(value));
     //         });
     // }
 }

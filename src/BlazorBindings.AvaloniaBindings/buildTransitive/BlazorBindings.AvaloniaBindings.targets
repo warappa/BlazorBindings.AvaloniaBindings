@@ -1,0 +1,17 @@
+<Project>
+  <!--
+    Imported into apps that reference the BlazorBindings.AvaloniaBindings package.
+
+    URI navigation (INavigation.NavigateToAsync) finds @page components the way Blazor's Router does: by reflection
+    over the app assembly. When the app is trimmed (PublishTrimmed / PublishAot), the SDK roots only the app's entry
+    point, so a page reached only by its route has no static reference and is removed - silently: navigating to it
+    then fails with "route not registered". Rooting the whole app assembly keeps every page.
+    Opt out with <BlazorBindingsTrimmerRootAppAssembly>false</BlazorBindingsTrimmerRootAppAssembly>.
+  -->
+  <ItemGroup Condition="'$(BlazorBindingsTrimmerRootAppAssembly)' != 'false' and '$(OutputType)' != 'Library'">
+    <TrimmerRootAssembly Include="$(AssemblyName)" />
+  </ItemGroup>
+
+  <!-- Component generator support (projects generating wrappers for their own controls), see the file. -->
+  <Import Project="$(MSBuildThisFileDirectory)BlazorBindings.AvaloniaBindings.ComponentGenerator.targets" />
+</Project>

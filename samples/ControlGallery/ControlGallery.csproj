@@ -32,6 +32,7 @@
 
 	<ItemGroup>
 	  <ProjectReference Include="..\..\src\BlazorBindings.AvaloniaBindings\BlazorBindings.AvaloniaBindings.csproj" />
+	  <ProjectReference Include="..\..\src\BlazorBindings.AvaloniaBindings.DataGrid\BlazorBindings.AvaloniaBindings.DataGrid.csproj" />
 	</ItemGroup>
 
 

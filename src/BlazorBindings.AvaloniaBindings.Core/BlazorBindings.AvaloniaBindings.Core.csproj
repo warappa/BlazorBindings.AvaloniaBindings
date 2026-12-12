@@ -5,6 +5,9 @@
 		<Title>Avalonia Blazor Bindings Core Runtime</Title>
 		<Description>Common logic for using Blazor to target native renderers. For Avalonia app projects use the BlazorBindings.AvaloniaBindings package.</Description>
 		<PackageTags>blazor;blazorbindings</PackageTags>
+		<!-- Trim- and NativeAOT-safe: enables the trim/AOT analyzers, so a regression is a build warning (and an error in
+		     the trimming smoke test that CI publishes, src/BlazorBindings.TrimmingTests). -->
+		<IsAotCompatible>true</IsAotCompatible>
 		<ImplicitUsings>enable</ImplicitUsings>
 	</PropertyGroup>
 
