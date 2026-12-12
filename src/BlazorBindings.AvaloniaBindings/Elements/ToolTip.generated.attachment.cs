@@ -282,6 +282,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         [Parameter] public RenderFragment ChildContent { get; set; }
 
         /// <summary>
+        /// Defines the ToolTip.Tip attached property.
+        /// </summary>
+        /// <remarks>
+        /// A value for the content, as an alternative to <see cref="ChildContent" />, which takes precedence.
+        /// </remarks>
+        [Parameter] public object Tip { get; set; }
+
+        /// <summary>
         /// Defines the ToolTip.VerticalOffset property.
         /// </summary>
         [Parameter] public double VerticalOffset { get; set; }
@@ -362,6 +370,12 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                             ChildContent = (RenderFragment)value;
                         }
                         break;
+                    case nameof(Tip):
+                        if (!Equals(Tip, value))
+                        {
+                            Tip = (object)value;
+                        }
+                        break;
                     case nameof(VerticalOffset):
                         if (!Equals(VerticalOffset, value))
                         {
@@ -374,6 +388,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             }
 
             TryUpdateParent(_parent);
+            TryUpdateParentContentValues(_parent);
             return base.SetParametersAsync(ParameterView.Empty);
         }
 
@@ -464,6 +479,26 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             }
         }
 
+        // Content values apply only without content markup (ChildContent takes precedence) and only while attached:
+        // RemoveFromParent clears the content.
+        private void TryUpdateParentContentValues(object parentElement)
+        {
+            if (parentElement is not null)
+            {
+                if (ChildContent is null && _setParameters.Contains(nameof(Tip)))
+                {
+                    if (Tip is null)
+                    {
+                        ((global::Avalonia.Controls.Control)parentElement).ClearValue(AC.ToolTip.TipProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.ToolTip.SetTip((global::Avalonia.Controls.Control)parentElement, Tip);
+                    }
+                }
+            }
+        }
+
         void INonPhysicalChild.SetParent(object parentElement)
         {
             var parentType = parentElement?.GetType();
@@ -481,6 +516,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 VerticalOffset = _setParameters.Contains(nameof(VerticalOffset)) ? VerticalOffset : global::Avalonia.Controls.ToolTip.VerticalOffsetProperty.GetDefaultValue(parentType);
 
                 TryUpdateParent(parentElement);
+                TryUpdateParentContentValues(parentElement);
             }
 
             _parent = (global::Avalonia.Controls.Control)parentElement;

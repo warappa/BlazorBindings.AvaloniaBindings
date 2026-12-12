@@ -118,6 +118,8 @@ public partial class GeneratedFieldInfo
 
         var hostType = HostType.GetGlobalFullName();
 
+        var hasContentValue = HasContentValueParameter();
+
         return new AttachedPropertyModel(
             IsHidden: isHidden,
             XmlDoc: isHidden ? null : ContainingType.GetXmlDoc(_fieldInfo),
@@ -130,7 +132,23 @@ public partial class GeneratedFieldInfo
             HostType: hostType,
             ClearValueHostType: HostType.TypeKind == TypeKind.Interface ? "global::Avalonia.AvaloniaObject" : hostType,
             ExtensionHostType: extensionHostType,
-            ConvertedValue: convertedValue);
+            ConvertedValue: convertedValue,
+            ContentValueName: hasContentValue ? AvaloniaFieldName[..^8] : null,
+            ContentValueType: hasContentValue ? originalType : null);
+    }
+
+    /// <summary>
+    /// An object-typed content property (e.g. <c>ToolTip.Tip</c>): its markup goes into <c>ChildContent</c>, so its own
+    /// name is free for a value parameter as well. Then <c>&lt;ToolTip_Attachment Tip="@value" /&gt;</c> works like
+    /// <c>&lt;ToolTip_Attachment&gt;@value&lt;/ToolTip_Attachment&gt;</c>, like the <c>[Content]</c> value parameter of elements.
+    /// </summary>
+    private bool HasContentValueParameter()
+    {
+        return IsRenderFragmentProperty
+            && !IsGeneric
+            && !_fieldInfo.IsHidingMember()
+            && ComponentFieldName == "ChildContent"
+            && !ContainingType.Settings.Aliases.ContainsKey(AvaloniaFieldName);
     }
 
     internal static GeneratedFieldInfo[] GetValueProperties(GeneratedTypeInfo generatedType)
