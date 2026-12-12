@@ -66,6 +66,15 @@ public class BlazorBindingsApplication : Application, IAvaloniaBlazorApplication
         var currentApplication = Avalonia.Application.Current
             ?? throw new InvalidOperationException("There is no current Avalonia application.");
 
+        // Without a root component the main window stays plain XAML (components only appear where a BlazorHost is):
+        // moving its content into the NavigationView would replace the content's inherited DataContext (the window's
+        // view model) with the AvaloniaNavigation.
+        if (ComponentType is null
+            && currentApplication.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime or ISingleViewApplicationLifetime)
+        {
+            return;
+        }
+
         if (currentApplication.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime classic)
         {
             if (classic.MainWindow is null)
