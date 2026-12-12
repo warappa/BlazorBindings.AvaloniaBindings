@@ -1,0 +1,68 @@
+@inherits ElementTestBase
+
+@* XChanged callbacks generated via GenerateComponent.PropertyChangedEvents (raised from AvaloniaObject.PropertyChanged). *@
+
+@code
+{
+    [AvaloniaTest]
+    public async Task BoundIsPaneOpenIsUpdatedBothWays()
+    {
+        bool? isPaneOpen = false;
+        var splitView = await Render<AC.SplitView>(@<SplitView @bind-IsPaneOpen="isPaneOpen" />);
+
+        splitView.IsPaneOpen = true;
+        Assert.That(isPaneOpen, Is.True);
+
+        splitView.IsPaneOpen = false;
+        Assert.That(isPaneOpen, Is.False);
+    }
+
+    [AvaloniaTest]
+    public async Task IsPaneOpenIsUpdatedWhenBoundValueChanged()
+    {
+        bool? isPaneOpen = false;
+        var splitView = await Render<AC.SplitView>(@<SplitView @bind-IsPaneOpen="isPaneOpen" />);
+
+        isPaneOpen = true;
+        StateHasChanged();
+
+        Assert.That(splitView.IsPaneOpen, Is.True);
+    }
+
+    [AvaloniaTest]
+    public async Task OtherPropertyChangesDontRaiseCallback()
+    {
+        var calls = 0;
+        var splitView = await Render<AC.SplitView>(@<SplitView IsPaneOpenChanged="@((bool? _) => calls++)" />);
+
+        splitView.OpenPaneLength = 123;
+
+        Assert.That(calls, Is.Zero);
+    }
+
+    [AvaloniaTest]
+    public async Task BoundIsExpandedIsUpdatedOnCollapse()
+    {
+        // Before, IsExpandedChanged was only raised by the Expanded event, so collapsing went unnoticed.
+        bool? isExpanded = true;
+        var expander = await Render<AC.Expander>(@<Expander @bind-IsExpanded="isExpanded" />);
+
+        expander.IsExpanded = false;
+        Assert.That(isExpanded, Is.False);
+
+        expander.IsExpanded = true;
+        Assert.That(isExpanded, Is.True);
+    }
+
+    [AvaloniaTest]
+    public async Task ExpanderStillReportsExpandedEvent()
+    {
+        var expandedCount = 0;
+        var expander = await Render<AC.Expander>(@<Expander OnExpanded="@(() => expandedCount++)" />);
+
+        expander.IsExpanded = true;
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+
+        Assert.That(expandedCount, Is.EqualTo(1));
+    }
+}

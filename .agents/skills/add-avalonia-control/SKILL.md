@@ -41,7 +41,7 @@ Options (see `src/BlazorBindings.AvaloniaBindings/ComponentGenerator/GenerateCom
 | `ContentProperties` | Properties that take child content / templates → `RenderFragment` (e.g. `Content`, `ItemTemplate`, `Child`) |
 | `GenericProperties` + `IsGeneric` | Item-typed properties (`ItemsSource`, `ItemTemplate`) → generic component `<ListBox T="...">` |
 | `Exclude` / `Include` | Drop a member that doesn't map well / force-include one normally skipped |
-| `PropertyChangedEvents` | Generate `EventCallback` (enables `@bind-`) for a property based on its changed event |
+| `PropertyChangedEvents` | Generate an `XChanged` `EventCallback` (enables `@bind-X`) from `AvaloniaObject.PropertyChanged`, for properties without a CLR change event (or whose inferred one misses changes, e.g. `Expander.IsExpanded`) |
 | `Aliases` | Rename a parameter: `"AvaloniaName:GeneratedName"` |
 
 Existing entries for `ItemsControl`, `ListBox` (and `DataGrid` in its own project, see below) show the more complex combinations.
