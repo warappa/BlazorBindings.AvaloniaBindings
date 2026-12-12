@@ -7,12 +7,12 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the Left, Top, Right and Bottom attached property.
         /// </summary>
-        public static AvaloniaObject CanvasAll(this AvaloniaObject element, Thickness thickness)
+        public static AvaloniaObject Canvas_All(this AvaloniaObject element, Thickness thickness)
         {
-            element.CanvasLeft(thickness.Left)
-                .CanvasTop(thickness.Top)
-                .CanvasRight(thickness.Right)
-                .CanvasBottom(thickness.Bottom);
+            element.Canvas_Left(thickness.Left)
+                .Canvas_Top(thickness.Top)
+                .Canvas_Right(thickness.Right)
+                .Canvas_Bottom(thickness.Bottom);
         
             return element;
         }
@@ -20,12 +20,12 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the Left, Top, Right and Bottom attached property.
         /// </summary>
-        public static AvaloniaObject CanvasAll(this AvaloniaObject element, double left, double top, double right, double bottom)
+        public static AvaloniaObject Canvas_All(this AvaloniaObject element, double left, double top, double right, double bottom)
         {
-            element.CanvasLeft(left)
-                .CanvasTop(top)
-                .CanvasRight(right)
-                .CanvasBottom(bottom);
+            element.Canvas_Left(left)
+                .Canvas_Top(top)
+                .Canvas_Right(right)
+                .Canvas_Bottom(bottom);
 
             return element;
         }

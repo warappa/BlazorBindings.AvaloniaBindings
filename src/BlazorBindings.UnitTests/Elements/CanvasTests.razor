@@ -9,9 +9,9 @@
     {
         var layout = await Render<AC.Canvas>(
             @<Canvas>
-                <Rectangle Fill="Avalonia.Media.Brushes.Silver" Attached="((Rectangle r) => r.CanvasBottom(5))" />
+                <Rectangle Fill="Avalonia.Media.Brushes.Silver" Attached="((Rectangle r) => r.Canvas_Bottom(5))" />
 
-                <Label ChildContent="@(b => b.AddContent(0, "Label text"))" Attached="@((Label l) => l.CanvasLeft(10).CanvasTop(20))" />
+                <Label ChildContent="@(b => b.AddContent(0, "Label text"))" Attached="@((Label l) => l.Canvas_Left(10).Canvas_Top(20))" />
             </Canvas>
             );
 
@@ -70,7 +70,7 @@
     {
         var layout = await Render<AC.Canvas>(
             @<Canvas>
-                <Rectangle Fill="Avalonia.Media.Brushes.Silver" Attached="((Rectangle r) => r.CanvasBottom(1))" />
+                <Rectangle Fill="Avalonia.Media.Brushes.Silver" Attached="((Rectangle r) => r.Canvas_Bottom(1))" />
             </Canvas>
             );
 
@@ -84,7 +84,7 @@
     {
         var layout = await Render<AC.Canvas>(
             @<Canvas>
-                <Rectangle Fill="Avalonia.Media.Brushes.Silver" Attached="((Rectangle r) => r.CanvasTop(2))" />
+                <Rectangle Fill="Avalonia.Media.Brushes.Silver" Attached="((Rectangle r) => r.Canvas_Top(2))" />
             </Canvas>
             );
 

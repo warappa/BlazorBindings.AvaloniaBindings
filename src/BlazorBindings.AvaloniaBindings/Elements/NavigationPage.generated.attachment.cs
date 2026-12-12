@@ -23,7 +23,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.NavigationPage.SetBackButtonContent((global::Avalonia.Controls.Page)element, (object)Convert.ChangeType(value, typeof(object)));
+                        global::Avalonia.Controls.NavigationPage.SetBackButtonContent((global::Avalonia.Controls.Page)element, AttachedPropertyRegistry.ConvertValue<object>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("NavigationPage.BarHeightOverride",
@@ -35,7 +35,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.NavigationPage.SetBarHeightOverride((global::Avalonia.Controls.Page)element, value is null ? null : (Nullable<double>)Convert.ChangeType(value, typeof(double)));
+                        global::Avalonia.Controls.NavigationPage.SetBarHeightOverride((global::Avalonia.Controls.Page)element, AttachedPropertyRegistry.ConvertValue<Nullable<double>>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("NavigationPage.BarLayoutBehavior",
@@ -47,7 +47,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.NavigationPage.SetBarLayoutBehavior((global::Avalonia.Controls.Page)element, value is null ? null : (Nullable<AC.BarLayoutBehavior>)Convert.ChangeType(value, typeof(AC.BarLayoutBehavior)));
+                        global::Avalonia.Controls.NavigationPage.SetBarLayoutBehavior((global::Avalonia.Controls.Page)element, AttachedPropertyRegistry.ConvertValue<Nullable<AC.BarLayoutBehavior>>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("NavigationPage.BottomCommandBar",
@@ -59,7 +59,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.NavigationPage.SetBottomCommandBar((global::Avalonia.Controls.Page)element, (AC.Control)Convert.ChangeType(value, typeof(AC.Control)));
+                        global::Avalonia.Controls.NavigationPage.SetBottomCommandBar((global::Avalonia.Controls.Page)element, AttachedPropertyRegistry.ConvertValue<AC.Control>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("NavigationPage.HasBackButton",
@@ -71,7 +71,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.NavigationPage.SetHasBackButton((global::Avalonia.Controls.Page)element, (bool)Convert.ChangeType(value, typeof(bool)));
+                        global::Avalonia.Controls.NavigationPage.SetHasBackButton((global::Avalonia.Controls.Page)element, AttachedPropertyRegistry.ConvertValue<bool>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("NavigationPage.HasNavigationBar",
@@ -83,7 +83,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.NavigationPage.SetHasNavigationBar((global::Avalonia.Controls.Page)element, (bool)Convert.ChangeType(value, typeof(bool)));
+                        global::Avalonia.Controls.NavigationPage.SetHasNavigationBar((global::Avalonia.Controls.Page)element, AttachedPropertyRegistry.ConvertValue<bool>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("NavigationPage.IsBackButtonEnabled",
@@ -95,7 +95,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.NavigationPage.SetIsBackButtonEnabled((global::Avalonia.Controls.Page)element, (bool)Convert.ChangeType(value, typeof(bool)));
+                        global::Avalonia.Controls.NavigationPage.SetIsBackButtonEnabled((global::Avalonia.Controls.Page)element, AttachedPropertyRegistry.ConvertValue<bool>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("NavigationPage.TopCommandBar",
@@ -107,7 +107,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.NavigationPage.SetTopCommandBar((global::Avalonia.Controls.Page)element, (AC.Control)Convert.ChangeType(value, typeof(AC.Control)));
+                        global::Avalonia.Controls.NavigationPage.SetTopCommandBar((global::Avalonia.Controls.Page)element, AttachedPropertyRegistry.ConvertValue<AC.Control>(value));
                     }
                 });
         }
@@ -118,7 +118,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="F:Avalonia.Controls.NavigationPage.BackButtonContentProperty" /> attached property.
         /// </summary>
-        public static Page NavigationPageBackButtonContent(this Page element, object value)
+        public static Page NavigationPage_BackButtonContent(this Page element, object value)
         {
             element.AttachedProperties["NavigationPage.BackButtonContent"] = value;
             return element;
@@ -126,7 +126,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="F:Avalonia.Controls.NavigationPage.BarHeightOverrideProperty" /> attached property.
         /// </summary>
-        public static Page NavigationPageBarHeightOverride(this Page element, Nullable<double> value)
+        public static Page NavigationPage_BarHeightOverride(this Page element, Nullable<double> value)
         {
             element.AttachedProperties["NavigationPage.BarHeightOverride"] = value;
             return element;
@@ -134,7 +134,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="F:Avalonia.Controls.NavigationPage.BarLayoutBehaviorProperty" /> attached property.
         /// </summary>
-        public static Page NavigationPageBarLayoutBehavior(this Page element, Nullable<AC.BarLayoutBehavior> value)
+        public static Page NavigationPage_BarLayoutBehavior(this Page element, Nullable<AC.BarLayoutBehavior> value)
         {
             element.AttachedProperties["NavigationPage.BarLayoutBehavior"] = value;
             return element;
@@ -142,7 +142,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="F:Avalonia.Controls.NavigationPage.BottomCommandBarProperty" /> attached property.
         /// </summary>
-        public static Page NavigationPageBottomCommandBar(this Page element, AC.Control value)
+        public static Page NavigationPage_BottomCommandBar(this Page element, AC.Control value)
         {
             element.AttachedProperties["NavigationPage.BottomCommandBar"] = value;
             return element;
@@ -150,7 +150,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="F:Avalonia.Controls.NavigationPage.HasBackButtonProperty" /> attached property.
         /// </summary>
-        public static Page NavigationPageHasBackButton(this Page element, bool value)
+        public static Page NavigationPage_HasBackButton(this Page element, bool value)
         {
             element.AttachedProperties["NavigationPage.HasBackButton"] = value;
             return element;
@@ -158,7 +158,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="F:Avalonia.Controls.NavigationPage.HasNavigationBarProperty" /> attached property.
         /// </summary>
-        public static Page NavigationPageHasNavigationBar(this Page element, bool value)
+        public static Page NavigationPage_HasNavigationBar(this Page element, bool value)
         {
             element.AttachedProperties["NavigationPage.HasNavigationBar"] = value;
             return element;
@@ -166,7 +166,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="F:Avalonia.Controls.NavigationPage.IsBackButtonEnabledProperty" /> attached property.
         /// </summary>
-        public static Page NavigationPageIsBackButtonEnabled(this Page element, bool value)
+        public static Page NavigationPage_IsBackButtonEnabled(this Page element, bool value)
         {
             element.AttachedProperties["NavigationPage.IsBackButtonEnabled"] = value;
             return element;
@@ -174,7 +174,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="F:Avalonia.Controls.NavigationPage.TopCommandBarProperty" /> attached property.
         /// </summary>
-        public static Page NavigationPageTopCommandBar(this Page element, AC.Control value)
+        public static Page NavigationPage_TopCommandBar(this Page element, AC.Control value)
         {
             element.AttachedProperties["NavigationPage.TopCommandBar"] = value;
             return element;

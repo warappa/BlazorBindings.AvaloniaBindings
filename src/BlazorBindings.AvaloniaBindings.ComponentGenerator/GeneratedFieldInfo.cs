@@ -102,11 +102,7 @@ public partial class GeneratedFieldInfo
         // razor compiler doesn't allow 'new' properties, it considers them as duplicates.
         var isHidden = _fieldInfo.IsHidingMember();
 
-        // Convert.ChangeType can't target Nullable<T>: convert to T and keep null as null.
         var originalType = GetOriginalAttachedPropertyType();
-        var convertedValue = _fieldInfo is { Type: INamedTypeSymbol { TypeArguments: [INamedTypeSymbol valueType] } } && valueType.IsNullableStruct()
-            ? $"value is null ? null : ({originalType})Convert.ChangeType(value, typeof({GetTypeNameAndAddNamespace(valueType.TypeArguments[0])}))"
-            : $"({originalType})Convert.ChangeType(value, typeof({originalType}))";
 
         // The extension method extends the component that wraps the host type. The attachment file sits in the root
         // components namespace, so a component from a sub-namespace (e.g. Elements.Input) needs qualifying.
@@ -132,7 +128,11 @@ public partial class GeneratedFieldInfo
             HostType: hostType,
             ClearValueHostType: HostType.TypeKind == TypeKind.Interface ? "global::Avalonia.AvaloniaObject" : hostType,
             ExtensionHostType: extensionHostType,
-            ConvertedValue: convertedValue,
+            // A content property's markup goes to the attachment component; attributes and extension methods set
+            // its value, so they use the attached property's own name and type (ToolTip.Tip, not ToolTip.ChildContent).
+            RegistryName: IsRenderFragmentProperty ? AvaloniaFieldName[..^8] : ComponentFieldName,
+            ValueType: IsRenderFragmentProperty ? originalType : GetAttachedPropertyType(),
+            ConvertedValue: $"AttachedPropertyRegistry.ConvertValue<{originalType}>(value)",
             ContentValueName: hasContentValue ? AvaloniaFieldName[..^8] : null,
             ContentValueType: hasContentValue ? originalType : null);
     }

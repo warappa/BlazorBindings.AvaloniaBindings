@@ -13,7 +13,7 @@
             <Border Height="2" Background="Brushes.Gray" HorizontalAlignment="HorizontalAlignment.Stretch" />
 
             <Label Padding="new(5)" FontWeight="FontWeight.Bold">Picker with models and all display properties</Label>
-            <ComboBox Attached="@((Control c) => c.TextElementFontWeight(FontWeight.Bold))"
+            <ComboBox Attached="@((Control c) => c.TextElement_FontWeight(FontWeight.Bold))"
                     FontFamily="@("MarkerFelt-Thin")"
                     FontSize="20"
                     HorizontalAlignment="HorizontalAlignment.Center"
@@ -34,7 +34,7 @@
 
             <Border Height="2" Background="Brushes.Gray" HorizontalAlignment="HorizontalAlignment.Stretch" />
 
-            <Label Attached="(Label l) => l.TextElementFontWeight(FontWeight.Bold)">Picker with string</Label>
+            <Label Attached="(Label l) => l.TextElement_FontWeight(FontWeight.Bold)">Picker with string</Label>
             <ComboBox @bind-SelectedItem="SelectedString"
                     PlaceholderText="Select a string"
                     ItemsSource="Strings">
@@ -48,7 +48,7 @@
 
             <Border Height="2" Background="Brushes.Gray" HorizontalAlignment="HorizontalAlignment.Stretch" />
 
-            <Label Attached="(Label l) => l.TextElementFontWeight(FontWeight.Bold)">Picker with models and default item selected</Label>
+            <Label Attached="(Label l) => l.TextElement_FontWeight(FontWeight.Bold)">Picker with models and default item selected</Label>
             <ComboBox T="PickerModel" @bind-SelectedItem="SelectedModelDefault"
                     PlaceholderText="Select a model"
                     

@@ -23,7 +23,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.TopLevel.SetAutoSafeAreaPadding((global::Avalonia.Controls.Control)element, (bool)Convert.ChangeType(value, typeof(bool)));
+                        global::Avalonia.Controls.TopLevel.SetAutoSafeAreaPadding((global::Avalonia.Controls.Control)element, AttachedPropertyRegistry.ConvertValue<bool>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("TopLevel.SystemBarColor",
@@ -35,7 +35,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.TopLevel.SetSystemBarColor((global::Avalonia.Controls.Control)element, (global::Avalonia.Media.SolidColorBrush)Convert.ChangeType(value, typeof(global::Avalonia.Media.SolidColorBrush)));
+                        global::Avalonia.Controls.TopLevel.SetSystemBarColor((global::Avalonia.Controls.Control)element, AttachedPropertyRegistry.ConvertValue<global::Avalonia.Media.SolidColorBrush>(value));
                     }
                 });
         }
@@ -46,7 +46,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutoSafeAreaPadding attached property.
         /// </summary>
-        public static Control TopLevelAutoSafeAreaPadding(this Control element, bool value)
+        public static Control TopLevel_AutoSafeAreaPadding(this Control element, bool value)
         {
             element.AttachedProperties["TopLevel.AutoSafeAreaPadding"] = value;
             return element;
@@ -54,7 +54,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the SystemBarColor attached property.
         /// </summary>
-        public static Control TopLevelSystemBarColor(this Control element, global::Avalonia.Media.SolidColorBrush value)
+        public static Control TopLevel_SystemBarColor(this Control element, global::Avalonia.Media.SolidColorBrush value)
         {
             element.AttachedProperties["TopLevel.SystemBarColor"] = value;
             return element;

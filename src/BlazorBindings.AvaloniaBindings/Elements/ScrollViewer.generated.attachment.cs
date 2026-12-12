@@ -23,7 +23,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.ScrollViewer.SetAllowAutoHide((global::Avalonia.Controls.Control)element, (bool)Convert.ChangeType(value, typeof(bool)));
+                        global::Avalonia.Controls.ScrollViewer.SetAllowAutoHide((global::Avalonia.Controls.Control)element, AttachedPropertyRegistry.ConvertValue<bool>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("ScrollViewer.BringIntoViewOnFocusChange",
@@ -35,7 +35,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.ScrollViewer.SetBringIntoViewOnFocusChange((global::Avalonia.Controls.Control)element, (bool)Convert.ChangeType(value, typeof(bool)));
+                        global::Avalonia.Controls.ScrollViewer.SetBringIntoViewOnFocusChange((global::Avalonia.Controls.Control)element, AttachedPropertyRegistry.ConvertValue<bool>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("ScrollViewer.HorizontalScrollBarVisibility",
@@ -47,7 +47,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.ScrollViewer.SetHorizontalScrollBarVisibility((global::Avalonia.Controls.Control)element, (AC.Primitives.ScrollBarVisibility)Convert.ChangeType(value, typeof(AC.Primitives.ScrollBarVisibility)));
+                        global::Avalonia.Controls.ScrollViewer.SetHorizontalScrollBarVisibility((global::Avalonia.Controls.Control)element, AttachedPropertyRegistry.ConvertValue<AC.Primitives.ScrollBarVisibility>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("ScrollViewer.HorizontalSnapPointsAlignment",
@@ -59,7 +59,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.ScrollViewer.SetHorizontalSnapPointsAlignment((global::Avalonia.Controls.Control)element, (AC.Primitives.SnapPointsAlignment)Convert.ChangeType(value, typeof(AC.Primitives.SnapPointsAlignment)));
+                        global::Avalonia.Controls.ScrollViewer.SetHorizontalSnapPointsAlignment((global::Avalonia.Controls.Control)element, AttachedPropertyRegistry.ConvertValue<AC.Primitives.SnapPointsAlignment>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("ScrollViewer.HorizontalSnapPointsType",
@@ -71,7 +71,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.ScrollViewer.SetHorizontalSnapPointsType((global::Avalonia.Controls.Control)element, (AC.Primitives.SnapPointsType)Convert.ChangeType(value, typeof(AC.Primitives.SnapPointsType)));
+                        global::Avalonia.Controls.ScrollViewer.SetHorizontalSnapPointsType((global::Avalonia.Controls.Control)element, AttachedPropertyRegistry.ConvertValue<AC.Primitives.SnapPointsType>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("ScrollViewer.IsDeferredScrollingEnabled",
@@ -83,7 +83,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.ScrollViewer.SetIsDeferredScrollingEnabled((global::Avalonia.Controls.Control)element, (bool)Convert.ChangeType(value, typeof(bool)));
+                        global::Avalonia.Controls.ScrollViewer.SetIsDeferredScrollingEnabled((global::Avalonia.Controls.Control)element, AttachedPropertyRegistry.ConvertValue<bool>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("ScrollViewer.IsScrollChainingEnabled",
@@ -95,7 +95,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.ScrollViewer.SetIsScrollChainingEnabled((global::Avalonia.Controls.Control)element, (bool)Convert.ChangeType(value, typeof(bool)));
+                        global::Avalonia.Controls.ScrollViewer.SetIsScrollChainingEnabled((global::Avalonia.Controls.Control)element, AttachedPropertyRegistry.ConvertValue<bool>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("ScrollViewer.IsScrollInertiaEnabled",
@@ -107,7 +107,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.ScrollViewer.SetIsScrollInertiaEnabled((global::Avalonia.Controls.Control)element, (bool)Convert.ChangeType(value, typeof(bool)));
+                        global::Avalonia.Controls.ScrollViewer.SetIsScrollInertiaEnabled((global::Avalonia.Controls.Control)element, AttachedPropertyRegistry.ConvertValue<bool>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("ScrollViewer.VerticalScrollBarVisibility",
@@ -119,7 +119,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.ScrollViewer.SetVerticalScrollBarVisibility((global::Avalonia.Controls.Control)element, (AC.Primitives.ScrollBarVisibility)Convert.ChangeType(value, typeof(AC.Primitives.ScrollBarVisibility)));
+                        global::Avalonia.Controls.ScrollViewer.SetVerticalScrollBarVisibility((global::Avalonia.Controls.Control)element, AttachedPropertyRegistry.ConvertValue<AC.Primitives.ScrollBarVisibility>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("ScrollViewer.VerticalSnapPointsAlignment",
@@ -131,7 +131,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.ScrollViewer.SetVerticalSnapPointsAlignment((global::Avalonia.Controls.Control)element, (AC.Primitives.SnapPointsAlignment)Convert.ChangeType(value, typeof(AC.Primitives.SnapPointsAlignment)));
+                        global::Avalonia.Controls.ScrollViewer.SetVerticalSnapPointsAlignment((global::Avalonia.Controls.Control)element, AttachedPropertyRegistry.ConvertValue<AC.Primitives.SnapPointsAlignment>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("ScrollViewer.VerticalSnapPointsType",
@@ -143,7 +143,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.ScrollViewer.SetVerticalSnapPointsType((global::Avalonia.Controls.Control)element, (AC.Primitives.SnapPointsType)Convert.ChangeType(value, typeof(AC.Primitives.SnapPointsType)));
+                        global::Avalonia.Controls.ScrollViewer.SetVerticalSnapPointsType((global::Avalonia.Controls.Control)element, AttachedPropertyRegistry.ConvertValue<AC.Primitives.SnapPointsType>(value));
                     }
                 });
         }
@@ -154,7 +154,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.ScrollViewer.AllowAutoHide" /> property.
         /// </summary>
-        public static Control ScrollViewerAllowAutoHide(this Control element, bool value)
+        public static Control ScrollViewer_AllowAutoHide(this Control element, bool value)
         {
             element.AttachedProperties["ScrollViewer.AllowAutoHide"] = value;
             return element;
@@ -162,7 +162,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.ScrollViewer.BringIntoViewOnFocusChange" /> property.
         /// </summary>
-        public static Control ScrollViewerBringIntoViewOnFocusChange(this Control element, bool value)
+        public static Control ScrollViewer_BringIntoViewOnFocusChange(this Control element, bool value)
         {
             element.AttachedProperties["ScrollViewer.BringIntoViewOnFocusChange"] = value;
             return element;
@@ -170,7 +170,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.ScrollViewer.HorizontalScrollBarVisibility" /> property.
         /// </summary>
-        public static Control ScrollViewerHorizontalScrollBarVisibility(this Control element, AC.Primitives.ScrollBarVisibility value)
+        public static Control ScrollViewer_HorizontalScrollBarVisibility(this Control element, AC.Primitives.ScrollBarVisibility value)
         {
             element.AttachedProperties["ScrollViewer.HorizontalScrollBarVisibility"] = value;
             return element;
@@ -178,7 +178,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.ScrollViewer.HorizontalSnapPointsAlignment" /> property.
         /// </summary>
-        public static Control ScrollViewerHorizontalSnapPointsAlignment(this Control element, AC.Primitives.SnapPointsAlignment value)
+        public static Control ScrollViewer_HorizontalSnapPointsAlignment(this Control element, AC.Primitives.SnapPointsAlignment value)
         {
             element.AttachedProperties["ScrollViewer.HorizontalSnapPointsAlignment"] = value;
             return element;
@@ -186,7 +186,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.ScrollViewer.HorizontalSnapPointsType" /> property.
         /// </summary>
-        public static Control ScrollViewerHorizontalSnapPointsType(this Control element, AC.Primitives.SnapPointsType value)
+        public static Control ScrollViewer_HorizontalSnapPointsType(this Control element, AC.Primitives.SnapPointsType value)
         {
             element.AttachedProperties["ScrollViewer.HorizontalSnapPointsType"] = value;
             return element;
@@ -194,7 +194,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.ScrollViewer.IsDeferredScrollingEnabled" /> property.
         /// </summary>
-        public static Control ScrollViewerIsDeferredScrollingEnabled(this Control element, bool value)
+        public static Control ScrollViewer_IsDeferredScrollingEnabled(this Control element, bool value)
         {
             element.AttachedProperties["ScrollViewer.IsDeferredScrollingEnabled"] = value;
             return element;
@@ -202,7 +202,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.ScrollViewer.IsScrollChainingEnabled" /> property.
         /// </summary>
-        public static Control ScrollViewerIsScrollChainingEnabled(this Control element, bool value)
+        public static Control ScrollViewer_IsScrollChainingEnabled(this Control element, bool value)
         {
             element.AttachedProperties["ScrollViewer.IsScrollChainingEnabled"] = value;
             return element;
@@ -210,7 +210,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.ScrollViewer.IsScrollInertiaEnabled" /> property.
         /// </summary>
-        public static Control ScrollViewerIsScrollInertiaEnabled(this Control element, bool value)
+        public static Control ScrollViewer_IsScrollInertiaEnabled(this Control element, bool value)
         {
             element.AttachedProperties["ScrollViewer.IsScrollInertiaEnabled"] = value;
             return element;
@@ -218,7 +218,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.ScrollViewer.VerticalScrollBarVisibility" /> property.
         /// </summary>
-        public static Control ScrollViewerVerticalScrollBarVisibility(this Control element, AC.Primitives.ScrollBarVisibility value)
+        public static Control ScrollViewer_VerticalScrollBarVisibility(this Control element, AC.Primitives.ScrollBarVisibility value)
         {
             element.AttachedProperties["ScrollViewer.VerticalScrollBarVisibility"] = value;
             return element;
@@ -226,7 +226,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.ScrollViewer.VerticalSnapPointsAlignment" /> property.
         /// </summary>
-        public static Control ScrollViewerVerticalSnapPointsAlignment(this Control element, AC.Primitives.SnapPointsAlignment value)
+        public static Control ScrollViewer_VerticalSnapPointsAlignment(this Control element, AC.Primitives.SnapPointsAlignment value)
         {
             element.AttachedProperties["ScrollViewer.VerticalSnapPointsAlignment"] = value;
             return element;
@@ -234,7 +234,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.ScrollViewer.VerticalSnapPointsType" /> property.
         /// </summary>
-        public static Control ScrollViewerVerticalSnapPointsType(this Control element, AC.Primitives.SnapPointsType value)
+        public static Control ScrollViewer_VerticalSnapPointsType(this Control element, AC.Primitives.SnapPointsType value)
         {
             element.AttachedProperties["ScrollViewer.VerticalSnapPointsType"] = value;
             return element;

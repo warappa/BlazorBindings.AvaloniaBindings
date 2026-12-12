@@ -26,7 +26,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.Primitives.Popup.SetTakesFocusFromNativeControl((global::Avalonia.Controls.Control)element, (bool)Convert.ChangeType(value, typeof(bool)));
+                        global::Avalonia.Controls.Primitives.Popup.SetTakesFocusFromNativeControl((global::Avalonia.Controls.Control)element, AttachedPropertyRegistry.ConvertValue<bool>(value));
                     }
                 });
         }
@@ -37,7 +37,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.Primitives.Popup.TakesFocusFromNativeControl" /> property.
         /// </summary>
-        public static Control PopupTakesFocusFromNativeControl(this Control element, bool value)
+        public static Control Popup_TakesFocusFromNativeControl(this Control element, bool value)
         {
             element.AttachedProperties["Popup.TakesFocusFromNativeControl"] = value;
             return element;

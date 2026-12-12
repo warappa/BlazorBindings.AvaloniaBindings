@@ -23,7 +23,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.TextBlock.SetBaselineOffset((global::Avalonia.Controls.Control)element, (double)Convert.ChangeType(value, typeof(double)));
+                        global::Avalonia.Controls.TextBlock.SetBaselineOffset((global::Avalonia.Controls.Control)element, AttachedPropertyRegistry.ConvertValue<double>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("TextBlock.LineHeight",
@@ -35,7 +35,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.TextBlock.SetLineHeight((global::Avalonia.Controls.Control)element, (double)Convert.ChangeType(value, typeof(double)));
+                        global::Avalonia.Controls.TextBlock.SetLineHeight((global::Avalonia.Controls.Control)element, AttachedPropertyRegistry.ConvertValue<double>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("TextBlock.MaxLines",
@@ -47,7 +47,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.TextBlock.SetMaxLines((global::Avalonia.Controls.Control)element, (int)Convert.ChangeType(value, typeof(int)));
+                        global::Avalonia.Controls.TextBlock.SetMaxLines((global::Avalonia.Controls.Control)element, AttachedPropertyRegistry.ConvertValue<int>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("TextBlock.TextAlignment",
@@ -59,7 +59,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.TextBlock.SetTextAlignment((global::Avalonia.Controls.Control)element, (global::Avalonia.Media.TextAlignment)Convert.ChangeType(value, typeof(global::Avalonia.Media.TextAlignment)));
+                        global::Avalonia.Controls.TextBlock.SetTextAlignment((global::Avalonia.Controls.Control)element, AttachedPropertyRegistry.ConvertValue<global::Avalonia.Media.TextAlignment>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("TextBlock.TextTrimming",
@@ -71,7 +71,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.TextBlock.SetTextTrimming((global::Avalonia.Controls.Control)element, (global::Avalonia.Media.TextTrimming)Convert.ChangeType(value, typeof(global::Avalonia.Media.TextTrimming)));
+                        global::Avalonia.Controls.TextBlock.SetTextTrimming((global::Avalonia.Controls.Control)element, AttachedPropertyRegistry.ConvertValue<global::Avalonia.Media.TextTrimming>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("TextBlock.TextWrapping",
@@ -83,7 +83,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.TextBlock.SetTextWrapping((global::Avalonia.Controls.Control)element, (global::Avalonia.Media.TextWrapping)Convert.ChangeType(value, typeof(global::Avalonia.Media.TextWrapping)));
+                        global::Avalonia.Controls.TextBlock.SetTextWrapping((global::Avalonia.Controls.Control)element, AttachedPropertyRegistry.ConvertValue<global::Avalonia.Media.TextWrapping>(value));
                     }
                 });
         }
@@ -94,7 +94,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// DependencyProperty for <see cref="P:Avalonia.Controls.TextBlock.BaselineOffset" /> property.
         /// </summary>
-        public static Control TextBlockBaselineOffset(this Control element, double value)
+        public static Control TextBlock_BaselineOffset(this Control element, double value)
         {
             element.AttachedProperties["TextBlock.BaselineOffset"] = value;
             return element;
@@ -102,7 +102,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.TextBlock.LineHeight" /> property.
         /// </summary>
-        public static Control TextBlockLineHeight(this Control element, double value)
+        public static Control TextBlock_LineHeight(this Control element, double value)
         {
             element.AttachedProperties["TextBlock.LineHeight"] = value;
             return element;
@@ -110,7 +110,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.TextBlock.MaxLines" /> property.
         /// </summary>
-        public static Control TextBlockMaxLines(this Control element, int value)
+        public static Control TextBlock_MaxLines(this Control element, int value)
         {
             element.AttachedProperties["TextBlock.MaxLines"] = value;
             return element;
@@ -118,7 +118,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.TextBlock.TextAlignment" /> property.
         /// </summary>
-        public static Control TextBlockTextAlignment(this Control element, global::Avalonia.Media.TextAlignment value)
+        public static Control TextBlock_TextAlignment(this Control element, global::Avalonia.Media.TextAlignment value)
         {
             element.AttachedProperties["TextBlock.TextAlignment"] = value;
             return element;
@@ -126,7 +126,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.TextBlock.TextTrimming" /> property.
         /// </summary>
-        public static Control TextBlockTextTrimming(this Control element, global::Avalonia.Media.TextTrimming value)
+        public static Control TextBlock_TextTrimming(this Control element, global::Avalonia.Media.TextTrimming value)
         {
             element.AttachedProperties["TextBlock.TextTrimming"] = value;
             return element;
@@ -134,7 +134,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the <see cref="P:Avalonia.Controls.TextBlock.TextWrapping" /> property.
         /// </summary>
-        public static Control TextBlockTextWrapping(this Control element, global::Avalonia.Media.TextWrapping value)
+        public static Control TextBlock_TextWrapping(this Control element, global::Avalonia.Media.TextWrapping value)
         {
             element.AttachedProperties["TextBlock.TextWrapping"] = value;
             return element;

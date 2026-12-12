@@ -26,7 +26,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.Primitives.TemplatedControl.SetIsTemplateFocusTarget((global::Avalonia.Controls.Control)element, (bool)Convert.ChangeType(value, typeof(bool)));
+                        global::Avalonia.Controls.Primitives.TemplatedControl.SetIsTemplateFocusTarget((global::Avalonia.Controls.Control)element, AttachedPropertyRegistry.ConvertValue<bool>(value));
                     }
                 });
         }
@@ -37,7 +37,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the IsTemplateFocusTarget attached property.
         /// </summary>
-        public static Control TemplatedControlIsTemplateFocusTarget(this Control element, bool value)
+        public static Control TemplatedControl_IsTemplateFocusTarget(this Control element, bool value)
         {
             element.AttachedProperties["TemplatedControl.IsTemplateFocusTarget"] = value;
             return element;

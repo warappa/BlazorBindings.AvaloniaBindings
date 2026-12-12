@@ -45,6 +45,9 @@ internal static class SmokeTests
         var attached = Find<TextBlock>(root, "attached");
         Check(attached is not null && Canvas.GetLeft(attached) == 22, "Attached sets an attached property");
 
+        var docked = Find<TextBlock>(root, "docked");
+        Check(docked is not null && DockPanel.GetDock(docked) == Dock.Right, "attached property attribute converts a string to an enum");
+
         var textBox = root.GetLogicalDescendants().OfType<TextBox>().Single();
         Check(textBox.Text == "initial", "@bind-Text writes to the control");
         textBox.Text = "typed";

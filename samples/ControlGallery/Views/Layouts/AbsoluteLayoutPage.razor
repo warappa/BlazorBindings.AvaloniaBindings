@@ -6,10 +6,10 @@
             <Label>Absolute Layout with absolute values</Label>
 
             <Canvas Background="Brushes.DarkOrchid">
-                <Border Width="10" Height="10" Background="Brushes.LightBlue" Attached="(Border b) => b.CanvasAll(new (0, 10, 200, 5))" />
-                <Border Width="10" Height="10" Background="Brushes.LightBlue" Attached="(Border b) => b.CanvasAll(new (0, 20, 200, 5))" />
-                <Border Width="10" Height="10" Background="Brushes.LightBlue" Attached="(Border b) => b.CanvasAll(new (10, 0, 5, 65))" />
-                <Border Width="10" Height="10" Background="Brushes.LightBlue" Attached="(Border b) => b.CanvasAll(new (20, 10, 5, 65))" />
+                <Border Width="10" Height="10" Background="Brushes.LightBlue" Attached="(Border b) => b.Canvas_All(new (0, 10, 200, 5))" />
+                <Border Width="10" Height="10" Background="Brushes.LightBlue" Attached="(Border b) => b.Canvas_All(new (0, 20, 200, 5))" />
+                <Border Width="10" Height="10" Background="Brushes.LightBlue" Attached="(Border b) => b.Canvas_All(new (10, 0, 5, 65))" />
+                <Border Width="10" Height="10" Background="Brushes.LightBlue" Attached="(Border b) => b.Canvas_All(new (20, 10, 5, 65))" />
 
                 <Label FontSize="24"
                        CornerRadius="new(30)">
@@ -24,13 +24,13 @@
                         Width="200"
                         Height="100"
                         CornerRadius="new(10)"
-                        Attached="(Border b) => b.CanvasAll(_greenX, _greenY, 20, 20)" />
+                        Attached="(Border b) => b.Canvas_All(_greenX, _greenY, 20, 20)" />
 
                 <Border Background="Brushes.Blue"
                         Width="200"
                         Height="100"
                         CornerRadius="new(8)"
-                        Attached="(Border b) => b.CanvasAll(_blueX, _blueY, 16, 16)" />
+                        Attached="(Border b) => b.Canvas_All(_blueX, _blueY, 16, 16)" />
             </Canvas>
 
             <Slider Minimum="0" Maximum="200" ValueChanged="e => SliderValueChanged(e ?? 0)" />

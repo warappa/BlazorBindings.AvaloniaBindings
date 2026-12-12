@@ -26,7 +26,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Automation.AutomationProperties.SetAcceleratorKey((global::Avalonia.StyledElement)element, (string)Convert.ChangeType(value, typeof(string)));
+                        global::Avalonia.Automation.AutomationProperties.SetAcceleratorKey((global::Avalonia.StyledElement)element, AttachedPropertyRegistry.ConvertValue<string>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.AccessibilityView",
@@ -38,7 +38,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Automation.AutomationProperties.SetAccessibilityView((global::Avalonia.StyledElement)element, (AA.AccessibilityView)Convert.ChangeType(value, typeof(AA.AccessibilityView)));
+                        global::Avalonia.Automation.AutomationProperties.SetAccessibilityView((global::Avalonia.StyledElement)element, AttachedPropertyRegistry.ConvertValue<AA.AccessibilityView>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.AccessKey",
@@ -50,7 +50,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Automation.AutomationProperties.SetAccessKey((global::Avalonia.StyledElement)element, (string)Convert.ChangeType(value, typeof(string)));
+                        global::Avalonia.Automation.AutomationProperties.SetAccessKey((global::Avalonia.StyledElement)element, AttachedPropertyRegistry.ConvertValue<string>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.AutomationId",
@@ -62,7 +62,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Automation.AutomationProperties.SetAutomationId((global::Avalonia.StyledElement)element, (string)Convert.ChangeType(value, typeof(string)));
+                        global::Avalonia.Automation.AutomationProperties.SetAutomationId((global::Avalonia.StyledElement)element, AttachedPropertyRegistry.ConvertValue<string>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.ClassNameOverride",
@@ -74,7 +74,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Automation.AutomationProperties.SetClassNameOverride((global::Avalonia.StyledElement)element, (string)Convert.ChangeType(value, typeof(string)));
+                        global::Avalonia.Automation.AutomationProperties.SetClassNameOverride((global::Avalonia.StyledElement)element, AttachedPropertyRegistry.ConvertValue<string>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.ControlTypeOverride",
@@ -86,7 +86,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Automation.AutomationProperties.SetControlTypeOverride((global::Avalonia.StyledElement)element, value is null ? null : (Nullable<AA.Peers.AutomationControlType>)Convert.ChangeType(value, typeof(AA.Peers.AutomationControlType)));
+                        global::Avalonia.Automation.AutomationProperties.SetControlTypeOverride((global::Avalonia.StyledElement)element, AttachedPropertyRegistry.ConvertValue<Nullable<AA.Peers.AutomationControlType>>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.HeadingLevel",
@@ -98,7 +98,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Automation.AutomationProperties.SetHeadingLevel((global::Avalonia.StyledElement)element, (int)Convert.ChangeType(value, typeof(int)));
+                        global::Avalonia.Automation.AutomationProperties.SetHeadingLevel((global::Avalonia.StyledElement)element, AttachedPropertyRegistry.ConvertValue<int>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.HelpText",
@@ -110,7 +110,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Automation.AutomationProperties.SetHelpText((global::Avalonia.StyledElement)element, (string)Convert.ChangeType(value, typeof(string)));
+                        global::Avalonia.Automation.AutomationProperties.SetHelpText((global::Avalonia.StyledElement)element, AttachedPropertyRegistry.ConvertValue<string>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.IsColumnHeader",
@@ -122,7 +122,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Automation.AutomationProperties.SetIsColumnHeader((global::Avalonia.StyledElement)element, (bool)Convert.ChangeType(value, typeof(bool)));
+                        global::Avalonia.Automation.AutomationProperties.SetIsColumnHeader((global::Avalonia.StyledElement)element, AttachedPropertyRegistry.ConvertValue<bool>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.IsControlElementOverride",
@@ -134,7 +134,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Automation.AutomationProperties.SetIsControlElementOverride((global::Avalonia.StyledElement)element, value is null ? null : (Nullable<bool>)Convert.ChangeType(value, typeof(bool)));
+                        global::Avalonia.Automation.AutomationProperties.SetIsControlElementOverride((global::Avalonia.StyledElement)element, AttachedPropertyRegistry.ConvertValue<Nullable<bool>>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.IsOffscreenBehavior",
@@ -146,7 +146,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Automation.AutomationProperties.SetIsOffscreenBehavior((global::Avalonia.StyledElement)element, (AA.IsOffscreenBehavior)Convert.ChangeType(value, typeof(AA.IsOffscreenBehavior)));
+                        global::Avalonia.Automation.AutomationProperties.SetIsOffscreenBehavior((global::Avalonia.StyledElement)element, AttachedPropertyRegistry.ConvertValue<AA.IsOffscreenBehavior>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.IsRequiredForForm",
@@ -158,7 +158,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Automation.AutomationProperties.SetIsRequiredForForm((global::Avalonia.StyledElement)element, (bool)Convert.ChangeType(value, typeof(bool)));
+                        global::Avalonia.Automation.AutomationProperties.SetIsRequiredForForm((global::Avalonia.StyledElement)element, AttachedPropertyRegistry.ConvertValue<bool>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.IsRowHeader",
@@ -170,7 +170,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Automation.AutomationProperties.SetIsRowHeader((global::Avalonia.StyledElement)element, (bool)Convert.ChangeType(value, typeof(bool)));
+                        global::Avalonia.Automation.AutomationProperties.SetIsRowHeader((global::Avalonia.StyledElement)element, AttachedPropertyRegistry.ConvertValue<bool>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.ItemStatus",
@@ -182,7 +182,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Automation.AutomationProperties.SetItemStatus((global::Avalonia.StyledElement)element, (string)Convert.ChangeType(value, typeof(string)));
+                        global::Avalonia.Automation.AutomationProperties.SetItemStatus((global::Avalonia.StyledElement)element, AttachedPropertyRegistry.ConvertValue<string>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.ItemType",
@@ -194,7 +194,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Automation.AutomationProperties.SetItemType((global::Avalonia.StyledElement)element, (string)Convert.ChangeType(value, typeof(string)));
+                        global::Avalonia.Automation.AutomationProperties.SetItemType((global::Avalonia.StyledElement)element, AttachedPropertyRegistry.ConvertValue<string>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.LabeledBy",
@@ -206,7 +206,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Automation.AutomationProperties.SetLabeledBy((global::Avalonia.StyledElement)element, (AC.Control)Convert.ChangeType(value, typeof(AC.Control)));
+                        global::Avalonia.Automation.AutomationProperties.SetLabeledBy((global::Avalonia.StyledElement)element, AttachedPropertyRegistry.ConvertValue<AC.Control>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.LandmarkType",
@@ -218,7 +218,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Automation.AutomationProperties.SetLandmarkType((global::Avalonia.StyledElement)element, value is null ? null : (Nullable<AA.Peers.AutomationLandmarkType>)Convert.ChangeType(value, typeof(AA.Peers.AutomationLandmarkType)));
+                        global::Avalonia.Automation.AutomationProperties.SetLandmarkType((global::Avalonia.StyledElement)element, AttachedPropertyRegistry.ConvertValue<Nullable<AA.Peers.AutomationLandmarkType>>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.LiveSetting",
@@ -230,7 +230,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Automation.AutomationProperties.SetLiveSetting((global::Avalonia.StyledElement)element, (AA.AutomationLiveSetting)Convert.ChangeType(value, typeof(AA.AutomationLiveSetting)));
+                        global::Avalonia.Automation.AutomationProperties.SetLiveSetting((global::Avalonia.StyledElement)element, AttachedPropertyRegistry.ConvertValue<AA.AutomationLiveSetting>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.Name",
@@ -242,7 +242,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Automation.AutomationProperties.SetName((global::Avalonia.StyledElement)element, (string)Convert.ChangeType(value, typeof(string)));
+                        global::Avalonia.Automation.AutomationProperties.SetName((global::Avalonia.StyledElement)element, AttachedPropertyRegistry.ConvertValue<string>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.PositionInSet",
@@ -254,7 +254,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Automation.AutomationProperties.SetPositionInSet((global::Avalonia.StyledElement)element, (int)Convert.ChangeType(value, typeof(int)));
+                        global::Avalonia.Automation.AutomationProperties.SetPositionInSet((global::Avalonia.StyledElement)element, AttachedPropertyRegistry.ConvertValue<int>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("AutomationProperties.SizeOfSet",
@@ -266,7 +266,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Automation.AutomationProperties.SetSizeOfSet((global::Avalonia.StyledElement)element, (int)Convert.ChangeType(value, typeof(int)));
+                        global::Avalonia.Automation.AutomationProperties.SetSizeOfSet((global::Avalonia.StyledElement)element, AttachedPropertyRegistry.ConvertValue<int>(value));
                     }
                 });
         }
@@ -277,7 +277,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.AcceleratorKey attached property.
         /// </summary>
-        public static StyledElement AutomationPropertiesAcceleratorKey(this StyledElement element, string value)
+        public static StyledElement AutomationProperties_AcceleratorKey(this StyledElement element, string value)
         {
             element.AttachedProperties["AutomationProperties.AcceleratorKey"] = value;
             return element;
@@ -285,7 +285,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.AccessibilityView attached property.
         /// </summary>
-        public static StyledElement AutomationPropertiesAccessibilityView(this StyledElement element, AA.AccessibilityView value)
+        public static StyledElement AutomationProperties_AccessibilityView(this StyledElement element, AA.AccessibilityView value)
         {
             element.AttachedProperties["AutomationProperties.AccessibilityView"] = value;
             return element;
@@ -293,7 +293,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.AccessKey attached property
         /// </summary>
-        public static StyledElement AutomationPropertiesAccessKey(this StyledElement element, string value)
+        public static StyledElement AutomationProperties_AccessKey(this StyledElement element, string value)
         {
             element.AttachedProperties["AutomationProperties.AccessKey"] = value;
             return element;
@@ -301,7 +301,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.AutomationId attached property.
         /// </summary>
-        public static StyledElement AutomationPropertiesAutomationId(this StyledElement element, string value)
+        public static StyledElement AutomationProperties_AutomationId(this StyledElement element, string value)
         {
             element.AttachedProperties["AutomationProperties.AutomationId"] = value;
             return element;
@@ -309,7 +309,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.ClassNameOverride attached property.
         /// </summary>
-        public static StyledElement AutomationPropertiesClassNameOverride(this StyledElement element, string value)
+        public static StyledElement AutomationProperties_ClassNameOverride(this StyledElement element, string value)
         {
             element.AttachedProperties["AutomationProperties.ClassNameOverride"] = value;
             return element;
@@ -317,7 +317,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.ControlTypeOverride attached property.
         /// </summary>
-        public static StyledElement AutomationPropertiesControlTypeOverride(this StyledElement element, Nullable<AA.Peers.AutomationControlType> value)
+        public static StyledElement AutomationProperties_ControlTypeOverride(this StyledElement element, Nullable<AA.Peers.AutomationControlType> value)
         {
             element.AttachedProperties["AutomationProperties.ControlTypeOverride"] = value;
             return element;
@@ -325,7 +325,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.HeadingLevel attached property.
         /// </summary>
-        public static StyledElement AutomationPropertiesHeadingLevel(this StyledElement element, int value)
+        public static StyledElement AutomationProperties_HeadingLevel(this StyledElement element, int value)
         {
             element.AttachedProperties["AutomationProperties.HeadingLevel"] = value;
             return element;
@@ -333,7 +333,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.HelpText attached property.
         /// </summary>
-        public static StyledElement AutomationPropertiesHelpText(this StyledElement element, string value)
+        public static StyledElement AutomationProperties_HelpText(this StyledElement element, string value)
         {
             element.AttachedProperties["AutomationProperties.HelpText"] = value;
             return element;
@@ -341,7 +341,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.IsColumnHeader attached property.
         /// </summary>
-        public static StyledElement AutomationPropertiesIsColumnHeader(this StyledElement element, bool value)
+        public static StyledElement AutomationProperties_IsColumnHeader(this StyledElement element, bool value)
         {
             element.AttachedProperties["AutomationProperties.IsColumnHeader"] = value;
             return element;
@@ -349,7 +349,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.IsControlElementOverride attached property.
         /// </summary>
-        public static StyledElement AutomationPropertiesIsControlElementOverride(this StyledElement element, Nullable<bool> value)
+        public static StyledElement AutomationProperties_IsControlElementOverride(this StyledElement element, Nullable<bool> value)
         {
             element.AttachedProperties["AutomationProperties.IsControlElementOverride"] = value;
             return element;
@@ -357,7 +357,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.IsOffscreenBehavior attached property.
         /// </summary>
-        public static StyledElement AutomationPropertiesIsOffscreenBehavior(this StyledElement element, AA.IsOffscreenBehavior value)
+        public static StyledElement AutomationProperties_IsOffscreenBehavior(this StyledElement element, AA.IsOffscreenBehavior value)
         {
             element.AttachedProperties["AutomationProperties.IsOffscreenBehavior"] = value;
             return element;
@@ -365,7 +365,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.IsRequiredForForm attached property.
         /// </summary>
-        public static StyledElement AutomationPropertiesIsRequiredForForm(this StyledElement element, bool value)
+        public static StyledElement AutomationProperties_IsRequiredForForm(this StyledElement element, bool value)
         {
             element.AttachedProperties["AutomationProperties.IsRequiredForForm"] = value;
             return element;
@@ -373,7 +373,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.IsRowHeader attached property.
         /// </summary>
-        public static StyledElement AutomationPropertiesIsRowHeader(this StyledElement element, bool value)
+        public static StyledElement AutomationProperties_IsRowHeader(this StyledElement element, bool value)
         {
             element.AttachedProperties["AutomationProperties.IsRowHeader"] = value;
             return element;
@@ -381,7 +381,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.ItemStatus attached property.
         /// </summary>
-        public static StyledElement AutomationPropertiesItemStatus(this StyledElement element, string value)
+        public static StyledElement AutomationProperties_ItemStatus(this StyledElement element, string value)
         {
             element.AttachedProperties["AutomationProperties.ItemStatus"] = value;
             return element;
@@ -389,7 +389,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.ItemType attached property.
         /// </summary>
-        public static StyledElement AutomationPropertiesItemType(this StyledElement element, string value)
+        public static StyledElement AutomationProperties_ItemType(this StyledElement element, string value)
         {
             element.AttachedProperties["AutomationProperties.ItemType"] = value;
             return element;
@@ -397,7 +397,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.LabeledBy attached property.
         /// </summary>
-        public static StyledElement AutomationPropertiesLabeledBy(this StyledElement element, AC.Control value)
+        public static StyledElement AutomationProperties_LabeledBy(this StyledElement element, AC.Control value)
         {
             element.AttachedProperties["AutomationProperties.LabeledBy"] = value;
             return element;
@@ -405,7 +405,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.LandmarkType attached property.
         /// </summary>
-        public static StyledElement AutomationPropertiesLandmarkType(this StyledElement element, Nullable<AA.Peers.AutomationLandmarkType> value)
+        public static StyledElement AutomationProperties_LandmarkType(this StyledElement element, Nullable<AA.Peers.AutomationLandmarkType> value)
         {
             element.AttachedProperties["AutomationProperties.LandmarkType"] = value;
             return element;
@@ -413,7 +413,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.LiveSetting attached property.
         /// </summary>
-        public static StyledElement AutomationPropertiesLiveSetting(this StyledElement element, AA.AutomationLiveSetting value)
+        public static StyledElement AutomationProperties_LiveSetting(this StyledElement element, AA.AutomationLiveSetting value)
         {
             element.AttachedProperties["AutomationProperties.LiveSetting"] = value;
             return element;
@@ -421,7 +421,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.Name attached attached property.
         /// </summary>
-        public static StyledElement AutomationPropertiesName(this StyledElement element, string value)
+        public static StyledElement AutomationProperties_Name(this StyledElement element, string value)
         {
             element.AttachedProperties["AutomationProperties.Name"] = value;
             return element;
@@ -429,7 +429,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.PositionInSet attached property.
         /// </summary>
-        public static StyledElement AutomationPropertiesPositionInSet(this StyledElement element, int value)
+        public static StyledElement AutomationProperties_PositionInSet(this StyledElement element, int value)
         {
             element.AttachedProperties["AutomationProperties.PositionInSet"] = value;
             return element;
@@ -437,7 +437,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the AutomationProperties.SizeOfSet attached property.
         /// </summary>
-        public static StyledElement AutomationPropertiesSizeOfSet(this StyledElement element, int value)
+        public static StyledElement AutomationProperties_SizeOfSet(this StyledElement element, int value)
         {
             element.AttachedProperties["AutomationProperties.SizeOfSet"] = value;
             return element;

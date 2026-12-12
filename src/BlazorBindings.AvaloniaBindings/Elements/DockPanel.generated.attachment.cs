@@ -23,7 +23,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.DockPanel.SetDock((global::Avalonia.Controls.Control)element, (AC.Dock)Convert.ChangeType(value, typeof(AC.Dock)));
+                        global::Avalonia.Controls.DockPanel.SetDock((global::Avalonia.Controls.Control)element, AttachedPropertyRegistry.ConvertValue<AC.Dock>(value));
                     }
                 });
         }
@@ -34,7 +34,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the Dock attached property.
         /// </summary>
-        public static Control DockPanelDock(this Control element, AC.Dock value)
+        public static Control DockPanel_Dock(this Control element, AC.Dock value)
         {
             element.AttachedProperties["DockPanel.Dock"] = value;
             return element;

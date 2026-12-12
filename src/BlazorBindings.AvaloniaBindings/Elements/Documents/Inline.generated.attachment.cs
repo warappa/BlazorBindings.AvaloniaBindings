@@ -26,7 +26,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Controls.Documents.Inline.SetTextDecorations((global::Avalonia.Controls.Control)element, (global::Avalonia.Media.TextDecorationCollection)Convert.ChangeType(value, typeof(global::Avalonia.Media.TextDecorationCollection)));
+                        global::Avalonia.Controls.Documents.Inline.SetTextDecorations((global::Avalonia.Controls.Control)element, AttachedPropertyRegistry.ConvertValue<global::Avalonia.Media.TextDecorationCollection>(value));
                     }
                 });
         }
@@ -37,7 +37,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// AvaloniaProperty for <see cref="P:Avalonia.Controls.Documents.Inline.TextDecorations" /> property.
         /// </summary>
-        public static Control InlineTextDecorations(this Control element, global::Avalonia.Media.TextDecorationCollection value)
+        public static Control Inline_TextDecorations(this Control element, global::Avalonia.Media.TextDecorationCollection value)
         {
             element.AttachedProperties["Inline.TextDecorations"] = value;
             return element;

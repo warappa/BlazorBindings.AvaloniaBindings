@@ -26,7 +26,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Input.KeyboardNavigation.SetIsTabStop((global::Avalonia.Input.InputElement)element, (bool)Convert.ChangeType(value, typeof(bool)));
+                        global::Avalonia.Input.KeyboardNavigation.SetIsTabStop((global::Avalonia.Input.InputElement)element, AttachedPropertyRegistry.ConvertValue<bool>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("KeyboardNavigation.TabIndex",
@@ -38,7 +38,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Input.KeyboardNavigation.SetTabIndex((global::Avalonia.Input.IInputElement)element, (int)Convert.ChangeType(value, typeof(int)));
+                        global::Avalonia.Input.KeyboardNavigation.SetTabIndex((global::Avalonia.Input.IInputElement)element, AttachedPropertyRegistry.ConvertValue<int>(value));
                     }
                 });
             AttachedPropertyRegistry.RegisterAttachedPropertyHandler("KeyboardNavigation.TabNavigation",
@@ -50,7 +50,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     else
                     {
-                        global::Avalonia.Input.KeyboardNavigation.SetTabNavigation((global::Avalonia.Input.InputElement)element, (AI.KeyboardNavigationMode)Convert.ChangeType(value, typeof(AI.KeyboardNavigationMode)));
+                        global::Avalonia.Input.KeyboardNavigation.SetTabNavigation((global::Avalonia.Input.InputElement)element, AttachedPropertyRegistry.ConvertValue<AI.KeyboardNavigationMode>(value));
                     }
                 });
         }
@@ -61,7 +61,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the IsTabStop attached property.
         /// </summary>
-        public static global::BlazorBindings.AvaloniaBindings.Elements.Input.InputElement KeyboardNavigationIsTabStop(this global::BlazorBindings.AvaloniaBindings.Elements.Input.InputElement element, bool value)
+        public static global::BlazorBindings.AvaloniaBindings.Elements.Input.InputElement KeyboardNavigation_IsTabStop(this global::BlazorBindings.AvaloniaBindings.Elements.Input.InputElement element, bool value)
         {
             element.AttachedProperties["KeyboardNavigation.IsTabStop"] = value;
             return element;
@@ -69,7 +69,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the TabIndex attached property.
         /// </summary>
-        public static AvaloniaObject KeyboardNavigationTabIndex(this AvaloniaObject element, int value)
+        public static AvaloniaObject KeyboardNavigation_TabIndex(this AvaloniaObject element, int value)
         {
             element.AttachedProperties["KeyboardNavigation.TabIndex"] = value;
             return element;
@@ -77,7 +77,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the TabNavigation attached property.
         /// </summary>
-        public static global::BlazorBindings.AvaloniaBindings.Elements.Input.InputElement KeyboardNavigationTabNavigation(this global::BlazorBindings.AvaloniaBindings.Elements.Input.InputElement element, AI.KeyboardNavigationMode value)
+        public static global::BlazorBindings.AvaloniaBindings.Elements.Input.InputElement KeyboardNavigation_TabNavigation(this global::BlazorBindings.AvaloniaBindings.Elements.Input.InputElement element, AI.KeyboardNavigationMode value)
         {
             element.AttachedProperties["KeyboardNavigation.TabNavigation"] = value;
             return element;
