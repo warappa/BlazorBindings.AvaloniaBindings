@@ -1,30 +1,34 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<!-- TreatAsLocalProperty: `dotnet publish -p:PublishAot=true` of an app reaches this project as a global property. -->
+<Project Sdk="Microsoft.NET.Sdk" TreatAsLocalProperty="PublishAot">
 
 	<PropertyGroup>
-		<OutputType>Exe</OutputType>
-		<TargetFrameworks>net10.0</TargetFrameworks>
-		<!-- MSBuildLocator can only load an SDK's MSBuild into a runtime of the same or newer major version.
-		     Run on the newest installed runtime so the newest SDK is always usable. -->
-		<RollForward>LatestMajor</RollForward>
-
-		<Description>Dotnet tool which generate BlazorBindings.Avalonia components for Avalonia elements.</Description>
-		<PackAsTool>true</PackAsTool>
-		<ToolCommandName>dotnet-generate-avalonia-blazor-components</ToolCommandName>
-		<PackageTags>blazor;blazorbindings</PackageTags>
+		<!-- A Roslyn source generator: loaded by the compiler, so it must target netstandard2.0 and must not depend on
+		     anything the compiler doesn't provide (RazorBlade embeds its sources, PolySharp only adds compile-time polyfills). -->
+		<TargetFramework>netstandard2.0</TargetFramework>
+		<LangVersion>latest</LangVersion>
+		<EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
+		<IsRoslynComponent>true</IsRoslynComponent>
+		<!-- Shipped inside the BlazorBindings.AvaloniaBindings package (analyzers/dotnet/cs), not as a package of its own. -->
+		<IsPackable>false</IsPackable>
+		<PublishAot>false</PublishAot>
+		<Description>Roslyn source generator that generates BlazorBindings.AvaloniaBindings components for Avalonia controls.</Description>
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="CommandLineParser" />
-		<!-- Compile-only: MSBuild assemblies must be loaded from the SDK found by MSBuildLocator at run time. -->
-		<PackageReference Include="Microsoft.Build.Framework" ExcludeAssets="runtime" PrivateAssets="all" />
-		<PackageReference Include="Microsoft.NET.StringTools" ExcludeAssets="runtime" PrivateAssets="all" />
-		<PackageReference Include="Microsoft.Build.Locator" />
-		<PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" />
-		<PackageReference Include="Microsoft.CodeAnalysis.Workspaces.MSBuild" />
+		<!-- Don't raise this above the Roslyn version of the oldest supported .NET SDK, or the generator won't load there. -->
+		<PackageReference Include="Microsoft.CodeAnalysis.CSharp" PrivateAssets="all" />
+		<PackageReference Include="Microsoft.CodeAnalysis.Analyzers" PrivateAssets="all" />
+		<PackageReference Include="PolySharp" PrivateAssets="all" />
 		<PackageReference Update="Nerdbank.GitVersioning" />
 		<!-- Compiles Templates/*.cshtml into C# classes at build time. PrivateAssets="all" makes RazorBlade embed its few
 		     base classes as source, so the generator has no runtime dependency on it. -->
 		<PackageReference Include="RazorBlade" PrivateAssets="all" ExcludeAssets="compile;runtime" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- Release tracking of the generator's diagnostics (RS2008). -->
+		<AdditionalFiles Include="AnalyzerReleases.Shipped.md" />
+		<AdditionalFiles Include="AnalyzerReleases.Unshipped.md" />
 	</ItemGroup>
 
 </Project>

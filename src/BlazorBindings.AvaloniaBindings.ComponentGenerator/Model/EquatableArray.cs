@@ -24,18 +24,19 @@ public readonly struct EquatableArray<T> : IEquatable<EquatableArray<T>>, IReadO
 
     public T this[int index] => (_items ?? [])[index];
 
-    public bool Equals(EquatableArray<T> other) => (_items ?? []).AsSpan().SequenceEqual(other._items ?? []);
+    public bool Equals(EquatableArray<T> other) => (_items ?? []).SequenceEqual(other._items ?? []);
 
     public override bool Equals(object? obj) => obj is EquatableArray<T> other && Equals(other);
 
     public override int GetHashCode()
     {
-        var hash = new HashCode();
+        // netstandard2.0 has no System.HashCode.
+        var hash = 17;
         foreach (var item in _items ?? [])
         {
-            hash.Add(item);
+            hash = unchecked(hash * 31 + (item?.GetHashCode() ?? 0));
         }
-        return hash.ToHashCode();
+        return hash;
     }
 
     public IEnumerator<T> GetEnumerator() => ((IEnumerable<T>)(_items ?? [])).GetEnumerator();

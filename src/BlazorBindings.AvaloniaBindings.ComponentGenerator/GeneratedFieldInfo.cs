@@ -1,6 +1,5 @@
 ﻿using BlazorBindings.AvaloniaBindings.ComponentGenerator.Extensions;
 using BlazorBindings.AvaloniaBindings.ComponentGenerator.Model;
-using CommandLine;
 using Microsoft.CodeAnalysis;
 using System;
 using System.Collections.Generic;
@@ -10,11 +9,6 @@ using System.Reflection;
 
 namespace BlazorBindings.AvaloniaBindings.ComponentGenerator;
 
-public enum GeneratedFieldKind
-{
-    AttachedProperty,
-    RenderFragment
-}
 public partial class GeneratedFieldInfo
 {
     private readonly IFieldSymbol _fieldInfo;
@@ -34,7 +28,7 @@ public partial class GeneratedFieldInfo
     public string ComponentFieldName
     {
         get => _componentFieldNameLazy.Value;
-        set => _componentFieldNameLazy = new Lazy<string>(value);
+        set => _componentFieldNameLazy = new Lazy<string>(() => value);
     }
 
     public bool IsRenderFragmentProperty => Kind == GeneratedFieldKind.RenderFragment;
@@ -43,7 +37,7 @@ public partial class GeneratedFieldInfo
     //public string ComponentType
     //{
     //    get => _componentTypeLazy.Value;
-    //    set => _componentTypeLazy = new Lazy<string>(value);
+    //    set => _componentTypeLazy = new Lazy<string>(() => value);
     //}
 
     private GeneratedFieldInfo(GeneratedTypeInfo typeInfo, IFieldSymbol fieldInfo, GeneratedFieldKind kind)
@@ -126,7 +120,7 @@ public partial class GeneratedFieldInfo
 
         return new AttachedPropertyModel(
             IsHidden: isHidden,
-            XmlDoc: isHidden ? null : ComponentWrapperGenerator.GetXmlDoc(_fieldInfo),
+            XmlDoc: isHidden ? null : ContainingType.GetXmlDoc(_fieldInfo),
             OwnerName: ComponentName,
             Name: ComponentFieldName,
             Type: GetAttachedPropertyType(),

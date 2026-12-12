@@ -23,6 +23,18 @@ jobs:
       run: dotnet restore BlazorBindings.AvaloniaBindings.sln
     - name: Build
       run: dotnet build BlazorBindings.AvaloniaBindings.sln -c Release --no-restore
+    # The build regenerates the committed Elements/**/*.generated*.cs (see
+    # src/BlazorBindings.AvaloniaBindings.ComponentGenerator/build/GeneratedWrappers.targets): they must match.
+    - name: Check generated wrappers are up to date
+      shell: bash
+      run: |
+        changes=$(git status --porcelain -- '*.generated.cs' '*.generated.attachment.cs')
+        if [ -n "$changes" ]; then
+          echo "::error::The build changed generated wrappers. Build locally and commit the Elements/**/*.generated*.cs changes."
+          echo "$changes"
+          git diff --stat
+          exit 1
+        fi
     - name: Run tests
       run: dotnet test src/BlazorBindings.UnitTests -c Release --no-build --verbosity normal --collect:"XPlat Code Coverage"
     # Trimming/NativeAOT smoke test: publishing fails on any trim/AOT warning, running fails if trimmed-away

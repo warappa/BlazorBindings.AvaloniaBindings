@@ -31,13 +31,13 @@ public partial class GeneratedPropertyInfo
     public string ComponentPropertyName
     {
         get => _componentPropertyNameLazy.Value;
-        set => _componentPropertyNameLazy = new Lazy<string>(value);
+        set => _componentPropertyNameLazy = new Lazy<string>(() => value);
     }
 
     public string ComponentType
     {
         get => _componentTypeLazy.Value;
-        set => _componentTypeLazy = new Lazy<string>(value);
+        set => _componentTypeLazy = new Lazy<string>(() => value);
     }
 
     private GeneratedPropertyInfo(GeneratedTypeInfo typeInfo,
@@ -53,8 +53,8 @@ public partial class GeneratedPropertyInfo
         Kind = kind;
         AvaloniaPropertyName = avaloniaPropertyName;
         AvaloniaContainingTypeName = avaloniaContainingTypeName;
-        _componentTypeLazy = new Lazy<string>(componentType);
-        _componentPropertyNameLazy = new Lazy<string>(componentPropertyName);
+        _componentTypeLazy = new Lazy<string>(() => componentType);
+        _componentPropertyNameLazy = new Lazy<string>(() => componentPropertyName);
     }
 
     private GeneratedPropertyInfo(GeneratedTypeInfo typeInfo, IPropertySymbol propertyInfo, GeneratedPropertyKind kind)
@@ -103,7 +103,7 @@ public partial class GeneratedPropertyInfo
             return null;
         }
 
-        var xmlDoc = _propertyInfo is null ? null : ComponentWrapperGenerator.GetXmlDoc(_propertyInfo);
+        var xmlDoc = _propertyInfo is null ? null : ContainingType.GetXmlDoc(_propertyInfo);
         return new ParameterModel(xmlDoc, ComponentType, ComponentPropertyName);
     }
 

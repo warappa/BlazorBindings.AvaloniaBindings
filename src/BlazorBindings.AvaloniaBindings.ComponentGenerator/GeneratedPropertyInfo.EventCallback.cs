@@ -2,6 +2,7 @@
 using BlazorBindings.AvaloniaBindings.ComponentGenerator.Model;
 using Microsoft.CodeAnalysis;
 using System;
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Reflection;
@@ -82,7 +83,7 @@ public partial class GeneratedPropertyInfo
         // Properties whose XChanged callback comes from AvaloniaObject.PropertyChanged. An event that would otherwise
         // be inferred as the bind event of one of them (e.g. Expander.Expanded for IsExpanded) becomes a plain
         // On{Event} callback instead, so there is exactly one XChanged parameter.
-        var propertyChangedEventProperties = componentInfo.PropertyChangedEvents.ToHashSet();
+        var propertyChangedEventProperties = new HashSet<string>(componentInfo.PropertyChangedEvents);
 
         var propertyChangedEvents = componentInfo.PropertyChangedEvents
             .Select(propertyForEvent =>

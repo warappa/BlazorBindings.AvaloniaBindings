@@ -11,4 +11,7 @@
   <ItemGroup Condition="'$(BlazorBindingsTrimmerRootAppAssembly)' != 'false' and '$(OutputType)' != 'Library'">
     <TrimmerRootAssembly Include="$(AssemblyName)" />
   </ItemGroup>
+
+  <!-- Component generator support (projects generating wrappers for their own controls), see the file. -->
+  <Import Project="$(MSBuildThisFileDirectory)BlazorBindings.AvaloniaBindings.ComponentGenerator.targets" />
 </Project>

@@ -3,7 +3,7 @@
 
 using BlazorBindings.AvaloniaBindings.ComponentGenerator.Extensions;
 using BlazorBindings.AvaloniaBindings.ComponentGenerator.Model;
-using BlazorBindings.AvaloniaBindings.ComponentGenerator.Templates;
+using BlazorBindings.AvaloniaBindings.ComponentGenerator.XmlDocs;
 using Microsoft.CodeAnalysis;
 using System;
 using System.Collections.Generic;
@@ -17,21 +17,7 @@ public partial class ComponentWrapperGenerator
 {
     const string AvaloniaComponentsNamespace = "BlazorBindings.AvaloniaBindings.Elements";
 
-    public (string GroupName, string Name, string Source) GenerateComponentFile(Compilation compilation, GenerateComponentSettings generatedInfo)
-    {
-        var model = BuildComponentModel(compilation, generatedInfo);
-        return (GetComponentGroup(generatedInfo.TypeSymbol), model.Name, new ComponentFile(model).Render());
-    }
-
-    /// <returns>An empty source if the type has no attached properties.</returns>
-    public (string GroupName, string Name, string Source) GenerateAttachmentFile(Compilation compilation, GenerateComponentSettings generatedInfo)
-    {
-        var model = BuildAttachmentModel(compilation, generatedInfo);
-        var componentName = generatedInfo.TypeAlias ?? generatedInfo.TypeSymbol.Name;
-        return (GetComponentGroup(generatedInfo.TypeSymbol), componentName, model is null ? "" : new AttachmentFile(model).Render());
-    }
-
-    internal static ComponentFileModel BuildComponentModel(Compilation compilation, GenerateComponentSettings generatedInfo)
+    internal static ComponentFileModel BuildComponentModel(Compilation compilation, GenerateComponentSettings generatedInfo, XmlDocProvider xmlDocs)
     {
         var typeToGenerate = generatedInfo.TypeSymbol;
         var componentName = generatedInfo.TypeAlias ?? typeToGenerate.Name;
@@ -46,7 +32,7 @@ public partial class ComponentWrapperGenerator
         // Type names are resolved through generatedType, which records the usings they need: compute every name
         // before reading the usings.
         var usings = GetDefaultUsings(typeToGenerate, componentNamespace);
-        var generatedType = new GeneratedTypeInfo(compilation, generatedInfo, componentName, componentBaseName, typeToGenerate, usings);
+        var generatedType = new GeneratedTypeInfo(compilation, generatedInfo, componentName, componentBaseName, typeToGenerate, usings, xmlDocs);
 
         var avaloniaTypeName = generatedType.GetTypeNameAndAddNamespace(typeToGenerate);
 
@@ -74,7 +60,7 @@ public partial class ComponentWrapperGenerator
             Header: generatedInfo.FileHeader,
             Usings: GetUsingLines(usings, componentNamespace),
             Namespace: componentNamespace,
-            XmlDoc: GetXmlDoc(typeToGenerate),
+            XmlDoc: generatedType.GetXmlDoc(typeToGenerate),
             IsAbstract: isComponentAbstract,
             Name: componentName,
             GenericModifier: generatedInfo.IsGeneric ? "<T>" : "",
@@ -89,7 +75,7 @@ public partial class ComponentWrapperGenerator
     }
 
     /// <returns><see langword="null"/> if the type has no attached properties.</returns>
-    internal static AttachmentFileModel? BuildAttachmentModel(Compilation compilation, GenerateComponentSettings generatedInfo)
+    internal static AttachmentFileModel? BuildAttachmentModel(Compilation compilation, GenerateComponentSettings generatedInfo, XmlDocProvider xmlDocs)
     {
         var typeToGenerate = generatedInfo.TypeSymbol;
         var componentName = generatedInfo.TypeAlias ?? typeToGenerate.Name;
@@ -102,7 +88,7 @@ public partial class ComponentWrapperGenerator
             componentBaseName = $"{GetComponentNamespace(baseType)}.{componentBaseName}";
 
         var usings = GetDefaultUsings(typeToGenerate, componentNamespace);
-        var generatedType = new GeneratedTypeInfo(compilation, generatedInfo, componentName, componentBaseName, typeToGenerate, usings);
+        var generatedType = new GeneratedTypeInfo(compilation, generatedInfo, componentName, componentBaseName, typeToGenerate, usings, xmlDocs);
 
         _ = generatedType.GetTypeNameAndAddNamespace(typeToGenerate);
 
@@ -162,7 +148,7 @@ public partial class ComponentWrapperGenerator
         }
 
         var assemblyName = typeToGenerate.ContainingAssembly.Name;
-        if (assemblyName.Contains('.') && typeNamespace != assemblyName && typeNamespace.StartsWith(assemblyName))
+        if (assemblyName.Contains(".") && typeNamespace != assemblyName && typeNamespace.StartsWith(assemblyName))
         {
             usings.Add(new UsingStatement { Namespace = assemblyName, IsUsed = true, IsGlobalUsing = true, Alias = GetNamespaceAlias(assemblyName) });
         }
@@ -171,13 +157,11 @@ public partial class ComponentWrapperGenerator
     }
 
     /// <summary>
-    /// The summary and value of the symbol's XML doc comment, or <see langword="null"/> if it has neither.
+    /// The summary and value of an XML doc comment, or <see langword="null"/> if it has neither.
     /// </summary>
-    internal static XmlDocModel? GetXmlDoc(ISymbol symbol)
+    internal static XmlDocModel? ParseXmlDoc(string? xmlDocString)
     {
-        var xmlDocString = symbol.GetDocumentationCommentXml();
-
-        if (string.IsNullOrEmpty(xmlDocString))
+        if (xmlDocString is null or "")
         {
             return null;
         }
@@ -210,7 +194,7 @@ public partial class ComponentWrapperGenerator
             var allText = xmlDocElement?.InnerXml;
             allText = allText?.Replace("To be added.", "").Replace("This is a bindable property.", "");
             allText = allText is null ? null : Regex.Replace(allText, @"\s+", " ");
-            return string.IsNullOrWhiteSpace(allText) ? null : allText.Trim();
+            return allText is null || string.IsNullOrWhiteSpace(allText) ? null : allText.Trim();
         }
     }
 
@@ -246,7 +230,7 @@ public partial class ComponentWrapperGenerator
         var parts = nsName.Split('.')
             .Except(["Avalonia", "Controls", "Views", "UI", "Microsoft"], StringComparer.OrdinalIgnoreCase);
 
-        return string.Join('.', parts);
+        return string.Join(".", parts);
     }
 
     internal static string GetComponentNamespace(INamespaceOrTypeSymbol typeToGenerate)

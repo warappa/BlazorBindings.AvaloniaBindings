@@ -1,0 +1,27 @@
+<Project>
+  <!--
+    Feeds the component generator (analyzers/dotnet/cs in this package) with the XML documentation of referenced
+    assemblies, so generated components carry the doc comments of the wrapped Avalonia members. The compiler doesn't
+    load reference documentation itself, so a source generator can't get it otherwise.
+
+    Only package and project references are passed, not the framework reference packs (large and never wrapped).
+    The generator reads a file only if the assembly contains a type it wraps.
+    Opt out with <BlazorBindingsReferenceDocs>false</BlazorBindingsReferenceDocs>.
+  -->
+  <ItemGroup>
+    <CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="BlazorBindingsReferenceDoc" />
+  </ItemGroup>
+
+  <Target Name="BlazorBindingsAddReferenceDocs"
+          BeforeTargets="GenerateMSBuildEditorConfigFileCore;CoreCompile"
+          DependsOnTargets="ResolveReferences"
+          Condition="'$(BlazorBindingsReferenceDocs)' != 'false'">
+    <ItemGroup>
+      <_BlazorBindingsReferenceDocCandidate Include="@(ReferencePath->'%(RootDir)%(Directory)%(Filename).xml')"
+                                            Condition="'%(ReferencePath.FrameworkReferenceName)' == ''" />
+      <AdditionalFiles Include="@(_BlazorBindingsReferenceDocCandidate)"
+                       Condition="Exists('%(Identity)')"
+                       BlazorBindingsReferenceDoc="true" />
+    </ItemGroup>
+  </Target>
+</Project>
