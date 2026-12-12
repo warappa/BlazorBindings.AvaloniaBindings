@@ -73,7 +73,7 @@ There are no unit tests for the generator. **The regenerated `Elements/` folder 
   fields and events all check `IsObsolete`) rather than emitting `#pragma`s.
 - Removing a generated parameter is a **breaking change** for library users. Call it out in the commit message.
 - Generated code also compiles in **consumer assemblies** (apps generating wrappers for their own controls, see
-  `docs/skills/generate-avalonia-blazor-wrappers`). There, `MyApp.Controls.X` inside
+  `docs/skills/create-avalonia-blazorbinding`). There, `MyApp.Controls.X` inside
   `namespace BlazorBindings.AvaloniaBindings.Elements` resolves `MyApp` to the generated sibling namespace
   `Elements.MyApp`, so emit type names with `GetGlobalFullName()` (`global::`), and `[RequiresPreviewFeatures]`
   library APIs need `#pragma warning disable CA2252`. Test such changes against a consumer project, not only by

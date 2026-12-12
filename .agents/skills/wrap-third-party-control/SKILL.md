@@ -7,7 +7,7 @@ license: MIT
 # Hand-write a wrapper for a 3rd-party / custom Avalonia control
 
 Usually an app should **generate** wrappers for its own controls with the component generator tool instead: see
-the portable skill [`docs/skills/generate-avalonia-blazor-wrappers`](../../../docs/skills/generate-avalonia-blazor-wrappers/SKILL.md).
+the portable skill [`docs/skills/create-avalonia-blazorbinding`](../../../docs/skills/create-avalonia-blazorbinding/SKILL.md).
 Write a wrapper by hand when the generator can't express the control, or to explain how wrappers work. It's the same shape the generator emits, so **generated files in `src/BlazorBindings.AvaloniaBindings/Elements/`
 are the best reference**. A complete annotated example is in [references/example-wrapper.md](references/example-wrapper.md).
 

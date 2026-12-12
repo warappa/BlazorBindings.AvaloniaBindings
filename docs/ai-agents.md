@@ -70,7 +70,7 @@ Without it, everything still works, except that Claude Code and Cline won't see 
 ## Portable skills for library users
 
 [`docs/skills/`](skills/) holds skills meant for **other** repositories (apps that use this library), e.g.
-`generate-avalonia-blazor-wrappers`. They are deliberately outside `.agents/skills/` so agents working on this
+`create-avalonia-blazorbinding`. They are deliberately outside `.agents/skills/` so agents working on this
 repository don't load them. Users copy the folder into their own `.agents/skills/` (or `.claude/skills/`).
 
 ## Changing `AGENTS.md`

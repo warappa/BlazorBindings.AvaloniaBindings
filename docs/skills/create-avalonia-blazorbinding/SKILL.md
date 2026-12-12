@@ -1,5 +1,5 @@
 ---
-name: generate-avalonia-blazor-wrappers
+name: create-avalonia-blazorbinding
 description: Generate Blazor component wrappers for your own (custom) or third-party Avalonia controls with the BlazorBindings.AvaloniaBindings component generator, so they can be used in .razor files - parameters, events, @bind, RenderFragment content and attached properties. Use in an app or library that references BlazorBindings.AvaloniaBindings when a custom Avalonia control has no Blazor component yet, when a control's wrapper must be regenerated after the control changed, or when generated wrappers fail to compile.
 license: MIT
 ---
