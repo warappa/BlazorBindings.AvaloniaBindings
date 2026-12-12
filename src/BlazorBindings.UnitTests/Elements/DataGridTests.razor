@@ -1,4 +1,5 @@
 @inherits ElementTestBase
+@using Avalonia.VisualTree
 
 @code
 {
@@ -48,5 +49,224 @@
 
         dataGrid.SelectedItem = null;
         Assert.That(selectedIndex, Is.EqualTo(-1));
+    }
+
+    // ---------- Columns ----------
+
+    private readonly List<Person> _people =
+    [
+        new() { Name = "Ada", Age = 36, IsActive = true, Address = new() { City = "London" } },
+        new() { Name = "Alan", Age = 41, Address = new() { City = "Manchester" } },
+    ];
+
+    [AvaloniaTest]
+    public async Task ColumnsAreAddedInOrderWithTheirSettings()
+    {
+        var dataGrid = await RenderInWindow(
+            @<DataGrid T="Person" ItemsSource="_people">
+                <Columns>
+                    <DataGridTextColumn Header="@("Name")" Property="p => p.Name" Width="@(new AC.DataGridLength(2, AC.DataGridLengthUnitType.Star))" />
+                    <DataGridCheckBoxColumn Header="@("Active")" Property="p => p.IsActive" />
+                    <DataGridTemplateColumn Header="@("Actions")" CanUserSort="false">
+                        <TextBlock Text="@context.Name" />
+                    </DataGridTemplateColumn>
+                </Columns>
+            </DataGrid>);
+
+        Assert.That(dataGrid.Columns.Select(c => c.GetType()), Is.EqualTo(new[] { typeof(AC.DataGridTextColumn), typeof(AC.DataGridCheckBoxColumn), typeof(AC.DataGridTemplateColumn) }));
+        Assert.That(dataGrid.Columns.Select(c => c.Header), Is.EqualTo(new object[] { "Name", "Active", "Actions" }));
+        Assert.That(dataGrid.Columns[0].Width.Value, Is.EqualTo(2));
+        Assert.That(dataGrid.Columns[0].Width.UnitType, Is.EqualTo(AC.DataGridLengthUnitType.Star));
+        Assert.That(dataGrid.Columns[2].CanUserSort, Is.False);
+    }
+
+    [AvaloniaTest]
+    public async Task CellsShowPropertyValuesAndTemplateContent()
+    {
+        var dataGrid = await RenderInWindow(
+            @<DataGrid T="Person" ItemsSource="_people">
+                <Columns>
+                    <DataGridTextColumn Header="@("Name")" Property="p => p.Name" />
+                    <DataGridTextColumn Header="@("Age")" Property="p => p.Age" />
+                    <DataGridTextColumn Header="@("City")" Property="p => p.Address.City" />
+                    <DataGridTemplateColumn Header="@("Template")">
+                        <TextBlock Text="@($"T:{context.Name}")" />
+                    </DataGridTemplateColumn>
+                </Columns>
+            </DataGrid>);
+
+        var texts = dataGrid.GetVisualDescendants().OfType<AC.DataGridCell>()
+            .Select(cell => cell.GetVisualDescendants().OfType<AC.TextBlock>().FirstOrDefault()?.Text)
+            .ToList();
+
+        Assert.That(texts, Is.SupersetOf(new[] { "Ada", "36", "London", "T:Ada", "Alan", "41", "Manchester", "T:Alan" }));
+    }
+
+    [AvaloniaTest]
+    public async Task PropertyBindsTwoWayIncludingValueTypes()
+    {
+        var dataGrid = await RenderInWindow(
+            @<DataGrid T="Person" ItemsSource="_people">
+                <Columns>
+                    <DataGridTextColumn Property="p => p.Age" />
+                    <DataGridTextColumn Property="p => p.Address.City" />
+                </Columns>
+            </DataGrid>);
+
+        var person = new Person { Age = 1, Address = new() { City = "Paris" } };
+        var ageBox = Bind(dataGrid.Columns[0], person);
+        var cityBox = Bind(dataGrid.Columns[1], person);
+        Assert.That(ageBox.Text, Is.EqualTo("1"));
+        Assert.That(cityBox.Text, Is.EqualTo("Paris"));
+
+        ageBox.Text = "42";
+        cityBox.Text = "Rome";
+        Assert.That(person.Age, Is.EqualTo(42));
+        Assert.That(person.Address.City, Is.EqualTo("Rome"));
+
+        person.Age = 7; // INotifyPropertyChanged reaches the binding
+        Assert.That(ageBox.Text, Is.EqualTo("7"));
+
+        static AC.TextBox Bind(AC.DataGridColumn column, Person person)
+        {
+            var textBox = new AC.TextBox { DataContext = person };
+            textBox.Bind(AC.TextBox.TextProperty, ((AC.DataGridBoundColumn)column).Binding!);
+            return textBox;
+        }
+    }
+
+    [AvaloniaTest]
+    public async Task PropertySetsSortMemberPathUnlessGiven()
+    {
+        var dataGrid = await RenderInWindow(
+            @<DataGrid T="Person" ItemsSource="_people">
+                <Columns>
+                    <DataGridTextColumn Property="p => p.Address.City" />
+                    <DataGridTextColumn Property="p => p.Name" SortMemberPath="Age" />
+                </Columns>
+            </DataGrid>);
+
+        Assert.That(dataGrid.Columns[0].SortMemberPath, Is.EqualTo("Address.City"));
+        Assert.That(dataGrid.Columns[1].SortMemberPath, Is.EqualTo("Age"));
+    }
+
+    [AvaloniaTest]
+    public async Task SortingUsesThePropertyPath()
+    {
+        var people = new List<Person>
+        {
+            new() { Name = "B", Address = new() { City = "Zurich" } },
+            new() { Name = "A", Address = new() { City = "Amsterdam" } },
+            new() { Name = "C", Address = new() { City = "Madrid" } },
+        };
+        var dataGrid = await RenderInWindow(
+            @<DataGrid T="Person" ItemsSource="people">
+                <Columns>
+                    <DataGridTextColumn Header="@("Name")" Property="p => p.Name" />
+                    <DataGridTextColumn Header="@("City")" Property="p => p.Address.City" />
+                </Columns>
+            </DataGrid>);
+
+        // Sort like a user: click the "City" column header.
+        var header = dataGrid.GetVisualDescendants().OfType<AC.DataGridColumnHeader>()
+            .Single(h => h.Content is string text && text == "City");
+        var window = ((TestApplication)Avalonia.Application.Current!).Window!;
+        var point = header.TranslatePoint(new Avalonia.Point(header.Bounds.Width / 2, header.Bounds.Height / 2), window)!.Value;
+        Avalonia.Headless.HeadlessWindowExtensions.MouseDown(window, point, Avalonia.Input.MouseButton.Left);
+        Avalonia.Headless.HeadlessWindowExtensions.MouseUp(window, point, Avalonia.Input.MouseButton.Left);
+        dataGrid.UpdateLayout();
+
+        var names = dataGrid.GetVisualDescendants().OfType<AC.DataGridRow>()
+            .OrderBy(r => r.Index)
+            .Select(r => ((Person)r.DataContext!).Name);
+        Assert.That(names, Is.EqualTo(new[] { "A", "C", "B" }));
+    }
+
+    [AvaloniaTest]
+    public async Task RerenderKeepsTheBindingAndConditionalColumnsKeepTheirPosition()
+    {
+        var showAge = false;
+        var dataGrid = await RenderInWindow(
+            @<DataGrid T="Person" ItemsSource="_people">
+                <Columns>
+                    <DataGridTextColumn Header="@("Name")" Property="p => p.Name" />
+                    @if (showAge)
+                    {
+                        <DataGridTextColumn Header="@("Age")" Property="p => p.Age" />
+                    }
+                    <DataGridTextColumn Header="@("City")" Property="p => p.Address.City" />
+                </Columns>
+            </DataGrid>);
+
+        var nameBinding = ((AC.DataGridBoundColumn)dataGrid.Columns[0]).Binding;
+        Assert.That(dataGrid.Columns.Select(c => c.Header), Is.EqualTo(new object[] { "Name", "City" }));
+
+        showAge = true;
+        StateHasChanged();
+        Assert.That(dataGrid.Columns.Select(c => c.Header), Is.EqualTo(new object[] { "Name", "Age", "City" }));
+        Assert.That(((AC.DataGridBoundColumn)dataGrid.Columns[0]).Binding, Is.SameAs(nameBinding));
+
+        showAge = false;
+        StateHasChanged();
+        Assert.That(dataGrid.Columns.Select(c => c.Header), Is.EqualTo(new object[] { "Name", "City" }));
+    }
+
+    [AvaloniaTest]
+    public async Task HeaderTemplateRendersRazorContent()
+    {
+        var dataGrid = await RenderInWindow(
+            @<DataGrid T="Person" ItemsSource="_people">
+                <Columns>
+                    @* As in Avalonia, a header template is only applied to a non-null Header. *@
+                    <DataGridTextColumn Header="@("Name")" Property="p => p.Name">
+                        <HeaderTemplate>
+                            <TextBlock Text="Rich header" />
+                        </HeaderTemplate>
+                    </DataGridTextColumn>
+                </Columns>
+            </DataGrid>);
+
+        var headerTexts = dataGrid.GetVisualDescendants().OfType<AC.DataGridColumnHeader>()
+            .SelectMany(h => h.GetVisualDescendants().OfType<AC.TextBlock>()).Select(t => t.Text);
+        Assert.That(headerTexts, Does.Contain("Rich header"));
+    }
+
+    [AvaloniaTest]
+    public void PropertyRejectsAnythingButAPropertyPath()
+    {
+        Assert.That(async () => await RenderInWindow(
+            @<DataGrid T="Person" ItemsSource="_people">
+                <Columns>
+                    <DataGridTextColumn Property="p => p.Name.ToUpperInvariant()" />
+                </Columns>
+            </DataGrid>), Throws.TypeOf<NotSupportedException>());
+    }
+
+    [AvaloniaTest]
+    public void PropertyAndBindingTogetherAreRejected()
+    {
+        Assert.That(async () => await RenderInWindow(
+            @<DataGrid T="Person" ItemsSource="_people">
+                <Columns>
+                    <DataGridTextColumn Property="p => p.Name" Binding="@(new Avalonia.Data.CompiledBinding())" />
+                </Columns>
+            </DataGrid>), Throws.InvalidOperationException);
+    }
+
+    public class Person : System.ComponentModel.INotifyPropertyChanged
+    {
+        private int _age;
+
+        public string Name { get; set; } = "";
+        public int Age { get => _age; set { _age = value; PropertyChanged?.Invoke(this, new(nameof(Age))); } }
+        public bool IsActive { get; set; }
+        public Address Address { get; set; } = new();
+
+        public event System.ComponentModel.PropertyChangedEventHandler? PropertyChanged;
+    }
+
+    public class Address
+    {
+        public string City { get; set; } = "";
     }
 }

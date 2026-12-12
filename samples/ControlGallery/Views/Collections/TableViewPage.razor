@@ -5,14 +5,21 @@
             <Button OnClick="RemoveSelected">Remove selected</Button>
         </StackPanel>
 
-        @* There are no column components yet: the columns are generated from Person's public properties. *@
         <DataGrid T="Person" Grid.Row="1"
                   ItemsSource="people"
-                  AutoGenerateColumns="true"
                   CanUserResizeColumns="true"
                   CanUserSortColumns="true"
                   GridLinesVisibility="AC.DataGridGridLinesVisibility.Horizontal"
-                  @bind-SelectedItem="selected" />
+                  @bind-SelectedItem="selected">
+            <Columns>
+                <DataGridTextColumn Header="@("Name")" Property="p => p.Name" Width="@(new AC.DataGridLength(1, AC.DataGridLengthUnitType.Star))" />
+                <DataGridTextColumn Header="@("Age")" Property="p => p.Age" />
+                <DataGridCheckBoxColumn Header="@("Active")" Property="p => p.IsActive" />
+                <DataGridTemplateColumn Header="@("Actions")" CanUserSort="false">
+                    <Button Margin="new(4, 2)" OnClick="() => Remove(context)">Remove</Button>
+                </DataGridTemplateColumn>
+            </Columns>
+        </DataGrid>
 
         <Label Grid.Row="2" Margin="new(0, 8, 0, 0)">Selected: @(selected?.Name ?? "(none)")</Label>
     </Grid>
@@ -35,9 +42,13 @@
     void RemoveSelected()
     {
         if (selected is not null)
-        {
-            people.Remove(selected);
+            Remove(selected);
+    }
+
+    void Remove(Person person)
+    {
+        people.Remove(person);
+        if (ReferenceEquals(selected, person))
             selected = null;
-        }
     }
 }

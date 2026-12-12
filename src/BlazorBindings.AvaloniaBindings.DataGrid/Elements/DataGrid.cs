@@ -1,5 +1,7 @@
 namespace BlazorBindings.AvaloniaBindings.Elements;
 
+// Columns inside <Columns> get T from the grid: <DataGrid T="Person"> needs no T on each column.
+[CascadingTypeParameter(nameof(T))]
 public partial class DataGrid<T>
 {
     // Same two-way binding support as SelectingItemsControl: @bind-SelectedItem and @bind-SelectedIndex.
