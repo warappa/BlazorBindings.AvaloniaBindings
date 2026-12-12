@@ -1,0 +1,13 @@
+@if (ShowButton)
+{
+    <Button Content="@("button")" />
+}
+else
+{
+    <TextBlock Text="text" />
+}
+
+@code
+{
+    [Parameter] public bool ShowButton { get; set; }
+}

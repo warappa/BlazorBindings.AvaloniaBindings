@@ -134,6 +134,30 @@ Put a `NavigationPage` into your app, e.g. as the root component, and navigate w
 - Navigation pages can be nested, e.g. a `TabbedPage` with one `NavigationPage` per tab: `INavigation` and the back button apply to the innermost active one (the selected tab's).
 - `NavigateToAsync("/route")` navigates to components with an `@page` route.
 
+## 🧩 Components Inside XAML Views
+`BlazorHost` is an Avalonia control that renders a Blazor component, so existing XAML apps can adopt Blazor one view
+at a time:
+
+```xml
+<UserControl xmlns:bb="using:BlazorBindings.AvaloniaBindings"
+             xmlns:views="using:MyApp.Views">
+    <bb:BlazorHost ComponentType="{x:Type views:SuppliesView}" />
+</UserControl>
+```
+
+```csharp
+// e.g. in a ViewLocator
+var view = new BlazorHost
+{
+    ComponentType = typeof(SuppliesView),
+    Parameters = new Dictionary<string, object?> { ["ViewModel"] = viewModel },
+};
+```
+
+- The app must derive from `BlazorBindingsApplication` (without a `ComponentType`, it renders no root component of its own) and be set up with `UseAvaloniaBlazorBindings`.
+- The component is rendered while the host is in the logical tree and disposed when it's removed.
+- Assigning a new `Parameters` dictionary updates the component, which keeps its state. To change the component type and its parameters together, use `SetComponent(type, parameters)`.
+
 ## ⚡ Blazor
 Blazor was originally a technology for interactive web apps. But the authors imagined from the start that it could also be used on-top of any UI framework. This architecture allows us to use Blazor to drive Avalonia controls.
 
