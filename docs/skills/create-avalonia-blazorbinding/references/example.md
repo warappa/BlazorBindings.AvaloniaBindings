@@ -1,7 +1,8 @@
 # Worked example
 
-Three custom controls in an app project `MyApp`, wrapped with the generator and checked headless. Every file below
-was compiled and run as shown: generation produced 3 files, the build had 0 warnings, the headless check printed `PASS`.
+Three custom controls in an app project `MyApp`, wrapped with the generator and used by a `.razor` page of the same
+project, checked headless. Every file below was compiled and run as shown: the build generated 3 files and had
+0 warnings, the headless check printed `PASS`.
 
 ## The custom controls
 
@@ -79,7 +80,27 @@ public static class Badge
 }
 ```
 
-## Registration and global usings
+## Project file, registration and global usings
+
+`MyApp.csproj` (the controls and the `.razor` pages are in the same project, so same-project mode is on):
+
+```xml
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <BlazorBindingsWrappersBeforeCompile>true</BlazorBindingsWrappersBeforeCompile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="<Avalonia version>" />
+    <PackageReference Include="Avalonia.Headless" Version="<Avalonia version>" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="<Avalonia version>" />
+    <PackageReference Include="BlazorBindings.AvaloniaBindings" Version="<library version>" />
+  </ItemGroup>
+</Project>
+```
 
 `Properties/WrapperInfo.cs`:
 
@@ -102,20 +123,18 @@ global using Avalonia;
 global using AC = Avalonia.Controls;
 ```
 
-## Generate
+## Build
 
 ```sh
-dotnet restore
-dotnet tool run dotnet-generate-avalonia-blazor-components MyApp.csproj -o Elements
+dotnet build
 ```
 
-Output:
+Generated (in `obj/Debug/net10.0/bbwrappers/`):
 
 ```
-Generating 3 files.
-Elements/MyApp/Badge.generated.attachment.cs
-Elements/MyApp/Card.generated.cs
-Elements/MyApp/RatingControl.generated.cs
+MyApp/Badge.generated.attachment.cs
+MyApp/Card.generated.cs
+MyApp/RatingControl.generated.cs
 ```
 
 The generated `RatingControl` component has the parameters `int? Value`, `int? Maximum`,
@@ -159,9 +178,7 @@ and inherits `ChildContent`/`Content` from the library's `ContentControl` wrappe
 
 ## Headless check
 
-A console app (`<Project Sdk="Microsoft.NET.Sdk.Razor">`, `<OutputType>Exe</OutputType>`, packages `Avalonia`,
-`Avalonia.Headless`, `Avalonia.Themes.Fluent` and `BlazorBindings.AvaloniaBindings`) that renders `Root.razor` and
-asserts the native controls. It's the quickest way to prove a wrapper works without a display. In a test project,
+`MyApp` is a console app (see the project file above) that renders `Root.razor` and asserts the native controls. It's the quickest way to prove a wrapper works without a display. In a test project,
 use the same calls inside an `[AvaloniaTest]` (`Avalonia.Headless.NUnit` or `.XUnit`).
 
 `App.cs`:

@@ -32,7 +32,7 @@ Act as a sparring partner: neither a yes-man nor a nay-man.
 | `src/BlazorBindings.AvaloniaBindings` | The library: `Elements/` (Blazor wrappers of Avalonia controls), renderer, `Navigation/` (`INavigation` on Avalonia's `NavigationPage`) |
 | `src/BlazorBindings.AvaloniaBindings/Properties/AttributeInfo.cs` | `[assembly: GenerateComponent(...)]` list of which Avalonia controls get wrappers |
 | `src/BlazorBindings.AvaloniaBindings.DataGrid` | Separate package: wrapper for `Avalonia.Controls.DataGrid` (own `Properties/AttributeInfo.cs`; keeps that non-trim-safe dependency out of the core package) |
-| `src/BlazorBindings.AvaloniaBindings.ComponentGenerator` | Roslyn-based CLI that (re)generates `Elements/*.generated*.cs` (has its own `AGENTS.md`) |
+| `src/BlazorBindings.AvaloniaBindings.ComponentGenerator` | Roslyn source generator that generates the wrappers on every build; shipped in the library package for apps' own controls (has its own `AGENTS.md`) |
 | `src/BlazorBindings.AvaloniaBindings.HelloWorld` | Minimal runnable app for quick manual checks |
 | `src/BlazorBindings.TrimmingTests` | Headless smoke-test app, published trimmed and Native AOT in CI; exit code 0 = pass (see skill `build-and-test`) |
 | `src/BlazorBindings.UnitTests` | NUnit + `Avalonia.Headless.NUnit` + AwesomeAssertions (free FluentAssertions fork, same API); element tests are `.razor` files under `Elements/` |
@@ -58,9 +58,12 @@ dotnet test src/BlazorBindings.UnitTests -c Release --no-build
 
 ## Generated code (important)
 
-- **Never hand-edit** `Elements/**/*.generated.cs` or `*.generated.attachment.cs`. They are overwritten by the generator.
+- **Never hand-edit** `Elements/**/*.generated.cs` or `*.generated.attachment.cs`. Every build of the library (and
+  DataGrid) regenerates them with the source generator and overwrites them. They are committed so changes show up as
+  diffs, but not compiled: the compiler uses the generator's output directly.
 - To change a wrapper: edit the `GenerateComponent` attribute in `Properties/AttributeInfo.cs` (or the generator
-  itself), then regenerate (see skill `add-avalonia-control`) and commit the regenerated files together with the change.
+  itself), build (see skill `add-avalonia-control`) and commit the regenerated files together with the change.
+  CI fails if a build changes the committed generated files.
 - Hand-written behavior goes into a sibling partial class without `.generated` (e.g. `Elements/Button.cs`,
   `Elements/Canvas.cs`), using the `partial` hooks such as `RegisterAdditionalHandlers()`.
 - In code, `AC` is the conventional alias for `Avalonia.Controls` to distinguish native controls from the Blazor wrappers of the same name.
