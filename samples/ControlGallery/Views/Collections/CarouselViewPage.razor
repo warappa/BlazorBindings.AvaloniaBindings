@@ -5,21 +5,24 @@
 
         <Carousel T="Item" Grid.Row="0"
             ItemsSource="items"
+            PageTransition="pageTransition"
             @bind-SelectedItem="currentItem"
             @bind-SelectedIndex="currentPosition"
             >
             <ItemTemplate>
-                <StackPanel>
-                    <Label HorizontalAlignment="HorizontalAlignment.Center">@context.Name</Label>
+                <DockPanel>
+                    <Label DockPanel.Dock="Top" HorizontalAlignment="HorizontalAlignment.Center">@context.Name</Label>
                     <Image Source="ImageHelper.LoadCachedResource(context.Image)" />
-                </StackPanel>
+                </DockPanel>
             </ItemTemplate>
         </Carousel>
 
         <StackPanel Grid.Row="1">
-            @* <IndicatorView @ref="indicatorView" HorizontalOptions="LayoutOptions.Center"
-                           IndicatorColor="Colors.DarkGray"
-                           SelectedIndicatorColor="Colors.LightGray" /> *@
+            <StackPanel Orientation="Orientation.Horizontal" Spacing="8" HorizontalAlignment="HorizontalAlignment.Center" Margin="new(0, 8)">
+                <Button OnClick="Previous">&lt; Previous</Button>
+                <Label VerticalAlignment="VerticalAlignment.Center">@(currentPosition + 1) / @items.Length</Label>
+                <Button OnClick="Next">Next &gt;</Button>
+            </StackPanel>
 
             <Label>Current item: @currentItem?.Name</Label>
             <Label>Current position: @currentPosition</Label>
@@ -38,9 +41,15 @@
         new("Gill", "Fish/gill.png")
     ];
 
-    // IndicatorView indicatorView;
+    // Avalonia's Carousel has no built-in navigation buttons: it is driven by
+    // SelectedIndex (or Previous()/Next() on the native control).
+    readonly Avalonia.Animation.IPageTransition pageTransition = new Avalonia.Animation.PageSlide(TimeSpan.FromMilliseconds(250));
+
     Item? currentItem;
     int currentPosition;
+
+    void Previous() => currentPosition = (currentPosition - 1 + items.Length) % items.Length;
+    void Next() => currentPosition = (currentPosition + 1) % items.Length;
 
     record Item(string Name, string Image);
 }

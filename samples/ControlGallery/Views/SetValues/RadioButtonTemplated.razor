@@ -1,6 +1,9 @@
-﻿<RadioButton Value="Value" @bind-IsChecked="isChecked" @bind-GroupName="GroupName">
+<RadioButton GroupName="@GroupName" IsChecked="IsChecked" IsCheckedChanged="OnIsCheckedChanged">
     <Template>
-        <Label Foreground="@(isChecked == true ? Brushes.Green : Brushes.Red)" Text="@Value" />
+        <Border BorderThickness="new(2)" CornerRadius="new(4)" Padding="new(8, 4)"
+                BorderBrush="@(IsChecked ? Brushes.Green : Brushes.Red)">
+            <Label Foreground="@(IsChecked ? Brushes.Green : Brushes.Red)">@Value</Label>
+        </Border>
     </Template>
 </RadioButton>
 
@@ -8,6 +11,8 @@
 {
     [Parameter] public string? Value { get; set; }
     [Parameter] public string? GroupName { get; set; }
+    [Parameter] public bool IsChecked { get; set; }
+    [Parameter] public EventCallback<bool> IsCheckedChanged { get; set; }
 
-    bool? isChecked;
+    Task OnIsCheckedChanged(bool? isChecked) => IsCheckedChanged.InvokeAsync(isChecked == true);
 }

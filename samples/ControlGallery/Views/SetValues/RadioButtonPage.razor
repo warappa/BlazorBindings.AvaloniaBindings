@@ -1,44 +1,56 @@
-﻿@page "/controls/radiobuttons"
+@page "/controls/radiobuttons"
 
 <ContentControl Tag="@("RadioButtons")">
     <ScrollViewer>
         <StackPanel Spacing="20" Margin="new(10)">
             <Label>RadioButtons with int values. Selected value: @selectedIntValue</Label>
-
-            @* <RadioButtonGroup @bind-SelectedValue="selectedIntValue"> *@
-            @* <RadioButton check Value="24" GroupName="A" />
-            <RadioButton Value="25" GroupName="A" />
-            <RadioButton Value="26" GroupName="A" /> *@
-            @* </RadioButtonGroup> *@
+            <StackPanel>
+                @foreach (var value in intValues)
+                {
+                    <RadioButton GroupName="Ints"
+                                 IsChecked="selectedIntValue == value"
+                                 IsCheckedChanged="isChecked => { if (isChecked == true) selectedIntValue = value; }">
+                        @value
+                    </RadioButton>
+                }
+            </StackPanel>
 
             <Label>RadioButtons with pre-selected enum value and titles. Selected value: @selectedEnumValue</Label>
-
-            @* <RadioButtonGroup @bind-SelectedValue="selectedEnumValue"> *@
-            @* <RadioButton Value="ValueEnum.A" GroupName="B">First (A)</RadioButton>
-            <RadioButton Value="ValueEnum.B" GroupName="B">Second (B)</RadioButton>
-            <RadioButton Value="ValueEnum.C" GroupName="B">Third (C)</RadioButton> *@
-            @* </RadioButtonGroup> *@
+            <StackPanel>
+                @foreach (var (value, title) in enumValues)
+                {
+                    <RadioButton GroupName="Enums"
+                                 IsChecked="selectedEnumValue == value"
+                                 IsCheckedChanged="isChecked => { if (isChecked == true) selectedEnumValue = value; }">
+                        @title
+                    </RadioButton>
+                }
+            </StackPanel>
 
             <Button OnClick="ChangeSelection">Change selection</Button>
 
             <Label>RadioButtons with custom ControlTemplate. Selected value: @selectedStringValue</Label>
-            @* <RadioButtonGroup @bind-SelectedValue="selectedStringValue"> *@
-                @* <RadioButtonTemplated Value=@("String 1") GroupName="C"/>
-                <RadioButtonTemplated Value=@("String 2") GroupName="C"/>
-                <RadioButtonTemplated Value=@("String 3") GroupName="C"/> *@
-            @* </RadioButtonGroup> *@
+            <StackPanel Orientation="Orientation.Horizontal" Spacing="12">
+                @foreach (var value in stringValues)
+                {
+                    <RadioButtonTemplated Value="@value" GroupName="Strings"
+                                          IsChecked="selectedStringValue == value"
+                                          IsCheckedChanged="isChecked => { if (isChecked) selectedStringValue = value; }" />
+                }
+            </StackPanel>
 
         </StackPanel>
     </ScrollViewer>
 </ContentControl>
 
 @code {
-    // selectedIntValue/selectedStringValue are bound by the RadioButtonGroup markup above, which is commented out until it is ported.
-#pragma warning disable CS0649
+    readonly int[] intValues = [24, 25, 26];
+    readonly (ValueEnum Value, string Title)[] enumValues = [(ValueEnum.A, "First (A)"), (ValueEnum.B, "Second (B)"), (ValueEnum.C, "Third (C)")];
+    readonly string[] stringValues = ["String 1", "String 2", "String 3"];
+
     int? selectedIntValue;
     ValueEnum selectedEnumValue = ValueEnum.B;
     string? selectedStringValue;
-#pragma warning restore CS0649
 
     void ChangeSelection()
     {

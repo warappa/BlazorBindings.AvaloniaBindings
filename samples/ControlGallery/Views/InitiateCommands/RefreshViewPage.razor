@@ -4,7 +4,7 @@
     <RefreshContainer @ref="_refreshContainer" OnRefreshRequested="Refresh" HorizontalAlignment="HorizontalAlignment.Center">
         <ScrollViewer>
             <StackPanel>
-                <Label>Last refresh time: @_refreshTime</Label>
+                <Label>Last refresh time: @(_refreshTime?.ToString("T") ?? "never")</Label>
                 <Label>Page was refreshed @_refreshCount times.</Label>
                 <Button OnClick="TriggerRefresh">Trigger refresh</Button>
             </StackPanel>
@@ -14,7 +14,7 @@
 
 @code {
 RefreshContainer _refreshContainer = null!;
-DateTime _refreshTime;
+DateTime? _refreshTime;
 int _refreshCount = 0;
 
 public async Task Refresh()
