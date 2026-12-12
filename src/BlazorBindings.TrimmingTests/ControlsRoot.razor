@@ -1,4 +1,4 @@
-@* Common component features whose metadata the trimmer could remove: parameters, event callbacks, templates,
+﻿@* Common component features whose metadata the trimmer could remove: parameters, event callbacks, templates,
    attached properties, two-way binding. *@
 <StackPanel>
     <Button OnClick="@(() => clicks++)">Click me</Button>
@@ -9,6 +9,12 @@
             <TextBlock Text="@($"Item {context}")" />
         </ItemTemplate>
     </ItemsControl>
+
+    <ContentControl Tag="@("templated-owner")">
+        <Template>
+            <TextBlock Tag="@("templated")" Text="@($"Templated {clicks}")" />
+        </Template>
+    </ContentControl>
 
     <Canvas>
         <TextBlock Tag="@("attached")" Attached="@((TextBlock t) => t.Canvas_Left(22))" Text="Positioned" />
