@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+	<!--
+	  A vanilla Avalonia MVVM app (XAML views, view models, a ViewLocator) that renders some of its views as Blazor
+	  components through BlazorHost: the way an existing app can move to Blazor one view at a time.
+	-->
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<OutputType>WinExe</OutputType>
+		<RootNamespace>XamlHosting</RootNamespace>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Avalonia" />
+		<PackageReference Include="Avalonia.Desktop" />
+		<PackageReference Include="Avalonia.Themes.Fluent" />
+		<PackageReference Include="Avalonia.Fonts.Inter" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\src\BlazorBindings.AvaloniaBindings\BlazorBindings.AvaloniaBindings.csproj" />
+	</ItemGroup>
+</Project>

@@ -1,0 +1,30 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:bb="using:BlazorBindings.AvaloniaBindings"
+        xmlns:vm="using:XamlHosting.ViewModels"
+        xmlns:views="using:XamlHosting.Views"
+        x:Class="XamlHosting.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="BlazorHost: Blazor views in a XAML app"
+        Width="720" Height="480">
+    <DockPanel>
+        <!-- A Blazor component placed directly in XAML. It gets the window's DataContext (inherited by the host). -->
+        <Border DockPanel.Dock="Bottom" Padding="12,6"
+                Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}">
+            <bb:BlazorHost ComponentType="{x:Type views:StatusBar}" />
+        </Border>
+
+        <ListBox DockPanel.Dock="Left" Width="180"
+                 ItemsSource="{Binding Pages}"
+                 SelectedItem="{Binding CurrentPage}">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:PageViewModel">
+                    <TextBlock Text="{Binding Title}" />
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <!-- The ViewLocator (App.axaml) builds the view for the current page: XAML or a BlazorHost. -->
+        <ContentControl Margin="16" Content="{Binding CurrentPage}" />
+    </DockPanel>
+</Window>

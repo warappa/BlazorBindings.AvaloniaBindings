@@ -1,0 +1,9 @@
+@* A nested view with its own view model: re-renders when this item's IsDone changes. *@
+@inherits DataContextComponent<TodoItemViewModel>
+
+<CheckBox IsChecked="DataContext.IsDone"
+          IsCheckedChanged="@((bool? value) => DataContext.IsDone = value == true)">
+    <TextBlock Text="@DataContext.Title"
+               Opacity="@(DataContext.IsDone ? 0.5 : 1.0)"
+               TextDecorations="@(DataContext.IsDone ? TextDecorations.Strikethrough : null)" />
+</CheckBox>

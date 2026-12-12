@@ -37,6 +37,7 @@ Act as a sparring partner: neither a yes-man nor a nay-man.
 | `src/BlazorBindings.TrimmingTests` | Headless smoke-test app, published trimmed and Native AOT in CI; exit code 0 = pass (see skill `build-and-test`) |
 | `src/BlazorBindings.UnitTests` | NUnit + `Avalonia.Headless.NUnit` + AwesomeAssertions (free FluentAssertions fork, same API); element tests are `.razor` files under `Elements/` |
 | `samples/ControlGallery` | Showcase app; one page per control, registered in `AppShell.razor` |
+| `samples/XamlHosting` | Vanilla XAML MVVM app hosting Razor views via `BlazorHost` (ViewLocator, `DataContextComponent`) |
 
 ## Commands
 

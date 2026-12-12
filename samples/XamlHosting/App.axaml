@@ -1,0 +1,15 @@
+<bb:BlazorBindingsApplication xmlns="https://github.com/avaloniaui"
+                              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                              xmlns:bb="using:BlazorBindings.AvaloniaBindings"
+                              xmlns:local="using:XamlHosting"
+                              x:Class="XamlHosting.App"
+                              RequestedThemeVariant="Default">
+    <!-- The ViewLocator picks a view for each page view model: XAML views and Blazor components alike. -->
+    <bb:BlazorBindingsApplication.DataTemplates>
+        <local:ViewLocator />
+    </bb:BlazorBindingsApplication.DataTemplates>
+
+    <bb:BlazorBindingsApplication.Styles>
+        <FluentTheme />
+    </bb:BlazorBindingsApplication.Styles>
+</bb:BlazorBindingsApplication>
