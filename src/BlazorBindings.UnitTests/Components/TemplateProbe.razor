@@ -1,0 +1,14 @@
+@implements IDisposable
+
+<Label>@(Cascaded ?? "(none)")</Label>
+
+@code {
+    /// <summary>Live probes: added when initialized, removed when disposed.</summary>
+    [Parameter, EditorRequired] public List<TemplateProbe> Live { get; set; } = default!;
+
+    [CascadingParameter] public string? Cascaded { get; set; }
+
+    protected override void OnInitialized() => Live.Add(this);
+
+    public void Dispose() => Live.Remove(this);
+}

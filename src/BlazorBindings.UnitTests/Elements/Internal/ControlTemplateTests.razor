@@ -1,4 +1,5 @@
-@inherits ElementTestBase
+﻿@inherits ElementTestBase
+@using BlazorBindings.UnitTests.Components
 
 @code
 {
@@ -35,6 +36,62 @@
 
         Assert.That(label1.Content, Is.EqualTo("1"));
         Assert.That(label2.Content, Is.EqualTo("2"));
+    }
+
+    [AvaloniaTest]
+    public async Task AppliedTemplateUpdatesWhenOwnerRerenders()
+    {
+        var text = "before";
+        var control = await Render<AC.ContentControl>(@<ContentControl><Template><Label>@text</Label></Template></ContentControl>);
+        var label = GetAppliedTemplateContent<AC.Label>(control);
+        Assert.That(label.Content, Is.EqualTo("before"));
+
+        text = "after";
+        StateHasChanged();
+
+        Assert.That(GetAppliedTemplateContent<AC.Label>(control), Is.SameAs(label));
+        Assert.That(label.Content, Is.EqualTo("after"));
+    }
+
+    [AvaloniaTest]
+    public async Task AppliedTemplateReceivesCascadingValues()
+    {
+        var live = new List<TemplateProbe>();
+        var control = await Render<AC.ContentControl>(
+            @<CascadingValue Value="@("cascaded")">
+                <ContentControl><Template><TemplateProbe Live="live" /></Template></ContentControl>
+            </CascadingValue>);
+
+        var label = GetAppliedTemplateContent<AC.Label>(control);
+        Assert.That(label.Content, Is.EqualTo("cascaded"));
+    }
+
+    [AvaloniaTest]
+    public async Task DroppedTemplateRootIsReleased()
+    {
+        var live = new List<TemplateProbe>();
+        var control = await Render<AC.ContentControl>(@<ContentControl><Template><TemplateProbe Live="live" /></Template></ContentControl>);
+        GetAppliedTemplateContent<AC.Label>(control);
+        Assert.That(live, Has.Count.EqualTo(1));
+        var firstProbe = live[0];
+
+        // Setting the template again makes Avalonia drop the current template root and build a new one.
+        var template = control.Template;
+        control.Template = null;
+        control.ApplyTemplate();
+        control.Template = template;
+        GetAppliedTemplateContent<AC.Label>(control);
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+
+        Assert.That(live, Has.Count.EqualTo(1));
+        Assert.That(live[0], Is.Not.SameAs(firstProbe));
+    }
+
+    private static T GetAppliedTemplateContent<T>(AC.Primitives.TemplatedControl control)
+    {
+        control.ApplyTemplate();
+        var templateRoot = (AC.ContentControl)Avalonia.VisualTree.VisualExtensions.GetVisualChildren(control).Single();
+        return (T)templateRoot.Content!;
     }
 
     private async Task<AC.Templates.IControlTemplate> RenderTemplate(RenderFragment fragment)

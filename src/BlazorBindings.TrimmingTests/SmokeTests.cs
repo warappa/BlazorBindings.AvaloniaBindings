@@ -1,7 +1,8 @@
-using Avalonia.Controls;
+﻿using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Interactivity;
 using Avalonia.LogicalTree;
+using Avalonia.VisualTree;
 using Avalonia.Threading;
 using BlazorBindings.AvaloniaBindings;
 using Microsoft.Extensions.DependencyInjection;
@@ -42,6 +43,12 @@ internal static class SmokeTests
         items.UpdateLayout();
         var itemTexts = items.GetLogicalDescendants().OfType<TextBlock>().Select(t => t.Text).ToList();
         Check(itemTexts.SequenceEqual(["Item A", "Item B", "Item C"]), $"ItemTemplate renders items (got: {string.Join(", ", itemTexts)})");
+
+        // Control template content lives in the visual tree only, and must follow the owner's re-renders.
+        var templated = Find<ContentControl>(root, "templated-owner")!;
+        templated.UpdateLayout();
+        var templatedText = templated.GetVisualDescendants().OfType<TextBlock>().FirstOrDefault(t => Equals(t.Tag, "templated"))?.Text;
+        Check(templatedText == "Templated 1", $"control Template renders and re-renders with its owner (got: {templatedText ?? "nothing"})");
 
         var attached = Find<TextBlock>(root, "attached");
         Check(attached is not null && Canvas.GetLeft(attached) == 22, "Attached sets an attached property");
