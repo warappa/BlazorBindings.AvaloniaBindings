@@ -1,0 +1,79 @@
+@inherits ElementTestBase
+
+@code {
+    // Controls without content (no ChildContent parameter of their own) accept attachments between their tags, like
+    // <ToolTip.Tip> as a property element in XAML works on any control.
+
+    [AvaloniaTest]
+    public async Task AttachmentInsideControlWithoutContent()
+    {
+        // Regression: threw "ProgressBar doesn't recognize parameter 'ChildContent'".
+        var progressBar = await Render<AC.ProgressBar>(
+            @<ProgressBar Value="30">
+                <ToolTip_Attachment>@("30 %")</ToolTip_Attachment>
+            </ProgressBar>);
+
+        Assert.That(progressBar.Value, Is.EqualTo(30));
+        Assert.That(AC.ToolTip.GetTip(progressBar), Is.EqualTo("30 %"));
+    }
+
+    [AvaloniaTest]
+    public async Task AttachmentWithTipAttributeAndValueAttachment()
+    {
+        var grid = await Render<AC.Grid>(
+            @<Grid RowDefinitions="@(new("Auto,Auto"))">
+                <Slider>
+                    <ToolTip_Attachment Tip="@("volume")" />
+                    <Grid_Attachment Row="1" />
+                </Slider>
+            </Grid>);
+
+        var slider = (AC.Slider)grid.Children[0];
+        Assert.That(AC.ToolTip.GetTip(slider), Is.EqualTo("volume"));
+        Assert.That(AC.Grid.GetRow(slider), Is.EqualTo(1));
+    }
+
+    [AvaloniaTest]
+    public async Task ConditionalAttachmentIsAddedAndRemoved()
+    {
+        var attached = false;
+        var textBox = await Render<AC.TextBox>(
+            @<TextBox>
+                @if (attached)
+                {
+                    <ToolTip_Attachment Tip="@("hint")" />
+                }
+            </TextBox>);
+
+        Assert.That(AC.ToolTip.GetTip(textBox), Is.Null);
+
+        attached = true;
+        StateHasChanged();
+        Assert.That(AC.ToolTip.GetTip(textBox), Is.EqualTo("hint"));
+
+        attached = false;
+        StateHasChanged();
+        Assert.That(AC.ToolTip.GetTip(textBox), Is.Null);
+    }
+
+    [AvaloniaTest]
+    public async Task EllipseStillTakesAttachments()
+    {
+        var ellipse = await Render<AC.Shapes.Ellipse>(
+            @<Ellipse Width="10" Height="10">
+                <ToolTip_Attachment Tip="@("round")" />
+            </Ellipse>);
+
+        Assert.That(AC.ToolTip.GetTip(ellipse), Is.EqualTo("round"));
+    }
+
+    [AvaloniaTest]
+    public void VisualChildInsideControlWithoutContentIsRejected()
+    {
+        Assert.That(async () => await Render<AC.ProgressBar>(
+                @<ProgressBar>
+                    <Button />
+                </ProgressBar>),
+            Throws.TypeOf<NotSupportedException>().With.Message.Contains("doesn't support adding a child"));
+    }
+}
