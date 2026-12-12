@@ -1,0 +1,26 @@
+@inherits DataContextComponent<TestViewModel>
+
+@{ Renders++; }
+<StackPanel>
+    <TextBlock Text="@DataContext.Title" />
+    <TextBlock Text="@_local.ToString()" />
+    <Button OnClick="@(() => DataContext.Title += "!")" />
+    <Button OnClick="@(() => _local++)" />
+    <Button OnClick="@ChangeTwiceAsync" />
+</StackPanel>
+
+@code
+{
+    private int _local;
+
+    public int Renders { get; private set; }
+
+    public TaskCompletionSource AsyncGate { get; } = new();
+
+    private async Task ChangeTwiceAsync()
+    {
+        DataContext.Title = "before await";
+        await AsyncGate.Task;
+        DataContext.Title = "after await";
+    }
+}
