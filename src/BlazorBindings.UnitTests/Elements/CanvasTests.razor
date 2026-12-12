@@ -37,6 +37,21 @@
     }
 
     [AvaloniaTest]
+    public void AttachmentThrowsOnUnknownParameter()
+    {
+        // Like elements, attachments must not silently ignore a parameter they don't know.
+        var ex = Assert.ThrowsAsync<NotImplementedException>(() => Render<AC.Canvas>(
+            @<Canvas>
+                <Label>
+                    <Canvas_Attachment Left="10" @attributes="@(new Dictionary<string, object> { ["Bogus"] = 1 })" />
+                </Label>
+            </Canvas>
+            ));
+
+        Assert.That(ex!.Message, Does.Contain("'Bogus'"));
+    }
+
+    [AvaloniaTest]
     public async Task SetLayoutBoundsAsStringWithAllDimensions()
     {
         var layout = await Render<AC.Canvas>(

@@ -311,9 +311,11 @@ namespace {componentNamespace}
         }
 
         handleAttachedPopertiesBuilder.AppendLine("""
+                                    default:
+                                        throw new NotImplementedException($"{GetType().FullName} doesn't recognize parameter '{parameterValue.Name}'");
                                 }
                             }
-                        
+
                             TryUpdateParent(_parent);
                             return base.SetParametersAsync(ParameterView.Empty);
                         }
