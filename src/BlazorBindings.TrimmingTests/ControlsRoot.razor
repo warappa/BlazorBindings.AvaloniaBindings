@@ -5,6 +5,9 @@
     <TextBlock Tag="@("clicks")" Text="@($"Clicks: {clicks}")" />
 
     <ItemsControl ItemsSource="items">
+        <ItemsPanel>
+            <WrapPanel />
+        </ItemsPanel>
         <ItemTemplate>
             <TextBlock Text="@($"Item {context}")" />
         </ItemTemplate>

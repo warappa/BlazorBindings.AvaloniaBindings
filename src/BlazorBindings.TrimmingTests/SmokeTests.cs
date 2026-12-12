@@ -43,6 +43,7 @@ internal static class SmokeTests
         items.UpdateLayout();
         var itemTexts = items.GetLogicalDescendants().OfType<TextBlock>().Select(t => t.Text).ToList();
         Check(itemTexts.SequenceEqual(["Item A", "Item B", "Item C"]), $"ItemTemplate renders items (got: {string.Join(", ", itemTexts)})");
+        Check(items.ItemsPanelRoot is WrapPanel, $"ItemsPanel template builds the panel (got: {items.ItemsPanelRoot?.GetType().Name ?? "nothing"})");
 
         // Control template content lives in the visual tree only, and must follow the owner's re-renders.
         var templated = Find<ContentControl>(root, "templated-owner")!;
