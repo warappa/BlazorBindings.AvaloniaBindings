@@ -1,4 +1,5 @@
 ﻿using BlazorBindings.AvaloniaBindings.ComponentGenerator.Extensions;
+using BlazorBindings.AvaloniaBindings.ComponentGenerator.Model;
 using CommandLine;
 using Microsoft.CodeAnalysis;
 using System;
@@ -102,20 +103,10 @@ public partial class GeneratedFieldInfo
         return _fieldInfo.Name[..^8];
     }
 
-    public string GetRegisterAttachedPropertyDeclaration()
+    public AttachedPropertyModel ToAttachedPropertyModel()
     {
         // razor compiler doesn't allow 'new' properties, it considers them as duplicates.
-        if (_fieldInfo is not null && _fieldInfo.IsHidingMember())
-        {
-            return "";
-        }
-
-        const string indent = "        ";
-        var xmlDocContents = _fieldInfo is null ? "" : ComponentWrapperGenerator.GetXmlDocContents(_fieldInfo, indent);
-
-        var effectiveBindingHostType = HostType.GetGlobalFullName();
-
-        var effectiveAvaloniaFieldName = AvaloniaFieldName[..^8];
+        var isHidden = _fieldInfo.IsHidingMember();
 
         // Convert.ChangeType can't target Nullable<T>: convert to T and keep null as null.
         var originalType = GetOriginalAttachedPropertyType();
@@ -123,114 +114,29 @@ public partial class GeneratedFieldInfo
             ? $"value is null ? null : ({originalType})Convert.ChangeType(value, typeof({GetTypeNameAndAddNamespace(valueType.TypeArguments[0])}))"
             : $"({originalType})Convert.ChangeType(value, typeof({originalType}))";
 
-        return $$"""
-            {{indent}}    AttachedPropertyRegistry.RegisterAttachedPropertyHandler("{{ComponentName}}.{{ComponentFieldName}}",
-            {{indent}}        (element, value) => 
-            {{indent}}        {
-            {{indent}}            if (value?.Equals(AvaloniaProperty.UnsetValue) == true)
-            {{indent}}            {
-            {{indent}}                element.ClearValue({{AvaloniaContainingTypeName}}.{{AvaloniaFieldName}});
-            {{indent}}            }
-            {{indent}}            else
-            {{indent}}            {
-            {{indent}}                {{_typeInfo.AvaloniaType.GetGlobalFullName()}}.Set{{effectiveAvaloniaFieldName}}(({{effectiveBindingHostType}})element, {{convertedValue}});
-            {{indent}}            }
-            {{indent}}        });
-            """;
-    }
-
-    public string GetExtensionMethodDeclaration()
-    {
-        // razor compiler doesn't allow 'new' properties, it considers them as duplicates.
-        if (_fieldInfo is not null && _fieldInfo.IsHidingMember())
-        {
-            return "";
-        }
-
-        const string indent = "        ";
-        var xmlDocContents = _fieldInfo is null ? "" : ComponentWrapperGenerator.GetXmlDocContents(_fieldInfo, indent);
-
         // The extension method extends the component that wraps the host type. The attachment file sits in the root
         // components namespace, so a component from a sub-namespace (e.g. Elements.Input) needs qualifying.
         // An interface host (e.g. IInputElement) has no component: extend the root component instead.
         var hostComponentNamespace = ComponentWrapperGenerator.GetComponentNamespace(HostType);
-        var effectiveBindingHostType = HostType.TypeKind == TypeKind.Interface ? "AvaloniaObject"
+        var extensionHostType = HostType.TypeKind == TypeKind.Interface ? "AvaloniaObject"
             : hostComponentNamespace == "BlazorBindings.AvaloniaBindings.Elements" ? HostType.Name
             : $"global::{hostComponentNamespace}.{HostType.Name}";
 
-        return $$"""
-            {{xmlDocContents}}{{indent}}public static {{effectiveBindingHostType}} {{ComponentName}}{{ComponentFieldName}}(this {{effectiveBindingHostType}} element, {{GetAttachedPropertyType()}} value)
-            {{indent}}{
-            {{indent}}    element.AttachedProperties["{{ComponentName}}.{{ComponentFieldName}}"] = value;
-            {{indent}}
-            {{indent}}    return element;
-            {{indent}}}
-            """;
-    }
+        var hostType = HostType.GetGlobalFullName();
 
-    public string GetFieldDeclaration()
-    {
-        // razor compiler doesn't allow 'new' properties, it considers them as duplicates.
-        if (_fieldInfo is not null && _fieldInfo.IsHidingMember())
-        {
-            return "";
-        }
-
-        const string indent = "        ";
-
-        var xmlDocContents = _fieldInfo is null ? "" : ComponentWrapperGenerator.GetXmlDocContents(_fieldInfo, indent);
-
-        return $@"{xmlDocContents}{indent}[Parameter] public {GetAttachedPropertyType()} {ComponentFieldName} {{ get; set; }}
-";
-    }
-
-    public string GetHandleValueField()
-    {
-        var propName = ComponentFieldName;
-
-        return $@"case nameof({propName}):
-                    if (!Equals({propName}, value))
-                    {{
-                        {propName} = ({GetAttachedPropertyType()})value;
-                        //NativeControl.{AvaloniaFieldName} = {GetConvertedField(_fieldInfo.Type, propName)};
-                    }}
-                    break;
-";
-
-        string GetConvertedField(ITypeSymbol fieldType, string propName)
-        {
-            if (fieldType is INamedTypeSymbol namedType)
-            {
-                if (namedType.IsGenericType
-                    && namedType.ConstructedFrom.SpecialType == SpecialType.System_Collections_Generic_IList_T
-                    && namedType.TypeArguments[0].SpecialType == SpecialType.System_String)
-                {
-                    return $"AttributeHelper.GetStringList({propName})";
-                }
-
-                if (namedType.IsValueType && !namedType.IsNullableStruct())
-                {
-                    var hasBindingField = !_fieldInfo.ContainingType.GetMembers($"{propName}Field").IsEmpty;
-                    var defaultValue = hasBindingField
-                        ? $"({GetTypeNameAndAddNamespace(fieldType)}){AvaloniaContainingTypeName}.{propName}Field.GetDefaultValue({AvaloniaContainingTypeName}.{propName}Field.OwnerType)"
-                        : "default";
-
-                    return $"{propName} ?? {defaultValue}";
-                }
-
-                if (IsGeneric && namedType.GetFullName() == "Microsoft.Avalonia.Controls.BindingBase")
-                {
-                    return $"AttributeHelper.GetBinding({propName})";
-                }
-
-                if (IsGeneric && namedType.GetFullName() == "System.Collections.IList")
-                {
-                    return $"AttributeHelper.GetIList({propName})";
-                }
-            }
-
-            return propName;
-        }
+        return new AttachedPropertyModel(
+            IsHidden: isHidden,
+            XmlDoc: isHidden ? null : ComponentWrapperGenerator.GetXmlDoc(_fieldInfo),
+            OwnerName: ComponentName,
+            Name: ComponentFieldName,
+            Type: GetAttachedPropertyType(),
+            IsRenderFragment: IsRenderFragmentProperty,
+            AvaloniaField: $"{AvaloniaContainingTypeName}.{AvaloniaFieldName}",
+            AvaloniaName: AvaloniaFieldName[..^8],
+            HostType: hostType,
+            ClearValueHostType: HostType.TypeKind == TypeKind.Interface ? "global::Avalonia.AvaloniaObject" : hostType,
+            ExtensionHostType: extensionHostType,
+            ConvertedValue: convertedValue);
     }
 
     internal static GeneratedFieldInfo[] GetValueProperties(GeneratedTypeInfo generatedType)

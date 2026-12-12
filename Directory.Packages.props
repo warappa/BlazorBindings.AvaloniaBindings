@@ -34,6 +34,7 @@
     <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="10.0.405" />
     <PackageVersion Include="Nerdbank.GitVersioning" Version="3.10.94" />
     <PackageVersion Include="nunit" Version="4.5.1" />
+    <PackageVersion Include="RazorBlade" Version="1.0.0" />
     <PackageVersion Include="NUnit3TestAdapter" Version="4.5.0" />
     <PackageVersion Include="sqlite-net-pcl" Version="1.8.116" />
     <PackageVersion Include="SQLitePCLRaw.core" Version="2.1.8" />

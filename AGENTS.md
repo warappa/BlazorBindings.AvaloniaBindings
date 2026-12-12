@@ -70,6 +70,7 @@ dotnet test src/BlazorBindings.UnitTests -c Release --no-build
 - Avalonia 12 compiles XAML `{Binding}`s by default: every binding in `.axaml` needs an `x:DataType`. Verify with
   `--no-incremental` builds; an incremental build can hide XAML compile errors (they show up as "No precompiled XAML found").
 - Follow `.editorconfig` (prefers file-scoped namespaces for new files; don't convert existing files just for style).
+- One type (class, record, struct, enum) per file, named after the type. Existing multi-type files are converted when touched, not just for style.
 - Nullable reference types are enabled everywhere and nullable warnings are errors. Annotate honestly: `?` where
   null is possible, plus a null check. In the library, use `= null!` only for `[Inject]`/lifecycle-initialized
   members, `= default!` only for required internal `[Parameter]`s, and `!` only when provably non-null (with a

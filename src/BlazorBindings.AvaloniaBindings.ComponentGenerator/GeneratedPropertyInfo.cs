@@ -1,4 +1,5 @@
 ﻿using BlazorBindings.AvaloniaBindings.ComponentGenerator.Extensions;
+using BlazorBindings.AvaloniaBindings.ComponentGenerator.Model;
 using Microsoft.CodeAnalysis;
 using System;
 using System.Collections.Generic;
@@ -94,34 +95,23 @@ public partial class GeneratedPropertyInfo
         }
     }
 
-    public string GetPropertyDeclaration()
+    /// <returns><see langword="null"/> for a property that hides a base member: the Razor compiler treats it as a duplicate.</returns>
+    public ParameterModel? ToParameterModel()
     {
-        // razor compiler doesn't allow 'new' properties, it considers them as duplicates.
         if (_propertyInfo is not null && _propertyInfo.IsHidingMember())
         {
-            return "";
+            return null;
         }
 
-        const string indent = "        ";
-
-        var xmlDocContents = _propertyInfo is null ? "" : ComponentWrapperGenerator.GetXmlDocContents(_propertyInfo, indent);
-
-        return $@"{xmlDocContents}{indent}[Parameter] public {ComponentType} {ComponentPropertyName} {{ get; set; }}
-";
+        var xmlDoc = _propertyInfo is null ? null : ComponentWrapperGenerator.GetXmlDoc(_propertyInfo);
+        return new ParameterModel(xmlDoc, ComponentType, ComponentPropertyName);
     }
 
-    public string GetHandleValueProperty()
+    public ValueParameterModel ToValueParameterModel()
     {
         var propName = ComponentPropertyName;
 
-        return $@"                case nameof({propName}):
-                    if (!Equals({propName}, value))
-                    {{
-                        {propName} = ({ComponentType})value;
-                        NativeControl.{AvaloniaPropertyName} = {GetConvertedProperty(PropertyInfo.Type, propName)};
-                    }}
-                    break;
-";
+        return new ValueParameterModel(propName, ComponentType, AvaloniaPropertyName, GetConvertedProperty(PropertyInfo.Type, propName));
 
         string GetConvertedProperty(ITypeSymbol propertyType, string propName)
         {

@@ -1,4 +1,5 @@
 ﻿using BlazorBindings.AvaloniaBindings.ComponentGenerator.Extensions;
+using BlazorBindings.AvaloniaBindings.ComponentGenerator.Model;
 using Microsoft.CodeAnalysis;
 using System;
 using System.Diagnostics.CodeAnalysis;
@@ -31,44 +32,11 @@ public partial class GeneratedPropertyInfo
     private bool IsPropertyChangedEvent => AvaloniaPropertyName == "PropertyChanged";
     private ITypeSymbol EventArgsType => GetEventArgType(EventHandlerType);
 
-    public string GetHandleEventCallbackProperty()
+    public EventCallbackModel ToEventCallbackModel()
     {
-        /* 
-            case nameof(OnClick):
-                if (!Equals(OnClick, value))
-                {
-                    void Clicked(object sender, System.EventArgs e) => OnClick.InvokeAsync();
+        var eventArgsType = GetTypeNameAndAddNamespace(EventArgsType);
 
-                    OnClick = (EventCallback)value;
-                    NativeControl.Clicked -= Clicked;
-                    NativeControl.Clicked += Clicked;
-                }
-
-                return true; */
-
-        var eventName = AvaloniaPropertyName;
-
-        var localFunctionName = $"NativeControl{eventName}";
-
-        var localFunctionBody = GetLocalHandlerFunctionBody();
-
-        return $@"                case nameof({ComponentPropertyName}):
-                    if (!Equals({ComponentPropertyName}, value))
-                    {{
-                        void {localFunctionName}(object sender, {GetTypeNameAndAddNamespace(EventArgsType)} e){localFunctionBody}
-
-                        {ComponentPropertyName} = ({ComponentType})value;
-                        NativeControl.{eventName} -= {localFunctionName};
-                        NativeControl.{eventName} += {localFunctionName};
-                    }}
-                    break;
-";
-    }
-
-    private string GetLocalHandlerFunctionBody()
-    {
         string argument;
-
         if (_bindedProperty is not null)
         {
             var componentPropertyTypeNullable = GetComponentPropertyTypeName(_bindedProperty, ContainingType, makeNullable: true);
@@ -84,32 +52,19 @@ public partial class GeneratedPropertyInfo
             argument = GetEventArgType(EventHandlerType).Name != nameof(EventArgs) ? "e" : "";
         }
 
-        if (_bindedProperty is not null && IsPropertyChangedEvent)
-        {
-            return $@"
-                        {{
-                            if ({GetPropertyChangedCondition()})
-                            {{
-                                var value = {argument};
-                                {_bindedProperty.Name} = value;
-                                InvokeEventCallback({ComponentPropertyName}, value);
-                            }}
-                        }}";
-        }
+        var kind = _bindedProperty is null ? EventCallbackKind.Event
+            : IsPropertyChangedEvent ? EventCallbackKind.PropertyChangedBind
+            : EventCallbackKind.Bind;
 
-        if (_bindedProperty is not null)
-        {
-            return $@"
-                        {{
-                            var value = {argument};
-                            {_bindedProperty.Name} = value;
-                            InvokeEventCallback({ComponentPropertyName}, value);
-                        }}";
-        }
-
-        return string.IsNullOrEmpty(argument)
-            ? $" => InvokeEventCallback({ComponentPropertyName});"
-            : $" => InvokeEventCallback({ComponentPropertyName}, {argument});";
+        return new EventCallbackModel(
+            Name: ComponentPropertyName,
+            Type: ComponentType,
+            EventName: AvaloniaPropertyName,
+            EventArgsType: eventArgsType,
+            Kind: kind,
+            Argument: argument,
+            BoundPropertyName: _bindedProperty?.Name,
+            Condition: kind == EventCallbackKind.PropertyChangedBind ? GetPropertyChangedCondition() : null);
     }
 
     private string GetPropertyChangedCondition()

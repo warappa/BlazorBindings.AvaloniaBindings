@@ -22,6 +22,9 @@
 		<PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" />
 		<PackageReference Include="Microsoft.CodeAnalysis.Workspaces.MSBuild" />
 		<PackageReference Update="Nerdbank.GitVersioning" />
+		<!-- Compiles Templates/*.cshtml into C# classes at build time. PrivateAssets="all" makes RazorBlade embed its few
+		     base classes as source, so the generator has no runtime dependency on it. -->
+		<PackageReference Include="RazorBlade" PrivateAssets="all" ExcludeAssets="compile;runtime" />
 	</ItemGroup>
 
 </Project>
