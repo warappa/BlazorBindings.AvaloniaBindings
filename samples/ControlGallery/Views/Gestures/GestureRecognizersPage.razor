@@ -1,48 +1,54 @@
-﻿@* @page "/gestureplayground"
+@page "/gestureplayground"
 
-<ContentPage Title="Gesture Recognizers">
-    <StackLayout Margin="new Thickness(20)">
+<ContentControl Tag="@("Gesture Recognizers")">
+    <StackPanel Margin="new(20)" Spacing="12">
 
-        <Label Text="Tap me or pan me"
-               FontSize="40" BackgroundColor="Colors.LightCoral">
-            <TapGestureRecognizer NumberOfTapsRequired="1" OnTapped="@OnLabelTapped" />
-            <PanGestureRecognizer OnPanUpdated="@OnLabelPanned" />
-        </Label>
+        <TextBlock TextWrapping="TextWrapping.Wrap" Text="Avalonia raises gestures as routed events on every control: tap, double tap, hold, and pointer drag." />
 
-        <Label Text="@($"The label above was clicked {count} times")" FontSize="@fontSize" BackgroundColor="Colors.AliceBlue" />
+        <Border Background="Brushes.LightCoral" Padding="new(12)" Cursor="handCursor"
+                InputElement.IsHoldWithMouseEnabled="true"
+                OnTapped="() => taps++"
+                OnDoubleTapped="() => doubleTaps++"
+                OnHolding="OnHolding">
+            <Label FontSize="28">Tap, double tap or hold me</Label>
+        </Border>
 
-        <Label Text="@($"Swipe left to delete, right to archive [STATE: {swipeState}]")" FontSize="40" BackgroundColor="Colors.AntiqueWhite">
-            <SwipeGestureRecognizer Direction="SwipeDirection.Left" OnSwiped="@OnSwipeLabel" />
-            <SwipeGestureRecognizer Direction="SwipeDirection.Right" OnSwiped="@OnSwipeLabel" />
-        </Label>
+        <Label>Tapped @taps time(s), double tapped @doubleTaps time(s). Holding: @holdingState</Label>
 
-    </StackLayout>
-</ContentPage>
+        <Border Background="Brushes.AntiqueWhite" Padding="new(12)"
+                OnPointerPressed="OnDragStarted"
+                OnPointerMoved="OnDragMoved"
+                OnPointerReleased="() => dragStart = null">
+            <Label FontSize="fontSize">Drag me left or right to change my font size (@fontSize.ToString("0"))</Label>
+        </Border>
 
-@code
-{
-    int count;
-double fontSize = 20;
-string swipeState = "none";
+    </StackPanel>
+</ContentControl>
 
-void OnLabelTapped()
-{
-    count += 1;
-}
+@code {
+    readonly Avalonia.Input.Cursor handCursor = new(Avalonia.Input.StandardCursorType.Hand);
 
-void OnLabelPanned(PanUpdatedEventArgs e)
-{
-    fontSize = 20 + e.TotalX;
-}
+    int taps;
+    int doubleTaps;
+    string holdingState = "none";
 
-void OnSwipeLabel(SwipedEventArgs e)
-{
-    swipeState = e.Direction switch
+    double fontSize = 20;
+    double startFontSize;
+    Avalonia.Point? dragStart;
+
+    void OnHolding(Avalonia.Input.HoldingRoutedEventArgs e) => holdingState = e.HoldingState.ToString();
+
+    void OnDragStarted(Avalonia.Input.PointerPressedEventArgs e)
     {
-        SwipeDirection.Left => "deleted",
-        SwipeDirection.Right => "archive",
-        _ => "unknown: " + e.Direction.ToString(),
-    };
+        dragStart = e.GetPosition(null);
+        startFontSize = fontSize;
+    }
+
+    void OnDragMoved(Avalonia.Input.PointerEventArgs e)
+    {
+        if (dragStart is not { } start)
+            return;
+
+        fontSize = Math.Clamp(startFontSize + (e.GetPosition(null).X - start.X) / 5, 10, 60);
+    }
 }
-}
- *@
