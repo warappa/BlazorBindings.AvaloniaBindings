@@ -47,8 +47,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         private global::Avalonia.Interactivity.Interactive _parent;
 
-        // Names of the parameters the component was given explicitly; the others fall back to the
-        // attached property's default when attached (a value equal to the CLR default can be intended).
+        // Names of the parameters the component was given explicitly. Only these are applied to and cleared from
+        // the parent: others may be set another way (Attached, attributes) and must stay untouched.
         private readonly HashSet<string> _setParameters = new();
 
         public object TargetElement => _parent;
@@ -80,24 +80,24 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             if (parentElement is not null)
             {
-                if (AllowDrop == global::Avalonia.Input.DragDrop.AllowDropProperty.GetDefaultValue(parentElement.GetType()))
+                if (_setParameters.Contains(nameof(AllowDrop)))
                 {
-                    ((global::Avalonia.Interactivity.Interactive)parentElement).ClearValue(global::Avalonia.Input.DragDrop.AllowDropProperty);
-                }
-                else
-                {
-                    global::Avalonia.Input.DragDrop.SetAllowDrop((global::Avalonia.Interactivity.Interactive)parentElement, AllowDrop);
+                    if (AllowDrop == global::Avalonia.Input.DragDrop.AllowDropProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.Interactivity.Interactive)parentElement).ClearValue(global::Avalonia.Input.DragDrop.AllowDropProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Input.DragDrop.SetAllowDrop((global::Avalonia.Interactivity.Interactive)parentElement, AllowDrop);
+                    }
                 }
             }
         }
 
         void INonPhysicalChild.SetParent(object parentElement)
         {
-            var parentType = parentElement?.GetType();
-            if (parentType is not null)
+            if (parentElement is not null)
             {
-                AllowDrop = _setParameters.Contains(nameof(AllowDrop)) ? AllowDrop : global::Avalonia.Input.DragDrop.AllowDropProperty.GetDefaultValue(parentType);
-
                 TryUpdateParent(parentElement);
             }
 
@@ -106,12 +106,12 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public void RemoveFromParent(object parentElement)
         {
-            var parentType = parentElement?.GetType();
-            if (parentType is not null)
+            if (parentElement is not null)
             {
-                AllowDrop = global::Avalonia.Input.DragDrop.AllowDropProperty.GetDefaultValue(parentType);
-
-                TryUpdateParent(parentElement);
+                if (_setParameters.Contains(nameof(AllowDrop)))
+                {
+                    ((global::Avalonia.Interactivity.Interactive)parentElement).ClearValue(global::Avalonia.Input.DragDrop.AllowDropProperty);
+                }
             }
 
             _parent = null;

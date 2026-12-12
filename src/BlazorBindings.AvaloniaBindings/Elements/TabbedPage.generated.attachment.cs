@@ -50,8 +50,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         private global::Avalonia.Controls.Page _parent;
 
-        // Names of the parameters the component was given explicitly; the others fall back to the
-        // attached property's default when attached (a value equal to the CLR default can be intended).
+        // Names of the parameters the component was given explicitly. Only these are applied to and cleared from
+        // the parent: others may be set another way (Attached, attributes) and must stay untouched.
         private readonly HashSet<string> _setParameters = new();
 
         public object TargetElement => _parent;
@@ -83,24 +83,24 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             if (parentElement is not null)
             {
-                if (IsTabEnabled == global::Avalonia.Controls.TabbedPage.IsTabEnabledProperty.GetDefaultValue(parentElement.GetType()))
+                if (_setParameters.Contains(nameof(IsTabEnabled)))
                 {
-                    ((global::Avalonia.Controls.Page)parentElement).ClearValue(global::Avalonia.Controls.TabbedPage.IsTabEnabledProperty);
-                }
-                else
-                {
-                    global::Avalonia.Controls.TabbedPage.SetIsTabEnabled((global::Avalonia.Controls.Page)parentElement, IsTabEnabled);
+                    if (IsTabEnabled == global::Avalonia.Controls.TabbedPage.IsTabEnabledProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.Controls.Page)parentElement).ClearValue(global::Avalonia.Controls.TabbedPage.IsTabEnabledProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.TabbedPage.SetIsTabEnabled((global::Avalonia.Controls.Page)parentElement, IsTabEnabled);
+                    }
                 }
             }
         }
 
         void INonPhysicalChild.SetParent(object parentElement)
         {
-            var parentType = parentElement?.GetType();
-            if (parentType is not null)
+            if (parentElement is not null)
             {
-                IsTabEnabled = _setParameters.Contains(nameof(IsTabEnabled)) ? IsTabEnabled : global::Avalonia.Controls.TabbedPage.IsTabEnabledProperty.GetDefaultValue(parentType);
-
                 TryUpdateParent(parentElement);
             }
 
@@ -109,12 +109,12 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public void RemoveFromParent(object parentElement)
         {
-            var parentType = parentElement?.GetType();
-            if (parentType is not null)
+            if (parentElement is not null)
             {
-                IsTabEnabled = global::Avalonia.Controls.TabbedPage.IsTabEnabledProperty.GetDefaultValue(parentType);
-
-                TryUpdateParent(parentElement);
+                if (_setParameters.Contains(nameof(IsTabEnabled)))
+                {
+                    ((global::Avalonia.Controls.Page)parentElement).ClearValue(global::Avalonia.Controls.TabbedPage.IsTabEnabledProperty);
+                }
             }
 
             _parent = null;

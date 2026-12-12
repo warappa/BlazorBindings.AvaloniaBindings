@@ -53,8 +53,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         private global::Avalonia.Controls.Control _parent;
 
-        // Names of the parameters the component was given explicitly; the others fall back to the
-        // attached property's default when attached (a value equal to the CLR default can be intended).
+        // Names of the parameters the component was given explicitly. Only these are applied to and cleared from
+        // the parent: others may be set another way (Attached, attributes) and must stay untouched.
         private readonly HashSet<string> _setParameters = new();
 
         public object TargetElement => _parent;
@@ -86,24 +86,24 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             if (parentElement is not null)
             {
-                if (AttachedFlyout == global::Avalonia.Controls.Primitives.FlyoutBase.AttachedFlyoutProperty.GetDefaultValue(parentElement.GetType()))
+                if (_setParameters.Contains(nameof(AttachedFlyout)))
                 {
-                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.Primitives.FlyoutBase.AttachedFlyoutProperty);
-                }
-                else
-                {
-                    global::Avalonia.Controls.Primitives.FlyoutBase.SetAttachedFlyout((global::Avalonia.Controls.Control)parentElement, AttachedFlyout);
+                    if (AttachedFlyout == global::Avalonia.Controls.Primitives.FlyoutBase.AttachedFlyoutProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.Primitives.FlyoutBase.AttachedFlyoutProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.Primitives.FlyoutBase.SetAttachedFlyout((global::Avalonia.Controls.Control)parentElement, AttachedFlyout);
+                    }
                 }
             }
         }
 
         void INonPhysicalChild.SetParent(object parentElement)
         {
-            var parentType = parentElement?.GetType();
-            if (parentType is not null)
+            if (parentElement is not null)
             {
-                AttachedFlyout = _setParameters.Contains(nameof(AttachedFlyout)) ? AttachedFlyout : global::Avalonia.Controls.Primitives.FlyoutBase.AttachedFlyoutProperty.GetDefaultValue(parentType);
-
                 TryUpdateParent(parentElement);
             }
 
@@ -112,12 +112,12 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public void RemoveFromParent(object parentElement)
         {
-            var parentType = parentElement?.GetType();
-            if (parentType is not null)
+            if (parentElement is not null)
             {
-                AttachedFlyout = global::Avalonia.Controls.Primitives.FlyoutBase.AttachedFlyoutProperty.GetDefaultValue(parentType);
-
-                TryUpdateParent(parentElement);
+                if (_setParameters.Contains(nameof(AttachedFlyout)))
+                {
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.Primitives.FlyoutBase.AttachedFlyoutProperty);
+                }
             }
 
             _parent = null;

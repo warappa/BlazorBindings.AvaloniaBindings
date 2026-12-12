@@ -225,8 +225,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         private global::Avalonia.Controls.Page _parent;
 
-        // Names of the parameters the component was given explicitly; the others fall back to the
-        // attached property's default when attached (a value equal to the CLR default can be intended).
+        // Names of the parameters the component was given explicitly. Only these are applied to and cleared from
+        // the parent: others may be set another way (Attached, attributes) and must stay untouched.
         private readonly HashSet<string> _setParameters = new();
 
         public object TargetElement => _parent;
@@ -300,87 +300,101 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             if (parentElement is not null)
             {
-                if (BackButtonContent == global::Avalonia.Controls.NavigationPage.BackButtonContentProperty.GetDefaultValue(parentElement.GetType()))
+                if (_setParameters.Contains(nameof(BackButtonContent)))
                 {
-                    ((global::Avalonia.Controls.Page)parentElement).ClearValue(global::Avalonia.Controls.NavigationPage.BackButtonContentProperty);
+                    if (BackButtonContent == global::Avalonia.Controls.NavigationPage.BackButtonContentProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.Controls.Page)parentElement).ClearValue(global::Avalonia.Controls.NavigationPage.BackButtonContentProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.NavigationPage.SetBackButtonContent((global::Avalonia.Controls.Page)parentElement, BackButtonContent);
+                    }
                 }
-                else
+                if (_setParameters.Contains(nameof(BarHeightOverride)))
                 {
-                    global::Avalonia.Controls.NavigationPage.SetBackButtonContent((global::Avalonia.Controls.Page)parentElement, BackButtonContent);
+                    if (BarHeightOverride == global::Avalonia.Controls.NavigationPage.BarHeightOverrideProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.Controls.Page)parentElement).ClearValue(global::Avalonia.Controls.NavigationPage.BarHeightOverrideProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.NavigationPage.SetBarHeightOverride((global::Avalonia.Controls.Page)parentElement, BarHeightOverride);
+                    }
                 }
-                if (BarHeightOverride == global::Avalonia.Controls.NavigationPage.BarHeightOverrideProperty.GetDefaultValue(parentElement.GetType()))
+                if (_setParameters.Contains(nameof(BarLayoutBehavior)))
                 {
-                    ((global::Avalonia.Controls.Page)parentElement).ClearValue(global::Avalonia.Controls.NavigationPage.BarHeightOverrideProperty);
+                    if (BarLayoutBehavior == global::Avalonia.Controls.NavigationPage.BarLayoutBehaviorProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.Controls.Page)parentElement).ClearValue(global::Avalonia.Controls.NavigationPage.BarLayoutBehaviorProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.NavigationPage.SetBarLayoutBehavior((global::Avalonia.Controls.Page)parentElement, BarLayoutBehavior);
+                    }
                 }
-                else
+                if (_setParameters.Contains(nameof(BottomCommandBar)))
                 {
-                    global::Avalonia.Controls.NavigationPage.SetBarHeightOverride((global::Avalonia.Controls.Page)parentElement, BarHeightOverride);
+                    if (BottomCommandBar == global::Avalonia.Controls.NavigationPage.BottomCommandBarProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.Controls.Page)parentElement).ClearValue(global::Avalonia.Controls.NavigationPage.BottomCommandBarProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.NavigationPage.SetBottomCommandBar((global::Avalonia.Controls.Page)parentElement, BottomCommandBar);
+                    }
                 }
-                if (BarLayoutBehavior == global::Avalonia.Controls.NavigationPage.BarLayoutBehaviorProperty.GetDefaultValue(parentElement.GetType()))
+                if (_setParameters.Contains(nameof(HasBackButton)))
                 {
-                    ((global::Avalonia.Controls.Page)parentElement).ClearValue(global::Avalonia.Controls.NavigationPage.BarLayoutBehaviorProperty);
+                    if (HasBackButton == global::Avalonia.Controls.NavigationPage.HasBackButtonProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.Controls.Page)parentElement).ClearValue(global::Avalonia.Controls.NavigationPage.HasBackButtonProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.NavigationPage.SetHasBackButton((global::Avalonia.Controls.Page)parentElement, HasBackButton);
+                    }
                 }
-                else
+                if (_setParameters.Contains(nameof(HasNavigationBar)))
                 {
-                    global::Avalonia.Controls.NavigationPage.SetBarLayoutBehavior((global::Avalonia.Controls.Page)parentElement, BarLayoutBehavior);
+                    if (HasNavigationBar == global::Avalonia.Controls.NavigationPage.HasNavigationBarProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.Controls.Page)parentElement).ClearValue(global::Avalonia.Controls.NavigationPage.HasNavigationBarProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.NavigationPage.SetHasNavigationBar((global::Avalonia.Controls.Page)parentElement, HasNavigationBar);
+                    }
                 }
-                if (BottomCommandBar == global::Avalonia.Controls.NavigationPage.BottomCommandBarProperty.GetDefaultValue(parentElement.GetType()))
+                if (_setParameters.Contains(nameof(IsBackButtonEnabled)))
                 {
-                    ((global::Avalonia.Controls.Page)parentElement).ClearValue(global::Avalonia.Controls.NavigationPage.BottomCommandBarProperty);
+                    if (IsBackButtonEnabled == global::Avalonia.Controls.NavigationPage.IsBackButtonEnabledProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.Controls.Page)parentElement).ClearValue(global::Avalonia.Controls.NavigationPage.IsBackButtonEnabledProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.NavigationPage.SetIsBackButtonEnabled((global::Avalonia.Controls.Page)parentElement, IsBackButtonEnabled);
+                    }
                 }
-                else
+                if (_setParameters.Contains(nameof(TopCommandBar)))
                 {
-                    global::Avalonia.Controls.NavigationPage.SetBottomCommandBar((global::Avalonia.Controls.Page)parentElement, BottomCommandBar);
-                }
-                if (HasBackButton == global::Avalonia.Controls.NavigationPage.HasBackButtonProperty.GetDefaultValue(parentElement.GetType()))
-                {
-                    ((global::Avalonia.Controls.Page)parentElement).ClearValue(global::Avalonia.Controls.NavigationPage.HasBackButtonProperty);
-                }
-                else
-                {
-                    global::Avalonia.Controls.NavigationPage.SetHasBackButton((global::Avalonia.Controls.Page)parentElement, HasBackButton);
-                }
-                if (HasNavigationBar == global::Avalonia.Controls.NavigationPage.HasNavigationBarProperty.GetDefaultValue(parentElement.GetType()))
-                {
-                    ((global::Avalonia.Controls.Page)parentElement).ClearValue(global::Avalonia.Controls.NavigationPage.HasNavigationBarProperty);
-                }
-                else
-                {
-                    global::Avalonia.Controls.NavigationPage.SetHasNavigationBar((global::Avalonia.Controls.Page)parentElement, HasNavigationBar);
-                }
-                if (IsBackButtonEnabled == global::Avalonia.Controls.NavigationPage.IsBackButtonEnabledProperty.GetDefaultValue(parentElement.GetType()))
-                {
-                    ((global::Avalonia.Controls.Page)parentElement).ClearValue(global::Avalonia.Controls.NavigationPage.IsBackButtonEnabledProperty);
-                }
-                else
-                {
-                    global::Avalonia.Controls.NavigationPage.SetIsBackButtonEnabled((global::Avalonia.Controls.Page)parentElement, IsBackButtonEnabled);
-                }
-                if (TopCommandBar == global::Avalonia.Controls.NavigationPage.TopCommandBarProperty.GetDefaultValue(parentElement.GetType()))
-                {
-                    ((global::Avalonia.Controls.Page)parentElement).ClearValue(global::Avalonia.Controls.NavigationPage.TopCommandBarProperty);
-                }
-                else
-                {
-                    global::Avalonia.Controls.NavigationPage.SetTopCommandBar((global::Avalonia.Controls.Page)parentElement, TopCommandBar);
+                    if (TopCommandBar == global::Avalonia.Controls.NavigationPage.TopCommandBarProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.Controls.Page)parentElement).ClearValue(global::Avalonia.Controls.NavigationPage.TopCommandBarProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.NavigationPage.SetTopCommandBar((global::Avalonia.Controls.Page)parentElement, TopCommandBar);
+                    }
                 }
             }
         }
 
         void INonPhysicalChild.SetParent(object parentElement)
         {
-            var parentType = parentElement?.GetType();
-            if (parentType is not null)
+            if (parentElement is not null)
             {
-                BackButtonContent = _setParameters.Contains(nameof(BackButtonContent)) ? BackButtonContent : global::Avalonia.Controls.NavigationPage.BackButtonContentProperty.GetDefaultValue(parentType);
-                BarHeightOverride = _setParameters.Contains(nameof(BarHeightOverride)) ? BarHeightOverride : global::Avalonia.Controls.NavigationPage.BarHeightOverrideProperty.GetDefaultValue(parentType);
-                BarLayoutBehavior = _setParameters.Contains(nameof(BarLayoutBehavior)) ? BarLayoutBehavior : global::Avalonia.Controls.NavigationPage.BarLayoutBehaviorProperty.GetDefaultValue(parentType);
-                BottomCommandBar = _setParameters.Contains(nameof(BottomCommandBar)) ? BottomCommandBar : global::Avalonia.Controls.NavigationPage.BottomCommandBarProperty.GetDefaultValue(parentType);
-                HasBackButton = _setParameters.Contains(nameof(HasBackButton)) ? HasBackButton : global::Avalonia.Controls.NavigationPage.HasBackButtonProperty.GetDefaultValue(parentType);
-                HasNavigationBar = _setParameters.Contains(nameof(HasNavigationBar)) ? HasNavigationBar : global::Avalonia.Controls.NavigationPage.HasNavigationBarProperty.GetDefaultValue(parentType);
-                IsBackButtonEnabled = _setParameters.Contains(nameof(IsBackButtonEnabled)) ? IsBackButtonEnabled : global::Avalonia.Controls.NavigationPage.IsBackButtonEnabledProperty.GetDefaultValue(parentType);
-                TopCommandBar = _setParameters.Contains(nameof(TopCommandBar)) ? TopCommandBar : global::Avalonia.Controls.NavigationPage.TopCommandBarProperty.GetDefaultValue(parentType);
-
                 TryUpdateParent(parentElement);
             }
 
@@ -389,19 +403,40 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public void RemoveFromParent(object parentElement)
         {
-            var parentType = parentElement?.GetType();
-            if (parentType is not null)
+            if (parentElement is not null)
             {
-                BackButtonContent = global::Avalonia.Controls.NavigationPage.BackButtonContentProperty.GetDefaultValue(parentType);
-                BarHeightOverride = global::Avalonia.Controls.NavigationPage.BarHeightOverrideProperty.GetDefaultValue(parentType);
-                BarLayoutBehavior = global::Avalonia.Controls.NavigationPage.BarLayoutBehaviorProperty.GetDefaultValue(parentType);
-                BottomCommandBar = global::Avalonia.Controls.NavigationPage.BottomCommandBarProperty.GetDefaultValue(parentType);
-                HasBackButton = global::Avalonia.Controls.NavigationPage.HasBackButtonProperty.GetDefaultValue(parentType);
-                HasNavigationBar = global::Avalonia.Controls.NavigationPage.HasNavigationBarProperty.GetDefaultValue(parentType);
-                IsBackButtonEnabled = global::Avalonia.Controls.NavigationPage.IsBackButtonEnabledProperty.GetDefaultValue(parentType);
-                TopCommandBar = global::Avalonia.Controls.NavigationPage.TopCommandBarProperty.GetDefaultValue(parentType);
-
-                TryUpdateParent(parentElement);
+                if (_setParameters.Contains(nameof(BackButtonContent)))
+                {
+                    ((global::Avalonia.Controls.Page)parentElement).ClearValue(global::Avalonia.Controls.NavigationPage.BackButtonContentProperty);
+                }
+                if (_setParameters.Contains(nameof(BarHeightOverride)))
+                {
+                    ((global::Avalonia.Controls.Page)parentElement).ClearValue(global::Avalonia.Controls.NavigationPage.BarHeightOverrideProperty);
+                }
+                if (_setParameters.Contains(nameof(BarLayoutBehavior)))
+                {
+                    ((global::Avalonia.Controls.Page)parentElement).ClearValue(global::Avalonia.Controls.NavigationPage.BarLayoutBehaviorProperty);
+                }
+                if (_setParameters.Contains(nameof(BottomCommandBar)))
+                {
+                    ((global::Avalonia.Controls.Page)parentElement).ClearValue(global::Avalonia.Controls.NavigationPage.BottomCommandBarProperty);
+                }
+                if (_setParameters.Contains(nameof(HasBackButton)))
+                {
+                    ((global::Avalonia.Controls.Page)parentElement).ClearValue(global::Avalonia.Controls.NavigationPage.HasBackButtonProperty);
+                }
+                if (_setParameters.Contains(nameof(HasNavigationBar)))
+                {
+                    ((global::Avalonia.Controls.Page)parentElement).ClearValue(global::Avalonia.Controls.NavigationPage.HasNavigationBarProperty);
+                }
+                if (_setParameters.Contains(nameof(IsBackButtonEnabled)))
+                {
+                    ((global::Avalonia.Controls.Page)parentElement).ClearValue(global::Avalonia.Controls.NavigationPage.IsBackButtonEnabledProperty);
+                }
+                if (_setParameters.Contains(nameof(TopCommandBar)))
+                {
+                    ((global::Avalonia.Controls.Page)parentElement).ClearValue(global::Avalonia.Controls.NavigationPage.TopCommandBarProperty);
+                }
             }
 
             _parent = null;

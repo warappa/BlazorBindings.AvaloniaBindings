@@ -175,8 +175,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         private global::Avalonia.Controls.Control _parent;
 
-        // Names of the parameters the component was given explicitly; the others fall back to the
-        // attached property's default when attached (a value equal to the CLR default can be intended).
+        // Names of the parameters the component was given explicitly. Only these are applied to and cleared from
+        // the parent: others may be set another way (Attached, attributes) and must stay untouched.
         private readonly HashSet<string> _setParameters = new();
 
         public object TargetElement => _parent;
@@ -238,69 +238,79 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             if (parentElement is not null)
             {
-                if (BaselineOffset == global::Avalonia.Controls.TextBlock.BaselineOffsetProperty.GetDefaultValue(parentElement.GetType()))
+                if (_setParameters.Contains(nameof(BaselineOffset)))
                 {
-                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TextBlock.BaselineOffsetProperty);
+                    if (BaselineOffset == global::Avalonia.Controls.TextBlock.BaselineOffsetProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TextBlock.BaselineOffsetProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.TextBlock.SetBaselineOffset((global::Avalonia.Controls.Control)parentElement, BaselineOffset);
+                    }
                 }
-                else
+                if (_setParameters.Contains(nameof(LineHeight)))
                 {
-                    global::Avalonia.Controls.TextBlock.SetBaselineOffset((global::Avalonia.Controls.Control)parentElement, BaselineOffset);
+                    if (LineHeight == global::Avalonia.Controls.TextBlock.LineHeightProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TextBlock.LineHeightProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.TextBlock.SetLineHeight((global::Avalonia.Controls.Control)parentElement, LineHeight);
+                    }
                 }
-                if (LineHeight == global::Avalonia.Controls.TextBlock.LineHeightProperty.GetDefaultValue(parentElement.GetType()))
+                if (_setParameters.Contains(nameof(MaxLines)))
                 {
-                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TextBlock.LineHeightProperty);
+                    if (MaxLines == global::Avalonia.Controls.TextBlock.MaxLinesProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TextBlock.MaxLinesProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.TextBlock.SetMaxLines((global::Avalonia.Controls.Control)parentElement, MaxLines);
+                    }
                 }
-                else
+                if (_setParameters.Contains(nameof(TextAlignment)))
                 {
-                    global::Avalonia.Controls.TextBlock.SetLineHeight((global::Avalonia.Controls.Control)parentElement, LineHeight);
+                    if (TextAlignment == global::Avalonia.Controls.TextBlock.TextAlignmentProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TextBlock.TextAlignmentProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.TextBlock.SetTextAlignment((global::Avalonia.Controls.Control)parentElement, TextAlignment);
+                    }
                 }
-                if (MaxLines == global::Avalonia.Controls.TextBlock.MaxLinesProperty.GetDefaultValue(parentElement.GetType()))
+                if (_setParameters.Contains(nameof(TextTrimming)))
                 {
-                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TextBlock.MaxLinesProperty);
+                    if (TextTrimming == global::Avalonia.Controls.TextBlock.TextTrimmingProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TextBlock.TextTrimmingProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.TextBlock.SetTextTrimming((global::Avalonia.Controls.Control)parentElement, TextTrimming);
+                    }
                 }
-                else
+                if (_setParameters.Contains(nameof(TextWrapping)))
                 {
-                    global::Avalonia.Controls.TextBlock.SetMaxLines((global::Avalonia.Controls.Control)parentElement, MaxLines);
-                }
-                if (TextAlignment == global::Avalonia.Controls.TextBlock.TextAlignmentProperty.GetDefaultValue(parentElement.GetType()))
-                {
-                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TextBlock.TextAlignmentProperty);
-                }
-                else
-                {
-                    global::Avalonia.Controls.TextBlock.SetTextAlignment((global::Avalonia.Controls.Control)parentElement, TextAlignment);
-                }
-                if (TextTrimming == global::Avalonia.Controls.TextBlock.TextTrimmingProperty.GetDefaultValue(parentElement.GetType()))
-                {
-                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TextBlock.TextTrimmingProperty);
-                }
-                else
-                {
-                    global::Avalonia.Controls.TextBlock.SetTextTrimming((global::Avalonia.Controls.Control)parentElement, TextTrimming);
-                }
-                if (TextWrapping == global::Avalonia.Controls.TextBlock.TextWrappingProperty.GetDefaultValue(parentElement.GetType()))
-                {
-                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TextBlock.TextWrappingProperty);
-                }
-                else
-                {
-                    global::Avalonia.Controls.TextBlock.SetTextWrapping((global::Avalonia.Controls.Control)parentElement, TextWrapping);
+                    if (TextWrapping == global::Avalonia.Controls.TextBlock.TextWrappingProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TextBlock.TextWrappingProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.TextBlock.SetTextWrapping((global::Avalonia.Controls.Control)parentElement, TextWrapping);
+                    }
                 }
             }
         }
 
         void INonPhysicalChild.SetParent(object parentElement)
         {
-            var parentType = parentElement?.GetType();
-            if (parentType is not null)
+            if (parentElement is not null)
             {
-                BaselineOffset = _setParameters.Contains(nameof(BaselineOffset)) ? BaselineOffset : global::Avalonia.Controls.TextBlock.BaselineOffsetProperty.GetDefaultValue(parentType);
-                LineHeight = _setParameters.Contains(nameof(LineHeight)) ? LineHeight : global::Avalonia.Controls.TextBlock.LineHeightProperty.GetDefaultValue(parentType);
-                MaxLines = _setParameters.Contains(nameof(MaxLines)) ? MaxLines : global::Avalonia.Controls.TextBlock.MaxLinesProperty.GetDefaultValue(parentType);
-                TextAlignment = _setParameters.Contains(nameof(TextAlignment)) ? TextAlignment : global::Avalonia.Controls.TextBlock.TextAlignmentProperty.GetDefaultValue(parentType);
-                TextTrimming = _setParameters.Contains(nameof(TextTrimming)) ? TextTrimming : global::Avalonia.Controls.TextBlock.TextTrimmingProperty.GetDefaultValue(parentType);
-                TextWrapping = _setParameters.Contains(nameof(TextWrapping)) ? TextWrapping : global::Avalonia.Controls.TextBlock.TextWrappingProperty.GetDefaultValue(parentType);
-
                 TryUpdateParent(parentElement);
             }
 
@@ -309,17 +319,32 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public void RemoveFromParent(object parentElement)
         {
-            var parentType = parentElement?.GetType();
-            if (parentType is not null)
+            if (parentElement is not null)
             {
-                BaselineOffset = global::Avalonia.Controls.TextBlock.BaselineOffsetProperty.GetDefaultValue(parentType);
-                LineHeight = global::Avalonia.Controls.TextBlock.LineHeightProperty.GetDefaultValue(parentType);
-                MaxLines = global::Avalonia.Controls.TextBlock.MaxLinesProperty.GetDefaultValue(parentType);
-                TextAlignment = global::Avalonia.Controls.TextBlock.TextAlignmentProperty.GetDefaultValue(parentType);
-                TextTrimming = global::Avalonia.Controls.TextBlock.TextTrimmingProperty.GetDefaultValue(parentType);
-                TextWrapping = global::Avalonia.Controls.TextBlock.TextWrappingProperty.GetDefaultValue(parentType);
-
-                TryUpdateParent(parentElement);
+                if (_setParameters.Contains(nameof(BaselineOffset)))
+                {
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TextBlock.BaselineOffsetProperty);
+                }
+                if (_setParameters.Contains(nameof(LineHeight)))
+                {
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TextBlock.LineHeightProperty);
+                }
+                if (_setParameters.Contains(nameof(MaxLines)))
+                {
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TextBlock.MaxLinesProperty);
+                }
+                if (_setParameters.Contains(nameof(TextAlignment)))
+                {
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TextBlock.TextAlignmentProperty);
+                }
+                if (_setParameters.Contains(nameof(TextTrimming)))
+                {
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TextBlock.TextTrimmingProperty);
+                }
+                if (_setParameters.Contains(nameof(TextWrapping)))
+                {
+                    ((global::Avalonia.Controls.Control)parentElement).ClearValue(global::Avalonia.Controls.TextBlock.TextWrappingProperty);
+                }
             }
 
             _parent = null;

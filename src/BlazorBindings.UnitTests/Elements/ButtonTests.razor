@@ -149,6 +149,29 @@
     }
 
     [AvaloniaTest]
+    public async Task ToolTipAttachmentWithoutContentKeepsTipFromAttribute()
+    {
+        // Regression: detaching an attachment cleared ToolTip.Tip even though the attachment didn't set it.
+        var attached = true;
+        var button = await Render<AC.Button>(
+            @<Button ToolTip.Tip="Close">
+                @if (attached)
+                {
+                    <ToolTip_Attachment Placement="AC.PlacementMode.Bottom" />
+                }
+            </Button>);
+
+        Assert.That(AC.ToolTip.GetTip(button), Is.EqualTo("Close"));
+        Assert.That(AC.ToolTip.GetPlacement(button), Is.EqualTo(AC.PlacementMode.Bottom));
+
+        attached = false;
+        StateHasChanged();
+
+        Assert.That(AC.ToolTip.GetTip(button), Is.EqualTo("Close"));
+        Assert.That(AC.ToolTip.GetPlacement(button), Is.EqualTo(AC.ToolTip.PlacementProperty.GetDefaultValue(typeof(AC.Button))));
+    }
+
+    [AvaloniaTest]
     public async Task ToolTipChildContentTakesPrecedenceOverAttribute()
     {
         var button = await Render<AC.Button>(

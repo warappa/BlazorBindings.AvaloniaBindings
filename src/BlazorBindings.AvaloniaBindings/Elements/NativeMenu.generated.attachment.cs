@@ -44,8 +44,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         private global::Avalonia.AvaloniaObject _parent;
 
-        // Names of the parameters the component was given explicitly; the others fall back to the
-        // attached property's default when attached (a value equal to the CLR default can be intended).
+        // Names of the parameters the component was given explicitly. Only these are applied to and cleared from
+        // the parent: others may be set another way (Attached, attributes) and must stay untouched.
         private readonly HashSet<string> _setParameters = new();
 
         public object TargetElement => _parent;
@@ -77,24 +77,24 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         {
             if (parentElement is not null)
             {
-                if (Menu == global::Avalonia.Controls.NativeMenu.MenuProperty.GetDefaultValue(parentElement.GetType()))
+                if (_setParameters.Contains(nameof(Menu)))
                 {
-                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.NativeMenu.MenuProperty);
-                }
-                else
-                {
-                    global::Avalonia.Controls.NativeMenu.SetMenu((global::Avalonia.AvaloniaObject)parentElement, Menu);
+                    if (Menu == global::Avalonia.Controls.NativeMenu.MenuProperty.GetDefaultValue(parentElement.GetType()))
+                    {
+                        ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.NativeMenu.MenuProperty);
+                    }
+                    else
+                    {
+                        global::Avalonia.Controls.NativeMenu.SetMenu((global::Avalonia.AvaloniaObject)parentElement, Menu);
+                    }
                 }
             }
         }
 
         void INonPhysicalChild.SetParent(object parentElement)
         {
-            var parentType = parentElement?.GetType();
-            if (parentType is not null)
+            if (parentElement is not null)
             {
-                Menu = _setParameters.Contains(nameof(Menu)) ? Menu : global::Avalonia.Controls.NativeMenu.MenuProperty.GetDefaultValue(parentType);
-
                 TryUpdateParent(parentElement);
             }
 
@@ -103,12 +103,12 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public void RemoveFromParent(object parentElement)
         {
-            var parentType = parentElement?.GetType();
-            if (parentType is not null)
+            if (parentElement is not null)
             {
-                Menu = global::Avalonia.Controls.NativeMenu.MenuProperty.GetDefaultValue(parentType);
-
-                TryUpdateParent(parentElement);
+                if (_setParameters.Contains(nameof(Menu)))
+                {
+                    ((global::Avalonia.AvaloniaObject)parentElement).ClearValue(global::Avalonia.Controls.NativeMenu.MenuProperty);
+                }
             }
 
             _parent = null;
