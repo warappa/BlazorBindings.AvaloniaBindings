@@ -124,6 +124,42 @@
     }
 
     [AvaloniaTest]
+    public async Task ToolTipViaAttribute()
+    {
+        // Regression: Tip="..." threw "doesn't recognize parameter 'Tip'"; it must work like child content.
+        var tip = "Close";
+        var attached = true;
+        var button = await Render<AC.Button>(
+            @<Button>
+                @if (attached)
+                {
+                    <ToolTip_Attachment Tip="tip" />
+                }
+            </Button>);
+
+        Assert.That(AC.ToolTip.GetTip(button), Is.EqualTo("Close"));
+
+        tip = "Open";
+        StateHasChanged();
+        Assert.That(AC.ToolTip.GetTip(button), Is.EqualTo("Open"));
+
+        attached = false;
+        StateHasChanged();
+        Assert.That(AC.ToolTip.GetTip(button), Is.Null);
+    }
+
+    [AvaloniaTest]
+    public async Task ToolTipChildContentTakesPrecedenceOverAttribute()
+    {
+        var button = await Render<AC.Button>(
+            @<Button>
+                <ToolTip_Attachment Tip="@("Attribute")">@("Child")</ToolTip_Attachment>
+            </Button>);
+
+        Assert.That(AC.ToolTip.GetTip(button), Is.EqualTo("Child"));
+    }
+
+    [AvaloniaTest]
     public async Task TextInOtherContentProperty()
     {
         var page = await Render<AC.ContentPage>(

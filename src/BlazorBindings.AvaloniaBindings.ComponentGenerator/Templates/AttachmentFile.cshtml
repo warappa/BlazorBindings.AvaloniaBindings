@@ -9,6 +9,7 @@
     var properties = Model.Properties.Where(p => !p.IsHidden).ToList();
     var valueProperties = Model.Properties.Where(p => !p.IsRenderFragment).ToList();
     var contentProperties = Model.Properties.Where(p => p.IsRenderFragment).ToList();
+    var contentValueProperties = contentProperties.Where(p => p.ContentValueName is not null).ToList();
 }
 @Model.Header
 @if (!Model.Usings.IsEmpty)
@@ -94,6 +95,20 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 <text>        [Parameter] public @property.Type @property.Name { get; set; }
 
 </text>
+        if (property.ContentValueName is not null)
+        {
+            if (property.XmlDoc?.Summary is { } valueSummary)
+            {<text>        /// <summary>
+        /// @valueSummary
+        /// </summary>
+        /// <remarks>
+        /// A value for the content, as an alternative to <see cref="@property.Name" />, which takes precedence.
+        /// </remarks>
+</text>}
+<text>        [Parameter] public @property.ContentValueType @property.ContentValueName { get; set; }
+
+</text>
+        }
     }
 <text>        private @Model.ParentType _parent;
 
@@ -121,6 +136,16 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         }
                         break;
 </text>
+        if (property.ContentValueName is not null)
+        {
+<text>                    case nameof(@property.ContentValueName):
+                        if (!Equals(@property.ContentValueName, value))
+                        {
+                            @property.ContentValueName = (@property.ContentValueType)value;
+                        }
+                        break;
+</text>
+        }
     }
 <text>                    default:
                         throw new NotImplementedException($"{GetType().FullName} doesn't recognize parameter '{parameterValue.Name}'");
@@ -128,7 +153,12 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             }
 
             TryUpdateParent(_parent);
-            return base.SetParametersAsync(ParameterView.Empty);
+</text>
+    if (contentValueProperties.Count > 0)
+    {
+@:            TryUpdateParentContentValues(_parent);
+    }
+<text>            return base.SetParametersAsync(ParameterView.Empty);
         }
 
         private void TryUpdateParent(object parentElement)
@@ -150,7 +180,37 @@ namespace BlazorBindings.AvaloniaBindings.Elements
     }
 <text>            }
         }
-
+</text>
+    if (contentValueProperties.Count > 0)
+    {
+<text>
+        // Content values apply only without content markup (ChildContent takes precedence) and only while attached:
+        // RemoveFromParent clears the content.
+        private void TryUpdateParentContentValues(object parentElement)
+        {
+            if (parentElement is not null)
+            {
+</text>
+        foreach (var property in contentValueProperties)
+        {
+<text>                if (@property.Name is null && _setParameters.Contains(nameof(@property.ContentValueName)))
+                {
+                    if (@property.ContentValueName is null)
+                    {
+                        ((@property.ClearValueHostType)parentElement).ClearValue(@property.AvaloniaField);
+                    }
+                    else
+                    {
+                        @(Model.AvaloniaType).Set@(property.AvaloniaName)((@property.HostType)parentElement, @property.ContentValueName);
+                    }
+                }
+</text>
+        }
+<text>            }
+        }
+</text>
+    }
+<text>
         void INonPhysicalChild.SetParent(object parentElement)
         {
             var parentType = parentElement?.GetType();
@@ -163,7 +223,12 @@ namespace BlazorBindings.AvaloniaBindings.Elements
     }
 <text>
                 TryUpdateParent(parentElement);
-            }
+</text>
+    if (contentValueProperties.Count > 0)
+    {
+@:                TryUpdateParentContentValues(parentElement);
+    }
+<text>            }
 
             _parent = (@Model.ParentType)parentElement;
         }

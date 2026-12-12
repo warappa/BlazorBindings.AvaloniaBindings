@@ -13,6 +13,9 @@ namespace BlazorBindings.AvaloniaBindings.ComponentGenerator.Model;
 // ClearValueHostType: The type to cast to for <c>ClearValue</c> (<c>AvaloniaObject</c> for interface hosts).
 // ExtensionHostType: The component type the extension method extends.
 // ConvertedValue: Converts the registry's <c>object value</c> to the attached property's type.
+// ContentValueName: For a content property rendered from <c>ChildContent</c>: the name of the additional value
+//     parameter (the attached property's name, e.g. <c>Tip</c>), so <c>Tip="@value"</c> works like child content.
+// ContentValueType: The type of that value parameter (the attached property's type).
 public sealed record AttachedPropertyModel(
     bool IsHidden,
     XmlDocModel? XmlDoc,
@@ -25,4 +28,6 @@ public sealed record AttachedPropertyModel(
     string HostType,
     string ClearValueHostType,
     string ExtensionHostType,
-    string ConvertedValue);
+    string ConvertedValue,
+    string? ContentValueName,
+    string? ContentValueType);
