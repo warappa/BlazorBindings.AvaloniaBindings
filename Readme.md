@@ -137,7 +137,7 @@ Put a `NavigationPage` into your app, e.g. as the root component, and navigate w
 ## 🧩 Components Inside XAML Views
 `BlazorHost` is an Avalonia control that renders a Blazor component, so existing XAML apps can adopt Blazor one view
 at a time (runnable example: [`samples/XamlHosting`](samples/XamlHosting), a XAML MVVM app
-with one Razor page, a Razor status bar and a ViewLocator):
+with one Razor page, a Razor status bar, a ViewLocator and two of its own controls, code-only and XAML, wrapped in same-project mode):
 
 ```xml
 <UserControl xmlns:bb="using:BlazorBindings.AvaloniaBindings"
@@ -252,7 +252,7 @@ Just build. A source generator (`BlazorBindings.AvaloniaBindings.ComponentGenera
 ```
 
 ### ✍️ Blazorize Your Own Avalonia Controls
-If you use **3rd party Avalonia controls** or have **self-made Avalonia controls**, the easiest way is to **generate** their wrappers with the component generator, a source generator included in the `BlazorBindings.AvaloniaBindings` package: register them with `[assembly: GenerateComponent(typeof(MyControl))]` in your project and build. If the controls and the `.razor` pages that use them are in the same project, also set `<BlazorBindingsWrappersBeforeCompile>true</BlazorBindingsWrappersBeforeCompile>`. Step-by-step instructions (also usable by AI coding agents - copy the folder into your repository's `.agents/skills/`) are in [docs/skills/create-avalonia-blazorbinding](docs/skills/create-avalonia-blazorbinding/SKILL.md).
+If you use **3rd party Avalonia controls** or have **self-made Avalonia controls**, the easiest way is to **generate** their wrappers with the component generator, a source generator included in the `BlazorBindings.AvaloniaBindings` package: register them with `[assembly: GenerateComponent(typeof(MyControl))]` in your project and build. If the controls and the `.razor` pages that use them are in the same project, also set `<BlazorBindingsWrappersBeforeCompile>true</BlazorBindingsWrappersBeforeCompile>` (example: `TodoProgress` and the XAML `UserControl` `EmptyState` in [`samples/XamlHosting`](samples/XamlHosting)). Step-by-step instructions (also usable by AI coding agents - copy the folder into your repository's `.agents/skills/`) are in [docs/skills/create-avalonia-blazorbinding](docs/skills/create-avalonia-blazorbinding/SKILL.md).
 
 You can also write a Blazor wrapper class yourself **by hand**:
 
