@@ -1,0 +1,52 @@
+@inherits ElementTestBase
+
+@code
+{
+    private readonly List<string> _items = ["A", "B", "C"];
+
+    // DataGrid only processes selection once it has its theme and is laid out in a window, as in an app.
+    private async Task<AC.DataGrid> RenderInWindow(RenderFragment fragment)
+    {
+        var app = (TestApplication)Avalonia.Application.Current!;
+        var themeUri = new Uri("avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml");
+        if (!app.Styles.OfType<Avalonia.Markup.Xaml.Styling.StyleInclude>().Any(s => s.Source == themeUri))
+            app.Styles.Add(new Avalonia.Markup.Xaml.Styling.StyleInclude(themeUri) { Source = themeUri });
+
+        app.Window = new AC.Window { Width = 400, Height = 300 };
+        var dataGrid = await Render<AC.DataGrid>(fragment);
+        app.Window.Show();
+        dataGrid.UpdateLayout();
+        return dataGrid;
+    }
+
+    [AvaloniaTest]
+    public async Task BindSelectedItem_ReadsAndWritesSelection()
+    {
+        string? selected = "B";
+        var dataGrid = await RenderInWindow(@<DataGrid T="string" ItemsSource="_items" @bind-SelectedItem="selected" />);
+
+        Assert.That(dataGrid.SelectedItem, Is.EqualTo("B"));
+
+        dataGrid.SelectedItem = "C";
+        Assert.That(selected, Is.EqualTo("C"));
+
+        selected = "A";
+        StateHasChanged();
+        Assert.That(dataGrid.SelectedItem, Is.EqualTo("A"));
+    }
+
+    [AvaloniaTest]
+    public async Task BindSelectedIndex_ReadsAndWritesSelection()
+    {
+        int selectedIndex = 1;
+        var dataGrid = await RenderInWindow(@<DataGrid T="string" ItemsSource="_items" @bind-SelectedIndex="selectedIndex" />);
+
+        Assert.That(dataGrid.SelectedIndex, Is.EqualTo(1));
+
+        dataGrid.SelectedIndex = 2;
+        Assert.That(selectedIndex, Is.EqualTo(2));
+
+        dataGrid.SelectedItem = null;
+        Assert.That(selectedIndex, Is.EqualTo(-1));
+    }
+}

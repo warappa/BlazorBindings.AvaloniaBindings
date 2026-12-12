@@ -12,8 +12,7 @@
                   CanUserResizeColumns="true"
                   CanUserSortColumns="true"
                   GridLinesVisibility="AC.DataGridGridLinesVisibility.Horizontal"
-                  SelectedItem="selected"
-                  OnSelectionChanged="e => selected = e.AddedItems.OfType<Person>().FirstOrDefault()" />
+                  @bind-SelectedItem="selected" />
 
         <Label Grid.Row="2" Margin="new(0, 8, 0, 0)">Selected: @(selected?.Name ?? "(none)")</Label>
     </Grid>

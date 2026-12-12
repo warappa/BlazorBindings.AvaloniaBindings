@@ -1,0 +1,109 @@
+@inherits ElementTestBase
+
+@* Templates that build a single control: ItemsControl.ItemsPanel (ITemplate<Panel>) and GridSplitter.PreviewContent (ITemplate<Control>). *@
+
+@code
+{
+    [AvaloniaTest]
+    public async Task ItemsPanelTemplateCreatesNewPanelEachTime()
+    {
+        var itemsControl = await Render<AC.ItemsControl>(
+            @<ItemsControl T="string">
+                <ItemsPanel>
+                    <WrapPanel />
+                </ItemsPanel>
+            </ItemsControl>);
+
+        var panel1 = itemsControl.ItemsPanel.Build();
+        var panel2 = itemsControl.ItemsPanel.Build();
+
+        Assert.That(panel1, Is.InstanceOf<AC.WrapPanel>());
+        Assert.That(panel2, Is.InstanceOf<AC.WrapPanel>());
+        Assert.That(panel2, Is.Not.SameAs(panel1));
+    }
+
+    [AvaloniaTest]
+    public async Task ItemsPanelUpdatesWhenOwnerRerenders()
+    {
+        var orientation = Avalonia.Layout.Orientation.Horizontal;
+        var itemsControl = await Render<AC.ItemsControl>(
+            @<ItemsControl T="string">
+                <ItemsPanel>
+                    <WrapPanel Orientation="orientation" />
+                </ItemsPanel>
+            </ItemsControl>);
+
+        var panel = (AC.WrapPanel)itemsControl.ItemsPanel.Build()!;
+        Assert.That(panel.Orientation, Is.EqualTo(Avalonia.Layout.Orientation.Horizontal));
+
+        orientation = Avalonia.Layout.Orientation.Vertical;
+        StateHasChanged();
+
+        Assert.That(panel.Orientation, Is.EqualTo(Avalonia.Layout.Orientation.Vertical));
+    }
+
+    [AvaloniaTest]
+    public async Task ItemsPanelIsUsedByItemsPresenter()
+    {
+        var items = new[] { "A", "B", "C" };
+        var itemsControl = await Render<AC.ItemsControl>(
+            @<ItemsControl T="string" ItemsSource="items">
+                <ItemsPanel>
+                    <WrapPanel />
+                </ItemsPanel>
+            </ItemsControl>);
+
+        itemsControl.ApplyTemplate();
+        itemsControl.Presenter?.ApplyTemplate();
+        Assert.That(itemsControl.ItemsPanelRoot, Is.InstanceOf<AC.WrapPanel>());
+    }
+
+    [AvaloniaTest]
+    public async Task ItemsPanelOfAnotherTypeReplacesThePanel()
+    {
+        var items = new[] { "A", "B", "C" };
+        var wrap = true;
+        var itemsControl = await Render<AC.ItemsControl>(
+            @<ItemsControl T="string" ItemsSource="items">
+                <ItemsPanel>
+                    @if (wrap)
+                    {
+                        <WrapPanel />
+                    }
+                    else
+                    {
+                        <StackPanel />
+                    }
+                </ItemsPanel>
+            </ItemsControl>);
+
+        itemsControl.ApplyTemplate();
+        itemsControl.Presenter?.ApplyTemplate();
+        Assert.That(itemsControl.ItemsPanelRoot, Is.InstanceOf<AC.WrapPanel>());
+
+        wrap = false;
+        StateHasChanged();
+        itemsControl.Presenter?.ApplyTemplate();
+
+        Assert.That(itemsControl.ItemsPanelRoot, Is.InstanceOf<AC.StackPanel>());
+        Assert.That(itemsControl.ItemsPanelRoot!.Children, Has.Count.EqualTo(3));
+    }
+
+    [AvaloniaTest]
+    public async Task GridSplitterPreviewContentCreatesNewControlEachTime()
+    {
+        var splitter = await Render<AC.GridSplitter>(
+            @<GridSplitter>
+                <PreviewContent>
+                    <Border Background="Avalonia.Media.Brushes.Red" />
+                </PreviewContent>
+            </GridSplitter>);
+
+        var preview1 = splitter.PreviewContent.Build();
+        var preview2 = splitter.PreviewContent.Build();
+
+        Assert.That(preview1, Is.InstanceOf<AC.Border>());
+        Assert.That(((AC.Border)preview1).Background, Is.EqualTo(Avalonia.Media.Brushes.Red));
+        Assert.That(preview2, Is.Not.SameAs(preview1));
+    }
+}
