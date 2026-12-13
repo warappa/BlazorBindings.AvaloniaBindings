@@ -24,7 +24,7 @@ As Avalonia is **cross-platform**, this
 And as this library builds on-top of the same foundation as the regular Blazor implementation, **Visual Studio's  🪄 IntelliSense works out-of-the-box**!
 
 ## 📋 Requirements
-- **.NET 10** (earlier releases targeted .NET 8)
+- **.NET 11** with C# 15 (earlier releases targeted .NET 10 and .NET 8)
 - **Avalonia 12** (for Avalonia 11.3 use the `avalonia-11` branch)
 
 ## 📥 Installation

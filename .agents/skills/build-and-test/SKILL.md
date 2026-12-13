@@ -25,7 +25,7 @@ warnings instead of suppressing them. If a suppression is truly justified, scope
 
 ### Only a newer .NET installed?
 
-Projects target `net10.0`. If `dotnet --list-runtimes` shows no `Microsoft.NETCore.App 10.*` but a newer
+Projects target `net11.0`. If `dotnet --list-runtimes` shows no `Microsoft.NETCore.App 11.*` but a newer
 major version, tests fail with "framework not found". Prefix test/run commands:
 
 ```sh
@@ -100,7 +100,7 @@ Results land in `src/BlazorBindings.UnitTests/TestResults/<guid>/coverage.cobert
 | Symptom | Likely cause |
 |---|---|
 | `Application not initialized - did you use [AvaloniaTest]?` | Rendering test uses `[Test]` instead of `[AvaloniaTest]` |
-| `You must install or update .NET to run this application` | Missing net10 runtime, see roll-forward above |
+| `You must install or update .NET to run this application` | Missing net11 runtime, see roll-forward above |
 | `BBAG001` / compile errors in generated code after editing `AttributeInfo.cs` | Invalid or duplicate registration, see skill `add-avalonia-control` |
 | CI step "Check generated wrappers are up to date" fails | `Elements/**/*.generated*.cs` changes weren't committed: build locally and commit them |
 | Flaky UI assertions | Missing `StateHasChanged()` or `Dispatcher.UIThread.RunJobs()` after state changes |

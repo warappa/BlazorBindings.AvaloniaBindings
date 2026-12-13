@@ -10,7 +10,7 @@ For more information, see the [.NET Foundation Code of Conduct](https://dotnetfo
 
 ## Prerequisites
 
-- [.NET 10 SDK](https://get.dot.net/) or newer
+- [.NET 11 SDK](https://get.dot.net/) or newer (C# 15: union parameters)
 - Any IDE with .NET support (Visual Studio, Rider, VS Code with C# Dev Kit), or just the command line
 
 ## Building and testing
@@ -21,7 +21,7 @@ dotnet build BlazorBindings.AvaloniaBindings.sln -c Release --no-restore
 dotnet test src/BlazorBindings.UnitTests -c Release --no-build
 ```
 
-If you only have a newer .NET runtime than .NET 10 installed, run tests and apps with `DOTNET_ROLL_FORWARD=Major`.
+If you only have a newer .NET runtime than .NET 11 installed, run tests and apps with `DOTNET_ROLL_FORWARD=Major`.
 
 The solution builds with **zero warnings**. Please keep it that way.
 
