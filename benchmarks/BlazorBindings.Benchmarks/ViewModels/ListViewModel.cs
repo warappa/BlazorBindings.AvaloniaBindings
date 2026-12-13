@@ -23,4 +23,7 @@ public sealed class ListViewModel : ObservableObject
 
     /// <summary>The same rows, rotated by one: every row moves.</summary>
     public void Rotate() => Rows = [.. Rows.Skip(1), Rows[0]];
+
+    /// <summary>The same rows in reverse order (a sort toggle): almost every row moves.</summary>
+    public void Reverse() => Rows = [.. Rows.Reverse()];
 }
