@@ -144,3 +144,7 @@ Verified by decompiling `Microsoft.AspNetCore.Components` 11.0.0 (`ChangeDetecti
 | Step | Branch / commit | Result |
 |---|---|---|
 | 1. One render per event (`DataContextComponent` implements `IHandleEvent`) | `bugfixes/redundant-rerenders` `86466a07` | tests: renders once, local-state handlers and async handlers still render |
+| 2. Echoed change events dropped (generator template, 19 two-way handlers in 15 components) | `bugfixes/redundant-rerenders` `2e89c9f1` | tests: parameter value, user edit, normalizing handler, sync PropertyChanged |
+| Measured: fixes 1+2 (headless, same benchmark) | | keystroke 17.3 → 13.3 ms (1115 → 583 KB), back to board 252 → 221 ms, reload 136 → 124 ms, scrolling unchanged; app's full check tier green |
+| Target .NET 11 / C# 15 | `features/union-parameters` `49fc70e1` | builds and tests unchanged |
+| 3. `ParameterEquality.AreEqual` in generated components and attachments | `features/union-parameters` `61f8ccb1` | tests: equal new grid definitions, dash list, transform and brush keep the native instance; changes still apply |
