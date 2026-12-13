@@ -202,8 +202,16 @@ name string for every adapter), `RenderFragment` closures.
 
 | Change | Branch | Effect |
 |---|---|---|
-| Render a template item's content before its root is returned (the item is passed to `AddTemplateRoot`) | `experiments/template-content-before-attach` `ae5c9f77` (kept, not merged) | triple notifications gone, theme notifications 6162 → 4952 per navigation; **time unchanged** (238/242/241 vs 241/250/239 ms) |
+| Render a template item's content before its root is returned (the item is passed to `AddTemplateRoot`) | `bugfixes/template-content-before-attach` `643a959e` (merged as a correctness fix, see below) | triple notifications gone, theme notifications 6162 → 4952 per navigation; **time unchanged** (238/242/241 vs 241/250/239 ms) |
 | Skip an unchanged `class` attribute (like every other parameter) and diff classes without LINQ; build the adapter's debug name only when read | `bugfixes/render-allocations` | allocation per back 71.6 → 68.6 MB, reload 34.7 → 31.8 MB; **time unchanged** |
+
+**The template change is a correctness fix, not a speed-up** (maintainer, 2026-12-13). Before it,
+`IDataTemplate.Build(item)` broke Avalonia's contract: it returned an empty root, so a template built without
+being attached (measured, a drag preview, hosted by another control) stayed empty, and attach-time work
+(`AttachedToVisualTree`, `Loaded`, transitions, resource lookups) ran more often than with a XAML template. The
+`class` change is a consistency fix too: a class added in code was removed whenever the parent re-rendered for
+an unrelated reason; now, like every other parameter and like web Blazor's DOM diff, the attribute is applied
+only when it changes. Only the lazy adapter name is purely an allocation change.
 
 **Attribution.** The Avalonia work is about the same in both (same controls, same styles; the extra template
 wrappers and notifications cost no measurable time once removed). What is left is Blazor's render pipeline
@@ -241,7 +249,8 @@ design) or not rebuilding the page on navigation (keeping the page alive, an app
 | 5a. BBAR002 also for generic components (`TypeInference.Create…` calls instead of `TypeCheck`) | `features/union-parameters` | found in the app: two `Margin="new(...)"` on `ItemsControl` threw at runtime; analyzer test added |
 | Measured: steps 1–5 in the app (headless, same benchmark, two runs) | | keystroke on the board 13.3 → 5.6 ms (583 → 283 KB; XAML 4.5 ms), keystroke on a form 4.6 → 3.1 ms, scroll 5.3 → 4.4 ms (= XAML), back to board 221 → 225 ms (unchanged; XAML 184 ms), reload 124 → 122 ms; app migration: 484 attributes, all found by BBAR002; app's full check tier green |
 | Follow-up: skip re-rendering leaf element components whose parameters did not change | (app investigation) | profile first; navigation back to the board is now the largest gap to XAML |
-| Navigation back to the board: gap attributed (Blazor render pipeline, about 28 ms of 225 ms), see above | (app investigation) | template-before-attach experiment kept on its branch (no gain); allocation fixes below |
+| Navigation back to the board: gap attributed (Blazor render pipeline, about 28 ms of 225 ms), see above | (app investigation) | fixes 6 and 7 below; neither changes the time |
+| 7. Data template item rendered before its root is returned (`IDataTemplate.Build` returns the finished item) | `bugfixes/template-content-before-attach` `643a959e` | test: a template built without attaching has its content; no triple attach in the app |
 | 6. Unchanged `class` attribute not applied again; class difference without LINQ; adapter debug name built when read | `bugfixes/render-allocations` | test: a class added in code stays until the attribute changes; back to board 71.6 → 68.6 MB, time unchanged; 350 tests |
 
 Note for app migrations: a repack with the same version (0.2.0) does not re-run the analyzer in an
