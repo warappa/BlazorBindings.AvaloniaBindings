@@ -24,6 +24,7 @@ internal class DataTemplateItemsComponent<TControl, TItem> : NativeControlCompon
                 builder.AddAttribute(5, nameof(DataTemplateItemComponent<TItem>.ContentView), itemRoot);
                 builder.AddAttribute(6, nameof(DataTemplateItemComponent<TItem>.Template), Template);
                 builder.AddAttribute(7, nameof(DataTemplateItemComponent<TItem>.ParentRenderVersion), _parentRenderVersion);
+                builder.AddAttribute(8, nameof(DataTemplateItemComponent<TItem>.InitialItem), _initialItems.GetValueOrDefault(itemRoot));
                 builder.CloseComponent();
             }));
 
@@ -52,11 +53,21 @@ internal class DataTemplateItemsComponent<TControl, TItem> : NativeControlCompon
     private readonly HashSet<AvaloniaContentView> _attachedRoots = [];
     private bool _releaseScheduled;
 
-    public AvaloniaContentView AddTemplateRoot()
+    // The item Avalonia built each root for. The root inherits it as DataContext only once it is attached, so this is
+    // what the content is rendered for before that.
+    private readonly Dictionary<AvaloniaContentView, object?> _initialItems = [];
+
+    /// <summary>
+    /// Creates the root of one item and renders the item's content into it before returning, so Avalonia attaches a
+    /// complete item to the tree, as with a XAML data template, instead of an empty root that is filled once it is live
+    /// (each control of the item attached to the live tree on its own, and a second layout pass).
+    /// </summary>
+    public AvaloniaContentView AddTemplateRoot(object? item)
     {
         var templateRoot = new AvaloniaContentView();
         templateRoot.PropertyChanged += OnTemplateRootPropertyChanged;
         _itemRoots.Add(templateRoot);
+        _initialItems[templateRoot] = item;
         StateHasChanged();
         return templateRoot;
     }
@@ -90,6 +101,7 @@ internal class DataTemplateItemsComponent<TControl, TItem> : NativeControlCompon
 
             root.PropertyChanged -= OnTemplateRootPropertyChanged;
             _attachedRoots.Remove(root);
+            _initialItems.Remove(root);
             return true;
         });
 
@@ -103,7 +115,7 @@ internal class DataTemplateItemsComponent<TControl, TItem> : NativeControlCompon
             throw new InvalidOperationException($"{GetType().Name} requires a parent element of type {typeof(TControl).Name}.");
 
         var dataTemplate = new AC.Templates.FuncDataTemplate(typeof(TItem),
-            (item, namescope) => (AC.Control)AddTemplateRoot());
+            (item, namescope) => (AC.Control)AddTemplateRoot(item));
         SetDataTemplateAction(parent, dataTemplate);
     }
 

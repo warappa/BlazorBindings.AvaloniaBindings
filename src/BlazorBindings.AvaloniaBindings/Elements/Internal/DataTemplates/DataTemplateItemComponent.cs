@@ -18,6 +18,10 @@ internal class DataTemplateItemComponent<TItem> : ComponentBase, IDisposable
 
     [Parameter] public int ParentRenderVersion { get; set; }
 
+    // The item the template root was built for, rendered until the root inherits its DataContext (see
+    // DataTemplateItemsComponent.AddTemplateRoot).
+    [Parameter] public object? InitialItem { get; set; }
+
     public override Task SetParametersAsync(ParameterView parameters)
     {
         foreach (var parValue in parameters)
@@ -37,12 +41,17 @@ internal class DataTemplateItemComponent<TItem> : ComponentBase, IDisposable
                     }
                     break;
 
+                case nameof(InitialItem):
+                    InitialItem = parValue.Value;
+                    _item ??= InitialItem;
+                    break;
+
                 case nameof(ContentView):
                     if (ContentView is null)
                     {
                         var contentView = (AvaloniaContentView)parValue.Value;
                         ContentView = contentView;
-                        _item = contentView.DataContext;
+                        _item = contentView.DataContext ?? _item;
                         contentView.DataContextChanged += OnDataContextChanged;
                     }
                     else if (ContentView != parValue.Value)
