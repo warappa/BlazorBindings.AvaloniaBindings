@@ -54,6 +54,17 @@ public class ElementManager
         }
     }
 
+    public virtual void MoveChildElement(IElementHandler parentHandler, IElementHandler childHandler, int oldPhysicalSiblingIndex, int newPhysicalSiblingIndex)
+    {
+        if (childHandler is INonPhysicalChild)
+            throw new NotSupportedException("NonPhysicalChild elements have no position to move.");
+
+        if (parentHandler is not IContainerElementHandler container)
+            throw new InvalidOperationException($"Handler of type '{parentHandler.GetType().FullName}' does not support moving child elements.");
+
+        container.MoveChild(childHandler.TargetElement, oldPhysicalSiblingIndex, newPhysicalSiblingIndex);
+    }
+
     public virtual void ReplaceChildElement(IElementHandler parentHandler, IElementHandler oldChild, IElementHandler newChild, int physicalSiblingIndex)
     {
         if (oldChild is INonPhysicalChild || newChild is INonPhysicalChild)
