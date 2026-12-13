@@ -179,3 +179,9 @@ Verified by decompiling `Microsoft.AspNetCore.Components` 11.0.0 (`ChangeDetecti
 | 3. `ParameterEquality.AreEqual` in generated components and attachments | `features/union-parameters` `61f8ccb1` | tests: equal new grid definitions, dash list, transform and brush keep the native instance; changes still apply |
 | 4. Union parameters: 23 `*Value` unions (`string` + native type) in `Values/`, generator maps 85 parameters in 40 components; markup of tests and samples migrated (breaking) | `features/union-parameters` | tests: string form parsed, native value kept, null not set, unchanged string not applied again, target-typed `new(...)` |
 | 5. Analyzer BBAR002 (error: invalid string form or C# without `@`), BBAR003 (info: constant object can be a string), BBAR004 (warning: new transitions/flyout/context menu/data template in markup) | `features/union-parameters` | 35 analyzer tests; full solution builds with 0 warnings; 348 tests; trimmed + AOT smoke 17/17 |
+| 5a. BBAR002 also for generic components (`TypeInference.Create…` calls instead of `TypeCheck`) | `features/union-parameters` | found in the app: two `Margin="new(...)"` on `ItemsControl` threw at runtime; analyzer test added |
+| Measured: steps 1–5 in the app (headless, same benchmark, two runs) | | keystroke on the board 13.3 → 5.6 ms (583 → 283 KB; XAML 4.5 ms), keystroke on a form 4.6 → 3.1 ms, scroll 5.3 → 4.4 ms (= XAML), back to board 221 → 225 ms (unchanged; XAML 184 ms), reload 124 → 122 ms; app migration: 484 attributes, all found by BBAR002; app's full check tier green |
+| Follow-up: skip re-rendering leaf element components whose parameters did not change | (app investigation) | profile first; navigation back to the board is now the largest gap to XAML |
+
+Note for app migrations: a repack with the same version (0.2.0) does not re-run the analyzer in an
+incremental build of the app; build it with `--no-incremental`.
