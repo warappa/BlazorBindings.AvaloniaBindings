@@ -16,8 +16,8 @@ For more information, see the [.NET Foundation Code of Conduct](https://dotnetfo
 ## Building and testing
 
 ```sh
-dotnet restore BlazorBindings.AvaloniaBindings.sln
-dotnet build BlazorBindings.AvaloniaBindings.sln -c Release --no-restore
+dotnet restore BlazorBindings.AvaloniaBindings.slnx
+dotnet build BlazorBindings.AvaloniaBindings.slnx -c Release --no-restore
 dotnet test src/BlazorBindings.UnitTests -c Release --no-build
 ```
 

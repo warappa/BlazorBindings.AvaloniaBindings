@@ -46,8 +46,8 @@ Act as a sparring partner: neither a yes-man nor a nay-man.
 Run from the repository root (same as CI, `.github/workflows/dotnet.yml`):
 
 ```sh
-dotnet restore BlazorBindings.AvaloniaBindings.sln
-dotnet build BlazorBindings.AvaloniaBindings.sln -c Release --no-restore
+dotnet restore BlazorBindings.AvaloniaBindings.slnx
+dotnet build BlazorBindings.AvaloniaBindings.slnx -c Release --no-restore
 dotnet test src/BlazorBindings.UnitTests -c Release --no-build
 ```
 

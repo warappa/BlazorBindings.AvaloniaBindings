@@ -20,9 +20,9 @@ jobs:
       with:
         dotnet-version: '11.0.x'
     - name: Restore dependencies
-      run: dotnet restore BlazorBindings.AvaloniaBindings.sln
+      run: dotnet restore BlazorBindings.AvaloniaBindings.slnx
     - name: Build
-      run: dotnet build BlazorBindings.AvaloniaBindings.sln -c Release --no-restore
+      run: dotnet build BlazorBindings.AvaloniaBindings.slnx -c Release --no-restore
     # The build regenerates the committed Elements/**/*.generated*.cs (see
     # src/BlazorBindings.AvaloniaBindings.ComponentGenerator/build/GeneratedWrappers.targets): they must match.
     - name: Check generated wrappers are up to date
@@ -48,7 +48,7 @@ jobs:
     - name: Run trimming smoke test (NativeAOT)
       run: ./artifacts/aot/BlazorBindings.TrimmingTests.exe
     - name: Pack nugets
-      run: dotnet pack BlazorBindings.AvaloniaBindings.sln -o ./packages -c Release --no-build
+      run: dotnet pack BlazorBindings.AvaloniaBindings.slnx -o ./packages -c Release --no-build
     - name: Upload a Build Artifact
       uses: actions/upload-artifact@v4
       with:
