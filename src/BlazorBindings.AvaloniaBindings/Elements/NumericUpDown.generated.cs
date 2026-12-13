@@ -287,6 +287,9 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         void NativeControlValueChanged(object sender, AC.NumericUpDownValueChangedEventArgs e)
                         {
                             var value = NativeControl.Value;
+                            // The control echoes values the component set itself (from a parameter): not a change.
+                            if (Equals(Value, value))
+                                return;
                             Value = value;
                             InvokeEventCallback(ValueChanged, value);
                         }

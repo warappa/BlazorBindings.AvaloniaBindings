@@ -28,6 +28,55 @@
         Assert.That(text, Is.EqualTo("test123"));
     }
 
+    // Regression: setting Text from the parameter made the TextBox raise TextChanged, which the component forwarded
+    // as a user edit: an extra render of the owner for every TextBox it creates.
+    [AvaloniaTest]
+    public async Task TextFromParameterDoesNotRaiseTextChanged()
+    {
+        var calls = 0;
+        var text = "initial";
+        var entry = await Render<AC.TextBox>(@<TextBox Text="@text" TextChanged="@((string? _) => calls++)" />);
+        Tick();
+
+        text = "from parameter";
+        StateHasChanged();
+        Tick();
+
+        Assert.That(entry.Text, Is.EqualTo("from parameter"));
+        Assert.That(calls, Is.Zero);
+    }
+
+    [AvaloniaTest]
+    public async Task UserEditAfterParameterRaisesTextChangedOnce()
+    {
+        var reported = new List<string?>();
+        var entry = await Render<AC.TextBox>(@<TextBox Text="initial" TextChanged="@((string? v) => reported.Add(v))" />);
+        Tick();
+
+        entry.Text = "typed";
+        Tick();
+
+        Assert.That(reported, Is.EqualTo(new[] { "typed" }));
+    }
+
+    [AvaloniaTest]
+    public async Task ValueChangedByHandlerIsAppliedWithoutAnotherCallback()
+    {
+        // A handler that normalizes the input (here: upper case) re-renders with a different value; the control shows
+        // it, and the resulting echo is not reported again.
+        var reported = new List<string?>();
+        string? text = null;
+        var entry = await Render<AC.TextBox>(@<TextBox Text="@text" TextChanged="@((string? v) => { reported.Add(v); text = v?.ToUpperInvariant(); })" />);
+
+        entry.Text = "abc";
+        Tick();
+        StateHasChanged();
+        Tick();
+
+        Assert.That(entry.Text, Is.EqualTo("ABC"));
+        Assert.That(reported, Is.EqualTo(new[] { "abc" }));
+    }
+
     private void Tick()
     {
         Avalonia.Threading.Dispatcher.UIThread.RunJobs(DispatcherPriority.SystemIdle);

@@ -110,6 +110,9 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         void NativeControlSelectedTimeChanged(object sender, AC.TimePickerSelectedValueChangedEventArgs e)
                         {
                             var value = NativeControl.SelectedTime;
+                            // The control echoes values the component set itself (from a parameter): not a change.
+                            if (Equals(SelectedTime, value))
+                                return;
                             SelectedTime = value;
                             InvokeEventCallback(SelectedTimeChanged, value);
                         }

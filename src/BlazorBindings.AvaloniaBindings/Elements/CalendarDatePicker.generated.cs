@@ -291,6 +291,9 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         void NativeControlSelectedDateChanged(object sender, AC.SelectionChangedEventArgs e)
                         {
                             var value = NativeControl.SelectedDate;
+                            // The control echoes values the component set itself (from a parameter): not a change.
+                            if (Equals(SelectedDate, value))
+                                return;
                             SelectedDate = value;
                             InvokeEventCallback(SelectedDateChanged, value);
                         }

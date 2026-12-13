@@ -14,4 +14,62 @@
 
         Assert.That(textBlock.Text, Is.EqualTo("b"));
     }
+
+    // Regression: an event handler that changes the data context rendered twice (once for PropertyChanged, once
+    // after the handler), which doubled the cost of every keystroke in a bound TextBox.
+    [AvaloniaTest]
+    public async Task EventHandlerThatChangesDataContextRendersOnce()
+    {
+        var viewModel = new TestViewModel("a");
+        RenderCountingView? view = null;
+        var panel = await Render<AC.StackPanel>(@<RenderCountingView @ref="view" DataContext="viewModel" />);
+        var rendersBefore = view!.Renders;
+
+        ((AC.Button)panel.Children[2]).ClickTrigger();
+
+        Assert.That(((AC.TextBlock)panel.Children[0]).Text, Is.EqualTo("a!"));
+        Assert.That(view.Renders - rendersBefore, Is.EqualTo(1));
+    }
+
+    [AvaloniaTest]
+    public async Task EventHandlerThatChangesOnlyLocalStateStillRenders()
+    {
+        var viewModel = new TestViewModel("a");
+        RenderCountingView? view = null;
+        var panel = await Render<AC.StackPanel>(@<RenderCountingView @ref="view" DataContext="viewModel" />);
+
+        ((AC.Button)panel.Children[3]).ClickTrigger();
+
+        Assert.That(((AC.TextBlock)panel.Children[1]).Text, Is.EqualTo("1"));
+    }
+
+    [AvaloniaTest]
+    public async Task AsyncEventHandlerShowsChangesBeforeAndAfterItsAwait()
+    {
+        var viewModel = new TestViewModel("a");
+        RenderCountingView? view = null;
+        var panel = await Render<AC.StackPanel>(@<RenderCountingView @ref="view" DataContext="viewModel" />);
+        var title = (AC.TextBlock)panel.Children[0];
+
+        ((AC.Button)panel.Children[4]).ClickTrigger();
+        Assert.That(title.Text, Is.EqualTo("before await"));
+
+        view!.AsyncGate.SetResult();
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+        Assert.That(title.Text, Is.EqualTo("after await"));
+    }
+
+    [AvaloniaTest]
+    public async Task PropertyChangedOutsideAnEventHandlerStillRenders()
+    {
+        var viewModel = new TestViewModel("a");
+        RenderCountingView? view = null;
+        var panel = await Render<AC.StackPanel>(@<RenderCountingView @ref="view" DataContext="viewModel" />);
+        var rendersBefore = view!.Renders;
+
+        viewModel.Title = "b";
+
+        Assert.That(((AC.TextBlock)panel.Children[0]).Text, Is.EqualTo("b"));
+        Assert.That(view.Renders - rendersBefore, Is.EqualTo(1));
+    }
 }

@@ -113,6 +113,9 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         void NativeControlDataContextChanged(object sender, EventArgs e)
                         {
                             var value = NativeControl.DataContext;
+                            // The control echoes values the component set itself (from a parameter): not a change.
+                            if (Equals(DataContext, value))
+                                return;
                             DataContext = value;
                             InvokeEventCallback(DataContextChanged, value);
                         }
@@ -128,6 +131,9 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         void NativeControlResourcesChanged(object sender, AC.ResourcesChangedEventArgs e)
                         {
                             var value = NativeControl.Resources;
+                            // The control echoes values the component set itself (from a parameter): not a change.
+                            if (Equals(Resources, value))
+                                return;
                             Resources = value;
                             InvokeEventCallback(ResourcesChanged, value);
                         }

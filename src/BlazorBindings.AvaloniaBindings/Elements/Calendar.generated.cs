@@ -213,6 +213,9 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         void NativeControlDisplayDateChanged(object sender, AC.CalendarDateChangedEventArgs e)
                         {
                             var value = NativeControl.DisplayDate is DateTime item ? item : default(DateTime?);
+                            // The control echoes values the component set itself (from a parameter): not a change.
+                            if (Equals(DisplayDate, value))
+                                return;
                             DisplayDate = value;
                             InvokeEventCallback(DisplayDateChanged, value);
                         }
@@ -228,6 +231,9 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         void NativeControlDisplayModeChanged(object sender, AC.CalendarModeChangedEventArgs e)
                         {
                             var value = NativeControl.DisplayMode is AC.CalendarMode item ? item : default(AC.CalendarMode?);
+                            // The control echoes values the component set itself (from a parameter): not a change.
+                            if (Equals(DisplayMode, value))
+                                return;
                             DisplayMode = value;
                             InvokeEventCallback(DisplayModeChanged, value);
                         }

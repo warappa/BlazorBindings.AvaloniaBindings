@@ -146,6 +146,9 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                             if (e.Property == AC.SplitView.IsPaneOpenProperty)
                             {
                                 var value = NativeControl.IsPaneOpen is bool item ? item : default(bool?);
+                                // The control echoes values the component set itself (from a parameter): not a change.
+                                if (Equals(IsPaneOpen, value))
+                                    return;
                                 IsPaneOpen = value;
                                 InvokeEventCallback(IsPaneOpenChanged, value);
                             }

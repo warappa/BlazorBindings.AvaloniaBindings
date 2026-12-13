@@ -67,6 +67,9 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         void NativeControlExpanded(object sender, global::Avalonia.Interactivity.RoutedEventArgs e)
                         {
                             var value = NativeControl.IsExpanded is bool item ? item : default(bool?);
+                            // The control echoes values the component set itself (from a parameter): not a change.
+                            if (Equals(IsExpanded, value))
+                                return;
                             IsExpanded = value;
                             InvokeEventCallback(IsExpandedChanged, value);
                         }
