@@ -58,4 +58,23 @@
         // Since collection is immutable, there is no point in detecting changes there.
         Assert.That(collectionView.ItemsSource, Is.SameAs(items));
     }
+
+    [AvaloniaTest]
+    public async Task TemplateBuildsTheItemContentBeforeTheRootIsAttached()
+    {
+        // Regression: the template returned an empty root and rendered the item's content only once the root, attached,
+        // inherited the item as DataContext, so every control of an item was added to the live tree on its own.
+        var items = new ObservableCollection<string>(["first"]);
+        var collectionView = await Render<AC.ItemsControl>(
+            @<ItemsControl ItemsSource="items">
+                <ItemTemplate>
+                    <TextBlock Text="@context" />
+                </ItemTemplate>
+            </ItemsControl>);
+
+        var root = (AC.ContentControl)collectionView.ItemTemplate!.Build("second")!;
+
+        Assert.That(root.Parent, Is.Null);
+        Assert.That((root.Content as AC.TextBlock)?.Text, Is.EqualTo("second"));
+    }
 }
