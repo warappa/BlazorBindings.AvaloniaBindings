@@ -111,6 +111,9 @@ namespace @Model.Namespace
 <text>                        void @(handler)(object sender, @callback.EventArgsType e)
                         {
                             var value = @callback.Argument;
+                            // The control echoes values the component set itself (from a parameter): not a change.
+                            if (Equals(@callback.BoundPropertyName, value))
+                                return;
                             @callback.BoundPropertyName = value;
                             InvokeEventCallback(@callback.Name, value);
                         }
@@ -122,6 +125,9 @@ namespace @Model.Namespace
                             if (@callback.Condition)
                             {
                                 var value = @callback.Argument;
+                                // The control echoes values the component set itself (from a parameter): not a change.
+                                if (Equals(@callback.BoundPropertyName, value))
+                                    return;
                                 @callback.BoundPropertyName = value;
                                 InvokeEventCallback(@callback.Name, value);
                             }

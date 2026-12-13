@@ -68,6 +68,9 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
                         void NativeControlIsCheckedChanged(object sender, global::Avalonia.Interactivity.RoutedEventArgs e)
                         {
                             var value = NativeControl.IsChecked;
+                            // The control echoes values the component set itself (from a parameter): not a change.
+                            if (Equals(IsChecked, value))
+                                return;
                             IsChecked = value;
                             InvokeEventCallback(IsCheckedChanged, value);
                         }
