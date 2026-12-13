@@ -49,7 +49,15 @@ public static class Comparer
             }
 
             foreach (var missing in baseline.Metrics.Where(m => m.Gate != Gate.None && current.Metrics.All(c => c.Name != m.Name)))
-                Print(missing, missing, Verdict.Missing);
+            {
+                // Counts are recorded only when not zero: a count of an action that ran and has other results is 0 now.
+                var countAt = missing.Name.IndexOf("/count.", StringComparison.Ordinal);
+                var ran = countAt > 0 && current.Metrics.Any(c => c.Name.StartsWith(missing.Name[..countAt] + "/", StringComparison.Ordinal));
+                if (missing.Gate == Gate.Count && ran)
+                    Print(missing with { Values = [0] }, missing, Verdict.Better);
+                else
+                    Print(missing, missing, Verdict.Missing);
+            }
 
             var unchanged = current.Metrics.Count(m => m.Gate != Gate.None) - failures;
             Console.WriteLine($"\n{failures} worse, {unchanged} same, better or not judged (only changes are listed).");

@@ -62,6 +62,7 @@ saved as pictures and compared pixel by pixel.
 | `list-inline-10/100/1000` | razor | render rows into an empty list (Blazor's render-list benchmark: the cost per row, and whether it grows linearly) |
 | `list-components-1000` | razor | the same rows as one component each (Blazor's grid benchmark: the cost of component granularity) |
 | `list-rotate-inline-100`, `list-rotate-keyed-100` | razor | move every row by one, without and with `@key` |
+| `list-reverse-inline-100`, `list-reverse-keyed-100` | razor | reverse the rows (a sort toggle), without and with `@key` |
 
 **A sample** (`Harness/Runner.cs`): prepare (untimed), a full garbage collection (untimed), then the action and
 everything it causes: queued dispatcher jobs (Razor renders in one, a `TextBox` raises `TextChanged` from one), layout

@@ -4,8 +4,9 @@
 @inherits ElementTestBase
 
 @*
-    Reordering keyed children: the native order must follow, the controls must be kept, and only the controls that
-    have to move are taken out of the panel (moving one detaches it from the visual tree, which re-applies its styles).
+    Reordering keyed children: the native order must follow, the controls must be kept, only the controls that have to
+    move are moved, and a panel moves them in place (removing one would detach it from the visual tree, which applies
+    its styles again).
 *@
 
 @code
@@ -38,16 +39,19 @@
         _ids = before;
         var panel = await Render<AC.StackPanel>(KeyedTextBlocks());
         var controls = panel.Children.ToDictionary(c => int.Parse(((AC.TextBlock)c).Text!));
-        var removals = 0;
-        // A removal and an addition at the same index arrive as one Replace.
-        panel.Children.CollectionChanged += (_, e) => removals += e.Action is NotifyCollectionChangedAction.Remove or NotifyCollectionChangedAction.Replace ? e.OldItems!.Count : 0;
+        var changes = new List<NotifyCollectionChangedAction>();
+        panel.Children.CollectionChanged += (_, e) => changes.Add(e.Action);
+        var detached = 0;
+        foreach (var child in panel.Children)
+            child.DetachedFromVisualTree += (_, _) => detached++;
 
         _ids = after;
         StateHasChanged();
 
         Assert.That(panel.Children.Select(c => ((AC.TextBlock)c).Text), Is.EqualTo(after.Select(id => id.ToString())));
         Assert.That(panel.Children, Is.EqualTo(after.Select(id => controls[id])), "the controls are kept, not recreated");
-        Assert.That(removals, Is.EqualTo(expectedMoves));
+        Assert.That(changes, Is.EqualTo(Enumerable.Repeat(NotifyCollectionChangedAction.Move, expectedMoves)));
+        Assert.That(detached, Is.Zero);
     }
 
     [AvaloniaTest]
@@ -65,7 +69,7 @@
 
         Assert.That(panel.Children[^1], Is.SameAs(first));
         Assert.That(panel.Children.Select(c => ((AC.TextBlock)c).Text), Is.EqualTo(_ids.Select(id => id.ToString())));
-        Assert.That(detached, Is.EqualTo(1));
+        Assert.That(detached, Is.Zero);
     }
 
     [AvaloniaTest]
@@ -89,6 +93,83 @@
 
             string[] expected = ["start", .. order.SelectMany(id => new[] { $"{id}a", $"{id}b" }), "end"];
             Assert.That(panel.Children.Select(c => ((AC.TextBlock)c).Text), Is.EqualTo(expected));
+        }
+    }
+
+    [AvaloniaTest]
+    public async Task KeyedComponentsWithSeveralControlsMoveInPlace()
+    {
+        _ids = [0, 1, 2, 3];
+        var panel = await Render<AC.StackPanel>(
+            @<StackPanel>
+                @foreach (var id in _ids)
+                {
+                    <TextPair @key="id" Id="id" />
+                }
+            </StackPanel>);
+        var detached = 0;
+        foreach (var child in panel.Children)
+            child.DetachedFromVisualTree += (_, _) => detached++;
+
+        _ids = [3, 0, 1, 2];
+        StateHasChanged();
+
+        Assert.That(panel.Children.Select(c => ((AC.TextBlock)c).Text), Is.EqualTo(new[] { "3a", "3b", "0a", "0b", "1a", "1b", "2a", "2b" }));
+        Assert.That(detached, Is.Zero);
+    }
+
+    private static IEnumerable<TestCaseData> MixedChanges()
+    {
+        yield return new TestCaseData((List<int>)[9, 1, 2, 3, 0]).SetName("Insert and move");
+        yield return new TestCaseData((List<int>)[3, 2, 0]).SetName("Remove and move");
+        yield return new TestCaseData((List<int>)[4, 7, 0, 3, 8, 2]).SetName("Insert, remove and move");
+        yield return new TestCaseData((List<int>)[5, 6, 4, 3, 2, 1, 0, 7]).SetName("Insert around a reverse");
+    }
+
+    [AvaloniaTest]
+    [TestCaseSource(nameof(MixedChanges))]
+    public async Task ReorderTogetherWithInsertsAndRemovals(List<int> after)
+    {
+        _ids = [0, 1, 2, 3, 4];
+        var panel = await Render<AC.StackPanel>(
+            @<StackPanel>
+                <TextBlock Text="start" />
+                @foreach (var id in _ids)
+                {
+                    <TextBlock @key="id" Text="@id.ToString()" />
+                }
+                <TextBlock Text="end" />
+            </StackPanel>);
+        var controls = panel.Children.Skip(1).Take(5).ToDictionary(c => int.Parse(((AC.TextBlock)c).Text!));
+
+        _ids = after;
+        StateHasChanged();
+
+        string[] expected = ["start", .. after.Select(id => id.ToString()), "end"];
+        Assert.That(panel.Children.Select(c => ((AC.TextBlock)c).Text), Is.EqualTo(expected));
+        foreach (var (id, control) in controls.Where(c => after.Contains(c.Key)))
+            Assert.That(panel.Children[after.IndexOf(id) + 1], Is.SameAs(control), $"control {id} is kept");
+    }
+
+    [AvaloniaTest]
+    public async Task KeyedItemsOfAnItemsControlFollow()
+    {
+        // ItemsControl.Items can't move in place: the container falls back to removing and inserting.
+        _ids = [0, 1, 2, 3, 4];
+        var itemsControl = await Render<AC.ItemsControl>(
+            @<ItemsControl T="object">
+                @foreach (var id in _ids)
+                {
+                    <TextBlock @key="id" Text="@id.ToString()" />
+                }
+            </ItemsControl>);
+
+        foreach (List<int> order in new List<int>[] { [1, 2, 3, 4, 0], [4, 3, 2, 1, 0], [2, 0, 4, 1, 3] })
+        {
+            _ids = order;
+            StateHasChanged();
+
+            Assert.That(itemsControl.Items.Cast<AC.TextBlock>().Select(t => t.Text), Is.EqualTo(order.Select(id => id.ToString())));
         }
     }
 

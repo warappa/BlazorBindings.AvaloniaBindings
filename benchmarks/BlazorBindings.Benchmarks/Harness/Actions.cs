@@ -62,6 +62,8 @@ public static class Actions
         ListFromBlank(1000, ListMode.Components),
         ListRotate(ListMode.Inline),
         ListRotate(ListMode.Keyed),
+        ListReverse(ListMode.Inline),
+        ListReverse(ListMode.Keyed),
     ];
 
     /// <summary>Builds the page anew (scrolled to the top, no state of an earlier action), the same way in both variants.</summary>
@@ -164,6 +166,20 @@ public static class Actions
             Check = v => Ui.Get<StackPanel>(v.Window, "list").Children.Count == rows ? null : "the rows were not rendered",
         };
     }
+
+    private static BenchmarkAction ListReverse(ListMode mode) => new()
+    {
+        Name = $"list-reverse-{mode.ToString().ToLowerInvariant()}-100",
+        Description = $"Reverse 100 rows, like a sort toggle ({mode}; Razor only)",
+        Twin = false,
+        Setup = v =>
+        {
+            ShowFresh(v, ShellPage.List);
+            v.Shell.List.Mode = mode;
+            v.Shell.List.Rows = ListViewModel.CreateRows(100);
+        },
+        Run = v => v.Shell.List.Reverse(),
+    };
 
     private static BenchmarkAction ListRotate(ListMode mode) => new()
     {
