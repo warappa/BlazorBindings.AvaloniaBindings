@@ -83,6 +83,41 @@ public class ParameterValueAnalyzerTests
     }
 
     [Test]
+    public async Task GenericComponentValuesAreChecked()
+    {
+        // <ItemsControl ItemsSource="list" Margin="new(13, 0, 13, 0)" Padding="8" />: Razor passes the values to a
+        // type inference method, which adds the component parameters.
+        var diagnostics = await Analyze(
+            """
+            var list = new[] { 1, 2 };
+            global::__Blazor.App.Page.TypeInference.CreateItemsControl_0(__builder, 0, 1, list, 2, "new(13, 0, 13, 0)", 3, "8");
+            """,
+            $$"""
+            namespace __Blazor.App.Page
+            {
+                internal static class TypeInference
+                {
+                    public static void CreateItemsControl_0<T>(global::Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder __builder, int seq,
+                        int __seq0, global::System.Collections.Generic.IEnumerable<T> __arg0, int __seq1, {{Values}}.ThicknessValue? __arg1,
+                        int __seq2, {{Values}}.ThicknessValue? __arg2)
+                    {
+                        __builder.OpenComponent<{{Elements}}.ItemsControl<T>>(seq);
+                        __builder.AddComponentParameter(__seq0, nameof({{Elements}}.ItemsControl<T>.ItemsSource), __arg0);
+                        __builder.AddComponentParameter(__seq1, nameof({{Elements}}.ItemsControl<T>.Margin), __arg1);
+                        __builder.AddComponentParameter(__seq2, nameof({{Elements}}.ItemsControl<T>.Padding), __arg2);
+                        __builder.CloseComponent();
+                    }
+                }
+            }
+            """);
+
+        Assert.That(diagnostics.Select(d => d.GetMessage()), Is.EqualTo(new[]
+        {
+            "'new(13, 0, 13, 0)' is not a valid Thickness for 'Margin': a plain attribute value of this parameter is its string form, as in XAML; write C# as @(...)",
+        }));
+    }
+
+    [Test]
     public async Task ComputedValuesAreNotReported()
     {
         var diagnostics = await Analyze($$"""
@@ -122,7 +157,7 @@ public class ParameterValueAnalyzerTests
         Assert.That(diagnostics, Is.Empty);
     }
 
-    private static async Task<ImmutableArray<Diagnostic>> Analyze(string buildRenderTreeBody)
+    private static async Task<ImmutableArray<Diagnostic>> Analyze(string buildRenderTreeBody, string otherCode = "")
     {
         var source = $$"""
             using Microsoft.AspNetCore.Components;
@@ -135,6 +170,8 @@ public class ParameterValueAnalyzerTests
             {{buildRenderTreeBody}}
                 }
             }
+
+            {{otherCode}}
             """;
 
         var compilation = CSharpCompilation.Create(

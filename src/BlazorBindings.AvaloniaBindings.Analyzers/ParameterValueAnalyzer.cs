@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Collections.Immutable;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -103,20 +104,40 @@ public sealed class ParameterValueAnalyzer : DiagnosticAnalyzer
         {
             var invocation = (IInvocationOperation)context.Operation;
             var method = invocation.TargetMethod;
-            if (method.Name != "TypeCheck"
-                || !method.IsGenericMethod
-                || !SymbolEqualityComparer.Default.Equals(method.ContainingType, runtimeHelpers)
-                || invocation.Arguments.Length != 1)
+
+            // A non-generic component: AddComponentParameter(seq, nameof(C.Name), RuntimeHelpers.TypeCheck<T>(value)).
+            if (method.Name == "TypeCheck"
+                && method.IsGenericMethod
+                && SymbolEqualityComparer.Default.Equals(method.ContainingType, runtimeHelpers)
+                && invocation.Arguments.Length == 1)
             {
+                var parameterName = FindParameterName(invocation, out var nameLocation);
+                AnalyzeValue(context, method.TypeArguments[0], invocation.Arguments[0].Value, parameterName, nameLocation);
                 return;
             }
 
-            var type = method.TypeArguments[0];
+            // A generic component: __Blazor.<Namespace>.<View>.TypeInference.Create<C>_N(__builder, seq, __seq0, value0, ...),
+            // whose body calls AddComponentParameter(__seq0, nameof(C<T>.Name), __arg0).
+            if (method.ContainingType is { Name: "TypeInference" } inference
+                && inference.ContainingNamespace?.ToDisplayString().StartsWith("__Blazor", System.StringComparison.Ordinal) == true)
+            {
+                foreach (var argument in invocation.Arguments)
+                {
+                    if (argument.Parameter is not { } parameter || !parameter.Name.StartsWith("__arg", System.StringComparison.Ordinal))
+                        continue;
+
+                    var parameterName = FindInferredParameterName(method, parameter.Name, out var nameLocation);
+                    AnalyzeValue(context, parameter.Type, argument.Value, parameterName, nameLocation);
+                }
+            }
+        }
+
+        private void AnalyzeValue(OperationAnalysisContext context, ITypeSymbol type, IOperation argument, string? parameterName, Location? nameLocation)
+        {
             if (type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T } nullable)
                 type = nullable.TypeArguments[0];
 
-            var value = Unwrap(invocation.Arguments[0].Value);
-            var parameterName = FindParameterName(invocation, out var nameLocation);
+            var value = Unwrap(argument);
 
             if (IsUnion(type))
             {
@@ -150,6 +171,30 @@ public sealed class ParameterValueAnalyzer : DiagnosticAnalyzer
                     }
                 }
             }
+        }
+
+        /// <summary>The parameter that a type inference method passes its <paramref name="argumentName"/> to.</summary>
+        private static string? FindInferredParameterName(IMethodSymbol method, string argumentName, out Location? location)
+        {
+            location = null;
+            foreach (var reference in method.DeclaringSyntaxReferences)
+            {
+                foreach (var call in reference.GetSyntax().DescendantNodes().OfType<InvocationExpressionSyntax>())
+                {
+                    var arguments = call.ArgumentList.Arguments;
+                    if (arguments.Count == 3
+                        && arguments[2].Expression is IdentifierNameSyntax { Identifier.ValueText: var passed } && passed == argumentName
+                        && arguments[1].Expression is InvocationExpressionSyntax { Expression: IdentifierNameSyntax { Identifier.ValueText: "nameof" } } nameOf
+                        && nameOf.ArgumentList.Arguments.Count == 1
+                        && nameOf.ArgumentList.Arguments[0].Expression is MemberAccessExpressionSyntax member)
+                    {
+                        location = member.Name.GetLocation();
+                        return member.Name.Identifier.ValueText;
+                    }
+                }
+            }
+
+            return null;
         }
 
         private bool IsUnion(ITypeSymbol type) =>
