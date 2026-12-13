@@ -491,6 +491,7 @@ details[open] > summary { margin-bottom: 8px; }
     const tabs = document.getElementById("tabs");
     tabs.replaceChildren(...TABS.map(([id, title]) => el("button", {
       role: "tab", "aria-selected": state.tab === id ? "true" : "false",
+      "data-focus-key": `tab-${id}`,
       onclick: () => { state.tab = id; render(); },
     }, title)));
   }
@@ -506,7 +507,7 @@ details[open] > summary { margin-bottom: 8px; }
     const filters = document.getElementById("filters");
     filters.replaceChildren();
     if (state.tab === "overview" || state.tab === "details") {
-      filters.appendChild(el("label", {}, "Run", runSelect(state.runId, id => { state.runId = id; render(); })));
+      filters.appendChild(el("label", {}, "Run", runSelect(state.runId, id => { state.runId = id; renderMain(); })));
       if ((data.omittedRuns || 0) > 0)
         filters.appendChild(el("span", { class: "secondary" }, `${data.omittedRuns} older runs left out (option --runs)`));
     } else if (state.tab === "history") {
@@ -563,8 +564,8 @@ details[open] > summary { margin-bottom: 8px; }
         tile(counts.better || 0, "better", "better"),
         tile(counts.same || 0, "same", "same"),
         tile(notJudged, "not judged", "noise")));
-      const toggle = el("input", { type: "checkbox", checked: state.overviewAll });
-      toggle.addEventListener("change", () => { state.overviewAll = toggle.checked; render(); });
+      const toggle = el("input", { type: "checkbox", checked: state.overviewAll, "data-focus-key": "overview-all" });
+      toggle.addEventListener("change", () => { state.overviewAll = toggle.checked; renderMain(); });
       verdictCard.appendChild(el("label", { class: "secondary" }, toggle, " show unchanged metrics too"));
       const rows = run.vsBaseline.filter(j => state.overviewAll || !["same", "noise"].includes(j.verdict));
       const order = { worse: 0, better: 1, new: 2, skipped: 3, missing: 4, noise: 5, same: 6 };
@@ -776,7 +777,9 @@ details[open] > summary { margin-bottom: 8px; }
   }
 
   // ---------- main ----------
-  function renderMain() {
+  const renderMain = () => keepingFocus(drawMain);
+
+  function drawMain() {
     const main = document.getElementById("main");
     main.replaceChildren();
     hideTooltip();
@@ -787,10 +790,22 @@ details[open] > summary { margin-bottom: 8px; }
     else renderCompare(main);
   }
 
-  function render() {
+  /**
+   * Runs a redraw and puts the focus back on the element that replaces the focused one (same data-focus-key), so
+   * keyboard users stay where they were. Controls that aren't redrawn keep their focus anyway.
+   */
+  function keepingFocus(redraw) {
+    const key = document.activeElement?.getAttribute("data-focus-key");
+    redraw();
+    if (key) document.querySelector(`[data-focus-key="${key}"]`)?.focus();
+  }
+
+  const render = () => keepingFocus(draw);
+
+  function draw() {
     renderShell();
     if (data) renderFilters();
-    renderMain();
+    drawMain();
     if (data) history.replaceState(null, "", `#${state.tab}`);
   }
 
