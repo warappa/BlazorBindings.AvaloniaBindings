@@ -59,7 +59,7 @@ Adding an attribute option means changing both places (attribute class + `Compon
 
 ## Running it
 
-Just build: `dotnet build BlazorBindings.AvaloniaBindings.sln`. The library's build regenerates `Elements/**/*.generated*.cs`.
+Just build: `dotnet build BlazorBindings.AvaloniaBindings.slnx`. The library's build regenerates `Elements/**/*.generated*.cs`.
 
 - The generator targets netstandard2.0 and loads into the compiler: no runtime dependencies (RazorBlade embeds its
   sources, PolySharp only adds compile-time polyfills), and `Microsoft.CodeAnalysis.CSharp` must not be newer than the

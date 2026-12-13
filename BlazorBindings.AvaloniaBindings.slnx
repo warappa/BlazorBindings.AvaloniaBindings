@@ -1,0 +1,31 @@
+<Solution>
+  <Folder Name="/benchmarks/">
+    <Project Path="benchmarks/BlazorBindings.Benchmarks/BlazorBindings.Benchmarks.csproj" />
+  </Folder>
+  <Folder Name="/Samples/">
+    <Project Path="samples/ControlGallery/ControlGallery.csproj" />
+    <Project Path="samples/XamlHosting/XamlHosting.csproj" />
+    <Project Path="src/BlazorBindings.AvaloniaBindings.HelloWorld/BlazorBindings.AvaloniaBindings.HelloWorld.csproj" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path=".github/workflows/dotnet.yml" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+    <File Path="nuget.config" />
+    <File Path="Readme.md" />
+    <File Path="src/Directory.Build.props" />
+    <File Path="src/Directory.Build.targets" />
+    <File Path="THIRD-PARTY-NOTICES.txt" />
+    <File Path="version.json" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="src/BlazorBindings.TrimmingTests/BlazorBindings.TrimmingTests.csproj" />
+    <Project Path="src/BlazorBindings.UnitTests/BlazorBindings.UnitTests.csproj" />
+  </Folder>
+  <Project Path="src/BlazorBindings.AvaloniaBindings.Analyzers/BlazorBindings.AvaloniaBindings.Analyzers.csproj" />
+  <Project Path="src/BlazorBindings.AvaloniaBindings.ComponentGenerator/BlazorBindings.AvaloniaBindings.ComponentGenerator.csproj" />
+  <Project Path="src/BlazorBindings.AvaloniaBindings.Core/BlazorBindings.AvaloniaBindings.Core.csproj" />
+  <Project Path="src/BlazorBindings.AvaloniaBindings.DataGrid/BlazorBindings.AvaloniaBindings.DataGrid.csproj" />
+  <Project Path="src/BlazorBindings.AvaloniaBindings/BlazorBindings.AvaloniaBindings.csproj" />
+</Solution>

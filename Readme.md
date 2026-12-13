@@ -31,7 +31,7 @@ And as this library builds on-top of the same foundation as the regular Blazor i
 The packages are **not on nuget.org yet**. Build them from this repository and use the output folder as a NuGet source:
 
 ```sh
-dotnet pack BlazorBindings.AvaloniaBindings.sln -c Release -o ~/NugetLocal
+dotnet pack BlazorBindings.AvaloniaBindings.slnx -c Release -o ~/NugetLocal
 dotnet nuget add source ~/NugetLocal --name BlazorBindingsLocal   # once
 ```
 
@@ -253,7 +253,7 @@ The library is trim- and Native AOT-compatible (`PublishTrimmed`, `PublishAot`);
 
 ## 📦 Using This Repository
 ### 🛠️ Building
-- Open `BlazorBindings.AvaloniaBindings.sln` in Visual Studio 2022
+- Open `BlazorBindings.AvaloniaBindings.slnx` in Visual Studio 2026 or Rider
 - Build solution
 
 ### 🤖 AI Coding Agents
