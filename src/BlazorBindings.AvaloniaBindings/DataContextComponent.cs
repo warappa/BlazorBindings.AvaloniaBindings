@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using BlazorBindings.Core.Diagnostics;
 
 namespace BlazorBindings.AvaloniaBindings;
 
@@ -61,8 +62,19 @@ public abstract class DataContextComponent<TDataContext> : ComponentBase, IHandl
     private void RenderUnlessHandlingEvent()
     {
         if (!_handlingEvent)
+        {
             StateHasChanged();
+            if (BlazorBindingsMetrics.IsSupported)
+                CountRender("property_changed");
+        }
+        else if (BlazorBindingsMetrics.IsSupported)
+        {
+            BlazorBindingsMetrics.DataContextSuppressedRenders?.Add(1);
+        }
     }
+
+    private static void CountRender(string trigger) =>
+        BlazorBindingsMetrics.DataContextRenderRequests?.Add(1, new KeyValuePair<string, object?>("trigger", trigger));
 
     // Same as ComponentBase's implementation (render after the handler, and again when an async handler completes),
     // plus the suppression window above.
@@ -81,6 +93,8 @@ public abstract class DataContextComponent<TDataContext> : ComponentBase, IHandl
 
         var shouldAwaitTask = task.Status != TaskStatus.RanToCompletion && task.Status != TaskStatus.Canceled;
         StateHasChanged();
+        if (BlazorBindingsMetrics.IsSupported)
+            CountRender("event");
         return shouldAwaitTask ? RenderAfterAsyncHandler(task) : Task.CompletedTask;
     }
 
@@ -97,6 +111,8 @@ public abstract class DataContextComponent<TDataContext> : ComponentBase, IHandl
         }
 
         StateHasChanged();
+        if (BlazorBindingsMetrics.IsSupported)
+            CountRender("async_event");
     }
 
     // Explicit, so a component's own @implements IDisposable doesn't hide it (it may replace it: the subscription is weak).

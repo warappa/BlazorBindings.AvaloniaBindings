@@ -1,4 +1,6 @@
+using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using BlazorBindings.Core.Diagnostics;
 using Avalonia.Collections;
 using Avalonia.Media;
 using Avalonia.Media.Transformation;
@@ -33,6 +35,25 @@ namespace BlazorBindings.AvaloniaBindings;
 /// </remarks>
 public static class ParameterEquality
 {
+    /// <summary>
+    /// For generated two-way bindings: whether the value a native control reports is the one the component applied
+    /// itself from a parameter (an echo, not a change by the user), compared with <see cref="AreEqual"/>. Counts an
+    /// echo in the metric <c>blazorbindings.bind.dropped_echoes</c> when metrics are on.
+    /// </summary>
+    /// <param name="applied">The value of the component's bound parameter.</param>
+    /// <param name="reported">The value the native control reports.</param>
+    /// <param name="property">The bound property as <c>Component.Property</c>, the metric's tag.</param>
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public static bool IsBindEcho(object? applied, object? reported, string property)
+    {
+        if (!AreEqual(applied, reported))
+            return false;
+
+        if (BlazorBindingsMetrics.IsSupported)
+            BlazorBindingsMetrics.BindDroppedEchoes?.Add(1, new KeyValuePair<string, object?>("property", property));
+        return true;
+    }
+
     /// <summary>Whether <paramref name="newValue"/> is equal to <paramref name="oldValue"/> as described in the remarks.</summary>
     public static bool AreEqual(object? oldValue, object? newValue)
     {

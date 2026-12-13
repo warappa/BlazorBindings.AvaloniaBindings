@@ -288,7 +288,8 @@ Verified by decompiling `Microsoft.AspNetCore.Components` 11.0.0 (`ChangeDetecti
 
 The benchmark, probes and A/B scripts lived in the app's test project and in scratch files; **none of them is
 committed in this repository or in the app**. This section describes them well enough to rebuild them, and lists
-the traps that made earlier numbers wrong.
+the traps that made earlier numbers wrong. Since then, this method lives in a committed benchmark on a synthetic
+page of the same shape: [`benchmarks/`](../../benchmarks/README.md) (with traps found while building it).
 
 ### Headless benchmark
 
@@ -383,8 +384,10 @@ Each item is a trap that produced a wrong or misleading number in this work.
 - What makes up the constant 17 MB of extra steady heap, and the 0.4–0.7 MB from fix 7?
 - Startup and real-window navigation after the fixes (measured only before them).
 - A real low-end phone (only an emulator on a fast x86 host was measured), battery, hot reload of `.razor` files.
-- A committed, re-runnable benchmark in this repository (a synthetic large page), so the numbers no longer depend
-  on a private app.
+- ~~A committed, re-runnable benchmark in this repository (a synthetic large page), so the numbers no longer depend
+  on a private app.~~ Done: [`benchmarks/`](../../benchmarks/README.md). On its synthetic page (about 2,400 visuals,
+  headless, Skia), Razor takes 1.13× XAML's time to build the page, 1.15× for a keystroke (4.7× the allocations),
+  and keeps 31.6 MB steady heap vs 26.0 MB; no leak in 60 round trips.
 
 ## Decisions (maintainer, 2026-12-13)
 

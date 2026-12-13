@@ -1,0 +1,12 @@
+@* The Razor variant's root: a NavigationPage (push/pop through INavigation) whose root page holds the shell. *@
+<NavigationPage>
+    <ContentPage>
+        <NavigationPage_Attachment HasNavigationBar="false" />
+        <RazorShell DataContext="Shell" />
+    </ContentPage>
+</NavigationPage>
+
+@code
+{
+    [Parameter, EditorRequired] public ShellViewModel Shell { get; set; } = null!;
+}

@@ -1,0 +1,81 @@
+<!-- The XAML twin of Razor/Dashboard.razor: same controls, same view model. Change both together. -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:BlazorBindings.Benchmarks.ViewModels"
+             x:Class="BlazorBindings.Benchmarks.Xaml.DashboardView"
+             x:DataType="vm:DashboardViewModel">
+  <ScrollViewer Tag="dashboard">
+    <StackPanel Margin="12" Spacing="8">
+      <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+        <TextBlock Text="{Binding Title}" FontSize="24" />
+        <TextBlock Grid.Column="1" Tag="status" Text="{Binding Status}" VerticalAlignment="Center" />
+        <TextBox Grid.Column="2" Width="200" Tag="filter" PlaceholderText="Filter" Text="{Binding Filter}" />
+      </Grid>
+      <ItemsControl ItemsSource="{Binding Items}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:ItemViewModel">
+            <Border Classes="card" Margin="0,4" Padding="12" BorderThickness="2" CornerRadius="6" BorderBrush="{Binding AccentBrush}">
+              <StackPanel Spacing="6">
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                  <TextBlock Text="{Binding Name}" FontSize="18" FontWeight="SemiBold" />
+                  <TextBlock Grid.Column="1" Text="{Binding Status}" Foreground="{Binding AccentBrush}" VerticalAlignment="Center" />
+                  <Button Grid.Column="2">Open</Button>
+                </Grid>
+                <TextBlock Classes="section" Text="Scheduled" />
+                <ItemsControl ItemsSource="{Binding Scheduled}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:SlotViewModel">
+                      <Grid ColumnDefinitions="Auto,*,2*,Auto" ColumnSpacing="8" Margin="0,2">
+                        <TextBlock Text="{Binding Time}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" Text="{Binding Label}" VerticalAlignment="Center" />
+                        <TextBox Grid.Column="2" Tag="note" Text="{Binding Note}" />
+                        <CheckBox Grid.Column="3" IsChecked="{Binding Done}" />
+                      </Grid>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock Classes="section" Text="Tracked" />
+                <ItemsControl ItemsSource="{Binding Tracked}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:SlotViewModel">
+                      <Grid ColumnDefinitions="Auto,*,2*,Auto" ColumnSpacing="8" Margin="0,2">
+                        <TextBlock Text="{Binding Time}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" Text="{Binding Label}" VerticalAlignment="Center" />
+                        <TextBox Grid.Column="2" Text="{Binding Note}" />
+                        <CheckBox Grid.Column="3" IsChecked="{Binding Done}" />
+                      </Grid>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                  <ItemsControl ItemsSource="{Binding HistoryA}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="vm:HistoryEntryViewModel">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                          <TextBlock Text="{Binding Day}" />
+                          <TextBlock Grid.Column="1" Text="{Binding Amount}" />
+                          <ProgressBar Grid.Column="2" Width="60" Value="{Binding Progress}" />
+                        </Grid>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                  <ItemsControl Grid.Column="1" ItemsSource="{Binding HistoryB}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="vm:HistoryEntryViewModel">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                          <TextBlock Text="{Binding Day}" />
+                          <TextBlock Grid.Column="1" Text="{Binding Amount}" />
+                          <ProgressBar Grid.Column="2" Width="60" Value="{Binding Progress}" />
+                        </Grid>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </Grid>
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

@@ -1,0 +1,37 @@
+@*
+    Blazor's list benchmarks, Razor only: rows written inline, one component per row, or inline with @key.
+    No ItemsControl: the page itself renders every row (no virtualization), so the cost grows with the row count.
+*@
+@inherits DataContextComponent<ListViewModel>
+
+<StackPanel Tag="@("list")">
+    @switch (DataContext.Mode)
+    {
+        case ListMode.Inline:
+            foreach (var row in DataContext.Rows)
+            {
+                <Grid ColumnDefinitions="60,*,80">
+                    <TextBlock Text="@row.Id.ToString()" />
+                    <TextBlock Grid.Column="1" Text="@row.Name" />
+                    <TextBlock Grid.Column="2" Text="@row.Value" />
+                </Grid>
+            }
+            break;
+        case ListMode.Keyed:
+            foreach (var row in DataContext.Rows)
+            {
+                <Grid @key="row.Id" ColumnDefinitions="60,*,80">
+                    <TextBlock Text="@row.Id.ToString()" />
+                    <TextBlock Grid.Column="1" Text="@row.Name" />
+                    <TextBlock Grid.Column="2" Text="@row.Value" />
+                </Grid>
+            }
+            break;
+        case ListMode.Components:
+            foreach (var row in DataContext.Rows)
+            {
+                <ListRowView Row="row" />
+            }
+            break;
+    }
+</StackPanel>

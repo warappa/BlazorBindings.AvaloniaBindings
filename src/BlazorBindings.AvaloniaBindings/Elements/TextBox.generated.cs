@@ -428,7 +428,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         {
                             var value = NativeControl.Text;
                             // The control echoes values the component set itself (from a parameter): not a change.
-                            if (global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Text, value))
+                            if (global::BlazorBindings.AvaloniaBindings.ParameterEquality.IsBindEcho(Text, value, "TextBox.Text"))
                                 return;
                             Text = value;
                             InvokeEventCallback(TextChanged, value);

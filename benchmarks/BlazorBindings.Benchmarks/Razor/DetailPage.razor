@@ -1,0 +1,9 @@
+@* Pushed through INavigation (push/pop action and leak check). *@
+<ContentPage Tag="@("detail-page")">
+    <DetailContent />
+</ContentPage>
+
+@code
+{
+    protected override void OnInitialized() => LeakTracker.Track("razor.detail_page.component", this);
+}

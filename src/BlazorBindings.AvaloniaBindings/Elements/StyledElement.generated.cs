@@ -114,7 +114,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         {
                             var value = NativeControl.DataContext;
                             // The control echoes values the component set itself (from a parameter): not a change.
-                            if (global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(DataContext, value))
+                            if (global::BlazorBindings.AvaloniaBindings.ParameterEquality.IsBindEcho(DataContext, value, "StyledElement.DataContext"))
                                 return;
                             DataContext = value;
                             InvokeEventCallback(DataContextChanged, value);
@@ -132,7 +132,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         {
                             var value = NativeControl.Resources;
                             // The control echoes values the component set itself (from a parameter): not a change.
-                            if (global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Resources, value))
+                            if (global::BlazorBindings.AvaloniaBindings.ParameterEquality.IsBindEcho(Resources, value, "StyledElement.Resources"))
                                 return;
                             Resources = value;
                             InvokeEventCallback(ResourcesChanged, value);
