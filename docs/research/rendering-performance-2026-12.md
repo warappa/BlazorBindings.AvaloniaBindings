@@ -221,6 +221,19 @@ the size of the gap. Like the gap per keystroke, it is the cost of the approach,
 change removes; the remaining levers would be fewer components per control (a component per element is the
 design) or not rebuilding the page on navigation (keeping the page alive, an app decision).
 
+## Memory across navigation: no leak (2026-12-13)
+
+A rising "managed memory" line in Rider (about 2 MB per navigation) was checked after the navigation-gap fixes above were merged.
+Headless, heap after a forced full GC every 10 of 60 round trips (`GC.Collect(2, Forced, blocking,
+compacting)` + `WaitForPendingFinalizers`, three rounds, then `GC.GetTotalMemory(true)`): flat for XAML and
+for the port before and after the merges, ±2 KB per trip. On the real desktop head (GC events through
+EventPipe, `Microsoft-Windows-DotNETRuntime:0x1:4`) gen2 stayed flat over 48–80 round trips. Each navigation
+allocates 60–70 MB and the old page survives a few gen0/gen1 collections, so a chart between gen2 collections
+climbs; that is not a leak. Real and constant: the port's steady heap is about 17 MB above XAML's (56.8 vs
+39.0 MB on the app's large page), and the data-template fix adds 0.4–0.7 MB of it (cause not identified). Only a
+forced full GC proves a leak or its absence; without a gen2 collection during a run, read the gen2 size
+across gen1 collections.
+
 ## Decisions (maintainer, 2026-12-13)
 
 - Move to .NET 11 and C# 15 unions; breaking API changes are acceptable.
