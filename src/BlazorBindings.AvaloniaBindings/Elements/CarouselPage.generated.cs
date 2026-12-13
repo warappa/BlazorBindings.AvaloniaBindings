@@ -54,28 +54,28 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(IsGestureEnabled):
-                    if (!Equals(IsGestureEnabled, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsGestureEnabled, value))
                     {
                         IsGestureEnabled = (bool?)value;
                         NativeControl.IsGestureEnabled = IsGestureEnabled ?? (bool)AC.CarouselPage.IsGestureEnabledProperty.GetDefaultValue(AC.CarouselPage.IsGestureEnabledProperty.OwnerType);
                     }
                     break;
                 case nameof(IsKeyboardNavigationEnabled):
-                    if (!Equals(IsKeyboardNavigationEnabled, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsKeyboardNavigationEnabled, value))
                     {
                         IsKeyboardNavigationEnabled = (bool?)value;
                         NativeControl.IsKeyboardNavigationEnabled = IsKeyboardNavigationEnabled ?? (bool)AC.CarouselPage.IsKeyboardNavigationEnabledProperty.GetDefaultValue(AC.CarouselPage.IsKeyboardNavigationEnabledProperty.OwnerType);
                     }
                     break;
                 case nameof(ItemsPanel):
-                    if (!Equals(ItemsPanel, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ItemsPanel, value))
                     {
                         ItemsPanel = (AC.ITemplate<AC.Panel>)value;
                         NativeControl.ItemsPanel = ItemsPanel;
                     }
                     break;
                 case nameof(PageTransition):
-                    if (!Equals(PageTransition, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(PageTransition, value))
                     {
                         PageTransition = (global::Avalonia.Animation.IPageTransition)value;
                         NativeControl.PageTransition = PageTransition;

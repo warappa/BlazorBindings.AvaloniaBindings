@@ -101,13 +101,13 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 switch (parameterValue.Name)
                 {
                     case nameof(IsHoldingEnabled):
-                        if (!Equals(IsHoldingEnabled, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsHoldingEnabled, value))
                         {
                             IsHoldingEnabled = (bool)value;
                         }
                         break;
                     case nameof(IsHoldWithMouseEnabled):
-                        if (!Equals(IsHoldWithMouseEnabled, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsHoldWithMouseEnabled, value))
                         {
                             IsHoldWithMouseEnabled = (bool)value;
                         }

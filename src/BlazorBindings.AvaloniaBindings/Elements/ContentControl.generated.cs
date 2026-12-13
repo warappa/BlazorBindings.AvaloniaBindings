@@ -59,21 +59,21 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(Content):
-                    if (!Equals(Content, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Content, value))
                     {
                         Content = (object)value;
                         NativeControl.Content = Content;
                     }
                     break;
                 case nameof(HorizontalContentAlignment):
-                    if (!Equals(HorizontalContentAlignment, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HorizontalContentAlignment, value))
                     {
                         HorizontalContentAlignment = (global::Avalonia.Layout.HorizontalAlignment?)value;
                         NativeControl.HorizontalContentAlignment = HorizontalContentAlignment ?? (global::Avalonia.Layout.HorizontalAlignment)AC.ContentControl.HorizontalContentAlignmentProperty.GetDefaultValue(AC.ContentControl.HorizontalContentAlignmentProperty.OwnerType);
                     }
                     break;
                 case nameof(VerticalContentAlignment):
-                    if (!Equals(VerticalContentAlignment, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(VerticalContentAlignment, value))
                     {
                         VerticalContentAlignment = (global::Avalonia.Layout.VerticalAlignment?)value;
                         NativeControl.VerticalContentAlignment = VerticalContentAlignment ?? (global::Avalonia.Layout.VerticalAlignment)AC.ContentControl.VerticalContentAlignmentProperty.GetDefaultValue(AC.ContentControl.VerticalContentAlignmentProperty.OwnerType);

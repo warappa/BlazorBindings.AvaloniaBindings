@@ -1,0 +1,66 @@
+@inherits ElementTestBase
+
+@using Avalonia.Collections
+@using Avalonia.Media
+@using Avalonia.Media.Transformation
+
+@* Regression: values that views (or view-model getters) create on every render were applied to the native control
+   again on every render, because they have no value equality. Grid definitions were re-attached and the grid
+   re-measured each time. *@
+
+@code
+{
+    private string _columns = "*,Auto";
+    private Color _color = Colors.Red;
+
+    [AvaloniaTest]
+    public async Task EqualNewColumnDefinitionsKeepTheNativeOnes()
+    {
+        var grid = await Render<AC.Grid>(@<Grid ColumnDefinitions="@(new AC.ColumnDefinitions(_columns))" RowDefinitions="@(new AC.RowDefinitions("Auto,*"))" />);
+        var columns = grid.ColumnDefinitions;
+        var rows = grid.RowDefinitions;
+
+        StateHasChanged();
+
+        Assert.That(grid.ColumnDefinitions, Is.SameAs(columns));
+        Assert.That(grid.RowDefinitions, Is.SameAs(rows));
+    }
+
+    [AvaloniaTest]
+    public async Task ChangedColumnDefinitionsReplaceTheNativeOnes()
+    {
+        var grid = await Render<AC.Grid>(@<Grid ColumnDefinitions="@(new AC.ColumnDefinitions(_columns))" />);
+
+        _columns = "*,2*,Auto";
+        StateHasChanged();
+
+        Assert.That(grid.ColumnDefinitions.Count, Is.EqualTo(3));
+        Assert.That(grid.ColumnDefinitions[1].Width, Is.EqualTo(new AC.GridLength(2, AC.GridUnitType.Star)));
+    }
+
+    [AvaloniaTest]
+    public async Task EqualNewShapeAndBrushValuesKeepTheNativeOnes()
+    {
+        var panel = await Render<AC.StackPanel>(
+            @<StackPanel>
+                <Ellipse StrokeDashArray="@(new AvaloniaList<double> { 6, 4 })"
+                         RenderTransform="@(TransformOperations.Parse("rotate(-90deg)"))"
+                         Fill="@(new SolidColorBrush(_color))" />
+            </StackPanel>);
+        var ellipse = (Avalonia.Controls.Shapes.Ellipse)panel.Children[0];
+        var dashes = ellipse.StrokeDashArray;
+        var transform = ellipse.RenderTransform;
+        var fill = ellipse.Fill;
+
+        StateHasChanged();
+
+        Assert.That(ellipse.StrokeDashArray, Is.SameAs(dashes));
+        Assert.That(ellipse.RenderTransform, Is.SameAs(transform));
+        Assert.That(ellipse.Fill, Is.SameAs(fill));
+
+        _color = Colors.Blue;
+        StateHasChanged();
+
+        Assert.That(((ISolidColorBrush)ellipse.Fill!).Color, Is.EqualTo(Colors.Blue));
+    }
+}

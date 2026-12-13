@@ -39,14 +39,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Shapes
             switch (name)
             {
                 case nameof(EndPoint):
-                    if (!Equals(EndPoint, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(EndPoint, value))
                     {
                         EndPoint = (global::Avalonia.Point?)value;
                         NativeControl.EndPoint = EndPoint ?? (global::Avalonia.Point)ACS.Line.EndPointProperty.GetDefaultValue(ACS.Line.EndPointProperty.OwnerType);
                     }
                     break;
                 case nameof(StartPoint):
-                    if (!Equals(StartPoint, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(StartPoint, value))
                     {
                         StartPoint = (global::Avalonia.Point?)value;
                         NativeControl.StartPoint = StartPoint ?? (global::Avalonia.Point)ACS.Line.StartPointProperty.GetDefaultValue(ACS.Line.StartPointProperty.OwnerType);

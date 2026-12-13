@@ -54,28 +54,28 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(IsIndeterminate):
-                    if (!Equals(IsIndeterminate, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsIndeterminate, value))
                     {
                         IsIndeterminate = (bool?)value;
                         NativeControl.IsIndeterminate = IsIndeterminate ?? (bool)AC.ProgressBar.IsIndeterminateProperty.GetDefaultValue(AC.ProgressBar.IsIndeterminateProperty.OwnerType);
                     }
                     break;
                 case nameof(Orientation):
-                    if (!Equals(Orientation, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Orientation, value))
                     {
                         Orientation = (global::Avalonia.Layout.Orientation?)value;
                         NativeControl.Orientation = Orientation ?? (global::Avalonia.Layout.Orientation)AC.ProgressBar.OrientationProperty.GetDefaultValue(AC.ProgressBar.OrientationProperty.OwnerType);
                     }
                     break;
                 case nameof(ProgressTextFormat):
-                    if (!Equals(ProgressTextFormat, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ProgressTextFormat, value))
                     {
                         ProgressTextFormat = (string)value;
                         NativeControl.ProgressTextFormat = ProgressTextFormat;
                     }
                     break;
                 case nameof(ShowProgressText):
-                    if (!Equals(ShowProgressText, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ShowProgressText, value))
                     {
                         ShowProgressText = (bool?)value;
                         NativeControl.ShowProgressText = ShowProgressText ?? (bool)AC.ProgressBar.ShowProgressTextProperty.GetDefaultValue(AC.ProgressBar.ShowProgressTextProperty.OwnerType);

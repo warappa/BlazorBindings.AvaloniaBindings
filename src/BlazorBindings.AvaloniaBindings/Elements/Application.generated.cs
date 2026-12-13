@@ -58,35 +58,35 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(ApplicationLifetime):
-                    if (!Equals(ApplicationLifetime, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ApplicationLifetime, value))
                     {
                         ApplicationLifetime = (AC.ApplicationLifetimes.IApplicationLifetime)value;
                         NativeControl.ApplicationLifetime = ApplicationLifetime;
                     }
                     break;
                 case nameof(DataContext):
-                    if (!Equals(DataContext, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(DataContext, value))
                     {
                         DataContext = (object)value;
                         NativeControl.DataContext = DataContext;
                     }
                     break;
                 case nameof(Name):
-                    if (!Equals(Name, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Name, value))
                     {
                         Name = (string)value;
                         NativeControl.Name = Name;
                     }
                     break;
                 case nameof(RequestedThemeVariant):
-                    if (!Equals(RequestedThemeVariant, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(RequestedThemeVariant, value))
                     {
                         RequestedThemeVariant = (A.Styling.ThemeVariant)value;
                         NativeControl.RequestedThemeVariant = RequestedThemeVariant;
                     }
                     break;
                 case nameof(Resources):
-                    if (!Equals(Resources, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Resources, value))
                     {
                         Resources = (AC.IResourceDictionary)value;
                         NativeControl.Resources = Resources;

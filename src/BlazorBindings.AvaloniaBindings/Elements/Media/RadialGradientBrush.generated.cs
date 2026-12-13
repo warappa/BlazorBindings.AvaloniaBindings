@@ -56,28 +56,28 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Media
             switch (name)
             {
                 case nameof(Center):
-                    if (!Equals(Center, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Center, value))
                     {
                         Center = (global::Avalonia.RelativePoint?)value;
                         NativeControl.Center = Center ?? (global::Avalonia.RelativePoint)AM.RadialGradientBrush.CenterProperty.GetDefaultValue(AM.RadialGradientBrush.CenterProperty.OwnerType);
                     }
                     break;
                 case nameof(GradientOrigin):
-                    if (!Equals(GradientOrigin, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(GradientOrigin, value))
                     {
                         GradientOrigin = (global::Avalonia.RelativePoint?)value;
                         NativeControl.GradientOrigin = GradientOrigin ?? (global::Avalonia.RelativePoint)AM.RadialGradientBrush.GradientOriginProperty.GetDefaultValue(AM.RadialGradientBrush.GradientOriginProperty.OwnerType);
                     }
                     break;
                 case nameof(RadiusX):
-                    if (!Equals(RadiusX, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(RadiusX, value))
                     {
                         RadiusX = (global::Avalonia.RelativeScalar?)value;
                         NativeControl.RadiusX = RadiusX ?? (global::Avalonia.RelativeScalar)AM.RadialGradientBrush.RadiusXProperty.GetDefaultValue(AM.RadialGradientBrush.RadiusXProperty.OwnerType);
                     }
                     break;
                 case nameof(RadiusY):
-                    if (!Equals(RadiusY, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(RadiusY, value))
                     {
                         RadiusY = (global::Avalonia.RelativeScalar?)value;
                         NativeControl.RadiusY = RadiusY ?? (global::Avalonia.RelativeScalar)AM.RadialGradientBrush.RadiusYProperty.GetDefaultValue(AM.RadialGradientBrush.RadiusYProperty.OwnerType);

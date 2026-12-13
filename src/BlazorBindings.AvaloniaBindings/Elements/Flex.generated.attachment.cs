@@ -174,31 +174,31 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 switch (parameterValue.Name)
                 {
                     case nameof(AlignSelf):
-                        if (!Equals(AlignSelf, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AlignSelf, value))
                         {
                             AlignSelf = (Nullable<AC.FlexAlignItems>)value;
                         }
                         break;
                     case nameof(Basis):
-                        if (!Equals(Basis, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Basis, value))
                         {
                             Basis = (AC.FlexBasis)value;
                         }
                         break;
                     case nameof(Grow):
-                        if (!Equals(Grow, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Grow, value))
                         {
                             Grow = (double)value;
                         }
                         break;
                     case nameof(Order):
-                        if (!Equals(Order, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Order, value))
                         {
                             Order = (int)value;
                         }
                         break;
                     case nameof(Shrink):
-                        if (!Equals(Shrink, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Shrink, value))
                         {
                             Shrink = (double)value;
                         }

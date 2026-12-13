@@ -51,14 +51,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(Child):
-                    if (!Equals(Child, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Child, value))
                     {
                         Child = (AC.Control)value;
                         NativeControl.Child = Child;
                     }
                     break;
                 case nameof(Padding):
-                    if (!Equals(Padding, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Padding, value))
                     {
                         Padding = (global::Avalonia.Thickness?)value;
                         NativeControl.Padding = Padding ?? (global::Avalonia.Thickness)AC.Decorator.PaddingProperty.GetDefaultValue(AC.Decorator.PaddingProperty.OwnerType);

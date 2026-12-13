@@ -70,7 +70,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 switch (parameterValue.Name)
                 {
                     case nameof(AllowDrop):
-                        if (!Equals(AllowDrop, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AllowDrop, value))
                         {
                             AllowDrop = (bool)value;
                         }

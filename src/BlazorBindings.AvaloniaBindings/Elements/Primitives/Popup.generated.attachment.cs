@@ -76,7 +76,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 switch (parameterValue.Name)
                 {
                     case nameof(TakesFocusFromNativeControl):
-                        if (!Equals(TakesFocusFromNativeControl, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(TakesFocusFromNativeControl, value))
                         {
                             TakesFocusFromNativeControl = (bool)value;
                         }

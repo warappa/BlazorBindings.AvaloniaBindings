@@ -80,56 +80,56 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(CompactPaneLength):
-                    if (!Equals(CompactPaneLength, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(CompactPaneLength, value))
                     {
                         CompactPaneLength = (double?)value;
                         NativeControl.CompactPaneLength = CompactPaneLength ?? (double)AC.SplitView.CompactPaneLengthProperty.GetDefaultValue(AC.SplitView.CompactPaneLengthProperty.OwnerType);
                     }
                     break;
                 case nameof(DisplayMode):
-                    if (!Equals(DisplayMode, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(DisplayMode, value))
                     {
                         DisplayMode = (AC.SplitViewDisplayMode?)value;
                         NativeControl.DisplayMode = DisplayMode ?? (AC.SplitViewDisplayMode)AC.SplitView.DisplayModeProperty.GetDefaultValue(AC.SplitView.DisplayModeProperty.OwnerType);
                     }
                     break;
                 case nameof(IsPaneOpen):
-                    if (!Equals(IsPaneOpen, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsPaneOpen, value))
                     {
                         IsPaneOpen = (bool?)value;
                         NativeControl.IsPaneOpen = IsPaneOpen ?? (bool)AC.SplitView.IsPaneOpenProperty.GetDefaultValue(AC.SplitView.IsPaneOpenProperty.OwnerType);
                     }
                     break;
                 case nameof(OpenPaneLength):
-                    if (!Equals(OpenPaneLength, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(OpenPaneLength, value))
                     {
                         OpenPaneLength = (double?)value;
                         NativeControl.OpenPaneLength = OpenPaneLength ?? (double)AC.SplitView.OpenPaneLengthProperty.GetDefaultValue(AC.SplitView.OpenPaneLengthProperty.OwnerType);
                     }
                     break;
                 case nameof(Pane):
-                    if (!Equals(Pane, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Pane, value))
                     {
                         Pane = (object)value;
                         NativeControl.Pane = Pane;
                     }
                     break;
                 case nameof(PaneBackground):
-                    if (!Equals(PaneBackground, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(PaneBackground, value))
                     {
                         PaneBackground = (global::Avalonia.Media.IBrush)value;
                         NativeControl.PaneBackground = PaneBackground;
                     }
                     break;
                 case nameof(PanePlacement):
-                    if (!Equals(PanePlacement, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(PanePlacement, value))
                     {
                         PanePlacement = (AC.SplitViewPanePlacement?)value;
                         NativeControl.PanePlacement = PanePlacement ?? (AC.SplitViewPanePlacement)AC.SplitView.PanePlacementProperty.GetDefaultValue(AC.SplitView.PanePlacementProperty.OwnerType);
                     }
                     break;
                 case nameof(UseLightDismissOverlayMode):
-                    if (!Equals(UseLightDismissOverlayMode, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(UseLightDismissOverlayMode, value))
                     {
                         UseLightDismissOverlayMode = (bool?)value;
                         NativeControl.UseLightDismissOverlayMode = UseLightDismissOverlayMode ?? (bool)AC.SplitView.UseLightDismissOverlayModeProperty.GetDefaultValue(AC.SplitView.UseLightDismissOverlayModeProperty.OwnerType);

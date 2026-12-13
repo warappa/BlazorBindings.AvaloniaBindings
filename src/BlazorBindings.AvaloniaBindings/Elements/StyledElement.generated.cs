@@ -60,28 +60,28 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(DataContext):
-                    if (!Equals(DataContext, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(DataContext, value))
                     {
                         DataContext = (object)value;
                         NativeControl.DataContext = DataContext;
                     }
                     break;
                 case nameof(Name):
-                    if (!Equals(Name, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Name, value))
                     {
                         Name = (string)value;
                         NativeControl.Name = Name;
                     }
                     break;
                 case nameof(Resources):
-                    if (!Equals(Resources, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Resources, value))
                     {
                         Resources = (AC.IResourceDictionary)value;
                         NativeControl.Resources = Resources;
                     }
                     break;
                 case nameof(Theme):
-                    if (!Equals(Theme, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Theme, value))
                     {
                         Theme = (A.Styling.ControlTheme)value;
                         NativeControl.Theme = Theme;

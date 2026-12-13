@@ -106,105 +106,105 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
             switch (name)
             {
                 case nameof(Background):
-                    if (!Equals(Background, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Background, value))
                     {
                         Background = (global::Avalonia.Media.IBrush)value;
                         NativeControl.Background = Background;
                     }
                     break;
                 case nameof(BackgroundSizing):
-                    if (!Equals(BackgroundSizing, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(BackgroundSizing, value))
                     {
                         BackgroundSizing = (global::Avalonia.Media.BackgroundSizing?)value;
                         NativeControl.BackgroundSizing = BackgroundSizing ?? (global::Avalonia.Media.BackgroundSizing)ACP.TemplatedControl.BackgroundSizingProperty.GetDefaultValue(ACP.TemplatedControl.BackgroundSizingProperty.OwnerType);
                     }
                     break;
                 case nameof(BorderBrush):
-                    if (!Equals(BorderBrush, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(BorderBrush, value))
                     {
                         BorderBrush = (global::Avalonia.Media.IBrush)value;
                         NativeControl.BorderBrush = BorderBrush;
                     }
                     break;
                 case nameof(BorderThickness):
-                    if (!Equals(BorderThickness, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(BorderThickness, value))
                     {
                         BorderThickness = (global::Avalonia.Thickness?)value;
                         NativeControl.BorderThickness = BorderThickness ?? (global::Avalonia.Thickness)ACP.TemplatedControl.BorderThicknessProperty.GetDefaultValue(ACP.TemplatedControl.BorderThicknessProperty.OwnerType);
                     }
                     break;
                 case nameof(CornerRadius):
-                    if (!Equals(CornerRadius, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(CornerRadius, value))
                     {
                         CornerRadius = (global::Avalonia.CornerRadius?)value;
                         NativeControl.CornerRadius = CornerRadius ?? (global::Avalonia.CornerRadius)ACP.TemplatedControl.CornerRadiusProperty.GetDefaultValue(ACP.TemplatedControl.CornerRadiusProperty.OwnerType);
                     }
                     break;
                 case nameof(FontFamily):
-                    if (!Equals(FontFamily, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FontFamily, value))
                     {
                         FontFamily = (global::Avalonia.Media.FontFamily)value;
                         NativeControl.FontFamily = FontFamily;
                     }
                     break;
                 case nameof(FontFeatures):
-                    if (!Equals(FontFeatures, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FontFeatures, value))
                     {
                         FontFeatures = (global::Avalonia.Media.FontFeatureCollection)value;
                         NativeControl.FontFeatures = FontFeatures;
                     }
                     break;
                 case nameof(FontSize):
-                    if (!Equals(FontSize, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FontSize, value))
                     {
                         FontSize = (double?)value;
                         NativeControl.FontSize = FontSize ?? (double)ACP.TemplatedControl.FontSizeProperty.GetDefaultValue(ACP.TemplatedControl.FontSizeProperty.OwnerType);
                     }
                     break;
                 case nameof(FontStretch):
-                    if (!Equals(FontStretch, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FontStretch, value))
                     {
                         FontStretch = (global::Avalonia.Media.FontStretch?)value;
                         NativeControl.FontStretch = FontStretch ?? (global::Avalonia.Media.FontStretch)ACP.TemplatedControl.FontStretchProperty.GetDefaultValue(ACP.TemplatedControl.FontStretchProperty.OwnerType);
                     }
                     break;
                 case nameof(FontStyle):
-                    if (!Equals(FontStyle, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FontStyle, value))
                     {
                         FontStyle = (global::Avalonia.Media.FontStyle?)value;
                         NativeControl.FontStyle = FontStyle ?? (global::Avalonia.Media.FontStyle)ACP.TemplatedControl.FontStyleProperty.GetDefaultValue(ACP.TemplatedControl.FontStyleProperty.OwnerType);
                     }
                     break;
                 case nameof(FontVariations):
-                    if (!Equals(FontVariations, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FontVariations, value))
                     {
                         FontVariations = (global::Avalonia.Media.FontVariationSettings)value;
                         NativeControl.FontVariations = FontVariations;
                     }
                     break;
                 case nameof(FontWeight):
-                    if (!Equals(FontWeight, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FontWeight, value))
                     {
                         FontWeight = (global::Avalonia.Media.FontWeight?)value;
                         NativeControl.FontWeight = FontWeight ?? (global::Avalonia.Media.FontWeight)ACP.TemplatedControl.FontWeightProperty.GetDefaultValue(ACP.TemplatedControl.FontWeightProperty.OwnerType);
                     }
                     break;
                 case nameof(Foreground):
-                    if (!Equals(Foreground, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Foreground, value))
                     {
                         Foreground = (global::Avalonia.Media.IBrush)value;
                         NativeControl.Foreground = Foreground;
                     }
                     break;
                 case nameof(LetterSpacing):
-                    if (!Equals(LetterSpacing, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(LetterSpacing, value))
                     {
                         LetterSpacing = (double?)value;
                         NativeControl.LetterSpacing = LetterSpacing ?? (double)ACP.TemplatedControl.LetterSpacingProperty.GetDefaultValue(ACP.TemplatedControl.LetterSpacingProperty.OwnerType);
                     }
                     break;
                 case nameof(Padding):
-                    if (!Equals(Padding, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Padding, value))
                     {
                         Padding = (global::Avalonia.Thickness?)value;
                         NativeControl.Padding = Padding ?? (global::Avalonia.Thickness)ACP.TemplatedControl.PaddingProperty.GetDefaultValue(ACP.TemplatedControl.PaddingProperty.OwnerType);

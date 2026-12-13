@@ -54,28 +54,28 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(Icon):
-                    if (!Equals(Icon, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Icon, value))
                     {
                         Icon = (object)value;
                         NativeControl.Icon = Icon;
                     }
                     break;
                 case nameof(IconTemplate):
-                    if (!Equals(IconTemplate, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IconTemplate, value))
                     {
                         IconTemplate = (AC.Templates.IDataTemplate)value;
                         NativeControl.IconTemplate = IconTemplate;
                     }
                     break;
                 case nameof(IndicatorTemplate):
-                    if (!Equals(IndicatorTemplate, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IndicatorTemplate, value))
                     {
                         IndicatorTemplate = (AC.Templates.IDataTemplate)value;
                         NativeControl.IndicatorTemplate = IndicatorTemplate;
                     }
                     break;
                 case nameof(IsSelected):
-                    if (!Equals(IsSelected, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsSelected, value))
                     {
                         IsSelected = (bool?)value;
                         NativeControl.IsSelected = IsSelected ?? (bool)AC.TabItem.IsSelectedProperty.GetDefaultValue(AC.TabItem.IsSelectedProperty.OwnerType);

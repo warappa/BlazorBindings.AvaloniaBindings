@@ -76,63 +76,63 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(HorizontalContentAlignment):
-                    if (!Equals(HorizontalContentAlignment, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HorizontalContentAlignment, value))
                     {
                         HorizontalContentAlignment = (global::Avalonia.Layout.HorizontalAlignment?)value;
                         NativeControl.HorizontalContentAlignment = HorizontalContentAlignment ?? (global::Avalonia.Layout.HorizontalAlignment)AC.ComboBox.HorizontalContentAlignmentProperty.GetDefaultValue(AC.ComboBox.HorizontalContentAlignmentProperty.OwnerType);
                     }
                     break;
                 case nameof(IsDropDownOpen):
-                    if (!Equals(IsDropDownOpen, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsDropDownOpen, value))
                     {
                         IsDropDownOpen = (bool?)value;
                         NativeControl.IsDropDownOpen = IsDropDownOpen ?? (bool)AC.ComboBox.IsDropDownOpenProperty.GetDefaultValue(AC.ComboBox.IsDropDownOpenProperty.OwnerType);
                     }
                     break;
                 case nameof(IsEditable):
-                    if (!Equals(IsEditable, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsEditable, value))
                     {
                         IsEditable = (bool?)value;
                         NativeControl.IsEditable = IsEditable ?? (bool)AC.ComboBox.IsEditableProperty.GetDefaultValue(AC.ComboBox.IsEditableProperty.OwnerType);
                     }
                     break;
                 case nameof(MaxDropDownHeight):
-                    if (!Equals(MaxDropDownHeight, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(MaxDropDownHeight, value))
                     {
                         MaxDropDownHeight = (double?)value;
                         NativeControl.MaxDropDownHeight = MaxDropDownHeight ?? (double)AC.ComboBox.MaxDropDownHeightProperty.GetDefaultValue(AC.ComboBox.MaxDropDownHeightProperty.OwnerType);
                     }
                     break;
                 case nameof(PlaceholderForeground):
-                    if (!Equals(PlaceholderForeground, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(PlaceholderForeground, value))
                     {
                         PlaceholderForeground = (global::Avalonia.Media.IBrush)value;
                         NativeControl.PlaceholderForeground = PlaceholderForeground;
                     }
                     break;
                 case nameof(PlaceholderText):
-                    if (!Equals(PlaceholderText, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(PlaceholderText, value))
                     {
                         PlaceholderText = (string)value;
                         NativeControl.PlaceholderText = PlaceholderText;
                     }
                     break;
                 case nameof(SelectionBoxItemTemplate):
-                    if (!Equals(SelectionBoxItemTemplate, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectionBoxItemTemplate, value))
                     {
                         SelectionBoxItemTemplate = (AC.Templates.IDataTemplate)value;
                         NativeControl.SelectionBoxItemTemplate = SelectionBoxItemTemplate;
                     }
                     break;
                 case nameof(Text):
-                    if (!Equals(Text, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Text, value))
                     {
                         Text = (string)value;
                         NativeControl.Text = Text;
                     }
                     break;
                 case nameof(VerticalContentAlignment):
-                    if (!Equals(VerticalContentAlignment, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(VerticalContentAlignment, value))
                     {
                         VerticalContentAlignment = (global::Avalonia.Layout.VerticalAlignment?)value;
                         NativeControl.VerticalContentAlignment = VerticalContentAlignment ?? (global::Avalonia.Layout.VerticalAlignment)AC.ComboBox.VerticalContentAlignmentProperty.GetDefaultValue(AC.ComboBox.VerticalContentAlignmentProperty.OwnerType);

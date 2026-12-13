@@ -44,7 +44,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Animation
             switch (name)
             {
                 case nameof(Transitions):
-                    if (!Equals(Transitions, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Transitions, value))
                     {
                         Transitions = (AA.Transitions)value;
                         NativeControl.Transitions = Transitions;

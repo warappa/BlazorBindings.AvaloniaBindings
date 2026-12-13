@@ -50,21 +50,21 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(AllowSpin):
-                    if (!Equals(AllowSpin, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AllowSpin, value))
                     {
                         AllowSpin = (bool?)value;
                         NativeControl.AllowSpin = AllowSpin ?? (bool)AC.ButtonSpinner.AllowSpinProperty.GetDefaultValue(AC.ButtonSpinner.AllowSpinProperty.OwnerType);
                     }
                     break;
                 case nameof(ButtonSpinnerLocation):
-                    if (!Equals(ButtonSpinnerLocation, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ButtonSpinnerLocation, value))
                     {
                         ButtonSpinnerLocation = (AC.Location?)value;
                         NativeControl.ButtonSpinnerLocation = ButtonSpinnerLocation ?? (AC.Location)AC.ButtonSpinner.ButtonSpinnerLocationProperty.GetDefaultValue(AC.ButtonSpinner.ButtonSpinnerLocationProperty.OwnerType);
                     }
                     break;
                 case nameof(ShowButtonSpinner):
-                    if (!Equals(ShowButtonSpinner, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ShowButtonSpinner, value))
                     {
                         ShowButtonSpinner = (bool?)value;
                         NativeControl.ShowButtonSpinner = ShowButtonSpinner ?? (bool)AC.ButtonSpinner.ShowButtonSpinnerProperty.GetDefaultValue(AC.ButtonSpinner.ShowButtonSpinnerProperty.OwnerType);

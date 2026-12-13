@@ -58,35 +58,35 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(ColumnDefinitions):
-                    if (!Equals(ColumnDefinitions, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ColumnDefinitions, value))
                     {
                         ColumnDefinitions = (AC.ColumnDefinitions)value;
                         NativeControl.ColumnDefinitions = ColumnDefinitions;
                     }
                     break;
                 case nameof(ColumnSpacing):
-                    if (!Equals(ColumnSpacing, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ColumnSpacing, value))
                     {
                         ColumnSpacing = (double?)value;
                         NativeControl.ColumnSpacing = ColumnSpacing ?? (double)AC.Grid.ColumnSpacingProperty.GetDefaultValue(AC.Grid.ColumnSpacingProperty.OwnerType);
                     }
                     break;
                 case nameof(RowDefinitions):
-                    if (!Equals(RowDefinitions, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(RowDefinitions, value))
                     {
                         RowDefinitions = (AC.RowDefinitions)value;
                         NativeControl.RowDefinitions = RowDefinitions;
                     }
                     break;
                 case nameof(RowSpacing):
-                    if (!Equals(RowSpacing, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(RowSpacing, value))
                     {
                         RowSpacing = (double?)value;
                         NativeControl.RowSpacing = RowSpacing ?? (double)AC.Grid.RowSpacingProperty.GetDefaultValue(AC.Grid.RowSpacingProperty.OwnerType);
                     }
                     break;
                 case nameof(ShowGridLines):
-                    if (!Equals(ShowGridLines, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ShowGridLines, value))
                     {
                         ShowGridLines = (bool?)value;
                         NativeControl.ShowGridLines = ShowGridLines ?? (bool)AC.Grid.ShowGridLinesProperty.GetDefaultValue(AC.Grid.ShowGridLinesProperty.OwnerType);

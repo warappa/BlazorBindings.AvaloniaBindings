@@ -57,70 +57,70 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
             switch (name)
             {
                 case nameof(CustomPopupPlacementCallback):
-                    if (!Equals(CustomPopupPlacementCallback, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(CustomPopupPlacementCallback, value))
                     {
                         CustomPopupPlacementCallback = (AC.Primitives.PopupPositioning.CustomPopupPlacementCallback)value;
                         NativeControl.CustomPopupPlacementCallback = CustomPopupPlacementCallback;
                     }
                     break;
                 case nameof(HorizontalOffset):
-                    if (!Equals(HorizontalOffset, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HorizontalOffset, value))
                     {
                         HorizontalOffset = (double?)value;
                         NativeControl.HorizontalOffset = HorizontalOffset ?? (double)ACP.PopupFlyoutBase.HorizontalOffsetProperty.GetDefaultValue(ACP.PopupFlyoutBase.HorizontalOffsetProperty.OwnerType);
                     }
                     break;
                 case nameof(OverlayDismissEventPassThrough):
-                    if (!Equals(OverlayDismissEventPassThrough, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(OverlayDismissEventPassThrough, value))
                     {
                         OverlayDismissEventPassThrough = (bool?)value;
                         NativeControl.OverlayDismissEventPassThrough = OverlayDismissEventPassThrough ?? (bool)ACP.PopupFlyoutBase.OverlayDismissEventPassThroughProperty.GetDefaultValue(ACP.PopupFlyoutBase.OverlayDismissEventPassThroughProperty.OwnerType);
                     }
                     break;
                 case nameof(OverlayInputPassThroughElement):
-                    if (!Equals(OverlayInputPassThroughElement, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(OverlayInputPassThroughElement, value))
                     {
                         OverlayInputPassThroughElement = (global::Avalonia.Input.IInputElement)value;
                         NativeControl.OverlayInputPassThroughElement = OverlayInputPassThroughElement;
                     }
                     break;
                 case nameof(Placement):
-                    if (!Equals(Placement, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Placement, value))
                     {
                         Placement = (AC.PlacementMode?)value;
                         NativeControl.Placement = Placement ?? (AC.PlacementMode)ACP.PopupFlyoutBase.PlacementProperty.GetDefaultValue(ACP.PopupFlyoutBase.PlacementProperty.OwnerType);
                     }
                     break;
                 case nameof(PlacementAnchor):
-                    if (!Equals(PlacementAnchor, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(PlacementAnchor, value))
                     {
                         PlacementAnchor = (AC.Primitives.PopupPositioning.PopupAnchor?)value;
                         NativeControl.PlacementAnchor = PlacementAnchor ?? (AC.Primitives.PopupPositioning.PopupAnchor)ACP.PopupFlyoutBase.PlacementAnchorProperty.GetDefaultValue(ACP.PopupFlyoutBase.PlacementAnchorProperty.OwnerType);
                     }
                     break;
                 case nameof(PlacementConstraintAdjustment):
-                    if (!Equals(PlacementConstraintAdjustment, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(PlacementConstraintAdjustment, value))
                     {
                         PlacementConstraintAdjustment = (AC.Primitives.PopupPositioning.PopupPositionerConstraintAdjustment?)value;
                         NativeControl.PlacementConstraintAdjustment = PlacementConstraintAdjustment ?? (AC.Primitives.PopupPositioning.PopupPositionerConstraintAdjustment)ACP.PopupFlyoutBase.PlacementConstraintAdjustmentProperty.GetDefaultValue(ACP.PopupFlyoutBase.PlacementConstraintAdjustmentProperty.OwnerType);
                     }
                     break;
                 case nameof(PlacementGravity):
-                    if (!Equals(PlacementGravity, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(PlacementGravity, value))
                     {
                         PlacementGravity = (AC.Primitives.PopupPositioning.PopupGravity?)value;
                         NativeControl.PlacementGravity = PlacementGravity ?? (AC.Primitives.PopupPositioning.PopupGravity)ACP.PopupFlyoutBase.PlacementGravityProperty.GetDefaultValue(ACP.PopupFlyoutBase.PlacementGravityProperty.OwnerType);
                     }
                     break;
                 case nameof(ShowMode):
-                    if (!Equals(ShowMode, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ShowMode, value))
                     {
                         ShowMode = (AC.FlyoutShowMode?)value;
                         NativeControl.ShowMode = ShowMode ?? (AC.FlyoutShowMode)ACP.PopupFlyoutBase.ShowModeProperty.GetDefaultValue(ACP.PopupFlyoutBase.ShowModeProperty.OwnerType);
                     }
                     break;
                 case nameof(VerticalOffset):
-                    if (!Equals(VerticalOffset, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(VerticalOffset, value))
                     {
                         VerticalOffset = (double?)value;
                         NativeControl.VerticalOffset = VerticalOffset ?? (double)ACP.PopupFlyoutBase.VerticalOffsetProperty.GetDefaultValue(ACP.PopupFlyoutBase.VerticalOffsetProperty.OwnerType);

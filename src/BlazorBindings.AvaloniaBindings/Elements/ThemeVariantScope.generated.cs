@@ -42,7 +42,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(RequestedThemeVariant):
-                    if (!Equals(RequestedThemeVariant, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(RequestedThemeVariant, value))
                     {
                         RequestedThemeVariant = (global::Avalonia.Styling.ThemeVariant)value;
                         NativeControl.RequestedThemeVariant = RequestedThemeVariant;

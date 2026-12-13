@@ -125,147 +125,147 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(AllowSpin):
-                    if (!Equals(AllowSpin, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AllowSpin, value))
                     {
                         AllowSpin = (bool?)value;
                         NativeControl.AllowSpin = AllowSpin ?? (bool)AC.NumericUpDown.AllowSpinProperty.GetDefaultValue(AC.NumericUpDown.AllowSpinProperty.OwnerType);
                     }
                     break;
                 case nameof(ButtonSpinnerLocation):
-                    if (!Equals(ButtonSpinnerLocation, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ButtonSpinnerLocation, value))
                     {
                         ButtonSpinnerLocation = (AC.Location?)value;
                         NativeControl.ButtonSpinnerLocation = ButtonSpinnerLocation ?? (AC.Location)AC.NumericUpDown.ButtonSpinnerLocationProperty.GetDefaultValue(AC.NumericUpDown.ButtonSpinnerLocationProperty.OwnerType);
                     }
                     break;
                 case nameof(ClipValueToMinMax):
-                    if (!Equals(ClipValueToMinMax, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ClipValueToMinMax, value))
                     {
                         ClipValueToMinMax = (bool?)value;
                         NativeControl.ClipValueToMinMax = ClipValueToMinMax ?? (bool)AC.NumericUpDown.ClipValueToMinMaxProperty.GetDefaultValue(AC.NumericUpDown.ClipValueToMinMaxProperty.OwnerType);
                     }
                     break;
                 case nameof(FormatString):
-                    if (!Equals(FormatString, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FormatString, value))
                     {
                         FormatString = (string)value;
                         NativeControl.FormatString = FormatString;
                     }
                     break;
                 case nameof(HorizontalContentAlignment):
-                    if (!Equals(HorizontalContentAlignment, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HorizontalContentAlignment, value))
                     {
                         HorizontalContentAlignment = (global::Avalonia.Layout.HorizontalAlignment?)value;
                         NativeControl.HorizontalContentAlignment = HorizontalContentAlignment ?? (global::Avalonia.Layout.HorizontalAlignment)AC.NumericUpDown.HorizontalContentAlignmentProperty.GetDefaultValue(AC.NumericUpDown.HorizontalContentAlignmentProperty.OwnerType);
                     }
                     break;
                 case nameof(Increment):
-                    if (!Equals(Increment, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Increment, value))
                     {
                         Increment = (decimal?)value;
                         NativeControl.Increment = Increment ?? (decimal)AC.NumericUpDown.IncrementProperty.GetDefaultValue(AC.NumericUpDown.IncrementProperty.OwnerType);
                     }
                     break;
                 case nameof(InnerLeftContent):
-                    if (!Equals(InnerLeftContent, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(InnerLeftContent, value))
                     {
                         InnerLeftContent = (object)value;
                         NativeControl.InnerLeftContent = InnerLeftContent;
                     }
                     break;
                 case nameof(InnerRightContent):
-                    if (!Equals(InnerRightContent, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(InnerRightContent, value))
                     {
                         InnerRightContent = (object)value;
                         NativeControl.InnerRightContent = InnerRightContent;
                     }
                     break;
                 case nameof(IsReadOnly):
-                    if (!Equals(IsReadOnly, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsReadOnly, value))
                     {
                         IsReadOnly = (bool?)value;
                         NativeControl.IsReadOnly = IsReadOnly ?? (bool)AC.NumericUpDown.IsReadOnlyProperty.GetDefaultValue(AC.NumericUpDown.IsReadOnlyProperty.OwnerType);
                     }
                     break;
                 case nameof(Maximum):
-                    if (!Equals(Maximum, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Maximum, value))
                     {
                         Maximum = (decimal?)value;
                         NativeControl.Maximum = Maximum ?? (decimal)AC.NumericUpDown.MaximumProperty.GetDefaultValue(AC.NumericUpDown.MaximumProperty.OwnerType);
                     }
                     break;
                 case nameof(Minimum):
-                    if (!Equals(Minimum, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Minimum, value))
                     {
                         Minimum = (decimal?)value;
                         NativeControl.Minimum = Minimum ?? (decimal)AC.NumericUpDown.MinimumProperty.GetDefaultValue(AC.NumericUpDown.MinimumProperty.OwnerType);
                     }
                     break;
                 case nameof(NumberFormat):
-                    if (!Equals(NumberFormat, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(NumberFormat, value))
                     {
                         NumberFormat = (NumberFormatInfo)value;
                         NativeControl.NumberFormat = NumberFormat;
                     }
                     break;
                 case nameof(ParsingNumberStyle):
-                    if (!Equals(ParsingNumberStyle, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ParsingNumberStyle, value))
                     {
                         ParsingNumberStyle = (NumberStyles?)value;
                         NativeControl.ParsingNumberStyle = ParsingNumberStyle ?? (NumberStyles)AC.NumericUpDown.ParsingNumberStyleProperty.GetDefaultValue(AC.NumericUpDown.ParsingNumberStyleProperty.OwnerType);
                     }
                     break;
                 case nameof(PlaceholderForeground):
-                    if (!Equals(PlaceholderForeground, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(PlaceholderForeground, value))
                     {
                         PlaceholderForeground = (global::Avalonia.Media.IBrush)value;
                         NativeControl.PlaceholderForeground = PlaceholderForeground;
                     }
                     break;
                 case nameof(PlaceholderText):
-                    if (!Equals(PlaceholderText, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(PlaceholderText, value))
                     {
                         PlaceholderText = (string)value;
                         NativeControl.PlaceholderText = PlaceholderText;
                     }
                     break;
                 case nameof(ShowButtonSpinner):
-                    if (!Equals(ShowButtonSpinner, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ShowButtonSpinner, value))
                     {
                         ShowButtonSpinner = (bool?)value;
                         NativeControl.ShowButtonSpinner = ShowButtonSpinner ?? (bool)AC.NumericUpDown.ShowButtonSpinnerProperty.GetDefaultValue(AC.NumericUpDown.ShowButtonSpinnerProperty.OwnerType);
                     }
                     break;
                 case nameof(Text):
-                    if (!Equals(Text, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Text, value))
                     {
                         Text = (string)value;
                         NativeControl.Text = Text;
                     }
                     break;
                 case nameof(TextAlignment):
-                    if (!Equals(TextAlignment, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(TextAlignment, value))
                     {
                         TextAlignment = (global::Avalonia.Media.TextAlignment?)value;
                         NativeControl.TextAlignment = TextAlignment ?? (global::Avalonia.Media.TextAlignment)AC.NumericUpDown.TextAlignmentProperty.GetDefaultValue(AC.NumericUpDown.TextAlignmentProperty.OwnerType);
                     }
                     break;
                 case nameof(TextConverter):
-                    if (!Equals(TextConverter, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(TextConverter, value))
                     {
                         TextConverter = (global::Avalonia.Data.Converters.IValueConverter)value;
                         NativeControl.TextConverter = TextConverter;
                     }
                     break;
                 case nameof(Value):
-                    if (!Equals(Value, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Value, value))
                     {
                         Value = (Nullable<decimal>)value;
                         NativeControl.Value = Value;
                     }
                     break;
                 case nameof(VerticalContentAlignment):
-                    if (!Equals(VerticalContentAlignment, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(VerticalContentAlignment, value))
                     {
                         VerticalContentAlignment = (global::Avalonia.Layout.VerticalAlignment?)value;
                         NativeControl.VerticalContentAlignment = VerticalContentAlignment ?? (global::Avalonia.Layout.VerticalAlignment)AC.NumericUpDown.VerticalContentAlignmentProperty.GetDefaultValue(AC.NumericUpDown.VerticalContentAlignmentProperty.OwnerType);

@@ -41,7 +41,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(ValidSpinDirection):
-                    if (!Equals(ValidSpinDirection, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ValidSpinDirection, value))
                     {
                         ValidSpinDirection = (AC.ValidSpinDirections?)value;
                         NativeControl.ValidSpinDirection = ValidSpinDirection ?? (AC.ValidSpinDirections)AC.Spinner.ValidSpinDirectionProperty.GetDefaultValue(AC.Spinner.ValidSpinDirectionProperty.OwnerType);

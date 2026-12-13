@@ -99,13 +99,13 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 switch (parameterValue.Name)
                 {
                     case nameof(AutoSafeAreaPadding):
-                        if (!Equals(AutoSafeAreaPadding, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AutoSafeAreaPadding, value))
                         {
                             AutoSafeAreaPadding = (bool)value;
                         }
                         break;
                     case nameof(SystemBarColor):
-                        if (!Equals(SystemBarColor, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SystemBarColor, value))
                         {
                             SystemBarColor = (global::Avalonia.Media.SolidColorBrush)value;
                         }

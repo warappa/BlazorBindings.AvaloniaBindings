@@ -68,7 +68,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 switch (parameterValue.Name)
                 {
                     case nameof(Menu):
-                        if (!Equals(Menu, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Menu, value))
                         {
                             Menu = (AC.NativeMenu)value;
                         }

@@ -42,7 +42,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(IsThreeState):
-                    if (!Equals(IsThreeState, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsThreeState, value))
                     {
                         IsThreeState = (bool?)value;
                         NativeControl.IsThreeState = IsThreeState ?? (bool)AC.DataGridCheckBoxColumn.IsThreeStateProperty.GetDefaultValue(AC.DataGridCheckBoxColumn.IsThreeStateProperty.OwnerType);

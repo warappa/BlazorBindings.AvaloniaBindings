@@ -324,67 +324,67 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 switch (parameterValue.Name)
                 {
                     case nameof(AllowAutoHide):
-                        if (!Equals(AllowAutoHide, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AllowAutoHide, value))
                         {
                             AllowAutoHide = (bool)value;
                         }
                         break;
                     case nameof(BringIntoViewOnFocusChange):
-                        if (!Equals(BringIntoViewOnFocusChange, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(BringIntoViewOnFocusChange, value))
                         {
                             BringIntoViewOnFocusChange = (bool)value;
                         }
                         break;
                     case nameof(HorizontalScrollBarVisibility):
-                        if (!Equals(HorizontalScrollBarVisibility, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HorizontalScrollBarVisibility, value))
                         {
                             HorizontalScrollBarVisibility = (AC.Primitives.ScrollBarVisibility)value;
                         }
                         break;
                     case nameof(HorizontalSnapPointsAlignment):
-                        if (!Equals(HorizontalSnapPointsAlignment, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HorizontalSnapPointsAlignment, value))
                         {
                             HorizontalSnapPointsAlignment = (AC.Primitives.SnapPointsAlignment)value;
                         }
                         break;
                     case nameof(HorizontalSnapPointsType):
-                        if (!Equals(HorizontalSnapPointsType, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HorizontalSnapPointsType, value))
                         {
                             HorizontalSnapPointsType = (AC.Primitives.SnapPointsType)value;
                         }
                         break;
                     case nameof(IsDeferredScrollingEnabled):
-                        if (!Equals(IsDeferredScrollingEnabled, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsDeferredScrollingEnabled, value))
                         {
                             IsDeferredScrollingEnabled = (bool)value;
                         }
                         break;
                     case nameof(IsScrollChainingEnabled):
-                        if (!Equals(IsScrollChainingEnabled, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsScrollChainingEnabled, value))
                         {
                             IsScrollChainingEnabled = (bool)value;
                         }
                         break;
                     case nameof(IsScrollInertiaEnabled):
-                        if (!Equals(IsScrollInertiaEnabled, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsScrollInertiaEnabled, value))
                         {
                             IsScrollInertiaEnabled = (bool)value;
                         }
                         break;
                     case nameof(VerticalScrollBarVisibility):
-                        if (!Equals(VerticalScrollBarVisibility, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(VerticalScrollBarVisibility, value))
                         {
                             VerticalScrollBarVisibility = (AC.Primitives.ScrollBarVisibility)value;
                         }
                         break;
                     case nameof(VerticalSnapPointsAlignment):
-                        if (!Equals(VerticalSnapPointsAlignment, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(VerticalSnapPointsAlignment, value))
                         {
                             VerticalSnapPointsAlignment = (AC.Primitives.SnapPointsAlignment)value;
                         }
                         break;
                     case nameof(VerticalSnapPointsType):
-                        if (!Equals(VerticalSnapPointsType, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(VerticalSnapPointsType, value))
                         {
                             VerticalSnapPointsType = (AC.Primitives.SnapPointsType)value;
                         }

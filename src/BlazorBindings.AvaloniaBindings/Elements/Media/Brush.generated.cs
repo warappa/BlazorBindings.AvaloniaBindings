@@ -51,28 +51,28 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Media
             switch (name)
             {
                 case nameof(Opacity):
-                    if (!Equals(Opacity, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Opacity, value))
                     {
                         Opacity = (double?)value;
                         NativeControl.Opacity = Opacity ?? (double)AM.Brush.OpacityProperty.GetDefaultValue(AM.Brush.OpacityProperty.OwnerType);
                     }
                     break;
                 case nameof(RelativeTransform):
-                    if (!Equals(RelativeTransform, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(RelativeTransform, value))
                     {
                         RelativeTransform = (AM.ITransform)value;
                         NativeControl.RelativeTransform = RelativeTransform;
                     }
                     break;
                 case nameof(Transform):
-                    if (!Equals(Transform, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Transform, value))
                     {
                         Transform = (AM.ITransform)value;
                         NativeControl.Transform = Transform;
                     }
                     break;
                 case nameof(TransformOrigin):
-                    if (!Equals(TransformOrigin, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(TransformOrigin, value))
                     {
                         TransformOrigin = (global::Avalonia.RelativePoint?)value;
                         NativeControl.TransformOrigin = TransformOrigin ?? (global::Avalonia.RelativePoint)AM.Brush.TransformOriginProperty.GetDefaultValue(AM.Brush.TransformOriginProperty.OwnerType);

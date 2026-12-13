@@ -55,28 +55,28 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(SelectionBrush):
-                    if (!Equals(SelectionBrush, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectionBrush, value))
                     {
                         SelectionBrush = (global::Avalonia.Media.IBrush)value;
                         NativeControl.SelectionBrush = SelectionBrush;
                     }
                     break;
                 case nameof(SelectionEnd):
-                    if (!Equals(SelectionEnd, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectionEnd, value))
                     {
                         SelectionEnd = (int?)value;
                         NativeControl.SelectionEnd = SelectionEnd ?? (int)AC.SelectableTextBlock.SelectionEndProperty.GetDefaultValue(AC.SelectableTextBlock.SelectionEndProperty.OwnerType);
                     }
                     break;
                 case nameof(SelectionForegroundBrush):
-                    if (!Equals(SelectionForegroundBrush, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectionForegroundBrush, value))
                     {
                         SelectionForegroundBrush = (global::Avalonia.Media.IBrush)value;
                         NativeControl.SelectionForegroundBrush = SelectionForegroundBrush;
                     }
                     break;
                 case nameof(SelectionStart):
-                    if (!Equals(SelectionStart, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectionStart, value))
                     {
                         SelectionStart = (int?)value;
                         NativeControl.SelectionStart = SelectionStart ?? (int)AC.SelectableTextBlock.SelectionStartProperty.GetDefaultValue(AC.SelectableTextBlock.SelectionStartProperty.OwnerType);

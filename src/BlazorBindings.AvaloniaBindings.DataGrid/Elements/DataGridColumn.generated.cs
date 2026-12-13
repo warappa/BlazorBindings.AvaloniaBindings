@@ -89,105 +89,105 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(CanUserReorder):
-                    if (!Equals(CanUserReorder, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(CanUserReorder, value))
                     {
                         CanUserReorder = (bool?)value;
                         NativeControl.CanUserReorder = CanUserReorder ?? default;
                     }
                     break;
                 case nameof(CanUserResize):
-                    if (!Equals(CanUserResize, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(CanUserResize, value))
                     {
                         CanUserResize = (bool?)value;
                         NativeControl.CanUserResize = CanUserResize ?? default;
                     }
                     break;
                 case nameof(CanUserSort):
-                    if (!Equals(CanUserSort, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(CanUserSort, value))
                     {
                         CanUserSort = (bool?)value;
                         NativeControl.CanUserSort = CanUserSort ?? default;
                     }
                     break;
                 case nameof(CellTheme):
-                    if (!Equals(CellTheme, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(CellTheme, value))
                     {
                         CellTheme = (global::Avalonia.Styling.ControlTheme)value;
                         NativeControl.CellTheme = CellTheme;
                     }
                     break;
                 case nameof(ClipboardContentBinding):
-                    if (!Equals(ClipboardContentBinding, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ClipboardContentBinding, value))
                     {
                         ClipboardContentBinding = (global::Avalonia.Data.BindingBase)value;
                         NativeControl.ClipboardContentBinding = ClipboardContentBinding;
                     }
                     break;
                 case nameof(CustomSortComparer):
-                    if (!Equals(CustomSortComparer, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(CustomSortComparer, value))
                     {
                         CustomSortComparer = (IComparer)value;
                         NativeControl.CustomSortComparer = CustomSortComparer;
                     }
                     break;
                 case nameof(DisplayIndex):
-                    if (!Equals(DisplayIndex, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(DisplayIndex, value))
                     {
                         DisplayIndex = (int?)value;
                         NativeControl.DisplayIndex = DisplayIndex ?? default;
                     }
                     break;
                 case nameof(Header):
-                    if (!Equals(Header, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Header, value))
                     {
                         Header = (object)value;
                         NativeControl.Header = Header;
                     }
                     break;
                 case nameof(IsReadOnly):
-                    if (!Equals(IsReadOnly, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsReadOnly, value))
                     {
                         IsReadOnly = (bool?)value;
                         NativeControl.IsReadOnly = IsReadOnly ?? default;
                     }
                     break;
                 case nameof(IsVisible):
-                    if (!Equals(IsVisible, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsVisible, value))
                     {
                         IsVisible = (bool?)value;
                         NativeControl.IsVisible = IsVisible ?? (bool)AC.DataGridColumn.IsVisibleProperty.GetDefaultValue(AC.DataGridColumn.IsVisibleProperty.OwnerType);
                     }
                     break;
                 case nameof(MaxWidth):
-                    if (!Equals(MaxWidth, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(MaxWidth, value))
                     {
                         MaxWidth = (double?)value;
                         NativeControl.MaxWidth = MaxWidth ?? default;
                     }
                     break;
                 case nameof(MinWidth):
-                    if (!Equals(MinWidth, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(MinWidth, value))
                     {
                         MinWidth = (double?)value;
                         NativeControl.MinWidth = MinWidth ?? default;
                     }
                     break;
                 case nameof(SortMemberPath):
-                    if (!Equals(SortMemberPath, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SortMemberPath, value))
                     {
                         SortMemberPath = (string)value;
                         NativeControl.SortMemberPath = SortMemberPath;
                     }
                     break;
                 case nameof(Tag):
-                    if (!Equals(Tag, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Tag, value))
                     {
                         Tag = (object)value;
                         NativeControl.Tag = Tag;
                     }
                     break;
                 case nameof(Width):
-                    if (!Equals(Width, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Width, value))
                     {
                         Width = (AC.DataGridLength?)value;
                         NativeControl.Width = Width ?? (AC.DataGridLength)AC.DataGridColumn.WidthProperty.GetDefaultValue(AC.DataGridColumn.WidthProperty.OwnerType);

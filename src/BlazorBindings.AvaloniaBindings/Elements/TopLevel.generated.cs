@@ -49,21 +49,21 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(RequestedThemeVariant):
-                    if (!Equals(RequestedThemeVariant, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(RequestedThemeVariant, value))
                     {
                         RequestedThemeVariant = (global::Avalonia.Styling.ThemeVariant)value;
                         NativeControl.RequestedThemeVariant = RequestedThemeVariant;
                     }
                     break;
                 case nameof(TransparencyBackgroundFallback):
-                    if (!Equals(TransparencyBackgroundFallback, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(TransparencyBackgroundFallback, value))
                     {
                         TransparencyBackgroundFallback = (global::Avalonia.Media.IBrush)value;
                         NativeControl.TransparencyBackgroundFallback = TransparencyBackgroundFallback;
                     }
                     break;
                 case nameof(TransparencyLevelHint):
-                    if (!Equals(TransparencyLevelHint, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(TransparencyLevelHint, value))
                     {
                         TransparencyLevelHint = (IReadOnlyList<AC.WindowTransparencyLevel>)value;
                         NativeControl.TransparencyLevelHint = TransparencyLevelHint;

@@ -50,21 +50,21 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(Child):
-                    if (!Equals(Child, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Child, value))
                     {
                         Child = (AC.Control)value;
                         NativeControl.Child = Child;
                     }
                     break;
                 case nameof(Stretch):
-                    if (!Equals(Stretch, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Stretch, value))
                     {
                         Stretch = (global::Avalonia.Media.Stretch?)value;
                         NativeControl.Stretch = Stretch ?? (global::Avalonia.Media.Stretch)AC.Viewbox.StretchProperty.GetDefaultValue(AC.Viewbox.StretchProperty.OwnerType);
                     }
                     break;
                 case nameof(StretchDirection):
-                    if (!Equals(StretchDirection, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(StretchDirection, value))
                     {
                         StretchDirection = (global::Avalonia.Media.StretchDirection?)value;
                         NativeControl.StretchDirection = StretchDirection ?? (global::Avalonia.Media.StretchDirection)AC.Viewbox.StretchDirectionProperty.GetDefaultValue(AC.Viewbox.StretchDirectionProperty.OwnerType);

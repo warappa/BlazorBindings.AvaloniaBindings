@@ -62,42 +62,42 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(Background):
-                    if (!Equals(Background, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Background, value))
                     {
                         Background = (global::Avalonia.Media.IBrush)value;
                         NativeControl.Background = Background;
                     }
                     break;
                 case nameof(BackgroundSizing):
-                    if (!Equals(BackgroundSizing, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(BackgroundSizing, value))
                     {
                         BackgroundSizing = (global::Avalonia.Media.BackgroundSizing?)value;
                         NativeControl.BackgroundSizing = BackgroundSizing ?? (global::Avalonia.Media.BackgroundSizing)AC.Border.BackgroundSizingProperty.GetDefaultValue(AC.Border.BackgroundSizingProperty.OwnerType);
                     }
                     break;
                 case nameof(BorderBrush):
-                    if (!Equals(BorderBrush, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(BorderBrush, value))
                     {
                         BorderBrush = (global::Avalonia.Media.IBrush)value;
                         NativeControl.BorderBrush = BorderBrush;
                     }
                     break;
                 case nameof(BorderThickness):
-                    if (!Equals(BorderThickness, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(BorderThickness, value))
                     {
                         BorderThickness = (global::Avalonia.Thickness?)value;
                         NativeControl.BorderThickness = BorderThickness ?? (global::Avalonia.Thickness)AC.Border.BorderThicknessProperty.GetDefaultValue(AC.Border.BorderThicknessProperty.OwnerType);
                     }
                     break;
                 case nameof(BoxShadow):
-                    if (!Equals(BoxShadow, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(BoxShadow, value))
                     {
                         BoxShadow = (global::Avalonia.Media.BoxShadows?)value;
                         NativeControl.BoxShadow = BoxShadow ?? (global::Avalonia.Media.BoxShadows)AC.Border.BoxShadowProperty.GetDefaultValue(AC.Border.BoxShadowProperty.OwnerType);
                     }
                     break;
                 case nameof(CornerRadius):
-                    if (!Equals(CornerRadius, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(CornerRadius, value))
                     {
                         CornerRadius = (global::Avalonia.CornerRadius?)value;
                         NativeControl.CornerRadius = CornerRadius ?? (global::Avalonia.CornerRadius)AC.Border.CornerRadiusProperty.GetDefaultValue(AC.Border.CornerRadiusProperty.OwnerType);

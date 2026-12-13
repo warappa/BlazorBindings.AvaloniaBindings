@@ -168,224 +168,224 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(AcceptsReturn):
-                    if (!Equals(AcceptsReturn, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AcceptsReturn, value))
                     {
                         AcceptsReturn = (bool?)value;
                         NativeControl.AcceptsReturn = AcceptsReturn ?? (bool)AC.TextBox.AcceptsReturnProperty.GetDefaultValue(AC.TextBox.AcceptsReturnProperty.OwnerType);
                     }
                     break;
                 case nameof(AcceptsTab):
-                    if (!Equals(AcceptsTab, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AcceptsTab, value))
                     {
                         AcceptsTab = (bool?)value;
                         NativeControl.AcceptsTab = AcceptsTab ?? (bool)AC.TextBox.AcceptsTabProperty.GetDefaultValue(AC.TextBox.AcceptsTabProperty.OwnerType);
                     }
                     break;
                 case nameof(CaretBlinkInterval):
-                    if (!Equals(CaretBlinkInterval, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(CaretBlinkInterval, value))
                     {
                         CaretBlinkInterval = (TimeSpan?)value;
                         NativeControl.CaretBlinkInterval = CaretBlinkInterval ?? (TimeSpan)AC.TextBox.CaretBlinkIntervalProperty.GetDefaultValue(AC.TextBox.CaretBlinkIntervalProperty.OwnerType);
                     }
                     break;
                 case nameof(CaretBrush):
-                    if (!Equals(CaretBrush, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(CaretBrush, value))
                     {
                         CaretBrush = (global::Avalonia.Media.IBrush)value;
                         NativeControl.CaretBrush = CaretBrush;
                     }
                     break;
                 case nameof(CaretIndex):
-                    if (!Equals(CaretIndex, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(CaretIndex, value))
                     {
                         CaretIndex = (int?)value;
                         NativeControl.CaretIndex = CaretIndex ?? (int)AC.TextBox.CaretIndexProperty.GetDefaultValue(AC.TextBox.CaretIndexProperty.OwnerType);
                     }
                     break;
                 case nameof(ClearSelectionOnLostFocus):
-                    if (!Equals(ClearSelectionOnLostFocus, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ClearSelectionOnLostFocus, value))
                     {
                         ClearSelectionOnLostFocus = (bool?)value;
                         NativeControl.ClearSelectionOnLostFocus = ClearSelectionOnLostFocus ?? (bool)AC.TextBox.ClearSelectionOnLostFocusProperty.GetDefaultValue(AC.TextBox.ClearSelectionOnLostFocusProperty.OwnerType);
                     }
                     break;
                 case nameof(HorizontalContentAlignment):
-                    if (!Equals(HorizontalContentAlignment, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HorizontalContentAlignment, value))
                     {
                         HorizontalContentAlignment = (global::Avalonia.Layout.HorizontalAlignment?)value;
                         NativeControl.HorizontalContentAlignment = HorizontalContentAlignment ?? (global::Avalonia.Layout.HorizontalAlignment)AC.TextBox.HorizontalContentAlignmentProperty.GetDefaultValue(AC.TextBox.HorizontalContentAlignmentProperty.OwnerType);
                     }
                     break;
                 case nameof(InnerLeftContent):
-                    if (!Equals(InnerLeftContent, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(InnerLeftContent, value))
                     {
                         InnerLeftContent = (object)value;
                         NativeControl.InnerLeftContent = InnerLeftContent;
                     }
                     break;
                 case nameof(InnerRightContent):
-                    if (!Equals(InnerRightContent, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(InnerRightContent, value))
                     {
                         InnerRightContent = (object)value;
                         NativeControl.InnerRightContent = InnerRightContent;
                     }
                     break;
                 case nameof(IsInactiveSelectionHighlightEnabled):
-                    if (!Equals(IsInactiveSelectionHighlightEnabled, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsInactiveSelectionHighlightEnabled, value))
                     {
                         IsInactiveSelectionHighlightEnabled = (bool?)value;
                         NativeControl.IsInactiveSelectionHighlightEnabled = IsInactiveSelectionHighlightEnabled ?? (bool)AC.TextBox.IsInactiveSelectionHighlightEnabledProperty.GetDefaultValue(AC.TextBox.IsInactiveSelectionHighlightEnabledProperty.OwnerType);
                     }
                     break;
                 case nameof(IsReadOnly):
-                    if (!Equals(IsReadOnly, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsReadOnly, value))
                     {
                         IsReadOnly = (bool?)value;
                         NativeControl.IsReadOnly = IsReadOnly ?? (bool)AC.TextBox.IsReadOnlyProperty.GetDefaultValue(AC.TextBox.IsReadOnlyProperty.OwnerType);
                     }
                     break;
                 case nameof(IsUndoEnabled):
-                    if (!Equals(IsUndoEnabled, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsUndoEnabled, value))
                     {
                         IsUndoEnabled = (bool?)value;
                         NativeControl.IsUndoEnabled = IsUndoEnabled ?? (bool)AC.TextBox.IsUndoEnabledProperty.GetDefaultValue(AC.TextBox.IsUndoEnabledProperty.OwnerType);
                     }
                     break;
                 case nameof(LineHeight):
-                    if (!Equals(LineHeight, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(LineHeight, value))
                     {
                         LineHeight = (double?)value;
                         NativeControl.LineHeight = LineHeight ?? (double)AC.TextBox.LineHeightProperty.GetDefaultValue(AC.TextBox.LineHeightProperty.OwnerType);
                     }
                     break;
                 case nameof(MaxLength):
-                    if (!Equals(MaxLength, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(MaxLength, value))
                     {
                         MaxLength = (int?)value;
                         NativeControl.MaxLength = MaxLength ?? (int)AC.TextBox.MaxLengthProperty.GetDefaultValue(AC.TextBox.MaxLengthProperty.OwnerType);
                     }
                     break;
                 case nameof(MaxLines):
-                    if (!Equals(MaxLines, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(MaxLines, value))
                     {
                         MaxLines = (int?)value;
                         NativeControl.MaxLines = MaxLines ?? (int)AC.TextBox.MaxLinesProperty.GetDefaultValue(AC.TextBox.MaxLinesProperty.OwnerType);
                     }
                     break;
                 case nameof(MinLines):
-                    if (!Equals(MinLines, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(MinLines, value))
                     {
                         MinLines = (int?)value;
                         NativeControl.MinLines = MinLines ?? (int)AC.TextBox.MinLinesProperty.GetDefaultValue(AC.TextBox.MinLinesProperty.OwnerType);
                     }
                     break;
                 case nameof(NewLine):
-                    if (!Equals(NewLine, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(NewLine, value))
                     {
                         NewLine = (string)value;
                         NativeControl.NewLine = NewLine;
                     }
                     break;
                 case nameof(PasswordChar):
-                    if (!Equals(PasswordChar, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(PasswordChar, value))
                     {
                         PasswordChar = (char?)value;
                         NativeControl.PasswordChar = PasswordChar ?? (char)AC.TextBox.PasswordCharProperty.GetDefaultValue(AC.TextBox.PasswordCharProperty.OwnerType);
                     }
                     break;
                 case nameof(PlaceholderForeground):
-                    if (!Equals(PlaceholderForeground, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(PlaceholderForeground, value))
                     {
                         PlaceholderForeground = (global::Avalonia.Media.IBrush)value;
                         NativeControl.PlaceholderForeground = PlaceholderForeground;
                     }
                     break;
                 case nameof(PlaceholderText):
-                    if (!Equals(PlaceholderText, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(PlaceholderText, value))
                     {
                         PlaceholderText = (string)value;
                         NativeControl.PlaceholderText = PlaceholderText;
                     }
                     break;
                 case nameof(RevealPassword):
-                    if (!Equals(RevealPassword, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(RevealPassword, value))
                     {
                         RevealPassword = (bool?)value;
                         NativeControl.RevealPassword = RevealPassword ?? (bool)AC.TextBox.RevealPasswordProperty.GetDefaultValue(AC.TextBox.RevealPasswordProperty.OwnerType);
                     }
                     break;
                 case nameof(SelectedText):
-                    if (!Equals(SelectedText, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectedText, value))
                     {
                         SelectedText = (string)value;
                         NativeControl.SelectedText = SelectedText;
                     }
                     break;
                 case nameof(SelectionBrush):
-                    if (!Equals(SelectionBrush, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectionBrush, value))
                     {
                         SelectionBrush = (global::Avalonia.Media.IBrush)value;
                         NativeControl.SelectionBrush = SelectionBrush;
                     }
                     break;
                 case nameof(SelectionEnd):
-                    if (!Equals(SelectionEnd, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectionEnd, value))
                     {
                         SelectionEnd = (int?)value;
                         NativeControl.SelectionEnd = SelectionEnd ?? (int)AC.TextBox.SelectionEndProperty.GetDefaultValue(AC.TextBox.SelectionEndProperty.OwnerType);
                     }
                     break;
                 case nameof(SelectionForegroundBrush):
-                    if (!Equals(SelectionForegroundBrush, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectionForegroundBrush, value))
                     {
                         SelectionForegroundBrush = (global::Avalonia.Media.IBrush)value;
                         NativeControl.SelectionForegroundBrush = SelectionForegroundBrush;
                     }
                     break;
                 case nameof(SelectionStart):
-                    if (!Equals(SelectionStart, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectionStart, value))
                     {
                         SelectionStart = (int?)value;
                         NativeControl.SelectionStart = SelectionStart ?? (int)AC.TextBox.SelectionStartProperty.GetDefaultValue(AC.TextBox.SelectionStartProperty.OwnerType);
                     }
                     break;
                 case nameof(Text):
-                    if (!Equals(Text, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Text, value))
                     {
                         Text = (string)value;
                         NativeControl.Text = Text;
                     }
                     break;
                 case nameof(TextAlignment):
-                    if (!Equals(TextAlignment, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(TextAlignment, value))
                     {
                         TextAlignment = (global::Avalonia.Media.TextAlignment?)value;
                         NativeControl.TextAlignment = TextAlignment ?? (global::Avalonia.Media.TextAlignment)AC.TextBox.TextAlignmentProperty.GetDefaultValue(AC.TextBox.TextAlignmentProperty.OwnerType);
                     }
                     break;
                 case nameof(TextWrapping):
-                    if (!Equals(TextWrapping, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(TextWrapping, value))
                     {
                         TextWrapping = (global::Avalonia.Media.TextWrapping?)value;
                         NativeControl.TextWrapping = TextWrapping ?? (global::Avalonia.Media.TextWrapping)AC.TextBox.TextWrappingProperty.GetDefaultValue(AC.TextBox.TextWrappingProperty.OwnerType);
                     }
                     break;
                 case nameof(UndoLimit):
-                    if (!Equals(UndoLimit, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(UndoLimit, value))
                     {
                         UndoLimit = (int?)value;
                         NativeControl.UndoLimit = UndoLimit ?? (int)AC.TextBox.UndoLimitProperty.GetDefaultValue(AC.TextBox.UndoLimitProperty.OwnerType);
                     }
                     break;
                 case nameof(UseFloatingPlaceholder):
-                    if (!Equals(UseFloatingPlaceholder, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(UseFloatingPlaceholder, value))
                     {
                         UseFloatingPlaceholder = (bool?)value;
                         NativeControl.UseFloatingPlaceholder = UseFloatingPlaceholder ?? (bool)AC.TextBox.UseFloatingPlaceholderProperty.GetDefaultValue(AC.TextBox.UseFloatingPlaceholderProperty.OwnerType);
                     }
                     break;
                 case nameof(VerticalContentAlignment):
-                    if (!Equals(VerticalContentAlignment, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(VerticalContentAlignment, value))
                     {
                         VerticalContentAlignment = (global::Avalonia.Layout.VerticalAlignment?)value;
                         NativeControl.VerticalContentAlignment = VerticalContentAlignment ?? (global::Avalonia.Layout.VerticalAlignment)AC.TextBox.VerticalContentAlignmentProperty.GetDefaultValue(AC.TextBox.VerticalContentAlignmentProperty.OwnerType);

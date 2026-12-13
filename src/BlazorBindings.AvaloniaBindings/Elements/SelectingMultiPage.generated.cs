@@ -41,7 +41,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(SelectedIndex):
-                    if (!Equals(SelectedIndex, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectedIndex, value))
                     {
                         SelectedIndex = (int?)value;
                         NativeControl.SelectedIndex = SelectedIndex ?? (int)AC.SelectingMultiPage.SelectedIndexProperty.GetDefaultValue(AC.SelectingMultiPage.SelectedIndexProperty.OwnerType);

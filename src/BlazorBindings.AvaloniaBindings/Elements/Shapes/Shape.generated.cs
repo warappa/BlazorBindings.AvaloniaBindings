@@ -74,63 +74,63 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Shapes
             switch (name)
             {
                 case nameof(Fill):
-                    if (!Equals(Fill, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Fill, value))
                     {
                         Fill = (global::Avalonia.Media.IBrush)value;
                         NativeControl.Fill = Fill;
                     }
                     break;
                 case nameof(Stretch):
-                    if (!Equals(Stretch, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Stretch, value))
                     {
                         Stretch = (global::Avalonia.Media.Stretch?)value;
                         NativeControl.Stretch = Stretch ?? (global::Avalonia.Media.Stretch)ACS.Shape.StretchProperty.GetDefaultValue(ACS.Shape.StretchProperty.OwnerType);
                     }
                     break;
                 case nameof(Stroke):
-                    if (!Equals(Stroke, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Stroke, value))
                     {
                         Stroke = (global::Avalonia.Media.IBrush)value;
                         NativeControl.Stroke = Stroke;
                     }
                     break;
                 case nameof(StrokeDashArray):
-                    if (!Equals(StrokeDashArray, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(StrokeDashArray, value))
                     {
                         StrokeDashArray = (global::Avalonia.Collections.AvaloniaList<double>)value;
                         NativeControl.StrokeDashArray = StrokeDashArray;
                     }
                     break;
                 case nameof(StrokeDashOffset):
-                    if (!Equals(StrokeDashOffset, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(StrokeDashOffset, value))
                     {
                         StrokeDashOffset = (double?)value;
                         NativeControl.StrokeDashOffset = StrokeDashOffset ?? (double)ACS.Shape.StrokeDashOffsetProperty.GetDefaultValue(ACS.Shape.StrokeDashOffsetProperty.OwnerType);
                     }
                     break;
                 case nameof(StrokeJoin):
-                    if (!Equals(StrokeJoin, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(StrokeJoin, value))
                     {
                         StrokeJoin = (global::Avalonia.Media.PenLineJoin?)value;
                         NativeControl.StrokeJoin = StrokeJoin ?? (global::Avalonia.Media.PenLineJoin)ACS.Shape.StrokeJoinProperty.GetDefaultValue(ACS.Shape.StrokeJoinProperty.OwnerType);
                     }
                     break;
                 case nameof(StrokeLineCap):
-                    if (!Equals(StrokeLineCap, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(StrokeLineCap, value))
                     {
                         StrokeLineCap = (global::Avalonia.Media.PenLineCap?)value;
                         NativeControl.StrokeLineCap = StrokeLineCap ?? (global::Avalonia.Media.PenLineCap)ACS.Shape.StrokeLineCapProperty.GetDefaultValue(ACS.Shape.StrokeLineCapProperty.OwnerType);
                     }
                     break;
                 case nameof(StrokeMiterLimit):
-                    if (!Equals(StrokeMiterLimit, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(StrokeMiterLimit, value))
                     {
                         StrokeMiterLimit = (double?)value;
                         NativeControl.StrokeMiterLimit = StrokeMiterLimit ?? (double)ACS.Shape.StrokeMiterLimitProperty.GetDefaultValue(ACS.Shape.StrokeMiterLimitProperty.OwnerType);
                     }
                     break;
                 case nameof(StrokeThickness):
-                    if (!Equals(StrokeThickness, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(StrokeThickness, value))
                     {
                         StrokeThickness = (double?)value;
                         NativeControl.StrokeThickness = StrokeThickness ?? (double)ACS.Shape.StrokeThicknessProperty.GetDefaultValue(ACS.Shape.StrokeThicknessProperty.OwnerType);
