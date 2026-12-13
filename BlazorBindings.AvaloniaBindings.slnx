@@ -1,5 +1,5 @@
 <Solution>
-  <Folder Name="/benchmarks/">
+  <Folder Name="/Benchmarks/">
     <Project Path="benchmarks/BlazorBindings.Benchmarks/BlazorBindings.Benchmarks.csproj" />
   </Folder>
   <Folder Name="/Samples/">
