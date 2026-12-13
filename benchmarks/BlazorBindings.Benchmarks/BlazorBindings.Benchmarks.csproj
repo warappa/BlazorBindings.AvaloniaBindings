@@ -22,6 +22,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- The dashboard page; the dashboard command embeds the data into it (Dashboard/DashboardWriter.cs). -->
+    <EmbeddedResource Include="Dashboard\dashboard.html" LogicalName="BlazorBindings.Benchmarks.Dashboard.dashboard.html" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Avalonia" />
     <PackageReference Include="Avalonia.Desktop" />
     <PackageReference Include="Avalonia.HarfBuzz" />

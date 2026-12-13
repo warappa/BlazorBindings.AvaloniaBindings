@@ -1,3 +1,4 @@
+using BlazorBindings.Benchmarks.Dashboard;
 using BlazorBindings.Benchmarks.Harness;
 using BlazorBindings.Benchmarks.Trace;
 
@@ -9,6 +10,7 @@ namespace BlazorBindings.Benchmarks;
 ///   compare  baseline.json current.json [--update-baseline baseline.json] [--history history.jsonl]
 ///   ab       --base a.json,b.json --head c.json,d.json
 ///   history  history.jsonl [--filter text]
+///   dashboard [--baseline file] [--history file] [--out artifacts/benchmarks/dashboard.html] [--runs 30]
 ///   trace    --kind cpu|alloc --action name [--variant razor] [--seconds 15] [--no-drawing]
 ///   list     the actions
 ///   leak, steady: internal (child processes of run and trace)
@@ -43,6 +45,8 @@ public static class Program
                 "compare" => Comparer.Compare(options.Positional(0), options.Positional(1), options.Get("update-baseline"), options.Get("history")),
                 "ab" => Comparer.CompareAb(options.Require("base").Split(','), options.Require("head").Split(',')),
                 "history" => Comparer.PrintHistory(options.Positional(0), options.Get("filter") ?? "razor/alloc"),
+                "dashboard" => DashboardWriter.Write(options.Get("baseline") ?? "benchmarks/baseline.json", options.Get("history") ?? "benchmarks/history.jsonl",
+                    artifacts, options.Get("out") ?? Path.Combine(artifacts, "dashboard.html"), options.GetInt("runs", 30)),
                 "list" => ListActions(),
                 _ => throw new ArgumentException($"Unknown command '{command}'."),
             };

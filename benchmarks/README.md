@@ -24,6 +24,7 @@ benchmarks/gate.sh --ab main             # alternate this checkout and main in o
 benchmarks/gate.sh --trace alloc keystroke-dashboard          # where the allocations of one action go
 benchmarks/gate.sh --trace cpu build-dashboard xaml           # where the time goes (variant razor or xaml)
 benchmarks/gate.sh --history ratio.time  # medians over the accepted baselines
+benchmarks/gate.sh --dashboard           # artifacts/benchmarks/dashboard.html (also written after every run)
 ```
 
 Options for a run: `--samples N` (30), `--warmup N` (10), `--actions a,b`, `--trips N` (60), `--no-leak`, `--no-drawing`;
@@ -124,6 +125,27 @@ in the commit message why the numbers changed. Bytes and counts depend on the .N
 baseline when those change.
 
 When a metric is worse, the gate names the next step, e.g. `benchmarks/gate.sh --trace alloc keystroke-dashboard`.
+
+## Dashboard
+
+`artifacts/benchmarks/dashboard.html` is written after every gate and A/B run, and by `benchmarks/gate.sh
+--dashboard`. It is one self-contained file: open it from disk, it needs no server and no network. The data (the
+committed `history.jsonl` and `baseline.json`, and the newest 30 local runs, option `--runs`) is embedded into it,
+because a page opened from `file://` may not load other local files.
+
+- **Overview**: a run's environment, and every gated metric judged against the committed baseline, by the gate's own
+  rules (`Comparer.JudgeAll`), so the page and `compare` always agree.
+- **History**: a chart per metric over the accepted baselines (line) and the local runs (rings), with a filter and
+  presets (`ratio.time`, `razor/alloc`, ...); a dashed line marks a change of Avalonia, .NET or machine between
+  baselines, where numbers stop being comparable.
+- **Run details**: per action the time by phase (Razor and XAML), every sample, all numbers with their spread, and
+  the "on what" tables of the counting runs; the leak check (heap per checkpoint, live objects, drift) and the twin
+  check.
+- **Compare runs**: the medians of two runs and their change, largest first. Not a verdict: for time between two
+  commits use `--ab`.
+
+The page is a template (`BlazorBindings.Benchmarks/Dashboard/dashboard.html`, plain HTML, CSS and JavaScript); the
+`dashboard` command (`Dashboard/DashboardWriter.cs`) embeds the data.
 
 ## Traces
 
