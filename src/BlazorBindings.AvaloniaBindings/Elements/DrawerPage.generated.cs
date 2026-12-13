@@ -32,7 +32,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Gets or sets the backdrop brush for overlay mode.
         /// </summary>
-        [Parameter] public global::Avalonia.Media.IBrush BackdropBrush { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.BrushValue? BackdropBrush { get; set; }
         /// <summary>
         /// Gets or sets the compact drawer width.
         /// </summary>
@@ -48,7 +48,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Gets or sets the background brush of the drawer pane.
         /// </summary>
-        [Parameter] public global::Avalonia.Media.IBrush DrawerBackground { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.BrushValue? DrawerBackground { get; set; }
         /// <summary>
         /// Gets or sets the open/close behavior of the drawer pane.
         /// </summary>
@@ -60,19 +60,19 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Gets or sets the background brush of the drawer footer area.
         /// </summary>
-        [Parameter] public global::Avalonia.Media.IBrush DrawerFooterBackground { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.BrushValue? DrawerFooterBackground { get; set; }
         /// <summary>
         /// Gets or sets the foreground brush of the drawer footer area.
         /// </summary>
-        [Parameter] public global::Avalonia.Media.IBrush DrawerFooterForeground { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.BrushValue? DrawerFooterForeground { get; set; }
         /// <summary>
         /// Gets or sets the background brush of the drawer header area.
         /// </summary>
-        [Parameter] public global::Avalonia.Media.IBrush DrawerHeaderBackground { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.BrushValue? DrawerHeaderBackground { get; set; }
         /// <summary>
         /// Gets or sets the foreground brush of the drawer header area.
         /// </summary>
-        [Parameter] public global::Avalonia.Media.IBrush DrawerHeaderForeground { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.BrushValue? DrawerHeaderForeground { get; set; }
         /// <summary>
         /// Gets or sets the layout behavior of the drawer.
         /// </summary>
@@ -156,8 +156,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 case nameof(BackdropBrush):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(BackdropBrush, value))
                     {
-                        BackdropBrush = (global::Avalonia.Media.IBrush)value;
-                        NativeControl.BackdropBrush = BackdropBrush;
+                        BackdropBrush = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
+                        NativeControl.BackdropBrush = BackdropBrush?.ToNative();
                     }
                     break;
                 case nameof(CompactDrawerLength):
@@ -184,8 +184,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 case nameof(DrawerBackground):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(DrawerBackground, value))
                     {
-                        DrawerBackground = (global::Avalonia.Media.IBrush)value;
-                        NativeControl.DrawerBackground = DrawerBackground;
+                        DrawerBackground = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
+                        NativeControl.DrawerBackground = DrawerBackground?.ToNative();
                     }
                     break;
                 case nameof(DrawerBehavior):
@@ -205,29 +205,29 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 case nameof(DrawerFooterBackground):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(DrawerFooterBackground, value))
                     {
-                        DrawerFooterBackground = (global::Avalonia.Media.IBrush)value;
-                        NativeControl.DrawerFooterBackground = DrawerFooterBackground;
+                        DrawerFooterBackground = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
+                        NativeControl.DrawerFooterBackground = DrawerFooterBackground?.ToNative();
                     }
                     break;
                 case nameof(DrawerFooterForeground):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(DrawerFooterForeground, value))
                     {
-                        DrawerFooterForeground = (global::Avalonia.Media.IBrush)value;
-                        NativeControl.DrawerFooterForeground = DrawerFooterForeground;
+                        DrawerFooterForeground = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
+                        NativeControl.DrawerFooterForeground = DrawerFooterForeground?.ToNative();
                     }
                     break;
                 case nameof(DrawerHeaderBackground):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(DrawerHeaderBackground, value))
                     {
-                        DrawerHeaderBackground = (global::Avalonia.Media.IBrush)value;
-                        NativeControl.DrawerHeaderBackground = DrawerHeaderBackground;
+                        DrawerHeaderBackground = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
+                        NativeControl.DrawerHeaderBackground = DrawerHeaderBackground?.ToNative();
                     }
                     break;
                 case nameof(DrawerHeaderForeground):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(DrawerHeaderForeground, value))
                     {
-                        DrawerHeaderForeground = (global::Avalonia.Media.IBrush)value;
-                        NativeControl.DrawerHeaderForeground = DrawerHeaderForeground;
+                        DrawerHeaderForeground = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
+                        NativeControl.DrawerHeaderForeground = DrawerHeaderForeground?.ToNative();
                     }
                     break;
                 case nameof(DrawerLayoutBehavior):

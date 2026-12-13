@@ -83,7 +83,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// </value>
         [Parameter] public bool? IsTodayHighlighted { get; set; }
         [Parameter] public bool? IsWeekNumberVisible { get; set; }
-        [Parameter] public global::Avalonia.Media.IBrush PlaceholderForeground { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.BrushValue? PlaceholderForeground { get; set; }
         [Parameter] public string PlaceholderText { get; set; }
         /// <summary>
         /// Gets or sets the currently selected date.
@@ -195,8 +195,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 case nameof(PlaceholderForeground):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(PlaceholderForeground, value))
                     {
-                        PlaceholderForeground = (global::Avalonia.Media.IBrush)value;
-                        NativeControl.PlaceholderForeground = PlaceholderForeground;
+                        PlaceholderForeground = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
+                        NativeControl.PlaceholderForeground = PlaceholderForeground?.ToNative();
                     }
                     break;
                 case nameof(PlaceholderText):
@@ -292,7 +292,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         {
                             var value = NativeControl.SelectedDate;
                             // The control echoes values the component set itself (from a parameter): not a change.
-                            if (Equals(SelectedDate, value))
+                            if (global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectedDate, value))
                                 return;
                             SelectedDate = value;
                             InvokeEventCallback(SelectedDateChanged, value);

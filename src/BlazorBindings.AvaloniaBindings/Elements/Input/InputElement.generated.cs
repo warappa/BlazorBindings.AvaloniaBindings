@@ -33,7 +33,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Input
         /// <summary>
         /// Gets or sets associated mouse cursor.
         /// </summary>
-        [Parameter] public AI.Cursor Cursor { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.CursorValue? Cursor { get; set; }
         /// <summary>
         /// Gets or sets a value indicating whether the control can receive focus.
         /// </summary>
@@ -99,8 +99,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Input
                 case nameof(Cursor):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Cursor, value))
                     {
-                        Cursor = (AI.Cursor)value;
-                        NativeControl.Cursor = Cursor;
+                        Cursor = (global::BlazorBindings.AvaloniaBindings.CursorValue?)value;
+                        NativeControl.Cursor = Cursor?.ToNative();
                     }
                     break;
                 case nameof(Focusable):

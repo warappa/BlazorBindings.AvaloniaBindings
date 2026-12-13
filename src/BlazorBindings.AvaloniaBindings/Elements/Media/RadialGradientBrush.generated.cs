@@ -33,11 +33,11 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Media
         /// <summary>
         /// Gets or sets the start point for the gradient.
         /// </summary>
-        [Parameter] public global::Avalonia.RelativePoint? Center { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.RelativePointValue? Center { get; set; }
         /// <summary>
         /// Gets or sets the location of the two-dimensional focal point that defines the beginning of the gradient.
         /// </summary>
-        [Parameter] public global::Avalonia.RelativePoint? GradientOrigin { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.RelativePointValue? GradientOrigin { get; set; }
         /// <summary>
         /// Gets or sets the horizontal radius of the outermost circle of the radial gradient.
         /// </summary>
@@ -58,15 +58,15 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Media
                 case nameof(Center):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Center, value))
                     {
-                        Center = (global::Avalonia.RelativePoint?)value;
-                        NativeControl.Center = Center ?? (global::Avalonia.RelativePoint)AM.RadialGradientBrush.CenterProperty.GetDefaultValue(AM.RadialGradientBrush.CenterProperty.OwnerType);
+                        Center = (global::BlazorBindings.AvaloniaBindings.RelativePointValue?)value;
+                        NativeControl.Center = Center?.ToNative() ?? (global::Avalonia.RelativePoint)AM.RadialGradientBrush.CenterProperty.GetDefaultValue(AM.RadialGradientBrush.CenterProperty.OwnerType);
                     }
                     break;
                 case nameof(GradientOrigin):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(GradientOrigin, value))
                     {
-                        GradientOrigin = (global::Avalonia.RelativePoint?)value;
-                        NativeControl.GradientOrigin = GradientOrigin ?? (global::Avalonia.RelativePoint)AM.RadialGradientBrush.GradientOriginProperty.GetDefaultValue(AM.RadialGradientBrush.GradientOriginProperty.OwnerType);
+                        GradientOrigin = (global::BlazorBindings.AvaloniaBindings.RelativePointValue?)value;
+                        NativeControl.GradientOrigin = GradientOrigin?.ToNative() ?? (global::Avalonia.RelativePoint)AM.RadialGradientBrush.GradientOriginProperty.GetDefaultValue(AM.RadialGradientBrush.GradientOriginProperty.OwnerType);
                     }
                     break;
                 case nameof(RadiusX):

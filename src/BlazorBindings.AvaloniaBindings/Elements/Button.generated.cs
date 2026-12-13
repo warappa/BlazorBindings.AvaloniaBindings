@@ -48,7 +48,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Gets or sets an <see cref="T:Avalonia.Input.KeyGesture" /> associated with this control
         /// </summary>
-        [Parameter] public global::Avalonia.Input.KeyGesture HotKey { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.KeyGestureValue? HotKey { get; set; }
         /// <summary>
         /// Gets or sets a value indicating whether the button is the Cancel button for the window.
         /// </summary>
@@ -98,8 +98,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 case nameof(HotKey):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HotKey, value))
                     {
-                        HotKey = (global::Avalonia.Input.KeyGesture)value;
-                        NativeControl.HotKey = HotKey;
+                        HotKey = (global::BlazorBindings.AvaloniaBindings.KeyGestureValue?)value;
+                        NativeControl.HotKey = HotKey?.ToNative();
                     }
                     break;
                 case nameof(IsCancel):

@@ -31,7 +31,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Gets or sets a graphics transformation that should apply to this element when layout is performed.
         /// </summary>
-        [Parameter] public global::Avalonia.Media.ITransform LayoutTransform { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.TransformValue? LayoutTransform { get; set; }
         /// <summary>
         /// Utilize the <see cref="F:Avalonia.Visual.RenderTransformProperty" /> for layout transforms.
         /// </summary>
@@ -48,8 +48,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 case nameof(LayoutTransform):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(LayoutTransform, value))
                     {
-                        LayoutTransform = (global::Avalonia.Media.ITransform)value;
-                        NativeControl.LayoutTransform = LayoutTransform;
+                        LayoutTransform = (global::BlazorBindings.AvaloniaBindings.TransformValue?)value;
+                        NativeControl.LayoutTransform = LayoutTransform?.ToNative();
                     }
                     break;
                 case nameof(UseRenderTransform):

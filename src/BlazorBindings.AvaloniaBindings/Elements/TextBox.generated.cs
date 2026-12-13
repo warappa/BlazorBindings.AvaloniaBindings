@@ -40,7 +40,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Gets or sets a brush that is used for the text caret
         /// </summary>
-        [Parameter] public global::Avalonia.Media.IBrush CaretBrush { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.BrushValue? CaretBrush { get; set; }
         /// <summary>
         /// Gets or sets the index of the text caret
         /// </summary>
@@ -100,7 +100,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Gets or sets the brush used for the foreground color of the placeholder text.
         /// </summary>
-        [Parameter] public global::Avalonia.Media.IBrush PlaceholderForeground { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.BrushValue? PlaceholderForeground { get; set; }
         /// <summary>
         /// Gets or sets the placeholder or descriptive text that is displayed even if the <see cref="P:Avalonia.Controls.TextBox.Text" /> property is not yet set.
         /// </summary>
@@ -116,7 +116,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Gets or sets a brush that is used to highlight selected text
         /// </summary>
-        [Parameter] public global::Avalonia.Media.IBrush SelectionBrush { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.BrushValue? SelectionBrush { get; set; }
         /// <summary>
         /// Gets or sets the end position of the text selected in the TextBox
         /// </summary>
@@ -124,7 +124,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Gets or sets a brush that is used for the foreground of selected text
         /// </summary>
-        [Parameter] public global::Avalonia.Media.IBrush SelectionForegroundBrush { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.BrushValue? SelectionForegroundBrush { get; set; }
         /// <summary>
         /// Gets or sets the starting position of the text selected in the TextBox
         /// </summary>
@@ -191,8 +191,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 case nameof(CaretBrush):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(CaretBrush, value))
                     {
-                        CaretBrush = (global::Avalonia.Media.IBrush)value;
-                        NativeControl.CaretBrush = CaretBrush;
+                        CaretBrush = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
+                        NativeControl.CaretBrush = CaretBrush?.ToNative();
                     }
                     break;
                 case nameof(CaretIndex):
@@ -296,8 +296,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 case nameof(PlaceholderForeground):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(PlaceholderForeground, value))
                     {
-                        PlaceholderForeground = (global::Avalonia.Media.IBrush)value;
-                        NativeControl.PlaceholderForeground = PlaceholderForeground;
+                        PlaceholderForeground = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
+                        NativeControl.PlaceholderForeground = PlaceholderForeground?.ToNative();
                     }
                     break;
                 case nameof(PlaceholderText):
@@ -324,8 +324,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 case nameof(SelectionBrush):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectionBrush, value))
                     {
-                        SelectionBrush = (global::Avalonia.Media.IBrush)value;
-                        NativeControl.SelectionBrush = SelectionBrush;
+                        SelectionBrush = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
+                        NativeControl.SelectionBrush = SelectionBrush?.ToNative();
                     }
                     break;
                 case nameof(SelectionEnd):
@@ -338,8 +338,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 case nameof(SelectionForegroundBrush):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectionForegroundBrush, value))
                     {
-                        SelectionForegroundBrush = (global::Avalonia.Media.IBrush)value;
-                        NativeControl.SelectionForegroundBrush = SelectionForegroundBrush;
+                        SelectionForegroundBrush = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
+                        NativeControl.SelectionForegroundBrush = SelectionForegroundBrush?.ToNative();
                     }
                     break;
                 case nameof(SelectionStart):
@@ -428,7 +428,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         {
                             var value = NativeControl.Text;
                             // The control echoes values the component set itself (from a parameter): not a change.
-                            if (Equals(Text, value))
+                            if (global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Text, value))
                                 return;
                             Text = value;
                             InvokeEventCallback(TextChanged, value);

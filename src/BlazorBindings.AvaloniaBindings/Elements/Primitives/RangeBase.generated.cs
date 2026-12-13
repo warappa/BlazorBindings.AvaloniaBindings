@@ -100,7 +100,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
                         {
                             var value = NativeControl.Value is double item ? item : default(double?);
                             // The control echoes values the component set itself (from a parameter): not a change.
-                            if (Equals(Value, value))
+                            if (global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Value, value))
                                 return;
                             Value = value;
                             InvokeEventCallback(ValueChanged, value);

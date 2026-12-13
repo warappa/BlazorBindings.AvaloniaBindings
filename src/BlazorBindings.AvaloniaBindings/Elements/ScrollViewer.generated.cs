@@ -66,7 +66,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Gets or sets the current scroll offset.
         /// </summary>
-        [Parameter] public global::Avalonia.Vector? Offset { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.VectorValue? Offset { get; set; }
         /// <summary>
         /// Gets or sets the vertical scrollbar visibility.
         /// </summary>
@@ -148,8 +148,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 case nameof(Offset):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Offset, value))
                     {
-                        Offset = (global::Avalonia.Vector?)value;
-                        NativeControl.Offset = Offset ?? (global::Avalonia.Vector)AC.ScrollViewer.OffsetProperty.GetDefaultValue(AC.ScrollViewer.OffsetProperty.OwnerType);
+                        Offset = (global::BlazorBindings.AvaloniaBindings.VectorValue?)value;
+                        NativeControl.Offset = Offset?.ToNative() ?? (global::Avalonia.Vector)AC.ScrollViewer.OffsetProperty.GetDefaultValue(AC.ScrollViewer.OffsetProperty.OwnerType);
                     }
                     break;
                 case nameof(VerticalScrollBarVisibility):

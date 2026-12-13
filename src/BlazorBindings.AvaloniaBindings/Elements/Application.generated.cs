@@ -99,7 +99,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         {
                             var value = NativeControl.Resources;
                             // The control echoes values the component set itself (from a parameter): not a change.
-                            if (Equals(Resources, value))
+                            if (global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Resources, value))
                                 return;
                             Resources = value;
                             InvokeEventCallback(ResourcesChanged, value);

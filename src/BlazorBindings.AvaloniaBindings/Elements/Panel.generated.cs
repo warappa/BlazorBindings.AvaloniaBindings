@@ -32,7 +32,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Gets or Sets Panel background brush.
         /// </summary>
-        [Parameter] public global::Avalonia.Media.IBrush Background { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.BrushValue? Background { get; set; }
         /// <summary>
         /// Gets the children of the <see cref="T:Avalonia.Controls.Panel" />.
         /// </summary>
@@ -49,8 +49,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 case nameof(Background):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Background, value))
                     {
-                        Background = (global::Avalonia.Media.IBrush)value;
-                        NativeControl.Background = Background;
+                        Background = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
+                        NativeControl.Background = Background?.ToNative();
                     }
                     break;
                 case nameof(ChildContent):

@@ -68,7 +68,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         {
                             var value = NativeControl.IsExpanded is bool item ? item : default(bool?);
                             // The control echoes values the component set itself (from a parameter): not a change.
-                            if (Equals(IsExpanded, value))
+                            if (global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsExpanded, value))
                                 return;
                             IsExpanded = value;
                             InvokeEventCallback(IsExpandedChanged, value);

@@ -152,7 +152,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         {
                             var value = NativeControl.SelectedDate;
                             // The control echoes values the component set itself (from a parameter): not a change.
-                            if (Equals(SelectedDate, value))
+                            if (global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectedDate, value))
                                 return;
                             SelectedDate = value;
                             InvokeEventCallback(SelectedDateChanged, value);

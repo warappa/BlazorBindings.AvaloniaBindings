@@ -3,7 +3,7 @@
 <ContentPage>
     <Header><TextBlock Text="@($"Tab {Tab} – level {Level}")" /></Header>
     <ChildContent>
-        <StackPanel Margin="new(12)" Spacing="8">
+        <StackPanel Margin="12" Spacing="8">
             <TextBlock Text="@($"Tab {Tab}, level {Level}. Switch tabs: each tab keeps its own stack.")" />
             <Button OnClick="PushLevel">Push level @(Level + 1) onto this tab</Button>
             <Button OnClick="PopLevel" IsEnabled="Level > 1">Back (pop this tab)</Button>

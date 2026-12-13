@@ -92,7 +92,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Gets or sets the <see cref="T:System.Windows.Media.Brush" /> that is used to paint grid lines separating rows.
         /// </summary>
-        [Parameter] public global::Avalonia.Media.IBrush HorizontalGridLinesBrush { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.BrushValue? HorizontalGridLinesBrush { get; set; }
         /// <summary>
         /// Gets or sets a value that indicates how the horizontal scroll bar is displayed.
         /// </summary>
@@ -120,7 +120,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Gets or sets the <see cref="T:System.Windows.Media.Brush" /> that is used to paint row backgrounds.
         /// </summary>
-        [Parameter] public global::Avalonia.Media.IBrush RowBackground { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.BrushValue? RowBackground { get; set; }
         /// <summary>
         /// Gets or sets a value that indicates when the details sections of rows are displayed.
         /// </summary>
@@ -156,7 +156,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Gets or sets the <see cref="T:System.Windows.Media.Brush" /> that is used to paint grid lines separating columns.
         /// </summary>
-        [Parameter] public global::Avalonia.Media.IBrush VerticalGridLinesBrush { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.BrushValue? VerticalGridLinesBrush { get; set; }
         /// <summary>
         /// Gets or sets a value that indicates how the vertical scroll bar is displayed.
         /// </summary>
@@ -314,8 +314,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 case nameof(HorizontalGridLinesBrush):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HorizontalGridLinesBrush, value))
                     {
-                        HorizontalGridLinesBrush = (global::Avalonia.Media.IBrush)value;
-                        NativeControl.HorizontalGridLinesBrush = HorizontalGridLinesBrush;
+                        HorizontalGridLinesBrush = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
+                        NativeControl.HorizontalGridLinesBrush = HorizontalGridLinesBrush?.ToNative();
                     }
                     break;
                 case nameof(HorizontalScrollBarVisibility):
@@ -363,8 +363,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 case nameof(RowBackground):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(RowBackground, value))
                     {
-                        RowBackground = (global::Avalonia.Media.IBrush)value;
-                        NativeControl.RowBackground = RowBackground;
+                        RowBackground = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
+                        NativeControl.RowBackground = RowBackground?.ToNative();
                     }
                     break;
                 case nameof(RowDetailsVisibilityMode):
@@ -426,8 +426,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 case nameof(VerticalGridLinesBrush):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(VerticalGridLinesBrush, value))
                     {
-                        VerticalGridLinesBrush = (global::Avalonia.Media.IBrush)value;
-                        NativeControl.VerticalGridLinesBrush = VerticalGridLinesBrush;
+                        VerticalGridLinesBrush = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
+                        NativeControl.VerticalGridLinesBrush = VerticalGridLinesBrush?.ToNative();
                     }
                     break;
                 case nameof(VerticalScrollBarVisibility):

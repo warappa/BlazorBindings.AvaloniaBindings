@@ -31,7 +31,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Returns a ColumnDefinitions of column definitions.
         /// </summary>
-        [Parameter] public AC.ColumnDefinitions ColumnDefinitions { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.ColumnDefinitionsValue? ColumnDefinitions { get; set; }
         /// <summary>
         /// Gets or sets the size of the spacing to place between grid columns.
         /// </summary>
@@ -39,7 +39,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Returns a RowDefinitions of row definitions.
         /// </summary>
-        [Parameter] public AC.RowDefinitions RowDefinitions { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.RowDefinitionsValue? RowDefinitions { get; set; }
         /// <summary>
         /// Gets or sets the size of the spacing to place between grid rows.
         /// </summary>
@@ -60,8 +60,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 case nameof(ColumnDefinitions):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ColumnDefinitions, value))
                     {
-                        ColumnDefinitions = (AC.ColumnDefinitions)value;
-                        NativeControl.ColumnDefinitions = ColumnDefinitions;
+                        ColumnDefinitions = (global::BlazorBindings.AvaloniaBindings.ColumnDefinitionsValue?)value;
+                        NativeControl.ColumnDefinitions = ColumnDefinitions?.ToNative();
                     }
                     break;
                 case nameof(ColumnSpacing):
@@ -74,8 +74,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 case nameof(RowDefinitions):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(RowDefinitions, value))
                     {
-                        RowDefinitions = (AC.RowDefinitions)value;
-                        NativeControl.RowDefinitions = RowDefinitions;
+                        RowDefinitions = (global::BlazorBindings.AvaloniaBindings.RowDefinitionsValue?)value;
+                        NativeControl.RowDefinitions = RowDefinitions?.ToNative();
                     }
                     break;
                 case nameof(RowSpacing):

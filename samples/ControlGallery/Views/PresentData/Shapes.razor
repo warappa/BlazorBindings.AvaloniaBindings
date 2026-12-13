@@ -5,37 +5,37 @@
         <Slider Grid.Row="0" @bind-Value="_value" Maximum="20" />
 
         <ScrollViewer Grid.Row="1">
-            <StackPanel Margin="new(10)" Spacing="20">
+            <StackPanel Margin="10" Spacing="20">
 
                 <Label>Filled ellipse</Label>
-                <Ellipse Fill="Brushes.Coral"
+                <Ellipse Fill="Coral"
                          Width="EllipseWidth"
                          Height="50" />
 
                 <Label>Red cirle</Label>
-                <Ellipse Stroke="Brushes.Red"
+                <Ellipse Stroke="Red"
                          StrokeThickness="CircleThickness"
                          Width="150"
                          Height="150" />
 
 
                 <Label>Blue diagonal line</Label>
-                <Line StartPoint="new(0,0)" EndPoint="new(120,120)"
-                      Stroke="Brushes.DarkBlue"
-                      StrokeDashArray="new(1,1)"
+                <Line StartPoint="0,0" EndPoint="120,120"
+                      Stroke="DarkBlue"
+                      StrokeDashArray="1,1"
                       StrokeDashOffset="6" />
 
                 @* <Label>Polygon that uses the Nonzero fill rule</Label>
                 <Polygon Points="@(new("0,48 0,144 96,150 100,0 192,0 192,96 50,96 48,192 150,200 144,48"))"
-                         Fill="Brushes.Black"
+                         Fill="Black"
                          UseLayoutRounding="false"
-                         Stroke="Brushes.Yellow"
+                         Stroke="Yellow"
                          StrokeThickness="PolygonThickness" />
 
 
                 <Label>Dashed polyline</Label>
                 <Polyline Points=@(new($"0,0 10,30 15,0 18,60 23,30 35,30 40,0 43,60 48,30 {PolylinePoint},30"))
-                          Stroke="Brushes.Red"
+                          Stroke="Red"
                           StrokeThickness="2"
                           StrokeDashArray="1,1"
                           StrokeDashOffset="6" /> *@
@@ -45,11 +45,11 @@
                            RadiusY="10"
                            Width="200"
                            Height="100"
-                           Fill="new RadialGradientBrush() { RadiusX = new Avalonia.RelativeScalar(0.5, Avalonia.RelativeUnit.Relative), RadiusY = new Avalonia.RelativeScalar(0.5, Avalonia.RelativeUnit.Relative), GradientStops = [new GradientStop(Colors.DarkBlue, 0), new GradientStop(Colors.Red, GradientOffset) ] }">
+                           Fill="@(new RadialGradientBrush() { RadiusX = new Avalonia.RelativeScalar(0.5, Avalonia.RelativeUnit.Relative), RadiusY = new Avalonia.RelativeScalar(0.5, Avalonia.RelativeUnit.Relative), GradientStops = [new GradientStop(Colors.DarkBlue, 0), new GradientStop(Colors.Red, GradientOffset) ] })">
                     @* <Fill>
                         <RadialGradientBrush Radius="0.5">
-                            <GradientStop Color="Brushes.DarkBlue" Offset="0" />
-                            <GradientStop Color="Brushes.Red" Offset="GradientOffset" />
+                            <GradientStop Color="DarkBlue" Offset="0" />
+                            <GradientStop Color="Red" Offset="GradientOffset" />
                         </RadialGradientBrush>
                     </Fill> *@
                 </Rectangle>

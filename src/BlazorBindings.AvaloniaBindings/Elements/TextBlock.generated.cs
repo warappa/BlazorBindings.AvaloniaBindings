@@ -31,7 +31,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Gets or sets a brush used to paint the control's background.
         /// </summary>
-        [Parameter] public global::Avalonia.Media.IBrush Background { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.BrushValue? Background { get; set; }
         /// <summary>
         /// The BaselineOffset property provides an adjustment to baseline offset
         /// </summary>
@@ -39,11 +39,11 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Gets or sets the font family used to draw the control's text.
         /// </summary>
-        [Parameter] public global::Avalonia.Media.FontFamily FontFamily { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.FontFamilyValue? FontFamily { get; set; }
         /// <summary>
         /// Gets or sets the font features.
         /// </summary>
-        [Parameter] public global::Avalonia.Media.FontFeatureCollection FontFeatures { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.FontFeaturesValue? FontFeatures { get; set; }
         /// <summary>
         /// Gets or sets the size of the control's text in points.
         /// </summary>
@@ -67,7 +67,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Gets or sets the brush used to draw the control's text and other foreground elements.
         /// </summary>
-        [Parameter] public global::Avalonia.Media.IBrush Foreground { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.BrushValue? Foreground { get; set; }
         /// <summary>
         /// Gets or sets the inlines.
         /// </summary>
@@ -91,7 +91,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Gets or sets the padding to place around the <see cref="P:Avalonia.Controls.TextBlock.Text" />.
         /// </summary>
-        [Parameter] public global::Avalonia.Thickness? Padding { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.ThicknessValue? Padding { get; set; }
         /// <summary>
         /// Gets or sets the text.
         /// </summary>
@@ -103,7 +103,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Gets or sets the text decorations.
         /// </summary>
-        [Parameter] public global::Avalonia.Media.TextDecorationCollection TextDecorations { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.TextDecorationsValue? TextDecorations { get; set; }
         /// <summary>
         /// Gets or sets the control's text trimming mode.
         /// </summary>
@@ -124,8 +124,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 case nameof(Background):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Background, value))
                     {
-                        Background = (global::Avalonia.Media.IBrush)value;
-                        NativeControl.Background = Background;
+                        Background = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
+                        NativeControl.Background = Background?.ToNative();
                     }
                     break;
                 case nameof(BaselineOffset):
@@ -138,15 +138,15 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 case nameof(FontFamily):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FontFamily, value))
                     {
-                        FontFamily = (global::Avalonia.Media.FontFamily)value;
-                        NativeControl.FontFamily = FontFamily;
+                        FontFamily = (global::BlazorBindings.AvaloniaBindings.FontFamilyValue?)value;
+                        NativeControl.FontFamily = FontFamily?.ToNative();
                     }
                     break;
                 case nameof(FontFeatures):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FontFeatures, value))
                     {
-                        FontFeatures = (global::Avalonia.Media.FontFeatureCollection)value;
-                        NativeControl.FontFeatures = FontFeatures;
+                        FontFeatures = (global::BlazorBindings.AvaloniaBindings.FontFeaturesValue?)value;
+                        NativeControl.FontFeatures = FontFeatures?.ToNative();
                     }
                     break;
                 case nameof(FontSize):
@@ -187,8 +187,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 case nameof(Foreground):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Foreground, value))
                     {
-                        Foreground = (global::Avalonia.Media.IBrush)value;
-                        NativeControl.Foreground = Foreground;
+                        Foreground = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
+                        NativeControl.Foreground = Foreground?.ToNative();
                     }
                     break;
                 case nameof(Inlines):
@@ -229,8 +229,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 case nameof(Padding):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Padding, value))
                     {
-                        Padding = (global::Avalonia.Thickness?)value;
-                        NativeControl.Padding = Padding ?? (global::Avalonia.Thickness)AC.TextBlock.PaddingProperty.GetDefaultValue(AC.TextBlock.PaddingProperty.OwnerType);
+                        Padding = (global::BlazorBindings.AvaloniaBindings.ThicknessValue?)value;
+                        NativeControl.Padding = Padding?.ToNative() ?? (global::Avalonia.Thickness)AC.TextBlock.PaddingProperty.GetDefaultValue(AC.TextBlock.PaddingProperty.OwnerType);
                     }
                     break;
                 case nameof(Text):
@@ -250,8 +250,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 case nameof(TextDecorations):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(TextDecorations, value))
                     {
-                        TextDecorations = (global::Avalonia.Media.TextDecorationCollection)value;
-                        NativeControl.TextDecorations = TextDecorations;
+                        TextDecorations = (global::BlazorBindings.AvaloniaBindings.TextDecorationsValue?)value;
+                        NativeControl.TextDecorations = TextDecorations?.ToNative();
                     }
                     break;
                 case nameof(TextTrimming):

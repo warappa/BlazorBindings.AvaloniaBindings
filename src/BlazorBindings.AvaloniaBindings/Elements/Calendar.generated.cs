@@ -71,7 +71,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// A <see cref="T:System.DayOfWeek" /> representing the beginning of the week. The default is <see cref="F:System.DayOfWeek.Sunday" />.
         /// </value>
         [Parameter] public DayOfWeek? FirstDayOfWeek { get; set; }
-        [Parameter] public global::Avalonia.Media.IBrush HeaderBackground { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.BrushValue? HeaderBackground { get; set; }
         /// <summary>
         /// Gets or sets a value indicating whether the current date is highlighted.
         /// </summary>
@@ -158,8 +158,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 case nameof(HeaderBackground):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HeaderBackground, value))
                     {
-                        HeaderBackground = (global::Avalonia.Media.IBrush)value;
-                        NativeControl.HeaderBackground = HeaderBackground;
+                        HeaderBackground = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
+                        NativeControl.HeaderBackground = HeaderBackground?.ToNative();
                     }
                     break;
                 case nameof(IsTodayHighlighted):
@@ -214,7 +214,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         {
                             var value = NativeControl.DisplayDate is DateTime item ? item : default(DateTime?);
                             // The control echoes values the component set itself (from a parameter): not a change.
-                            if (Equals(DisplayDate, value))
+                            if (global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(DisplayDate, value))
                                 return;
                             DisplayDate = value;
                             InvokeEventCallback(DisplayDateChanged, value);
@@ -232,7 +232,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         {
                             var value = NativeControl.DisplayMode is AC.CalendarMode item ? item : default(AC.CalendarMode?);
                             // The control echoes values the component set itself (from a parameter): not a change.
-                            if (Equals(DisplayMode, value))
+                            if (global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(DisplayMode, value))
                                 return;
                             DisplayMode = value;
                             InvokeEventCallback(DisplayModeChanged, value);

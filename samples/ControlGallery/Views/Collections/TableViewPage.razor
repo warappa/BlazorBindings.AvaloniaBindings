@@ -1,6 +1,6 @@
 <ContentControl Tag="@("TableView")">
-    <Grid RowDefinitions="@(new("Auto,*,Auto"))" Margin="new(8)">
-        <StackPanel Grid.Row="0" Orientation="Orientation.Horizontal" Spacing="8" Margin="new(0, 0, 0, 8)">
+    <Grid RowDefinitions="@(new("Auto,*,Auto"))" Margin="8">
+        <StackPanel Grid.Row="0" Orientation="Orientation.Horizontal" Spacing="8" Margin="0,0,0,8">
             <Button OnClick="AddPerson">Add row</Button>
             <Button OnClick="RemoveSelected">Remove selected</Button>
         </StackPanel>
@@ -16,12 +16,12 @@
                 <DataGridTextColumn Header="@("Age")" Property="p => p.Age" />
                 <DataGridCheckBoxColumn Header="@("Active")" Property="p => p.IsActive" />
                 <DataGridTemplateColumn Header="@("Actions")" CanUserSort="false">
-                    <Button Margin="new(4, 2)" OnClick="() => Remove(context)">Remove</Button>
+                    <Button Margin="4,2" OnClick="() => Remove(context)">Remove</Button>
                 </DataGridTemplateColumn>
             </Columns>
         </DataGrid>
 
-        <Label Grid.Row="2" Margin="new(0, 8, 0, 0)">Selected: @(selected?.Name ?? "(none)")</Label>
+        <Label Grid.Row="2" Margin="0,8,0,0">Selected: @(selected?.Name ?? "(none)")</Label>
     </Grid>
 </ContentControl>
 

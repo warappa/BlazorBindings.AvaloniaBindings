@@ -34,7 +34,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
         /// <summary>
         /// Gets or sets the brush used to draw the control's background.
         /// </summary>
-        [Parameter] public global::Avalonia.Media.IBrush Background { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.BrushValue? Background { get; set; }
         /// <summary>
         /// Gets or sets how the control's background is drawn relative to the control's border.
         /// </summary>
@@ -42,23 +42,23 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
         /// <summary>
         /// Gets or sets the brush used to draw the control's border.
         /// </summary>
-        [Parameter] public global::Avalonia.Media.IBrush BorderBrush { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.BrushValue? BorderBrush { get; set; }
         /// <summary>
         /// Gets or sets the thickness of the control's border.
         /// </summary>
-        [Parameter] public global::Avalonia.Thickness? BorderThickness { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.ThicknessValue? BorderThickness { get; set; }
         /// <summary>
         /// Gets or sets the radius of the border rounded corners.
         /// </summary>
-        [Parameter] public global::Avalonia.CornerRadius? CornerRadius { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.CornerRadiusValue? CornerRadius { get; set; }
         /// <summary>
         /// Gets or sets the font family used to draw the control's text.
         /// </summary>
-        [Parameter] public global::Avalonia.Media.FontFamily FontFamily { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.FontFamilyValue? FontFamily { get; set; }
         /// <summary>
         /// Gets or sets the font features turned on/off.
         /// </summary>
-        [Parameter] public global::Avalonia.Media.FontFeatureCollection FontFeatures { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.FontFeaturesValue? FontFeatures { get; set; }
         /// <summary>
         /// Gets or sets the size of the control's text in points.
         /// </summary>
@@ -82,7 +82,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
         /// <summary>
         /// Gets or sets the brush used to draw the control's text and other foreground elements.
         /// </summary>
-        [Parameter] public global::Avalonia.Media.IBrush Foreground { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.BrushValue? Foreground { get; set; }
         /// <summary>
         /// Gets or sets the letter spacing for the control's text content.
         /// </summary>
@@ -90,7 +90,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
         /// <summary>
         /// Gets or sets the padding placed between the border of the control and its content.
         /// </summary>
-        [Parameter] public global::Avalonia.Thickness? Padding { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.ThicknessValue? Padding { get; set; }
         /// <summary>
         /// Gets or sets the template that defines the control's appearance.
         /// </summary>
@@ -108,8 +108,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
                 case nameof(Background):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Background, value))
                     {
-                        Background = (global::Avalonia.Media.IBrush)value;
-                        NativeControl.Background = Background;
+                        Background = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
+                        NativeControl.Background = Background?.ToNative();
                     }
                     break;
                 case nameof(BackgroundSizing):
@@ -122,36 +122,36 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
                 case nameof(BorderBrush):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(BorderBrush, value))
                     {
-                        BorderBrush = (global::Avalonia.Media.IBrush)value;
-                        NativeControl.BorderBrush = BorderBrush;
+                        BorderBrush = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
+                        NativeControl.BorderBrush = BorderBrush?.ToNative();
                     }
                     break;
                 case nameof(BorderThickness):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(BorderThickness, value))
                     {
-                        BorderThickness = (global::Avalonia.Thickness?)value;
-                        NativeControl.BorderThickness = BorderThickness ?? (global::Avalonia.Thickness)ACP.TemplatedControl.BorderThicknessProperty.GetDefaultValue(ACP.TemplatedControl.BorderThicknessProperty.OwnerType);
+                        BorderThickness = (global::BlazorBindings.AvaloniaBindings.ThicknessValue?)value;
+                        NativeControl.BorderThickness = BorderThickness?.ToNative() ?? (global::Avalonia.Thickness)ACP.TemplatedControl.BorderThicknessProperty.GetDefaultValue(ACP.TemplatedControl.BorderThicknessProperty.OwnerType);
                     }
                     break;
                 case nameof(CornerRadius):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(CornerRadius, value))
                     {
-                        CornerRadius = (global::Avalonia.CornerRadius?)value;
-                        NativeControl.CornerRadius = CornerRadius ?? (global::Avalonia.CornerRadius)ACP.TemplatedControl.CornerRadiusProperty.GetDefaultValue(ACP.TemplatedControl.CornerRadiusProperty.OwnerType);
+                        CornerRadius = (global::BlazorBindings.AvaloniaBindings.CornerRadiusValue?)value;
+                        NativeControl.CornerRadius = CornerRadius?.ToNative() ?? (global::Avalonia.CornerRadius)ACP.TemplatedControl.CornerRadiusProperty.GetDefaultValue(ACP.TemplatedControl.CornerRadiusProperty.OwnerType);
                     }
                     break;
                 case nameof(FontFamily):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FontFamily, value))
                     {
-                        FontFamily = (global::Avalonia.Media.FontFamily)value;
-                        NativeControl.FontFamily = FontFamily;
+                        FontFamily = (global::BlazorBindings.AvaloniaBindings.FontFamilyValue?)value;
+                        NativeControl.FontFamily = FontFamily?.ToNative();
                     }
                     break;
                 case nameof(FontFeatures):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FontFeatures, value))
                     {
-                        FontFeatures = (global::Avalonia.Media.FontFeatureCollection)value;
-                        NativeControl.FontFeatures = FontFeatures;
+                        FontFeatures = (global::BlazorBindings.AvaloniaBindings.FontFeaturesValue?)value;
+                        NativeControl.FontFeatures = FontFeatures?.ToNative();
                     }
                     break;
                 case nameof(FontSize):
@@ -192,8 +192,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
                 case nameof(Foreground):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Foreground, value))
                     {
-                        Foreground = (global::Avalonia.Media.IBrush)value;
-                        NativeControl.Foreground = Foreground;
+                        Foreground = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
+                        NativeControl.Foreground = Foreground?.ToNative();
                     }
                     break;
                 case nameof(LetterSpacing):
@@ -206,8 +206,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
                 case nameof(Padding):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Padding, value))
                     {
-                        Padding = (global::Avalonia.Thickness?)value;
-                        NativeControl.Padding = Padding ?? (global::Avalonia.Thickness)ACP.TemplatedControl.PaddingProperty.GetDefaultValue(ACP.TemplatedControl.PaddingProperty.OwnerType);
+                        Padding = (global::BlazorBindings.AvaloniaBindings.ThicknessValue?)value;
+                        NativeControl.Padding = Padding?.ToNative() ?? (global::Avalonia.Thickness)ACP.TemplatedControl.PaddingProperty.GetDefaultValue(ACP.TemplatedControl.PaddingProperty.OwnerType);
                     }
                     break;
                 case nameof(Template):

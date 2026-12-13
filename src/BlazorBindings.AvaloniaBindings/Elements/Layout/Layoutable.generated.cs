@@ -41,7 +41,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Layout
         /// <summary>
         /// Gets or sets the margin around the element.
         /// </summary>
-        [Parameter] public global::Avalonia.Thickness? Margin { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.ThicknessValue? Margin { get; set; }
         /// <summary>
         /// Gets or sets the maximum height of the element.
         /// </summary>
@@ -98,8 +98,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Layout
                 case nameof(Margin):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Margin, value))
                     {
-                        Margin = (global::Avalonia.Thickness?)value;
-                        NativeControl.Margin = Margin ?? (global::Avalonia.Thickness)AL.Layoutable.MarginProperty.GetDefaultValue(AL.Layoutable.MarginProperty.OwnerType);
+                        Margin = (global::BlazorBindings.AvaloniaBindings.ThicknessValue?)value;
+                        NativeControl.Margin = Margin?.ToNative() ?? (global::Avalonia.Thickness)AL.Layoutable.MarginProperty.GetDefaultValue(AL.Layoutable.MarginProperty.OwnerType);
                     }
                     break;
                 case nameof(MaxHeight):

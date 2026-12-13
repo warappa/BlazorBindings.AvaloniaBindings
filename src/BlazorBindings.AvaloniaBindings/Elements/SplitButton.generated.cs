@@ -44,7 +44,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Gets or sets an <see cref="T:Avalonia.Input.KeyGesture" /> associated with this control
         /// </summary>
-        [Parameter] public global::Avalonia.Input.KeyGesture HotKey { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.KeyGestureValue? HotKey { get; set; }
         [Parameter] public EventCallback<global::Avalonia.Interactivity.RoutedEventArgs> OnClick { get; set; }
 
         public new AC.SplitButton NativeControl => (AC.SplitButton)((AvaloniaObject)this).NativeControl;
@@ -79,8 +79,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 case nameof(HotKey):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HotKey, value))
                     {
-                        HotKey = (global::Avalonia.Input.KeyGesture)value;
-                        NativeControl.HotKey = HotKey;
+                        HotKey = (global::BlazorBindings.AvaloniaBindings.KeyGestureValue?)value;
+                        NativeControl.HotKey = HotKey?.ToNative();
                     }
                     break;
                 case nameof(OnClick):

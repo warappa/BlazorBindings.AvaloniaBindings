@@ -48,7 +48,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Gets or sets the geometry clip for this visual.
         /// </summary>
-        [Parameter] public A.Media.Geometry Clip { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.GeometryValue? Clip { get; set; }
         /// <summary>
         /// Gets or sets a value indicating whether the control should be clipped to its bounds.
         /// </summary>
@@ -72,15 +72,15 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Gets or sets the opacity mask of the control.
         /// </summary>
-        [Parameter] public A.Media.IBrush OpacityMask { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.BrushValue? OpacityMask { get; set; }
         /// <summary>
         /// Gets or sets the render transform of the control.
         /// </summary>
-        [Parameter] public A.Media.ITransform RenderTransform { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.TransformValue? RenderTransform { get; set; }
         /// <summary>
         /// Gets or sets the transform origin of the control.
         /// </summary>
-        [Parameter] public A.RelativePoint? RenderTransformOrigin { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.RelativePointValue? RenderTransformOrigin { get; set; }
         /// <summary>
         /// Gets or sets the Z index of the control.
         /// </summary>
@@ -125,8 +125,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 case nameof(Clip):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Clip, value))
                     {
-                        Clip = (A.Media.Geometry)value;
-                        NativeControl.Clip = Clip;
+                        Clip = (global::BlazorBindings.AvaloniaBindings.GeometryValue?)value;
+                        NativeControl.Clip = Clip?.ToNative();
                     }
                     break;
                 case nameof(ClipToBounds):
@@ -167,22 +167,22 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 case nameof(OpacityMask):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(OpacityMask, value))
                     {
-                        OpacityMask = (A.Media.IBrush)value;
-                        NativeControl.OpacityMask = OpacityMask;
+                        OpacityMask = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
+                        NativeControl.OpacityMask = OpacityMask?.ToNative();
                     }
                     break;
                 case nameof(RenderTransform):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(RenderTransform, value))
                     {
-                        RenderTransform = (A.Media.ITransform)value;
-                        NativeControl.RenderTransform = RenderTransform;
+                        RenderTransform = (global::BlazorBindings.AvaloniaBindings.TransformValue?)value;
+                        NativeControl.RenderTransform = RenderTransform?.ToNative();
                     }
                     break;
                 case nameof(RenderTransformOrigin):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(RenderTransformOrigin, value))
                     {
-                        RenderTransformOrigin = (A.RelativePoint?)value;
-                        NativeControl.RenderTransformOrigin = RenderTransformOrigin ?? (A.RelativePoint)A.Visual.RenderTransformOriginProperty.GetDefaultValue(A.Visual.RenderTransformOriginProperty.OwnerType);
+                        RenderTransformOrigin = (global::BlazorBindings.AvaloniaBindings.RelativePointValue?)value;
+                        NativeControl.RenderTransformOrigin = RenderTransformOrigin?.ToNative() ?? (A.RelativePoint)A.Visual.RenderTransformOriginProperty.GetDefaultValue(A.Visual.RenderTransformOriginProperty.OwnerType);
                     }
                     break;
                 case nameof(ZIndex):

@@ -27,8 +27,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Shapes
             RegisterAdditionalHandlers();
         }
 
-        [Parameter] public global::Avalonia.Point? EndPoint { get; set; }
-        [Parameter] public global::Avalonia.Point? StartPoint { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.PointValue? EndPoint { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.PointValue? StartPoint { get; set; }
 
         public new ACS.Line NativeControl => (ACS.Line)((AvaloniaObject)this).NativeControl;
 
@@ -41,15 +41,15 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Shapes
                 case nameof(EndPoint):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(EndPoint, value))
                     {
-                        EndPoint = (global::Avalonia.Point?)value;
-                        NativeControl.EndPoint = EndPoint ?? (global::Avalonia.Point)ACS.Line.EndPointProperty.GetDefaultValue(ACS.Line.EndPointProperty.OwnerType);
+                        EndPoint = (global::BlazorBindings.AvaloniaBindings.PointValue?)value;
+                        NativeControl.EndPoint = EndPoint?.ToNative() ?? (global::Avalonia.Point)ACS.Line.EndPointProperty.GetDefaultValue(ACS.Line.EndPointProperty.OwnerType);
                     }
                     break;
                 case nameof(StartPoint):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(StartPoint, value))
                     {
-                        StartPoint = (global::Avalonia.Point?)value;
-                        NativeControl.StartPoint = StartPoint ?? (global::Avalonia.Point)ACS.Line.StartPointProperty.GetDefaultValue(ACS.Line.StartPointProperty.OwnerType);
+                        StartPoint = (global::BlazorBindings.AvaloniaBindings.PointValue?)value;
+                        NativeControl.StartPoint = StartPoint?.ToNative() ?? (global::Avalonia.Point)ACS.Line.StartPointProperty.GetDefaultValue(ACS.Line.StartPointProperty.OwnerType);
                     }
                     break;
 

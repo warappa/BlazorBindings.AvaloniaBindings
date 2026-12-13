@@ -1,7 +1,7 @@
 ﻿@page "/edit-text/editors"
 
 <ContentControl Tag="@("Editor")">
-    <StackPanel Margin="new(20)">
+    <StackPanel Margin="20">
         <Label>@Test</Label>
         <TextBox @bind-Text="_text" OnTextInput="OnCompleted" />
         <Label>Edits count: @_editsNumber. Text entered: @_text</Label>

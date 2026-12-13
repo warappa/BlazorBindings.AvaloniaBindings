@@ -27,7 +27,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Shapes
             RegisterAdditionalHandlers();
         }
 
-        [Parameter] public global::Avalonia.Media.Geometry Data { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.GeometryValue? Data { get; set; }
 
         public new ACS.Path NativeControl => (ACS.Path)((AvaloniaObject)this).NativeControl;
 
@@ -40,8 +40,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Shapes
                 case nameof(Data):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Data, value))
                     {
-                        Data = (global::Avalonia.Media.Geometry)value;
-                        NativeControl.Data = Data;
+                        Data = (global::BlazorBindings.AvaloniaBindings.GeometryValue?)value;
+                        NativeControl.Data = Data?.ToNative();
                     }
                     break;
 

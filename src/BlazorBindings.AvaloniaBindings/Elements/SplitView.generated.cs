@@ -52,7 +52,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Gets or sets the background of the pane
         /// </summary>
-        [Parameter] public global::Avalonia.Media.IBrush PaneBackground { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.BrushValue? PaneBackground { get; set; }
         /// <summary>
         /// Gets or sets the <see cref="T:Avalonia.Controls.SplitViewPanePlacement" /> for the SplitView
         /// </summary>
@@ -117,8 +117,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 case nameof(PaneBackground):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(PaneBackground, value))
                     {
-                        PaneBackground = (global::Avalonia.Media.IBrush)value;
-                        NativeControl.PaneBackground = PaneBackground;
+                        PaneBackground = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
+                        NativeControl.PaneBackground = PaneBackground?.ToNative();
                     }
                     break;
                 case nameof(PanePlacement):
@@ -147,7 +147,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                             {
                                 var value = NativeControl.IsPaneOpen is bool item ? item : default(bool?);
                                 // The control echoes values the component set itself (from a parameter): not a change.
-                                if (Equals(IsPaneOpen, value))
+                                if (global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsPaneOpen, value))
                                     return;
                                 IsPaneOpen = value;
                                 InvokeEventCallback(IsPaneOpenChanged, value);

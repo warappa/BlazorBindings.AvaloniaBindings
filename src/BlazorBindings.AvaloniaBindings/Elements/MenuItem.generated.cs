@@ -44,7 +44,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Gets or sets an <see cref="T:Avalonia.Input.KeyGesture" /> associated with this control
         /// </summary>
-        [Parameter] public global::Avalonia.Input.KeyGesture HotKey { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.KeyGestureValue? HotKey { get; set; }
         /// <summary>
         /// Gets or sets the icon that appears in a <see cref="T:Avalonia.Controls.MenuItem" />.
         /// </summary>
@@ -52,7 +52,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Gets or sets the input gesture that will be displayed in the menu item.
         /// </summary>
-        [Parameter] public global::Avalonia.Input.KeyGesture InputGesture { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.KeyGestureValue? InputGesture { get; set; }
         /// <summary>
         /// Gets or sets if menu item is checked when <see cref="P:Avalonia.Controls.MenuItem.ToggleType" /> is <see cref="F:Avalonia.Controls.MenuItemToggleType.CheckBox" /> or <see cref="F:Avalonia.Controls.MenuItemToggleType.Radio" />.
         /// </summary>
@@ -110,8 +110,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 case nameof(HotKey):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HotKey, value))
                     {
-                        HotKey = (global::Avalonia.Input.KeyGesture)value;
-                        NativeControl.HotKey = HotKey;
+                        HotKey = (global::BlazorBindings.AvaloniaBindings.KeyGestureValue?)value;
+                        NativeControl.HotKey = HotKey?.ToNative();
                     }
                     break;
                 case nameof(Icon):
@@ -124,8 +124,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 case nameof(InputGesture):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(InputGesture, value))
                     {
-                        InputGesture = (global::Avalonia.Input.KeyGesture)value;
-                        NativeControl.InputGesture = InputGesture;
+                        InputGesture = (global::BlazorBindings.AvaloniaBindings.KeyGestureValue?)value;
+                        NativeControl.InputGesture = InputGesture?.ToNative();
                     }
                     break;
                 case nameof(IsChecked):

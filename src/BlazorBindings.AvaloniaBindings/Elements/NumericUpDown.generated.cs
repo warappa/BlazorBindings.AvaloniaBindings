@@ -84,7 +84,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Gets or sets the brush used for the foreground color of the placeholder text.
         /// </summary>
-        [Parameter] public global::Avalonia.Media.IBrush PlaceholderForeground { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.BrushValue? PlaceholderForeground { get; set; }
         /// <summary>
         /// Gets or sets the object to use as a placeholder if the <see cref="P:Avalonia.Controls.NumericUpDown.Value" /> is null.
         /// </summary>
@@ -218,8 +218,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 case nameof(PlaceholderForeground):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(PlaceholderForeground, value))
                     {
-                        PlaceholderForeground = (global::Avalonia.Media.IBrush)value;
-                        NativeControl.PlaceholderForeground = PlaceholderForeground;
+                        PlaceholderForeground = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
+                        NativeControl.PlaceholderForeground = PlaceholderForeground?.ToNative();
                     }
                     break;
                 case nameof(PlaceholderText):
@@ -288,7 +288,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         {
                             var value = NativeControl.Value;
                             // The control echoes values the component set itself (from a parameter): not a change.
-                            if (Equals(Value, value))
+                            if (global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Value, value))
                                 return;
                             Value = value;
                             InvokeEventCallback(ValueChanged, value);

@@ -33,7 +33,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Shapes
         /// <summary>
         /// Gets or sets the <see cref="T:Avalonia.Media.IBrush" /> that specifies how the shape's interior is painted.
         /// </summary>
-        [Parameter] public global::Avalonia.Media.IBrush Fill { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.BrushValue? Fill { get; set; }
         /// <summary>
         /// Gets or sets a <see cref="P:Avalonia.Controls.Shapes.Shape.Stretch" /> enumeration value that describes how the shape fills its allocated space.
         /// </summary>
@@ -41,11 +41,11 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Shapes
         /// <summary>
         /// Gets or sets the <see cref="T:Avalonia.Media.IBrush" /> that specifies how the shape's outline is painted.
         /// </summary>
-        [Parameter] public global::Avalonia.Media.IBrush Stroke { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.BrushValue? Stroke { get; set; }
         /// <summary>
         /// Gets or sets a collection of <see cref="T:System.Double" /> values that indicate the pattern of dashes and gaps that is used to outline shapes.
         /// </summary>
-        [Parameter] public global::Avalonia.Collections.AvaloniaList<double> StrokeDashArray { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.DoubleListValue? StrokeDashArray { get; set; }
         /// <summary>
         /// Gets or sets a value that specifies the distance within the dash pattern where a dash begins.
         /// </summary>
@@ -76,8 +76,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Shapes
                 case nameof(Fill):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Fill, value))
                     {
-                        Fill = (global::Avalonia.Media.IBrush)value;
-                        NativeControl.Fill = Fill;
+                        Fill = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
+                        NativeControl.Fill = Fill?.ToNative();
                     }
                     break;
                 case nameof(Stretch):
@@ -90,15 +90,15 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Shapes
                 case nameof(Stroke):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Stroke, value))
                     {
-                        Stroke = (global::Avalonia.Media.IBrush)value;
-                        NativeControl.Stroke = Stroke;
+                        Stroke = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
+                        NativeControl.Stroke = Stroke?.ToNative();
                     }
                     break;
                 case nameof(StrokeDashArray):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(StrokeDashArray, value))
                     {
-                        StrokeDashArray = (global::Avalonia.Collections.AvaloniaList<double>)value;
-                        NativeControl.StrokeDashArray = StrokeDashArray;
+                        StrokeDashArray = (global::BlazorBindings.AvaloniaBindings.DoubleListValue?)value;
+                        NativeControl.StrokeDashArray = StrokeDashArray?.ToNative();
                     }
                     break;
                 case nameof(StrokeDashOffset):

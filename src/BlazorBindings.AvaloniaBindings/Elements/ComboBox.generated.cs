@@ -47,7 +47,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Gets or sets the Brush that renders the placeholder text.
         /// </summary>
-        [Parameter] public global::Avalonia.Media.IBrush PlaceholderForeground { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.BrushValue? PlaceholderForeground { get; set; }
         /// <summary>
         /// Gets or sets the PlaceHolder text.
         /// </summary>
@@ -106,8 +106,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 case nameof(PlaceholderForeground):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(PlaceholderForeground, value))
                     {
-                        PlaceholderForeground = (global::Avalonia.Media.IBrush)value;
-                        NativeControl.PlaceholderForeground = PlaceholderForeground;
+                        PlaceholderForeground = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
+                        NativeControl.PlaceholderForeground = PlaceholderForeground?.ToNative();
                     }
                     break;
                 case nameof(PlaceholderText):

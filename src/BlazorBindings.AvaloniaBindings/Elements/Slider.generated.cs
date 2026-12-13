@@ -54,7 +54,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Defines the ticks to be drawn on the tick bar.
         /// </summary>
-        [Parameter] public global::Avalonia.Collections.AvaloniaList<double> Ticks { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.DoubleListValue? Ticks { get; set; }
 
         public new AC.Slider NativeControl => (AC.Slider)((AvaloniaObject)this).NativeControl;
 
@@ -102,8 +102,8 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 case nameof(Ticks):
                     if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Ticks, value))
                     {
-                        Ticks = (global::Avalonia.Collections.AvaloniaList<double>)value;
-                        NativeControl.Ticks = Ticks;
+                        Ticks = (global::BlazorBindings.AvaloniaBindings.DoubleListValue?)value;
+                        NativeControl.Ticks = Ticks?.ToNative();
                     }
                     break;
 
