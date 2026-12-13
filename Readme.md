@@ -210,6 +210,25 @@ To see how Hot Reload in action, here's a video of how well it integrates in .NE
 
 <a href="https://www.youtube.com/watch?v=H5vVVyrqdH8">📺 Hot Reload in .NET 6 In 10 Minutes or Less</a>
 
+### 📈 Metrics (experimental)
+The renderer reports [.NET metrics](https://learn.microsoft.com/dotnet/core/diagnostics/metrics) on the meter `BlazorBindings.AvaloniaBindings`, for `dotnet-counters`, OpenTelemetry or a `MeterListener`. They are off by default. Turn them on in the app's project file:
+
+```xml
+<BlazorBindingsMetricsSupport>true</BlazorBindingsMetricsSupport>
+```
+
+When they are off, they cost nothing: trimmed and Native AOT apps don't contain the instrumentation. Names and meanings may still change.
+
+| Instrument | Unit | What |
+|---|---|---|
+| `blazorbindings.apply_batch.duration` | s | Applying one render batch to the native controls |
+| `blazorbindings.apply_batch.edits` | {edit} | Render tree edits in one batch |
+| `blazorbindings.data_context.render_requests` | {render} | Renders a `DataContextComponent` requested; tag `trigger`: `property_changed`, `event`, `async_event` |
+| `blazorbindings.data_context.suppressed_renders` | {render} | PropertyChanged notifications covered by the render after the running event handler |
+| `blazorbindings.components.live` | {component} | Components created and not yet disposed (counted while metrics are on) |
+
+Blazor's own metrics complement these. Register them with `services.AddComponentsMetrics()` (namespace `Microsoft.AspNetCore.Components.Infrastructure`) in `UseAvaloniaBlazorBindings(services => ...)`. Its meter `Microsoft.AspNetCore.Components.Lifecycle` has `aspnetcore.components.render_diff.duration` (rendering, diffing, and applying a batch) and `aspnetcore.components.update_parameters.duration`. Avalonia reports layout and render times on `Avalonia.Diagnostic.Meter` when the switch `Avalonia.Diagnostics.Diagnostic.IsEnabled` is on.
+
 ## ✂️ Trimming & Native AOT
 The library is trim- and Native AOT-compatible (`PublishTrimmed`, `PublishAot`); CI publishes and runs a smoke-test app both ways ([`src/BlazorBindings.TrimmingTests`](src/BlazorBindings.TrimmingTests)).
 

@@ -12,6 +12,17 @@
     <TrimmerRootAssembly Include="$(AssemblyName)" />
   </ItemGroup>
 
+  <!--
+    Metrics of the renderer (meter "BlazorBindings.AvaloniaBindings", experimental), off by default:
+    <BlazorBindingsMetricsSupport>true</BlazorBindingsMetricsSupport>. The value is a runtime switch and a trimming
+    feature switch: when off, trimming removes the instrumented code from trimmed and Native AOT apps.
+  -->
+  <ItemGroup>
+    <RuntimeHostConfigurationOption Include="BlazorBindings.AvaloniaBindings.Metrics.IsSupported"
+                                    Value="$([MSBuild]::ValueOrDefault('$(BlazorBindingsMetricsSupport)', 'false'))"
+                                    Trim="true" />
+  </ItemGroup>
+
   <!-- Component generator support (projects generating wrappers for their own controls), see the file. -->
   <Import Project="$(MSBuildThisFileDirectory)BlazorBindings.AvaloniaBindings.ComponentGenerator.targets" />
 </Project>

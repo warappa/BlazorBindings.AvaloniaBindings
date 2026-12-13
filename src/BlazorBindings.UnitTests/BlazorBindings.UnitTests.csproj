@@ -27,6 +27,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Library metrics on (Elements/MetricsTests.razor); apps get this from BlazorBindingsMetricsSupport. -->
+    <RuntimeHostConfigurationOption Include="BlazorBindings.AvaloniaBindings.Metrics.IsSupported" Value="true" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\BlazorBindings.AvaloniaBindings\BlazorBindings.AvaloniaBindings.csproj" />
     <ProjectReference Include="..\BlazorBindings.AvaloniaBindings.DataGrid\BlazorBindings.AvaloniaBindings.DataGrid.csproj" />
     <!-- As a library, for Analyzers/ (src/Directory.Build.targets also adds it as analyzer of this project). -->
