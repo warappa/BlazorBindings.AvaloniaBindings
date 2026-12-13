@@ -1,0 +1,78 @@
+@*
+    The large page (about 1,400 visuals with the Fluent theme), shaped like the dashboard of the research app: data
+    templated lists, grids with column definitions, one bound TextBox per row, brushes from view-model getters. Its XAML
+    twin is Xaml/DashboardView.axaml: change both together (the benchmark compares their visual counts).
+    The @bind handlers inside the templates belong to this component: a keystroke renders the whole page.
+*@
+@inherits DataContextComponent<DashboardViewModel>
+
+<ScrollViewer Tag="@("dashboard")">
+    <StackPanel Margin="12" Spacing="8">
+        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+            <TextBlock Text="@DataContext.Title" FontSize="24" />
+            <TextBlock Grid.Column="1" Tag="@("status")" Text="@DataContext.Status" VerticalAlignment="VerticalAlignment.Center" />
+            <TextBox Grid.Column="2" Width="200" Tag="@("filter")" Watermark="Filter"
+                     @bind-Text="DataContext.Filter" @bind-Text:event="TextChanged" />
+        </Grid>
+        <ItemsControl ItemsSource="DataContext.Items">
+            <ItemTemplate Context="item">
+                <Border class="card" Margin="0,4" Padding="12" BorderThickness="2" CornerRadius="6" BorderBrush="@item.AccentBrush">
+                    <StackPanel Spacing="6">
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                            <TextBlock Text="@item.Name" FontSize="18" FontWeight="FontWeight.SemiBold" />
+                            <TextBlock Grid.Column="1" Text="@item.Status" Foreground="@item.AccentBrush" VerticalAlignment="VerticalAlignment.Center" />
+                            <Button Grid.Column="2">Open</Button>
+                        </Grid>
+                        <TextBlock class="section" Text="Scheduled" />
+                        <ItemsControl ItemsSource="item.Scheduled">
+                            <ItemTemplate Context="slot">
+                                <Grid ColumnDefinitions="Auto,*,2*,Auto" ColumnSpacing="8" Margin="0,2">
+                                    <TextBlock Text="@slot.Time" VerticalAlignment="VerticalAlignment.Center" />
+                                    <TextBlock Grid.Column="1" Text="@slot.Label" VerticalAlignment="VerticalAlignment.Center" />
+                                    <TextBox Grid.Column="2" Tag="@("note")" @bind-Text="slot.Note" @bind-Text:event="TextChanged" />
+                                    <CheckBox Grid.Column="3" @bind-IsChecked="slot.Done" />
+                                </Grid>
+                            </ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock class="section" Text="Tracked" />
+                        <ItemsControl ItemsSource="item.Tracked">
+                            <ItemTemplate Context="slot">
+                                <Grid ColumnDefinitions="Auto,*,2*,Auto" ColumnSpacing="8" Margin="0,2">
+                                    <TextBlock Text="@slot.Time" VerticalAlignment="VerticalAlignment.Center" />
+                                    <TextBlock Grid.Column="1" Text="@slot.Label" VerticalAlignment="VerticalAlignment.Center" />
+                                    <TextBox Grid.Column="2" @bind-Text="slot.Note" @bind-Text:event="TextChanged" />
+                                    <CheckBox Grid.Column="3" @bind-IsChecked="slot.Done" />
+                                </Grid>
+                            </ItemTemplate>
+                        </ItemsControl>
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                            <ItemsControl ItemsSource="item.HistoryA">
+                                <ItemTemplate Context="entry">
+                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                                        <TextBlock Text="@entry.Day" />
+                                        <TextBlock Grid.Column="1" Text="@entry.Amount" />
+                                        <ProgressBar Grid.Column="2" Width="60" Value="entry.Progress" />
+                                    </Grid>
+                                </ItemTemplate>
+                            </ItemsControl>
+                            <ItemsControl Grid.Column="1" ItemsSource="item.HistoryB">
+                                <ItemTemplate Context="entry">
+                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                                        <TextBlock Text="@entry.Day" />
+                                        <TextBlock Grid.Column="1" Text="@entry.Amount" />
+                                        <ProgressBar Grid.Column="2" Width="60" Value="entry.Progress" />
+                                    </Grid>
+                                </ItemTemplate>
+                            </ItemsControl>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </ItemTemplate>
+        </ItemsControl>
+    </StackPanel>
+</ScrollViewer>
+
+@code
+{
+    protected override void OnInitialized() => LeakTracker.Track("razor.dashboard.component", this);
+}

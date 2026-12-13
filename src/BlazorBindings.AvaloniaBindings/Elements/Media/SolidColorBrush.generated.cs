@@ -33,7 +33,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Media
         /// <summary>
         /// Gets or sets the color of the brush.
         /// </summary>
-        [Parameter] public AM.Color? Color { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.ColorValue? Color { get; set; }
 
         public new AM.SolidColorBrush NativeControl => (AM.SolidColorBrush)((AvaloniaObject)this).NativeControl;
 
@@ -44,10 +44,10 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Media
             switch (name)
             {
                 case nameof(Color):
-                    if (!Equals(Color, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Color, value))
                     {
-                        Color = (AM.Color?)value;
-                        NativeControl.Color = Color ?? (AM.Color)AM.SolidColorBrush.ColorProperty.GetDefaultValue(AM.SolidColorBrush.ColorProperty.OwnerType);
+                        Color = (global::BlazorBindings.AvaloniaBindings.ColorValue?)value;
+                        NativeControl.Color = Color?.ToNative() ?? (AM.Color)AM.SolidColorBrush.ColorProperty.GetDefaultValue(AM.SolidColorBrush.ColorProperty.OwnerType);
                     }
                     break;
 

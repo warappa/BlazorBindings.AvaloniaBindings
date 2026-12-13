@@ -40,14 +40,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(Binding):
-                    if (!Equals(Binding, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Binding, value))
                     {
                         Binding = (global::Avalonia.Data.IBinding)value;
                         NativeControl.Binding = Binding;
                     }
                     break;
                 case nameof(ClipboardContentBinding):
-                    if (!Equals(ClipboardContentBinding, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ClipboardContentBinding, value))
                     {
                         ClipboardContentBinding = (global::Avalonia.Data.IBinding)value;
                         NativeControl.ClipboardContentBinding = ClipboardContentBinding;

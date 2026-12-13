@@ -75,7 +75,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 switch (parameterValue.Name)
                 {
                     case nameof(FlowDirection):
-                        if (!Equals(FlowDirection, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FlowDirection, value))
                         {
                             FlowDirection = (A.Media.FlowDirection)value;
                         }

@@ -1,0 +1,8 @@
+<!-- The XAML twin of Razor/DetailContent.razor (rows built in code-behind, like the Razor loop). -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BlazorBindings.Benchmarks.Xaml.DetailView">
+  <StackPanel x:Name="Rows" Tag="detail" Margin="12" Spacing="4">
+    <TextBlock Text="Detail" FontSize="24" />
+  </StackPanel>
+</UserControl>

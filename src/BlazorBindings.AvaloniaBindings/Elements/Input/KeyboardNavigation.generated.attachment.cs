@@ -126,19 +126,19 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 switch (parameterValue.Name)
                 {
                     case nameof(IsTabStop):
-                        if (!Equals(IsTabStop, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsTabStop, value))
                         {
                             IsTabStop = (bool)value;
                         }
                         break;
                     case nameof(TabIndex):
-                        if (!Equals(TabIndex, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(TabIndex, value))
                         {
                             TabIndex = (int)value;
                         }
                         break;
                     case nameof(TabNavigation):
-                        if (!Equals(TabNavigation, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(TabNavigation, value))
                         {
                             TabNavigation = (AI.KeyboardNavigationMode)value;
                         }

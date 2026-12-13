@@ -42,7 +42,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(Target):
-                    if (!Equals(Target, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Target, value))
                     {
                         Target = (global::Avalonia.Input.IInputElement)value;
                         NativeControl.Target = Target;

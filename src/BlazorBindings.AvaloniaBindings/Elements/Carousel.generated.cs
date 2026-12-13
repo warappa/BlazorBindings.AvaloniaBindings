@@ -42,7 +42,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(PageTransition):
-                    if (!Equals(PageTransition, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(PageTransition, value))
                     {
                         PageTransition = (global::Avalonia.Animation.IPageTransition)value;
                         NativeControl.PageTransition = PageTransition;

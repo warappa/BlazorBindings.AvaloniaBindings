@@ -65,4 +65,20 @@
 
         Assert.That(expandedCount, Is.EqualTo(1));
     }
+
+    // Regression: the control raised PropertyChanged for values the component set from a parameter, and the
+    // component reported them back as changes.
+    [AvaloniaTest]
+    public async Task IsPaneOpenFromParameterDoesNotRaiseCallback()
+    {
+        var calls = 0;
+        var isPaneOpen = false;
+        var splitView = await Render<AC.SplitView>(@<SplitView IsPaneOpen="@isPaneOpen" IsPaneOpenChanged="@((bool? _) => calls++)" />);
+
+        isPaneOpen = true;
+        StateHasChanged();
+
+        Assert.That(splitView.IsPaneOpen, Is.True);
+        Assert.That(calls, Is.Zero);
+    }
 }

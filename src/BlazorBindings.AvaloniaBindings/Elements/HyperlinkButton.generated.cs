@@ -46,14 +46,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(IsVisited):
-                    if (!Equals(IsVisited, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsVisited, value))
                     {
                         IsVisited = (bool?)value;
                         NativeControl.IsVisited = IsVisited ?? (bool)AC.HyperlinkButton.IsVisitedProperty.GetDefaultValue(AC.HyperlinkButton.IsVisitedProperty.OwnerType);
                     }
                     break;
                 case nameof(NavigateUri):
-                    if (!Equals(NavigateUri, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(NavigateUri, value))
                     {
                         NavigateUri = (Uri)value;
                         NativeControl.NavigateUri = NavigateUri;

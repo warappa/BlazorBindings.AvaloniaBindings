@@ -78,6 +78,15 @@ The UI markup uses the **Blazor/Razor syntax** with **Avalonia specific wrapper 
 
  For more advanced bindings and a more complete picture please have a look at the <a href="https://learn.microsoft.com/en-us/aspnet/core/blazor/components/data-binding?view=aspnetcore-8.0">official Blazor documents</a>.
 
+### 🔤 Values Like In XAML
+Parameters of Avalonia types that have a string form in XAML take that string form: `Margin="8,4"`, `CornerRadius="6"`, `Background="#60A917"` or `Background="Red"`, `ColumnDefinitions="*,Auto"`, `RenderTransform="rotate(-90deg)"`.
+An expression still passes the Avalonia value itself: `Margin="@(new Thickness(8, 4))"`, `Background="@AccentBrush"`.
+A value that doesn't change between renders - a string, or the same object - is not set on the control again.
+
+> [!IMPORTANT]
+> A plain attribute value is a **string**: write C# as an expression, `Background="@Brushes.Red"`, not `Background="Brushes.Red"`.
+> The analyzer reports a string that is not a valid value of the type as build error **BBAR002**.
+
 ### ⤵️ Conditionals
 This code also showcases the use of a regualar `if` statement that adds or removes the Button from the UI tree.
  
@@ -176,6 +185,26 @@ To see how Hot Reload in action, here's a video of how well it integrates in .NE
 
 <a href="https://www.youtube.com/watch?v=H5vVVyrqdH8">📺 Hot Reload in .NET 6 In 10 Minutes or Less</a>
 
+### 📈 Metrics (experimental)
+The renderer reports [.NET metrics](https://learn.microsoft.com/dotnet/core/diagnostics/metrics) on the meter `BlazorBindings.AvaloniaBindings`, for `dotnet-counters`, OpenTelemetry or a `MeterListener`. They are off by default. Turn them on in the app's project file:
+
+```xml
+<BlazorBindingsMetricsSupport>true</BlazorBindingsMetricsSupport>
+```
+
+When they are off, they cost nothing: trimmed and Native AOT apps don't contain the instrumentation. Names and meanings may still change.
+
+| Instrument | Unit | What |
+|---|---|---|
+| `blazorbindings.apply_batch.duration` | s | Applying one render batch to the native controls |
+| `blazorbindings.apply_batch.edits` | {edit} | Render tree edits in one batch |
+| `blazorbindings.data_context.render_requests` | {render} | Renders a `DataContextComponent` requested; tag `trigger`: `property_changed`, `event`, `async_event` |
+| `blazorbindings.data_context.suppressed_renders` | {render} | PropertyChanged notifications covered by the render after the running event handler |
+| `blazorbindings.bind.dropped_echoes` | {notification} | Two-way binding notifications that only reported back the value the component had applied (not passed to the `...Changed` callback); tag `property`: `Component.Property` of the declaring wrapper, e.g. `TextBox.Text` |
+| `blazorbindings.components.live` | {component} | Components created and not yet disposed (counted while metrics are on) |
+
+Blazor's own metrics complement these. Register them with `services.AddComponentsMetrics()` (namespace `Microsoft.AspNetCore.Components.Infrastructure`) in `UseAvaloniaBlazorBindings(services => ...)`. Its meter `Microsoft.AspNetCore.Components.Lifecycle` has `aspnetcore.components.render_diff.duration` (rendering, diffing, and applying a batch) and `aspnetcore.components.update_parameters.duration`. Avalonia reports layout and render times on `Avalonia.Diagnostic.Meter` when the switch `Avalonia.Diagnostics.Diagnostic.IsEnabled` is on.
+
 ## ✂️ Trimming & Native AOT
 The library is trim- and Native AOT-compatible (`PublishTrimmed`, `PublishAot`); CI publishes and runs a smoke-test app both ways ([`src/BlazorBindings.TrimmingTests`](src/BlazorBindings.TrimmingTests)).
 
@@ -204,6 +233,9 @@ The library is trim- and Native AOT-compatible (`PublishTrimmed`, `PublishAot`);
 
 ### 🤖 AI Coding Agents
 This repository ships vendor-neutral instructions for AI coding agents ([`AGENTS.md`](AGENTS.md) and skills in [`.agents/skills/`](.agents/skills/)) - see [docs/ai-agents.md](docs/ai-agents.md).
+
+### 📏 Benchmarks
+[`benchmarks/`](benchmarks/README.md) holds a headless benchmark: a large Razor page and its XAML twin, with time split into phases, allocations, counts and a leak check. `benchmarks/gate.sh` compares a run with the committed baseline. Use `benchmarks/gate.sh --ab main` to compare two commits.
 
 ### 🪛 (Re-)Generate Blazor Wrappers
 Just build. A source generator (`BlazorBindings.AvaloniaBindings.ComponentGenerator`) creates the wrapper classes on every build of `BlazorBindings.AvaloniaBindings` and writes them to `Elements/**/*.generated*.cs`. Those files are committed, so changes show up in diffs - commit them with the change that caused them (CI checks they are up to date). Controls from separate Avalonia packages have their own project with its own `Properties/AttributeInfo.cs` (currently `BlazorBindings.AvaloniaBindings.DataGrid`).

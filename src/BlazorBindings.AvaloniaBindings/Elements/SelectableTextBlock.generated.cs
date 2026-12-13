@@ -31,7 +31,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Gets or sets the brush that highlights selected text.
         /// </summary>
-        [Parameter] public global::Avalonia.Media.IBrush SelectionBrush { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.BrushValue? SelectionBrush { get; set; }
         /// <summary>
         /// Gets or sets a character index for the end of the current selection.
         /// </summary>
@@ -39,7 +39,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Gets or sets a brush that is used for the foreground of selected text
         /// </summary>
-        [Parameter] public global::Avalonia.Media.IBrush SelectionForegroundBrush { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.BrushValue? SelectionForegroundBrush { get; set; }
         /// <summary>
         /// Gets or sets a character index for the beginning of the current selection.
         /// </summary>
@@ -55,28 +55,28 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(SelectionBrush):
-                    if (!Equals(SelectionBrush, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectionBrush, value))
                     {
-                        SelectionBrush = (global::Avalonia.Media.IBrush)value;
-                        NativeControl.SelectionBrush = SelectionBrush;
+                        SelectionBrush = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
+                        NativeControl.SelectionBrush = SelectionBrush?.ToNative();
                     }
                     break;
                 case nameof(SelectionEnd):
-                    if (!Equals(SelectionEnd, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectionEnd, value))
                     {
                         SelectionEnd = (int?)value;
                         NativeControl.SelectionEnd = SelectionEnd ?? (int)AC.SelectableTextBlock.SelectionEndProperty.GetDefaultValue(AC.SelectableTextBlock.SelectionEndProperty.OwnerType);
                     }
                     break;
                 case nameof(SelectionForegroundBrush):
-                    if (!Equals(SelectionForegroundBrush, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectionForegroundBrush, value))
                     {
-                        SelectionForegroundBrush = (global::Avalonia.Media.IBrush)value;
-                        NativeControl.SelectionForegroundBrush = SelectionForegroundBrush;
+                        SelectionForegroundBrush = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
+                        NativeControl.SelectionForegroundBrush = SelectionForegroundBrush?.ToNative();
                     }
                     break;
                 case nameof(SelectionStart):
-                    if (!Equals(SelectionStart, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectionStart, value))
                     {
                         SelectionStart = (int?)value;
                         NativeControl.SelectionStart = SelectionStart ?? (int)AC.SelectableTextBlock.SelectionStartProperty.GetDefaultValue(AC.SelectableTextBlock.SelectionStartProperty.OwnerType);

@@ -69,49 +69,49 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
             switch (name)
             {
                 case nameof(AutoScrollToSelectedItem):
-                    if (!Equals(AutoScrollToSelectedItem, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AutoScrollToSelectedItem, value))
                     {
                         AutoScrollToSelectedItem = (bool?)value;
                         NativeControl.AutoScrollToSelectedItem = AutoScrollToSelectedItem ?? (bool)ACP.SelectingItemsControl.AutoScrollToSelectedItemProperty.GetDefaultValue(ACP.SelectingItemsControl.AutoScrollToSelectedItemProperty.OwnerType);
                     }
                     break;
                 case nameof(IsTextSearchEnabled):
-                    if (!Equals(IsTextSearchEnabled, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsTextSearchEnabled, value))
                     {
                         IsTextSearchEnabled = (bool?)value;
                         NativeControl.IsTextSearchEnabled = IsTextSearchEnabled ?? (bool)ACP.SelectingItemsControl.IsTextSearchEnabledProperty.GetDefaultValue(ACP.SelectingItemsControl.IsTextSearchEnabledProperty.OwnerType);
                     }
                     break;
                 case nameof(SelectedIndex):
-                    if (!Equals(SelectedIndex, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectedIndex, value))
                     {
                         SelectedIndex = (int?)value;
                         NativeControl.SelectedIndex = SelectedIndex ?? (int)ACP.SelectingItemsControl.SelectedIndexProperty.GetDefaultValue(ACP.SelectingItemsControl.SelectedIndexProperty.OwnerType);
                     }
                     break;
                 case nameof(SelectedItem):
-                    if (!Equals(SelectedItem, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectedItem, value))
                     {
                         SelectedItem = (object)value;
                         NativeControl.SelectedItem = SelectedItem;
                     }
                     break;
                 case nameof(SelectedValue):
-                    if (!Equals(SelectedValue, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectedValue, value))
                     {
                         SelectedValue = (object)value;
                         NativeControl.SelectedValue = SelectedValue;
                     }
                     break;
                 case nameof(SelectedValueBinding):
-                    if (!Equals(SelectedValueBinding, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectedValueBinding, value))
                     {
                         SelectedValueBinding = (global::Avalonia.Data.IBinding)value;
                         NativeControl.SelectedValueBinding = SelectedValueBinding;
                     }
                     break;
                 case nameof(WrapSelection):
-                    if (!Equals(WrapSelection, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(WrapSelection, value))
                     {
                         WrapSelection = (bool?)value;
                         NativeControl.WrapSelection = WrapSelection ?? (bool)ACP.SelectingItemsControl.WrapSelectionProperty.GetDefaultValue(ACP.SelectingItemsControl.WrapSelectionProperty.OwnerType);

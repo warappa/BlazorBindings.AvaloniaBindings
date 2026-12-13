@@ -76,7 +76,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 switch (parameterValue.Name)
                 {
                     case nameof(AttachedFlyout):
-                        if (!Equals(AttachedFlyout, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AttachedFlyout, value))
                         {
                             AttachedFlyout = (ACP.FlyoutBase)value;
                         }

@@ -44,7 +44,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Documents
             switch (name)
             {
                 case nameof(Child):
-                    if (!Equals(Child, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Child, value))
                     {
                         Child = (AC.Control)value;
                         NativeControl.Child = Child;

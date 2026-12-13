@@ -1,0 +1,6 @@
+@* The Razor variant's root (Avalonia 11): the application's root component. The library hosts its content as the root
+   page of its own NavigationView (push/pop through INavigation). A root component gets no parameters, so the shell
+   comes from the services. *@
+@inject ShellViewModel Shell
+
+<RazorShell DataContext="Shell" />

@@ -17,4 +17,16 @@ public interface IContainerElementHandler : IElementHandler
         RemoveChild(oldChild, physicalSiblingIndex);
         AddChild(newChild, physicalSiblingIndex);
     }
+
+    /// <summary>
+    /// Moves a child: like removing it at <paramref name="oldPhysicalSiblingIndex"/> and inserting it at
+    /// <paramref name="newPhysicalSiblingIndex"/> (an index without the child). The default does exactly that; a
+    /// container whose native list can move items (e.g. <c>AvaloniaList.Move</c>) overrides it, so the child is not
+    /// detached and attached again.
+    /// </summary>
+    void MoveChild(object? child, int oldPhysicalSiblingIndex, int newPhysicalSiblingIndex)
+    {
+        RemoveChild(child, oldPhysicalSiblingIndex);
+        AddChild(child, newPhysicalSiblingIndex);
+    }
 }

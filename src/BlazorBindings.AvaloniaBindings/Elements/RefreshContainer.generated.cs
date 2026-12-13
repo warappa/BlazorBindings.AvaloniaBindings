@@ -47,14 +47,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(PullDirection):
-                    if (!Equals(PullDirection, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(PullDirection, value))
                     {
                         PullDirection = (global::Avalonia.Input.PullDirection?)value;
                         NativeControl.PullDirection = PullDirection ?? (global::Avalonia.Input.PullDirection)AC.RefreshContainer.PullDirectionProperty.GetDefaultValue(AC.RefreshContainer.PullDirectionProperty.OwnerType);
                     }
                     break;
                 case nameof(Visualizer):
-                    if (!Equals(Visualizer, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Visualizer, value))
                     {
                         Visualizer = (AC.RefreshVisualizer)value;
                         NativeControl.Visualizer = Visualizer;

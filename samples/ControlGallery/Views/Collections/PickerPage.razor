@@ -5,19 +5,19 @@
 
 <ContentControl Tag="@("Pickers")">
     <ScrollViewer>
-        <StackPanel Margin="new(10)">
+        <StackPanel Margin="10">
             <Label FontSize="30">
                 Picker Playground
             </Label>
 
-            <Border Height="2" Background="Brushes.Gray" HorizontalAlignment="HorizontalAlignment.Stretch" />
+            <Border Height="2" Background="Gray" HorizontalAlignment="HorizontalAlignment.Stretch" />
 
-            <Label Padding="new(5)" FontWeight="FontWeight.Bold">Picker with models and all display properties</Label>
+            <Label Padding="5" FontWeight="FontWeight.Bold">Picker with models and all display properties</Label>
             <ComboBox Attached="@((Control c) => c.TextElement_FontWeight(FontWeight.Bold))"
                     FontFamily="@("MarkerFelt-Thin")"
                     FontSize="20"
                     HorizontalAlignment="HorizontalAlignment.Center"
-                    Foreground="Brushes.Red"
+                    Foreground="Red"
                     ItemsSource="Models"
                     PlaceholderText="Select a model"
                     
@@ -30,9 +30,9 @@
                         </Label>
                     </ItemTemplate>
             </ComboBox>
-            <Label Padding="new(5)">Selected model: @(SelectedModel?.Name ?? "(none)")</Label>
+            <Label Padding="5">Selected model: @(SelectedModel?.Name ?? "(none)")</Label>
 
-            <Border Height="2" Background="Brushes.Gray" HorizontalAlignment="HorizontalAlignment.Stretch" />
+            <Border Height="2" Background="Gray" HorizontalAlignment="HorizontalAlignment.Stretch" />
 
             <Label Attached="(Label l) => l.TextElement_FontWeight(FontWeight.Bold)">Picker with string</Label>
             <ComboBox @bind-SelectedItem="SelectedString"
@@ -46,7 +46,7 @@
             </ComboBox>
             <Label>Selected string: @(SelectedString ?? "(none)")</Label>
 
-            <Border Height="2" Background="Brushes.Gray" HorizontalAlignment="HorizontalAlignment.Stretch" />
+            <Border Height="2" Background="Gray" HorizontalAlignment="HorizontalAlignment.Stretch" />
 
             <Label Attached="(Label l) => l.TextElement_FontWeight(FontWeight.Bold)">Picker with models and default item selected</Label>
             <ComboBox T="PickerModel" @bind-SelectedItem="SelectedModelDefault"
@@ -61,7 +61,7 @@
             </ComboBox>
             <Label>Selected model: @(SelectedModelDefault?.Name ?? "(none)")</Label>
 
-            <Border Height="2" Background="Brushes.Gray" HorizontalAlignment="HorizontalAlignment.Stretch" />
+            <Border Height="2" Background="Gray" HorizontalAlignment="HorizontalAlignment.Stretch" />
 
             <Label FontWeight="FontWeight.Bold">Index Based Picker</Label>
             <ComboBox ItemsSource="Models"
@@ -75,7 +75,7 @@
             </ComboBox>
             <Label>@("Selected model: " + Models.ElementAtOrDefault(SelectedIndex)?.Name ?? "(none)")</Label>
 
-            <Button Padding="new(20)" OnClick="ButtonClicked">Set pickers from code</Button>
+            <Button Padding="20" OnClick="ButtonClicked">Set pickers from code</Button>
         </StackPanel>
     </ScrollViewer>
 </ContentControl>

@@ -45,21 +45,21 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(SelectedItems):
-                    if (!Equals(SelectedItems, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectedItems, value))
                     {
                         SelectedItems = (IList)value;
                         NativeControl.SelectedItems = SelectedItems;
                     }
                     break;
                 case nameof(Selection):
-                    if (!Equals(Selection, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Selection, value))
                     {
                         Selection = (AC.Selection.ISelectionModel)value;
                         NativeControl.Selection = Selection;
                     }
                     break;
                 case nameof(SelectionMode):
-                    if (!Equals(SelectionMode, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectionMode, value))
                     {
                         SelectionMode = (AC.SelectionMode?)value;
                         NativeControl.SelectionMode = SelectionMode ?? (AC.SelectionMode)AC.ListBox.SelectionModeProperty.GetDefaultValue(AC.ListBox.SelectionModeProperty.OwnerType);

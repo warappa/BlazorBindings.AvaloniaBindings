@@ -1,11 +1,11 @@
 @page "/gestureplayground"
 
 <ContentControl Tag="@("Gesture Recognizers")">
-    <StackPanel Margin="new(20)" Spacing="12">
+    <StackPanel Margin="20" Spacing="12">
 
         <TextBlock TextWrapping="TextWrapping.Wrap" Text="Avalonia raises gestures as routed events on every control: tap, double tap, hold, and pointer drag." />
 
-        <Border Background="Brushes.LightCoral" Padding="new(12)" Cursor="handCursor"
+        <Border Background="LightCoral" Padding="12" Cursor="@handCursor"
                 Gestures.IsHoldWithMouseEnabled="true"
                 OnTapped="() => taps++"
                 OnDoubleTapped="() => doubleTaps++"
@@ -15,7 +15,7 @@
 
         <Label>Tapped @taps time(s), double tapped @doubleTaps time(s). Holding: @holdingState</Label>
 
-        <Border Background="Brushes.AntiqueWhite" Padding="new(12)"
+        <Border Background="AntiqueWhite" Padding="12"
                 OnPointerPressed="OnDragStarted"
                 OnPointerMoved="OnDragMoved"
                 OnPointerReleased="() => dragStart = null">

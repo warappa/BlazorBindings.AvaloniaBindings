@@ -6,7 +6,7 @@
     public async Task BorderWithCornerRadius()
     {
         var border = await Render<AC.Border>(
-        @<Border CornerRadius="new(1,2,3,4)" />);
+        @<Border CornerRadius="1,2,3,4" />);
 
         Assert.That(border.CornerRadius, Is.EqualTo(new CornerRadius(1, 2, 3, 4)));
     }

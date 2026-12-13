@@ -72,63 +72,63 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(DayFormat):
-                    if (!Equals(DayFormat, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(DayFormat, value))
                     {
                         DayFormat = (string)value;
                         NativeControl.DayFormat = DayFormat;
                     }
                     break;
                 case nameof(DayVisible):
-                    if (!Equals(DayVisible, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(DayVisible, value))
                     {
                         DayVisible = (bool?)value;
                         NativeControl.DayVisible = DayVisible ?? (bool)AC.DatePicker.DayVisibleProperty.GetDefaultValue(AC.DatePicker.DayVisibleProperty.OwnerType);
                     }
                     break;
                 case nameof(MaxYear):
-                    if (!Equals(MaxYear, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(MaxYear, value))
                     {
                         MaxYear = (DateTimeOffset?)value;
                         NativeControl.MaxYear = MaxYear ?? (DateTimeOffset)AC.DatePicker.MaxYearProperty.GetDefaultValue(AC.DatePicker.MaxYearProperty.OwnerType);
                     }
                     break;
                 case nameof(MinYear):
-                    if (!Equals(MinYear, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(MinYear, value))
                     {
                         MinYear = (DateTimeOffset?)value;
                         NativeControl.MinYear = MinYear ?? (DateTimeOffset)AC.DatePicker.MinYearProperty.GetDefaultValue(AC.DatePicker.MinYearProperty.OwnerType);
                     }
                     break;
                 case nameof(MonthFormat):
-                    if (!Equals(MonthFormat, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(MonthFormat, value))
                     {
                         MonthFormat = (string)value;
                         NativeControl.MonthFormat = MonthFormat;
                     }
                     break;
                 case nameof(MonthVisible):
-                    if (!Equals(MonthVisible, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(MonthVisible, value))
                     {
                         MonthVisible = (bool?)value;
                         NativeControl.MonthVisible = MonthVisible ?? (bool)AC.DatePicker.MonthVisibleProperty.GetDefaultValue(AC.DatePicker.MonthVisibleProperty.OwnerType);
                     }
                     break;
                 case nameof(SelectedDate):
-                    if (!Equals(SelectedDate, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectedDate, value))
                     {
                         SelectedDate = (Nullable<DateTimeOffset>)value;
                         NativeControl.SelectedDate = SelectedDate;
                     }
                     break;
                 case nameof(YearFormat):
-                    if (!Equals(YearFormat, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(YearFormat, value))
                     {
                         YearFormat = (string)value;
                         NativeControl.YearFormat = YearFormat;
                     }
                     break;
                 case nameof(YearVisible):
-                    if (!Equals(YearVisible, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(YearVisible, value))
                     {
                         YearVisible = (bool?)value;
                         NativeControl.YearVisible = YearVisible ?? (bool)AC.DatePicker.YearVisibleProperty.GetDefaultValue(AC.DatePicker.YearVisibleProperty.OwnerType);
@@ -140,6 +140,9 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         void NativeControlSelectedDateChanged(object sender, AC.DatePickerSelectedValueChangedEventArgs e)
                         {
                             var value = NativeControl.SelectedDate;
+                            // The control echoes values the component set itself (from a parameter): not a change.
+                            if (global::BlazorBindings.AvaloniaBindings.ParameterEquality.IsBindEcho(SelectedDate, value, "DatePicker.SelectedDate"))
+                                return;
                             SelectedDate = value;
                             InvokeEventCallback(SelectedDateChanged, value);
                         }

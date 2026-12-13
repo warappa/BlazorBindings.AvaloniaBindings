@@ -37,7 +37,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Documents
         /// <summary>
         /// The TextDecorations property specifies decorations that are added to the text of an element.
         /// </summary>
-        [Parameter] public global::Avalonia.Media.TextDecorationCollection TextDecorations { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.TextDecorationsValue? TextDecorations { get; set; }
 
         public new ACD.Inline NativeControl => (ACD.Inline)((AvaloniaObject)this).NativeControl;
 
@@ -46,17 +46,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Documents
             switch (name)
             {
                 case nameof(BaselineAlignment):
-                    if (!Equals(BaselineAlignment, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(BaselineAlignment, value))
                     {
                         BaselineAlignment = (global::Avalonia.Media.BaselineAlignment?)value;
                         NativeControl.BaselineAlignment = BaselineAlignment ?? (global::Avalonia.Media.BaselineAlignment)ACD.Inline.BaselineAlignmentProperty.GetDefaultValue(ACD.Inline.BaselineAlignmentProperty.OwnerType);
                     }
                     break;
                 case nameof(TextDecorations):
-                    if (!Equals(TextDecorations, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(TextDecorations, value))
                     {
-                        TextDecorations = (global::Avalonia.Media.TextDecorationCollection)value;
-                        NativeControl.TextDecorations = TextDecorations;
+                        TextDecorations = (global::BlazorBindings.AvaloniaBindings.TextDecorationsValue?)value;
+                        NativeControl.TextDecorations = TextDecorations?.ToNative();
                     }
                     break;
 

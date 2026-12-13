@@ -2,6 +2,7 @@
 // Licensed under the MIT license.
 
 using System.Diagnostics.CodeAnalysis;
+using BlazorBindings.Core.Diagnostics;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.RenderTree;
 using Microsoft.Extensions.Logging;
@@ -112,6 +113,9 @@ public abstract class NativeComponentRenderer : Renderer
 
     protected override Task UpdateDisplayAsync(in RenderBatch renderBatch)
     {
+        var startTimestamp = BlazorBindingsMetrics.IsSupported ? BlazorBindingsMetrics.StartTimestamp(BlazorBindingsMetrics.ApplyBatchDuration) : 0;
+        var edits = 0;
+
         HashSet<NativeComponentAdapter> adaptersWithPendingEdits = new();
 
         var numUpdatedComponents = renderBatch.UpdatedComponents.Count;
@@ -121,6 +125,8 @@ public abstract class NativeComponentRenderer : Renderer
 
             if (updatedComponent.Edits.Count > 0)
             {
+                if (BlazorBindingsMetrics.IsSupported)
+                    edits += updatedComponent.Edits.Count;
                 var adapter = _componentIdToAdapter[updatedComponent.ComponentId];
                 adapter.ApplyEdits(updatedComponent.ComponentId, updatedComponent.Edits, renderBatch, adaptersWithPendingEdits);
             }
@@ -136,7 +142,17 @@ public abstract class NativeComponentRenderer : Renderer
             if (_componentIdToAdapter.Remove(disposedComponentId, out var adapter))
             {
                 (adapter as IDisposable)?.Dispose();
+
+                if (BlazorBindingsMetrics.IsSupported)
+                    BlazorBindingsMetrics.ComponentDisposed();
             }
+        }
+
+        if (BlazorBindingsMetrics.IsSupported)
+        {
+            BlazorBindingsMetrics.RecordDuration(BlazorBindingsMetrics.ApplyBatchDuration, startTimestamp);
+            if (BlazorBindingsMetrics.ApplyBatchEdits is { Enabled: true } editsHistogram)
+                editsHistogram.Record(edits);
         }
 
         return Task.CompletedTask;
@@ -144,6 +160,9 @@ public abstract class NativeComponentRenderer : Renderer
 
     internal void RegisterComponentAdapter(NativeComponentAdapter adapter, int componentId)
     {
+        if (BlazorBindingsMetrics.IsSupported && !_componentIdToAdapter.ContainsKey(componentId))
+            BlazorBindingsMetrics.ComponentCreated();
+
         _componentIdToAdapter[componentId] = adapter;
     }
 }

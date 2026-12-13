@@ -74,7 +74,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 switch (parameterValue.Name)
                 {
                     case nameof(Icons):
-                        if (!Equals(Icons, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Icons, value))
                         {
                             Icons = (AC.TrayIcons)value;
                         }

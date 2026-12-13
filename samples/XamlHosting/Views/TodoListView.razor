@@ -16,23 +16,23 @@
         <TodoProgress Done="@(DataContext.Items.Count - DataContext.OpenCount)" Total="DataContext.Items.Count" />
 
         <DockPanel>
-            <Button DockPanel.Dock="Right" Margin="new(8, 0, 0, 0)" Command="DataContext.AddCommand">Add</Button>
+            <Button DockPanel.Dock="Right" Margin="8,0,0,0" Command="DataContext.AddCommand">Add</Button>
             <TextBox Watermark="New todo" @bind-Text="DataContext.NewTitle" @bind-Text:event="TextChanged" />
         </DockPanel>
     </StackPanel>
 
-    <Button DockPanel.Dock="Bottom" HorizontalAlignment="HorizontalAlignment.Left" Margin="new(0, 8, 0, 0)"
+    <Button DockPanel.Dock="Bottom" HorizontalAlignment="HorizontalAlignment.Left" Margin="0,8,0,0"
             Command="DataContext.ClearDoneCommand">Clear done</Button>
 
     @if (DataContext.Items.Count == 0)
     {
         @* The app's own XAML control (Controls/EmptyState.axaml), also wrapped in this project. *@
-        <EmptyState Margin="new(0, 16, 0, 0)" VerticalAlignment="VerticalAlignment.Top"
+        <EmptyState Margin="0,16,0,0" VerticalAlignment="VerticalAlignment.Top"
                     Message="Nothing to do" Hint="Add a todo above." />
     }
     else
     {
-        <ScrollViewer Margin="new(0, 8, 0, 0)">
+        <ScrollViewer Margin="0,8,0,0">
             <ItemsControl ItemsSource="DataContext.Items">
                 <ItemTemplate>
                     @* Each row gets its own item view model, like a DataTemplate with x:DataType. *@

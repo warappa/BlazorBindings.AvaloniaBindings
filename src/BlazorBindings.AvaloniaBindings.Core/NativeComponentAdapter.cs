@@ -23,7 +23,16 @@ internal sealed class NativeComponentAdapter : IDisposable
     /// <summary>
     /// Used for debugging purposes.
     /// </summary>
-    public string? Name { get; internal set; }
+    /// <remarks>Built when read, not for every adapter: building a tree creates one adapter per component.</remarks>
+    public string? Name
+    {
+        get => _name ??= _componentType is not null ? $"For: '{_componentType.FullName}'" : _nameWithoutComponent;
+        internal set => _name = value;
+    }
+
+    private string? _name;
+    private Type? _componentType;
+    private string? _nameWithoutComponent;
 
     // Core is renderer-agnostic, so it only knows the native element as object. ToString() keeps this
     // debugger-only helper free of reflection/'dynamic' (trim- and NativeAOT-safe).
@@ -133,27 +142,166 @@ internal sealed class NativeComponentAdapter : IDisposable
     /// Blazor emits a permutation when keyed children change their order. All entries refer to positions
     /// before the permutation, and the set of source positions equals the set of target positions.
     /// </summary>
+    /// <remarks>
+    /// Blazor lists every child whose position changes: rotating 100 rows by one lists all 100. Only the children
+    /// outside the longest run that is already in target order are moved (rotating: one). Native controls are moved
+    /// with the container's move (<see cref="IContainerElementHandler.MoveChild"/>), not removed and added again:
+    /// for a panel the control then stays in the visual tree, so Avalonia doesn't apply its styles and inherited
+    /// values again.
+    /// </remarks>
     private void ApplyPermutation(List<(int From, int To)> moves, HashSet<NativeComponentAdapter> adaptersWithPendingEdits)
     {
-        var moved = moves.Select(m => (m.From, m.To, Adapter: Children[m.From])).ToList();
+        var moved = MinimalMoves(moves).Select(m => (m.From, m.To, Adapter: Children[m.From])).ToList();
+        if (moved.Count == 0)
+            return;
 
-        // Take the moved children out, from the back so indexes stay valid, removing their native elements.
+        var physicalTarget = PhysicalTarget;
+        if (physicalTarget._targetElement is INonPhysicalChild { ShouldAddChildrenToParent: true })
+        {
+            // The native elements are in two containers: take them out and add them again.
+            ReorderChildren(moved, adaptersWithPendingEdits);
+            return;
+        }
+
+        // The native elements of the children in the span are contiguous in the physical parent.
+        var first = moved.Min(m => Math.Min(m.From, m.To));
+        var last = moved.Max(m => Math.Max(m.From, m.To));
+        var before = PhysicalAdapters(first, last);
+        ReorderChildren(moved, adaptersWithPendingEdits: null);
+        if (before.Count == 0)
+            return;
+
+        var after = PhysicalAdapters(first, last);
+        var baseIndex = physicalTarget.GetChildPhysicalIndex(after[0]);
+
+        // A keyed child can have several native elements (or none), so the native moves are worked out again, on the
+        // native order: each element outside the longest ordered run goes right after its final predecessor, in
+        // ascending target order. An element placed after its predecessor stays there, so the end result is final.
+        var targetIndex = new Dictionary<NativeComponentAdapter, int>(after.Count);
+        for (var i = 0; i < after.Count; i++)
+            targetIndex[after[i]] = i;
+
+        var nativeMoves = new List<(int From, int To)>();
+        for (var i = 0; i < before.Count; i++)
+        {
+            var to = targetIndex[before[i]];
+            if (to != i)
+                nativeMoves.Add((i, to));
+        }
+
+        var current = new List<NativeComponentAdapter>(before);
+        foreach (var (_, to) in MinimalMoves(nativeMoves).OrderBy(m => m.To))
+        {
+            var element = after[to];
+            var oldIndex = current.IndexOf(element);
+            current.RemoveAt(oldIndex);
+            var newIndex = to == 0 ? 0 : current.IndexOf(after[to - 1]) + 1;
+            current.Insert(newIndex, element);
+
+            physicalTarget.AddPendingMove(element, baseIndex + oldIndex, baseIndex + newIndex, adaptersWithPendingEdits);
+        }
+
+        Debug.Assert(current.SequenceEqual(after));
+    }
+
+    /// <summary>
+    /// Moves children to their targets: all out (from the back, so indexes stay valid), then in, in ascending target
+    /// order (every position before a target is final by then). With <paramref name="adaptersWithPendingEdits"/>, their
+    /// native elements are removed and added again too.
+    /// </summary>
+    private void ReorderChildren(List<(int From, int To, NativeComponentAdapter? Adapter)> moved, HashSet<NativeComponentAdapter>? adaptersWithPendingEdits)
+    {
         foreach (var (from, _, adapter) in moved.OrderByDescending(m => m.From))
         {
-            foreach (var physical in GetTopmostPhysicalAdapters(adapter).Reverse())
-                PhysicalTarget.AddPendingRemoval(physical, PhysicalTarget.GetChildPhysicalIndex(physical), adaptersWithPendingEdits);
+            if (adaptersWithPendingEdits is not null)
+            {
+                foreach (var physical in GetTopmostPhysicalAdapters(adapter).Reverse())
+                    PhysicalTarget.AddPendingRemoval(physical, PhysicalTarget.GetChildPhysicalIndex(physical), adaptersWithPendingEdits);
+            }
 
             Children.RemoveAt(from);
         }
 
-        // Insert them at their targets in ascending order: every position before a target is final by then.
         foreach (var (_, to, adapter) in moved.OrderBy(m => m.To))
         {
             Children.Insert(to, adapter);
 
-            foreach (var physical in GetTopmostPhysicalAdapters(adapter))
-                physical.Parent!.AddElementAsChildElement(physical, adaptersWithPendingEdits);
+            if (adaptersWithPendingEdits is not null)
+            {
+                foreach (var physical in GetTopmostPhysicalAdapters(adapter))
+                    physical.Parent!.AddElementAsChildElement(physical, adaptersWithPendingEdits);
+            }
         }
+    }
+
+    /// <summary>The adapters of the native elements of <see cref="Children"/> <paramref name="first"/> to <paramref name="last"/>, in order.</summary>
+    private List<NativeComponentAdapter> PhysicalAdapters(int first, int last)
+    {
+        var result = new List<NativeComponentAdapter>();
+        for (var i = first; i <= last; i++)
+            result.AddRange(GetTopmostPhysicalAdapters(Children[i]));
+        return result;
+    }
+
+    /// <summary>
+    /// The moves that put the children in target order with the fewest children moved: every child of the span the
+    /// permutation covers (children outside it keep their position) that is not part of a longest subsequence whose
+    /// target positions already increase. The others stay where they are; their relative order is already final.
+    /// </summary>
+    internal static List<(int From, int To)> MinimalMoves(List<(int From, int To)> moves)
+    {
+        if (moves.Count == 0)
+            return moves;
+
+        var first = int.MaxValue;
+        var last = int.MinValue;
+        foreach (var (from, _) in moves)
+        {
+            first = Math.Min(first, from);
+            last = Math.Max(last, from);
+        }
+
+        // Target position of every child in the span, by current position (children not listed stay).
+        var targets = new int[last - first + 1];
+        for (var i = 0; i < targets.Length; i++)
+            targets[i] = first + i;
+        foreach (var (from, to) in moves)
+            targets[from - first] = to;
+
+        // Longest increasing subsequence of the targets (patience sorting, O(n log n)).
+        var tails = new List<int>();          // tails[k]: span index ending the best subsequence of length k + 1
+        var previous = new int[targets.Length]; // predecessor in that subsequence, -1 for none
+        for (var i = 0; i < targets.Length; i++)
+        {
+            int low = 0, high = tails.Count;
+            while (low < high)
+            {
+                var middle = (low + high) / 2;
+                if (targets[tails[middle]] < targets[i])
+                    low = middle + 1;
+                else
+                    high = middle;
+            }
+
+            previous[i] = low > 0 ? tails[low - 1] : -1;
+            if (low == tails.Count)
+                tails.Add(i);
+            else
+                tails[low] = i;
+        }
+
+        var stays = new bool[targets.Length];
+        for (var i = tails.Count > 0 ? tails[^1] : -1; i >= 0; i = previous[i])
+            stays[i] = true;
+
+        var result = new List<(int From, int To)>(targets.Length - tails.Count);
+        for (var i = 0; i < targets.Length; i++)
+        {
+            if (!stays[i])
+                result.Add((first + i, targets[i]));
+        }
+
+        return result;
     }
 
     /// <summary>
@@ -210,6 +358,10 @@ internal sealed class NativeComponentAdapter : IDisposable
             {
                 Renderer.ElementManager.AddChildElement(PhysicalElement, edit.Element.PhysicalElement, edit.Index);
             }
+            else if (edit.Type == EditType.Move)
+            {
+                Renderer.ElementManager.MoveChildElement(PhysicalElement, edit.Element.PhysicalElement, edit.Index, edit.NewIndex);
+            }
         }
 
         _pendingEdits.Clear();
@@ -234,7 +386,8 @@ internal sealed class NativeComponentAdapter : IDisposable
         {
             var previousEdit = targetEdits[i - 1];
 
-            if (previousEdit.Type == EditType.Remove)
+            // A move is a barrier: removals are not reordered across it (indexes before and after it differ).
+            if (previousEdit.Type is EditType.Remove or EditType.Move)
                 break;
 
             if (previousEdit.Index < index - 1)
@@ -259,6 +412,16 @@ internal sealed class NativeComponentAdapter : IDisposable
         }
 
         targetEdits.Insert(i, new(EditType.Remove, index, childToRemove));
+    }
+
+    /// <summary>Moves a native element: <paramref name="newIndex"/> counts without the element (remove, then insert).</summary>
+    private void AddPendingMove(NativeComponentAdapter childToMove, int oldIndex, int newIndex, HashSet<NativeComponentAdapter> adaptersWithPendingEdits)
+    {
+        if (oldIndex == newIndex)
+            return;
+
+        (_pendingEdits ??= new()).Add(new(EditType.Move, oldIndex, childToMove, newIndex));
+        adaptersWithPendingEdits.Add(this);
     }
 
     private void AddPendingAddition(NativeComponentAdapter childToAdd, int index, HashSet<NativeComponentAdapter> adaptersWithPendingEdits)
@@ -479,16 +642,16 @@ internal sealed class NativeComponentAdapter : IDisposable
 
     private NativeComponentAdapter AddChildAdapter(int siblingIndex, RenderTreeFrame frame)
     {
-        var name = frame.FrameType is RenderTreeFrameType.Component
-            ? $"For: '{frame.Component.GetType().FullName}'"
-            : $"{frame.FrameType}, sib#={siblingIndex}";
-
         var childAdapter = new NativeComponentAdapter(Renderer, PhysicalTarget)
         {
             Parent = this,
-            Name = name,
             DeepLevel = DeepLevel + 1
         };
+
+        if (frame.FrameType is RenderTreeFrameType.Component)
+            childAdapter._componentType = frame.Component.GetType();
+        else
+            childAdapter._nameWithoutComponent = $"{frame.FrameType}, sib#={siblingIndex}";
 
         if (frame.FrameType is RenderTreeFrameType.Component)
         {
@@ -513,6 +676,7 @@ internal sealed class NativeComponentAdapter : IDisposable
         }
     }
 
-    record struct PendingEdit(EditType Type, int Index, NativeComponentAdapter Element);
-    enum EditType { Add, Remove }
+    // NewIndex: for a move, the index after it.
+    record struct PendingEdit(EditType Type, int Index, NativeComponentAdapter Element, int NewIndex = -1);
+    enum EditType { Add, Remove, Move }
 }

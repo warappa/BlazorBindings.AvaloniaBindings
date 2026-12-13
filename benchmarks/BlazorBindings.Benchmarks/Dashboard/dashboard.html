@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlazorBindings benchmarks</title>
+<!--
+  Template of the benchmark dashboard. `BlazorBindings.Benchmarks dashboard` (or benchmarks/gate.sh --dashboard)
+  replaces the data placeholder below with the history, the baseline and the local runs, and writes one
+  self-contained file: no external references, works offline from file://.
+-->
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-1: #ffffff;
+  --page: #f9f9f9;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --border: rgba(11, 11, 11, 0.10);
+  --hover: rgba(11, 11, 11, 0.05);
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --neutral: #9c9c9c;
+  --good: #0aac23;
+  --good-text: #006c10;
+  --critical: #dc3c3d;
+  --critical-text: #c02a2b;
+  --warning: #fbb315;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface-1: #191919;
+    --page: #0b0b0b;
+    --text-primary: #efefef;
+    --text-secondary: #9c9c9c;
+    --grid: #303030;
+    --axis: #474747;
+    --border: rgba(255, 255, 255, 0.10);
+    --hover: rgba(255, 255, 255, 0.06);
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --series-3: #00a888;
+    --series-4: #d28e05;
+    --series-5: #e24d8b;
+    --series-6: #0aac23;
+    --neutral: #6f6f6f;
+    --good: #0aac23;
+    --good-text: #53c556;
+    --critical: #dc3c3d;
+    --critical-text: #f06a6b;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --surface-1: #191919;
+  --page: #0b0b0b;
+  --text-primary: #efefef;
+  --text-secondary: #9c9c9c;
+  --grid: #303030;
+  --axis: #474747;
+  --border: rgba(255, 255, 255, 0.10);
+  --hover: rgba(255, 255, 255, 0.06);
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+  --neutral: #6f6f6f;
+  --good: #0aac23;
+  --good-text: #53c556;
+  --critical: #dc3c3d;
+  --critical-text: #f06a6b;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+.viz-root {
+  min-height: 100vh;
+  background: var(--page);
+  color: var(--text-primary);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  padding: 20px 24px 48px;
+}
+h1 { font-size: 20px; margin: 0; font-weight: 600; }
+h2 { font-size: 16px; margin: 0 0 4px; font-weight: 600; }
+h3 { font-size: 14px; margin: 0 0 6px; font-weight: 600; }
+.secondary { color: var(--text-secondary); }
+.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px; }
+header { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+nav { display: flex; gap: 4px; margin-left: auto; }
+nav button, .chip {
+  font: inherit; color: var(--text-primary); background: transparent; border: 1px solid var(--border);
+  border-radius: 6px; padding: 4px 12px; cursor: pointer;
+}
+nav button:hover, .chip:hover { background: var(--hover); }
+.chip[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); }
+.ab-pair { display: flex; flex-wrap: nowrap; gap: 12px; align-items: center; flex: 0 1 900px; min-width: 0; }
+.ab-pair label { flex: 1 1 0; min-width: 0; }
+.ab-pair select { width: 100%; min-width: 0; text-overflow: ellipsis; }
+.swap { display: inline-flex; gap: 6px; align-items: center; flex: none; }
+.warning-icon { cursor: help; }
+.time-window { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; flex-basis: 100%; }
+.time-window .ranges { display: flex; gap: 4px; }
+.time-window input[type="range"] { flex: 1 1 240px; min-width: 160px; accent-color: var(--text-secondary); }
+nav button[aria-selected="true"] { background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); }
+.filters { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+.filters label { display: flex; gap: 6px; align-items: center; color: var(--text-secondary); }
+select, input[type="search"] {
+  font: inherit; color: var(--text-primary); background: var(--surface-1);
+  border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px;
+}
+input[type="search"] { min-width: 260px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+.grid { display: grid; gap: 16px; }
+.grid.multiples { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); }
+.grid.multiples .card { margin: 0; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 12px 0; }
+.tile {
+  font: inherit; color: var(--text-primary); background: var(--surface-1); text-align: left; cursor: pointer;
+  border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px;
+}
+.tile:hover { background: var(--hover); }
+.tile[aria-pressed="true"] { border-color: var(--text-secondary); box-shadow: inset 0 0 0 1px var(--text-secondary); }
+.tile[aria-pressed="false"] { opacity: 0.45; }
+.tile .check { float: right; color: var(--text-secondary); font-size: 16px; line-height: 1; }
+.tile .value { font-size: 26px; font-weight: 600; }
+.tile .label { color: var(--text-secondary); display: flex; gap: 6px; align-items: center; }
+dl.env { display: grid; grid-template-columns: max-content 1fr; gap: 2px 16px; margin: 8px 0 0; }
+dl.env dt { color: var(--text-secondary); }
+dl.env dd { margin: 0; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 4px 10px 4px 0; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { color: var(--text-secondary); font-weight: 500; white-space: nowrap; }
+th.sortable { cursor: pointer; }
+th.sortable:hover { color: var(--text-primary); }
+td.num, th.num { text-align: right; padding-right: 14px; }
+.verdict { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+td.worse { color: var(--critical-text); }
+td.better { color: var(--good-text); }
+td.faded { opacity: 0.55; }
+td.trend { text-align: center; }
+.size { display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; }
+.size .meter { display: inline-flex; gap: 2px; align-items: flex-end; height: 12px; }
+.size .meter span { width: 4px; border-radius: 1px; background: var(--border); }
+.size.worse .meter span.on { background: var(--critical); }
+.size.better .meter span.on { background: var(--good); }
+.verdict .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.verdict.worse .dot { background: var(--critical); }
+.verdict.better .dot { background: var(--good); }
+.verdict.same .dot, .verdict.noise .dot, .verdict.ungated .dot { background: transparent; border: 1.5px solid var(--axis); }
+.verdict.new .dot, .verdict.missing .dot, .verdict.skipped .dot { background: var(--warning); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--text-secondary); margin: 4px 0 8px; font-size: 12.5px; }
+.legend .key { display: inline-flex; align-items: center; gap: 6px; }
+.legend .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.legend .line { width: 16px; height: 2px; display: inline-block; }
+.legend .ring { width: 9px; height: 9px; border-radius: 50%; display: inline-block; border: 2px solid; }
+svg { display: block; overflow: visible; }
+svg text { fill: var(--text-secondary); font-size: 11px; font-variant-numeric: tabular-nums; }
+svg text.axis-title { fill: var(--text-primary); }
+svg text.axis-title tspan { fill: var(--text-secondary); }
+svg .grid-line { stroke: var(--grid); stroke-width: 1; }
+svg .axis-line { stroke: var(--axis); stroke-width: 1; }
+svg .label-strong { fill: var(--text-primary); }
+svg .hit { fill: transparent; }
+svg .mark:hover, svg .mark.active { filter: brightness(1.15); }
+.action-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.two-col { display: grid; grid-template-columns: minmax(320px, 1fr) minmax(320px, 1fr); gap: 20px; }
+@media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+details > summary { cursor: pointer; color: var(--text-secondary); margin-top: 10px; }
+details[open] > summary { margin-bottom: 8px; }
+.details-tables { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px 24px; }
+.details-tables > div { min-width: 0; }
+.details-tables td.mono { overflow-wrap: anywhere; }
+.warning-list { margin: 6px 0 0; padding-left: 18px; }
+.note { color: var(--text-secondary); font-size: 12.5px; margin: 6px 0 0; }
+.empty { color: var(--text-secondary); padding: 24px 0; }
+#tooltip {
+  position: fixed; pointer-events: none; z-index: 10; display: none; max-width: 340px;
+  background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 10px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18); font-size: 12.5px;
+}
+#tooltip .tt-row { display: flex; align-items: center; gap: 8px; }
+#tooltip .tt-key { width: 12px; height: 2px; display: inline-block; flex: none; }
+#tooltip .tt-value { font-weight: 600; }
+#tooltip .tt-label { color: var(--text-secondary); }
+@media (forced-colors: active) { .verdict .dot { forced-color-adjust: none; } }
+</style>
+</head>
+<body>
+<div class="viz-root">
+  <header>
+    <h1>BlazorBindings benchmarks</h1>
+    <span class="secondary" id="generated"></span>
+    <nav role="tablist" id="tabs"></nav>
+  </header>
+  <div class="filters" id="filters"></div>
+  <main id="main"></main>
+  <div id="tooltip" role="tooltip"></div>
+</div>
+
+<!--
+  ============================================== TEMPLATES ==============================================
+  The page's markup, Blazor style: HTML with a little code in it. The script below fills them in.
+
+    {{ expression }}                          text (always inserted as text, never as markup)
+    :name="expression"                        attribute (null or false: left out, true: present)
+    @event="statements"                       event handler ($event: the event)
+    each="item of list"                       the element once per item ($index: its position)
+    if="expression"                           the element only when true
+    <x-use template="name" :param="...">      another template (component) with these parameters
+    <x-insert value="expression">             nodes built in code (the charts)
+    <table sortable="list">                   sorts by a click on a header: <th sort="expression of the row">;
+                                              sort-first: the column sorted first
+
+  Expressions see the template's parameters, loop variables and the helpers (logic script, section 10).
+  Write "a > b" with spaces; in text, "<" must be "&lt;".
+-->
+
+<!-- ===== Page frame ===== -->
+
+<template id="t-tabs">
+  <button each="tab of TABS" role="tab" :aria-selected="state.tab === tab.id ? 'true' : 'false'" :data-focus-key="'tab-' + tab.id"
+          @click="state.tab = tab.id; render()">{{ tab.title }}</button>
+</template>
+
+<template id="t-no-data">
+  <p class="empty">No data: generate this page with benchmarks/gate.sh --dashboard.</p>
+</template>
+
+<!-- Overview and run details: which run. -->
+<template id="t-run-filters">
+  <label>Run <x-use template="run-select" :selected="state.runId" :focus-key="null" :on-change="id => { state.runId = id; renderMain(); }"></x-use></label>
+  <span if="data.omittedRuns > 0" class="secondary">{{ data.omittedRuns }} older runs left out (option --runs)</span>
+</template>
+
+<!-- History: metric filter, presets and the time window. -->
+<template id="t-history-filters">
+  <label>Metrics <input type="search" id="history-search" :value="state.historyFilter" placeholder="filter metrics, e.g. razor/alloc"
+                        aria-label="Filter metrics" @input="state.historyFilter = $event.target.value; renderMain()"></label>
+  <button each="preset of HISTORY_PRESETS" class="chip" @click="usePreset(preset)">{{ preset }}</button>
+  <x-use template="time-window" :slider="timeWindowSlider()"></x-use>
+</template>
+
+<!-- Range buttons and one scrollbar that moves the window of all history charts. -->
+<template id="t-time-window">
+  <div class="time-window">
+    <span class="secondary">Time window</span>
+    <div class="ranges" role="group" aria-label="Time window">
+      <button each="range of RANGES" class="chip" type="button" :aria-pressed="state.historyDays === range.days ? 'true' : 'false'"
+              :data-focus-key="'range-' + range.label" @click="state.historyDays = range.days; render()">{{ range.label }}</button>
+    </div>
+    <input if="slider" type="range" aria-label="Move the time window" data-focus-key="time-window"
+           :min="slider.min" :max="slider.max" step="1" :value="slider.value" :disabled="!slider.scrollable" :title="slider.title"
+           @input="moveTimeWindow($event.target)">
+    <span if="slider" class="secondary mono" id="time-window-text">{{ slider.text }}</span>
+  </div>
+</template>
+
+<!-- Compare: A, swap and B on one line (the dropdowns shrink instead of wrapping), the metric filter and "gated only". -->
+<template id="t-compare-filters">
+  <div class="ab-pair">
+    <label>A <x-use template="run-select" :selected="state.compareA" :focus-key="'compare-a'" :on-change="id => { state.compareA = id; render(); }"></x-use></label>
+    <span class="swap">
+      <button class="chip" type="button" data-focus-key="swap-runs" title="Swap A and B" aria-label="Swap A and B" @click="swapCompareRuns()">⇄</button>
+      <!-- Always there (hidden unless swapped), so B's dropdown doesn't jump when it appears. -->
+      <span if="compareSwapped()" class="warning-icon" role="img" title="B is older than A: swapped by mistake?" aria-label="B is older than A: swapped by mistake?">⚠️</span>
+      <span if="!compareSwapped()" class="warning-icon" aria-hidden="true" style="visibility: hidden">⚠️</span>
+    </span>
+    <label>B <x-use template="run-select" :selected="state.compareB" :focus-key="'compare-b'" :on-change="id => { state.compareB = id; render(); }"></x-use></label>
+  </div>
+  <input type="search" :value="state.compareFilter" placeholder="filter metrics" aria-label="Filter metrics"
+         @input="state.compareFilter = $event.target.value; renderMain()">
+  <label><input type="checkbox" :checked="state.compareGatedOnly" @change="state.compareGatedOnly = $event.target.checked; renderMain()"> gated metrics and total times only</label>
+</template>
+
+<!-- ===== Components ===== -->
+
+<!-- All runs, newest first, and the committed baseline. Parameters: selected, focusKey, onChange. -->
+<template id="t-run-select">
+  <select :data-focus-key="focusKey" @change="onChange($event.target.value)">
+    <option each="run of runsNewestFirst()" :value="run.id" :selected="run.id === selected">{{ runLabel(run) }}</option>
+    <option if="data.baseline" :value="data.baseline.id" :selected="data.baseline.id === selected">{{ runLabel(data.baseline) }} (committed baseline)</option>
+  </select>
+</template>
+
+<!-- Parameter: items = [{ color, label, kind: "swatch" (default) | "line" | "ring" }]. -->
+<template id="t-legend">
+  <div class="legend"><span each="item of items" class="key"><span :class="item.kind || 'swatch'" :style="legendKeyStyle(item)"></span>{{ item.label }}</span></div>
+</template>
+
+<!-- A verdict: colored dot and word. Parameter: verdict. -->
+<template id="t-verdict-badge">
+  <span :class="'verdict ' + verdict"><span class="dot" aria-hidden="true"></span>{{ VERDICT_TEXT[verdict] || verdict }}</span>
+</template>
+
+<!-- A change's size: four-bar meter (red worse, green better) and its grade; "–" when not graded. Parameters: size, why. -->
+<template id="t-size-meter">
+  <span if="!size" class="secondary" :title="why || 'Not graded'">–</span>
+  <span if="size" :class="'size ' + (size.direction || '')" :title="sizeTitle(size)"><span class="meter" aria-hidden="true"><span each="bar of [1, 2, 3, 4]" :class="bar <= size.level ? 'on' : null" :style="'height: ' + (3 + bar * 2) + 'px'"></span></span>{{ size.label }}</span>
+</template>
+
+<!-- Chart tooltip. Parameters: title, rows = [{ color, value, label }]. -->
+<template id="t-tooltip">
+  <div if="title" class="tt-label">{{ title }}</div>
+  <div each="row of rows" class="tt-row"><span if="row.color" class="tt-key" :style="'background:' + row.color"></span><span class="tt-value">{{ row.value }}</span><span if="row.label" class="tt-label">{{ row.label }}</span></div>
+</template>
+
+<!-- ===== Overview tab ===== -->
+
+<template id="t-overview">
+  <p if="!run" class="empty">No runs yet: run benchmarks/gate.sh.</p>
+
+  <section if="run" class="card">
+    <h2>{{ runLabel(run) }}</h2>
+    <dl class="env">
+      <dt>Commit</dt><dd><span class="mono">{{ env.commit }}{{ env.dirty ? " (uncommitted changes)" : "" }}</span></dd>
+      <dt>Date</dt><dd>{{ shortDate(env.date) }} UTC</dd>
+      <dt>Machine</dt><dd>{{ env.cpu }} ({{ env.cores }} threads), {{ env.os }}</dd>
+      <dt>Runtime</dt><dd>{{ env.runtime }}, {{ env.configuration }}, GC {{ env.gc }}</dd>
+      <dt>Avalonia</dt><dd>{{ env.avalonia }}, ASP.NET Core Components {{ env.components }}</dd>
+      <dt>Samples</dt><dd>{{ env.samples }} per action and variant, drawing {{ env.drawing ? "on" : "off" }}</dd>
+      <dt>Previous run</dt><dd>{{ previousText }}</dd>
+      <dt>Baseline</dt><dd>{{ baselineText }}</dd>
+    </dl>
+  </section>
+
+  <section if="run" class="card">
+    <h2>Against the committed baseline</h2>
+    <p if="!run.vsBaseline" class="note">{{ run.kind === "baseline" ? "This is the baseline." : "No baseline committed." }}</p>
+    <div if="run.vsBaseline" class="tiles" role="group" aria-label="Show verdicts">
+      <x-use each="tile of tiles" template="verdict-tile" :tile="tile"></x-use>
+    </div>
+    <p if="run.vsBaseline && rows.length === 0" class="note">{{ emptyText }}</p>
+    <table if="run.vsBaseline && rows.length > 0" sortable="rows">
+      <thead>
+        <tr>
+          <th sort="-VERDICT_ORDER[row.verdict]" sort-first>Verdict</th>
+          <th sort="row.name">Metric</th>
+          <th class="num" sort="row.before ?? -Infinity">Baseline</th>
+          <th class="num" sort="row.previous ?? -Infinity">Previous run</th>
+          <th sort="sizeSortValue(row.sincePrevious)" title="Since the previous run: ↗ or ↘ when worse (red) or better (green) by the gate's rules"
+              aria-label="Since the previous run: ↗ or ↘ when worse (red) or better (green) by the gate's rules">Trend</th>
+          <th class="num" sort="row.now ?? -Infinity">This run</th>
+          <th class="num" sort="changeVsBaseline(row)">Change vs baseline</th>
+          <th sort="sizeSortValue(row.size)">Size</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr each="row of rows">
+          <td><x-use template="verdict-badge" :verdict="row.verdict"></x-use></td>
+          <td><span class="mono">{{ row.name }}</span></td>
+          <td class="num">{{ format(row.before, row.unit) }}</td>
+          <!-- The previous run is context: faded, colored by its own verdict against the baseline. -->
+          <td :class="'num faded ' + colorOf(row.previousVerdict)"><x-use template="previous-value" :row="row"></x-use></td>
+          <td :class="'trend faded ' + colorOf(row.sincePrevious?.verdict)"><x-use template="trend-arrow" :row="row"></x-use></td>
+          <td :class="'num ' + colorOf(row.verdict)">{{ row.now === null ? "not run" : format(row.now, row.unit) }}</td>
+          <td :class="'num ' + colorOf(row.verdict)">{{ row.now === null ? "" : percent(row.before, row.now) }}</td>
+          <td><x-use template="size-meter" :size="row.size" :why="row.verdict === 'skipped' ? 'Time ratios are judged on the baseline\'s machine only' : null"></x-use></td>
+        </tr>
+      </tbody>
+    </table>
+    <p if="run.vsBaseline" class="note">
+      Same rules as benchmarks/gate.sh: time as the Razor/XAML ratio of one run (5 %, 0.02 and Welch's t > 2), bytes 3 % and
+      4 KB, counts 1 % and 1, leaks must be 0. Absolute times are not judged against the baseline; use gate.sh --ab for them.
+      Size: how far a change goes beyond the threshold (noise up to 1×, slight up to 2×, clear up to 5×, large up to 20×,
+      huge beyond; a leak is always huge).
+    </p>
+  </section>
+
+  <section if="run && warnings.length > 0" class="card">
+    <h2>Warnings</h2>
+    <ul class="warning-list"><li each="warning of warnings">{{ warning }}</li></ul>
+  </section>
+</template>
+
+<!-- A verdict tile: its count, and a toggle of its verdicts in the table. Parameter: tile. -->
+<template id="t-verdict-tile">
+  <button class="tile" type="button" :aria-pressed="tile.on ? 'true' : 'false'" :data-focus-key="'tile-' + tile.group" :title="tile.title"
+          @click="toggleVerdictGroup(tile.group)">
+    <span class="check" aria-hidden="true">{{ tile.on ? "✓" : "" }}</span>
+    <div class="value">{{ tile.count }}</div>
+    <div class="label"><span :class="'verdict ' + tile.verdict"><span class="dot" aria-hidden="true"></span></span>{{ tile.label }}</div>
+  </button>
+</template>
+
+<!-- The previous run's value; the tooltip has the change from it to this run. Parameter: row. -->
+<template id="t-previous-value">
+  <span if="row.previous === null" class="secondary" title="The previous run doesn't have this metric">–</span>
+  <span if="row.previous !== null" :title="sinceThePreviousText(row)">{{ format(row.previous, row.unit) }}</span>
+</template>
+
+<!-- ↗ or ↘ (the way the value moved) when this run is worse or better than the previous one; the cell's color says which.
+     "︎": the text form of the arrow, not the emoji (an emoji would ignore the color). Parameter: row. -->
+<template id="t-trend-arrow">
+  <span if="trendText(row)" role="img" :title="trendText(row)" :aria-label="trendText(row)">{{ row.now > row.previous ? "↗︎" : "↘︎" }}</span>
+</template>
+
+<!-- ===== History tab ===== -->
+
+<template id="t-history">
+  <x-use template="legend" :items="legendItems"></x-use>
+  <p if="charts.length === 0" class="empty">No metric matches the filter.</p>
+  <div if="charts.length > 0" class="grid multiples">
+    <section each="chart of charts" class="card">
+      <h3 class="mono">{{ chart.title }}</h3>
+      <x-insert value="chart.svg"></x-insert>
+    </section>
+  </div>
+  <p if="more > 0" class="note">{{ more }} more charts match: refine the filter.</p>
+</template>
+
+<!-- ===== Run details tab ===== -->
+
+<template id="t-details">
+  <p if="!run" class="empty">No runs yet.</p>
+  <p if="run" class="secondary">
+    {{ runLabel(run) }}. Per action: time split into phases (medians; exclusive times from the meters), the samples, and
+    what was counted.
+  </p>
+
+  <section each="action of actions" class="card">
+    <div class="action-head">
+      <h2 class="mono">{{ action.name }}</h2>
+      <span if="action.ratio !== null" class="secondary">Razor/XAML {{ format(action.ratio, "x") }} time, {{ format(action.allocRatio, "x") }} allocations</span>
+    </div>
+    <div class="two-col">
+      <div>
+        <h3>Time by phase (ms, shorter is better)</h3>
+        <x-use template="legend" :items="phaseLegend"></x-use>
+        <x-insert value="action.phaseChart"></x-insert>
+        <p class="note">Median per phase: the sum can differ slightly from the median total.</p>
+      </div>
+      <div>
+        <h3>Samples: total time (ms, further left is better)</h3>
+        <x-use template="legend" :items="action.sampleLegend"></x-use>
+        <x-insert value="action.sampleChart"></x-insert>
+      </div>
+    </div>
+
+    <details>
+      <summary>All numbers</summary>
+      <table>
+        <thead>
+          <tr>
+            <th>Quantity</th>
+            <th each="v of action.variants" class="num">{{ v }} median</th>
+            <th each="v of action.variants" class="num">{{ v }} p25–p75</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr each="q of action.quantities">
+            <td class="mono">{{ q.what }}</td>
+            <td each="v of action.variants" class="num">{{ q.median[v] }}</td>
+            <td each="v of action.variants" class="num secondary">{{ q.spread[v] }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </details>
+
+    <details if="action.onWhat.length > 0">
+      <summary>On what (from the counting runs)</summary>
+      <div class="details-tables">
+        <div each="table of action.onWhat">
+          <h3>{{ table.variant }}: {{ table.kind }}</h3>
+          <table sortable="table.rows">
+            <thead>
+              <tr>
+                <th sort="row.name">{{ table.nameHeader }}</th>
+                <th class="num" sort="row.count" sort-first>Count</th>
+                <th class="num" sort="row.ms">ms</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr each="row of table.rows">
+                <td><span class="mono">{{ row.name }}</span></td>
+                <td class="num">{{ format(row.count, "") }}</td>
+                <td class="num">{{ row.ms ? row.ms.toFixed(2) : "" }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section if="leak" class="card">
+    <h2>Leak check</h2>
+    <p class="note">
+      Heap after a forced full collection every 10 round trips (build the large page, push and pop the detail page).
+      Judged for razor only; xaml is the reference.
+    </p>
+    <div class="two-col">
+      <div>
+        <h3>Heap per checkpoint</h3>
+        <x-use template="legend" :items="leak.legend"></x-use>
+        <x-insert value="leak.chart"></x-insert>
+        <p class="note">x: checkpoints in order (the time labels are placeholders).</p>
+      </div>
+      <div>
+        <h3>Results</h3>
+        <table>
+          <thead><tr><th>Metric</th><th class="num">Value</th><th>Verdict</th></tr></thead>
+          <tbody>
+            <tr each="result of leak.results">
+              <td class="mono">{{ result.name }}</td>
+              <td class="num">{{ result.value }}</td>
+              <td><span if="!result.verdict" class="secondary">not judged</span><x-use if="result.verdict" template="verdict-badge" :verdict="result.verdict"></x-use></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section if="twin" class="card">
+    <h2>Twin check (large page)</h2>
+    <p>
+      Visuals: razor {{ twin.razor }}, xaml {{ twin.xaml }} (razor adds a ContentControl and a ContentPresenter per
+      data-template item). Pixels that differ: {{ twin.pixels }}.
+    </p>
+  </section>
+</template>
+
+<!-- ===== Compare tab ===== -->
+
+<template id="t-compare">
+  <p if="!pair" class="empty">Two runs are needed to compare.</p>
+  <p if="pair" class="secondary">A: {{ runLabel(pair.a) }}  →  B: {{ runLabel(pair.b) }}, {{ pair.apart }}{{ pair.otherSetup }}</p>
+  <p if="pair && rows.length === 0" class="empty">No common metrics match.</p>
+
+  <section if="pair && rows.length > 0" class="card">
+    <table sortable="rows">
+      <thead>
+        <tr>
+          <th sort="-VERDICT_ORDER[row.verdict]">Verdict</th>
+          <th sort="row.name">Metric</th>
+          <th class="num" sort="row.a">A{{ pair.ageA }}</th>
+          <th class="num" sort="row.b">B{{ pair.ageB }}</th>
+          <th class="num" sort="Math.abs(row.change)" sort-first>Change</th>
+          <th sort="sizeSortValue(row.size)">Size</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr each="row of rows">
+          <td><x-use template="verdict-badge" :verdict="row.verdict"></x-use></td>
+          <td><span class="mono">{{ row.name }}</span></td>
+          <!-- Direction only (lower is better): green the lower value, red the higher, the change like B. -->
+          <td :class="'num ' + row.colorA">{{ format(row.a, row.unit) }}</td>
+          <td :class="'num ' + row.colorB">{{ format(row.b, row.unit) }}</td>
+          <td :class="'num ' + row.colorB">{{ percent(row.a, row.b) }}</td>
+          <td><x-use template="size-meter" :size="row.size" :why="row.notGradedWhy"></x-use></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">
+      Medians and their change, largest first. Green is the lower (better) value, red the higher. Size: the change in
+      multiples of the gate's threshold (noise up to 1×, slight up to 2×, clear up to 5×, large up to 20×, huge beyond;
+      time ratios also need Welch's t ≥ 2); absolute times aren't graded. The gate judges a run against the committed
+      baseline (Overview); for time between two commits use benchmarks/gate.sh --ab.
+    </p>
+  </section>
+</template>
+
+<script>window.benchmarkData = /*__BENCHMARK_DATA__*/null;</script>
+<script>
+"use strict";
+/*
+ * The dashboard's logic. The markup is in the templates above; this script prepares what they show (view models),
+ * judges changes like the gate and handles the page's state. Generic helpers (template engine, number formatting,
+ * charts) are in the next script. Contents (search for "// ===== "):
+ *
+ *    1. Data and state            the embedded data, constants, what the page remembers
+ *    2. Runs                      looking up runs and their metrics
+ *    3. Verdicts and sizes        the gate's rules for any two runs (thresholds come from C#)
+ *    4. Axes                      axis titles and which way is good, per metric
+ *    5. Overview tab              view model
+ *    6. History tab               view model, time window
+ *    7. Run details tab           view model
+ *    8. Compare tab               view model
+ *    9. Actions                   what the controls do
+ *   10. What templates can use    the names template expressions see besides their parameters
+ *   11. Drawing and startup       redraws that keep the keyboard focus, first draw
+ */
+// ===== 1. Data and state =============================================================================================
+
+const data = window.benchmarkData;
+
+const TABS = [
+  { id: "overview", title: "Overview" },
+  { id: "history", title: "History" },
+  { id: "details", title: "Run details" },
+  { id: "compare", title: "Compare runs" },
+];
+const PHASES = ["blazor", "apply", "measure", "arrange", "render", "input", "other"];
+const PHASE_COLORS = ["--series-1", "--series-2", "--series-3", "--series-4", "--series-5", "--series-6", "--neutral"];
+const VARIANT_COLORS = { razor: "--series-1", xaml: "--series-2" };
+const NO_VARIANT_COLOR = "--series-3"; // metrics of an action as a whole, e.g. ratio.time (Razor ÷ XAML)
+const HISTORY_PRESETS = ["ratio.time", "/alloc", "time.total", "count.property_changes", "leak/"];
+const DAY = 86400e3, MINUTE = 60e3;
+const RANGES = [
+  { days: 1 / 24, label: "1 hour" },
+  { days: 1, label: "1 day" },
+  { days: 7, label: "1 week" },
+  { days: 30, label: "1 month" },
+  { days: 182, label: "6 months" },
+  { days: 365, label: "1 year" },
+];
+
+const state = {
+  tab: "overview",
+  runId: null,                 // overview and run details: the run shown
+  verdictGroups: new Set(["worse", "better", "same", "notJudged"]), // overview: verdict tiles switched on
+  historyFilter: "ratio.time", // history: metric filter
+  historyDays: 30,             // history: length of the time window
+  historyEnd: null,            // history: end of the time window (null: the newest data)
+  compareA: null,              // compare: the two runs
+  compareB: null,
+  compareFilter: "",
+  compareGatedOnly: true,
+};
+
+// ===== 2. Runs =======================================================================================================
+/** "2026-12-13 13:47 · 49370b73 (dirty)", plus the kind for A/B and baseline files. */
+function runLabel(run) {
+  const env = run.environment;
+  const kind = run.kind === "run" ? "" : ` · ${run.kind}`;
+  return `${shortDate(env.date)} · ${shortCommit(env.commit)}${env.dirty ? " (dirty)" : ""}${kind}`;
+}
+
+const metricsByName = run => new Map(run.metrics.map(metric => [metric.name, metric]));
+const allRuns = () => [...(data.runs || []), ...(data.baseline ? [data.baseline] : [])];
+const runById = id => allRuns().find(run => run.id === id);
+const sameMachine = (a, b) => !!a && !!b && a.environment.fingerprint === b.environment.fingerprint;
+
+/** The benchmark actions of a run, in order (without the twin and leak checks). */
+function actionsOf(run) {
+  const actions = [];
+  for (const metric of run.metrics) {
+    const action = metric.name.split("/")[0];
+    if (action !== "twin" && action !== "leak" && !actions.includes(action)) actions.push(action);
+  }
+  return actions;
+}
+
+// ===== 3. Verdicts and sizes =========================================================================================
+
+const VERDICT_TEXT = {
+  worse: "worse", better: "better", same: "same", noise: "noise",
+  skipped: "not judged (other machine)", new: "new", missing: "not run", ungated: "not judged",
+};
+const VERDICT_ORDER = { worse: 0, better: 1, new: 2, skipped: 3, missing: 4, noise: 5, same: 6, ungated: 7 };
+
+/** The overview's verdict tiles: worse, better, same, and everything else as "not judged". */
+const verdictGroup = verdict => verdict === "worse" || verdict === "better" || verdict === "same" ? verdict : "notJudged";
+
+/** The CSS class that colors a cell: "worse" red, "better" green, anything else none. */
+const colorOf = verdict => verdict === "worse" || verdict === "better" ? verdict : "";
+
+/** Grades of a change: how far it goes beyond the gate's threshold. */
+const SIZE_LEVELS = [
+  { max: 1, label: "noise" },
+  { max: 2, label: "slight" },
+  { max: 5, label: "clear" },
+  { max: 20, label: "large" },
+  { max: Infinity, label: "huge" },
+];
+
+/**
+ * The change from `before` to `now` (two metrics) by the metric's gate, with the gate's thresholds (exported from
+ * C#, Comparer.Rules), so the page judges like benchmarks/gate.sh:
+ *   { level 0-4, label ("noise" ... "huge"), margin (multiples of the threshold), direction, verdict }
+ * or null when the gate doesn't judge it (absolute times, a ratio from another machine, ungated metrics).
+ */
+function changeSize(before, now, onSameMachine) {
+  const result = (margin, direction, significant = true) => {
+    const level = significant ? SIZE_LEVELS.findIndex(l => margin <= l.max) : 0;
+    return {
+      level,
+      label: level === 0 && margin === 0 ? "no change" : SIZE_LEVELS[level].label,
+      margin,
+      direction: level === 0 ? null : direction,
+      // As Comparer.Judge: beyond the threshold but not significant is noise.
+      verdict: level > 0 ? direction : margin > 1 ? "noise" : "same",
+    };
+  };
+  const b = median(now.values);
+  if (now.gate === "zero") {
+    return b === 0 ? result(0, null) : { level: 4, label: "huge", margin: Infinity, direction: "worse", verdict: "worse" };
+  }
+  if (now.gate === "slope") return result(Math.max(0, b) / data.slopeLimit, "worse");
+
+  const rule = (data.gateRules || {})[now.gate];
+  if (!rule || !before) return null;
+  if (now.gate === "ratio" && !onSameMachine) return null;
+  const a = median(before.values), change = b - a;
+  const relative = a === 0 ? (b === 0 ? 0 : Infinity) : change / Math.abs(a);
+  // Both thresholds must be passed: the smaller multiple decides.
+  const margin = Math.min(Math.abs(relative) / rule.relative, Math.abs(change) / rule.absolute);
+  const significant = now.gate !== "ratio" || Math.abs(welchT(before.values, now.values)) >= data.minimumT;
+  return result(margin, change > 0 ? "worse" : "better", significant);
+}
+
+/** Sorts sizes: huge worse first, huge better last, ungraded after all. */
+const sizeSortValue = size => size ? (size.direction === "better" ? -size.level : size.level) : -Infinity;
+
+// ===== 4. Axes =======================================================================================================
+
+const UNIT_NAMES = {
+  ms: "ms", B: "bytes", "B/trip": "bytes per trip", x: "ratio", fraction: "share of pixels",
+  "{count}": "count", "{object}": "objects alive", "{gc}": "collections", "{visual}": "visuals",
+};
+
+/** What the y axis shows, with its unit: "time, Razor ÷ XAML (ratio)", "allocated (bytes)", ... */
+function axisTitle(name, unit) {
+  const kind = name.split("/").pop();
+  const unitName = UNIT_NAMES[unit] || unit;
+  if (kind === "ratio.time") return "time, Razor ÷ XAML (ratio)";
+  if (kind === "ratio.alloc") return "allocated, Razor ÷ XAML (ratio)";
+  if (kind === "ratio.steady_heap") return "steady heap, Razor ÷ XAML (ratio)";
+  if (kind.startsWith("time.")) return `${kind === "time.total" ? "total time" : `time in ${kind.slice(5)}`} (${unitName})`;
+  if (kind === "alloc") return `allocated (${unitName})`;
+  if (kind.startsWith("count.")) return `${kind.slice(6).replaceAll("_", " ").replaceAll(".", ", ")} (${unitName})`;
+  return `${kind.replaceAll("_", " ")} (${unitName})`;
+}
+
+/**
+ * Which way is good: "lower" for what the benchmark wants small (time, bytes, counts of work, leaks), "flat" for the
+ * heap per checkpoint, null where neither is better (how many visuals a page has, dropped echoes, the twin check).
+ */
+function goodDirection(name) {
+  const kind = name.split("/").pop();
+  if (kind === "heap") return "flat";
+  if (kind === "visuals" || kind === "count.visuals" || kind === "count.dropped_echoes" || kind === "pixel_difference") return null;
+  return "lower";
+}
+
+// ===== 5. Overview tab ===============================================================================================
+
+/** What t-overview shows: the run, its environment, the verdict tiles and the table rows. */
+function overviewModel() {
+  const run = runById(state.runId);
+  if (!run) return { run: null };
+  const env = run.environment, baseline = data.baseline;
+  // The run before this one (local runs by date): its values show what changed since, independent of the baseline.
+  const previous = (data.runs || [])
+    .filter(r => r.kind === "run" && r.id !== run.id && new Date(r.environment.date) < new Date(env.date))
+    .pop();
+
+  const counts = {};
+  for (const j of run.vsBaseline || []) counts[j.verdict] = (counts[j.verdict] || 0) + 1;
+  const tile = (count, label, verdict, group) => {
+    const on = state.verdictGroups.has(group);
+    return { count, label, verdict, group, on, title: `${on ? "Hide" : "Show"} "${label}" in the table` };
+  };
+
+  return {
+    run,
+    env,
+    previousText: previous
+      ? `${runLabel(previous)}, ${timeSpan(new Date(env.date) - new Date(previous.environment.date))} earlier`
+      : "none",
+    baselineText: baseline
+      ? `${shortCommit(baseline.environment.commit)} from ${shortDate(baseline.environment.date)} UTC, ${sameMachine(baseline, run)
+        ? "same machine: time ratios are judged" : "other machine or setup: time ratios are not judged"}`
+      : "none committed",
+    tiles: [
+      tile(counts.worse || 0, "worse", "worse", "worse"),
+      tile(counts.better || 0, "better", "better", "better"),
+      tile(counts.same || 0, "same", "same", "same"),
+      tile((counts.noise || 0) + (counts.skipped || 0) + (counts.new || 0) + (counts.missing || 0), "not judged", "noise", "notJudged"),
+    ],
+    rows: run.vsBaseline ? overviewRows(run, previous).filter(row => state.verdictGroups.has(verdictGroup(row.verdict))) : [],
+    emptyText: state.verdictGroups.size === 0 ? "No verdict selected: click a tile above." : "No metric with the selected verdicts.",
+    warnings: [...(run.warnings || []), ...(data.warnings || [])],
+  };
+}
+
+/**
+ * The rows of the overview table: the gate's judgement (from C#) plus the previous run's value, its own verdict, the
+ * change since it, and the size of the change against the baseline.
+ */
+function overviewRows(run, previous) {
+  const nowMetrics = metricsByName(run);
+  const baselineMetrics = data.baseline ? metricsByName(data.baseline) : new Map();
+  const previousMetrics = previous ? metricsByName(previous) : new Map();
+  return run.vsBaseline.map(j => {
+    const now = nowMetrics.get(j.name), before = baselineMetrics.get(j.name), last = previousMetrics.get(j.name);
+    return {
+      ...j,
+      previous: last ? median(last.values) : null,
+      // The previous run's own verdict against the baseline (its faded color).
+      previousVerdict: last && before ? changeSize(before, last, sameMachine(data.baseline, previous))?.verdict ?? null : null,
+      // This run against the previous one (the trend arrow).
+      sincePrevious: last && now ? changeSize(last, now, sameMachine(previous, run)) : null,
+      size: j.now === null || !now ? null : changeSize(before, now, sameMachine(data.baseline, run)),
+    };
+  });
+}
+
+// ===== 6. History tab ================================================================================================
+
+/** What t-history shows: one chart per metric (Razor and its XAML twin in one), at most 36. */
+function historyModel() {
+  const history = data.history || [];
+  const localRuns = (data.runs || []).filter(run => run.kind === "run");
+  const filter = state.historyFilter.trim();
+
+  // Metrics: everything in the history, and what the local runs gate (plus total times).
+  const names = new Set();
+  for (const entry of history) for (const name of Object.keys(entry.medians)) names.add(name);
+  for (const run of localRuns) {
+    for (const metric of run.metrics) if (metric.gate !== "none" || metric.name.endsWith("/time.total")) names.add(metric.name);
+  }
+  // Razor and its XAML twin share one chart (one scale): grouped by the name without the variant.
+  const groups = new Map();
+  for (const name of [...names].sort()) {
+    const key = name.replace(/\/(razor|xaml)\//, "/");
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(name);
+  }
+  const matching = [...groups.entries()].filter(([, members]) => members.some(name => name.includes(filter)));
+  const shown = matching.slice(0, 36);
+  const markers = environmentChanges(history);
+
+  return {
+    legendItems: [
+      { color: VARIANT_COLORS.razor, label: "razor" },
+      { color: VARIANT_COLORS.xaml, label: "xaml" },
+      { color: NO_VARIANT_COLOR, label: "no variant (ratios)" },
+      { kind: "line", color: "--text-secondary", label: "accepted baselines (benchmarks/history.jsonl, committed)" },
+      { kind: "ring", color: "--text-secondary", label: "local runs (artifacts/benchmarks, not committed)" },
+    ],
+    charts: shown.map(([key, members]) => historyChart(key, members, history, localRuns, markers)),
+    more: matching.length - shown.length,
+  };
+}
+
+/** Numbers are only comparable within one environment: markers where it changes between baselines. */
+function environmentChanges(history) {
+  const markers = [];
+  for (let i = 1; i < history.length; i++) {
+    const a = history[i - 1].environment, b = history[i].environment;
+    const changes = [];
+    if (a.avalonia !== b.avalonia) changes.push(`Avalonia ${b.avalonia}`);
+    if (a.runtime !== b.runtime) changes.push(b.runtime);
+    if (a.fingerprint !== b.fingerprint) changes.push("other machine");
+    if (changes.length > 0) markers.push({ x: new Date(b.date), label: changes.join(", ") });
+  }
+  return markers;
+}
+
+/** One history chart: a metric (or Razor and XAML of it), baselines as a line, local runs as rings. */
+function historyChart(key, members, history, localRuns, markers) {
+  const unitOf = name => history.map(entry => entry.units[name]).find(u => u)
+    || localRuns.flatMap(run => run.metrics).find(metric => metric.name === name)?.unit;
+  const unit = members.map(unitOf).find(u => u) || "";
+  const dirty = env => env.dirty ? " (dirty)" : "";
+  const series = members.flatMap(name => {
+    const variant = name.match(/\/(razor|xaml)\//)?.[1];
+    const color = variant ? VARIANT_COLORS[variant] : NO_VARIANT_COLOR;
+    const prefix = variant ? `${variant} · ` : "";
+    const baselinePoints = history.filter(entry => name in entry.medians).map(entry => ({
+      x: new Date(entry.environment.date),
+      y: entry.medians[name],
+      label: `${prefix}baseline ${shortCommit(entry.environment.commit)}${dirty(entry.environment)}`,
+    }));
+    const runPoints = localRuns
+      .map(run => ({ run, metric: run.metrics.find(metric => metric.name === name) }))
+      .filter(({ metric }) => metric)
+      .map(({ run, metric }) => ({
+        x: new Date(run.environment.date),
+        y: median(metric.values),
+        hollow: true,
+        label: `${prefix}run ${shortCommit(run.environment.commit)}${dirty(run.environment)}`,
+      }));
+    return [
+      { name: `${prefix}baselines`, color, points: baselinePoints, line: true },
+      { name: `${prefix}local runs`, color, points: runPoints, line: false },
+    ];
+  });
+  return {
+    // One member: its full name (e.g. leak/razor/slope); twins: the shared name with both variants.
+    title: members.length === 1 ? members[0] : key.replace(/^([^/]+)\//, "$1/{razor, xaml}/"),
+    svg: lineChart({ series, unit, markers, xDomain: historyWindow(), title: axisTitle(key, unit), direction: goodDirection(key) }),
+  };
+}
+
+/** First and last time with data in the history tab (accepted baselines and local runs). */
+function historySpan() {
+  const dates = [
+    ...(data.history || []).map(entry => entry.environment.date),
+    ...(data.runs || []).filter(run => run.kind === "run").map(run => run.environment.date),
+  ];
+  const times = dates.map(date => new Date(date).getTime()).filter(t => !Number.isNaN(t));
+  return times.length === 0 ? null : { first: Math.min(...times), last: Math.max(...times) };
+}
+
+/**
+ * The time window every history chart shows (synced): at most historyDays long, ending at historyEnd (default: the
+ * newest data); shorter when there is less data, so a young history isn't squeezed into one edge.
+ */
+function historyWindow() {
+  const span = historySpan();
+  if (!span) return null;
+  const end = Math.min(Math.max(state.historyEnd ?? span.last, span.first), span.last);
+  return [Math.max(span.first, end - state.historyDays * DAY), end];
+}
+
+const windowText = ([from, to]) => `${shortDate(new Date(from).toISOString())} → ${shortDate(new Date(to).toISOString())}`;
+
+/**
+ * The time window's slider (t-time-window): its value is the window's end in minutes, its left end shows the oldest
+ * window. With nothing to scroll, it sits at the right end (the newest data), disabled. Null without data.
+ */
+function timeWindowSlider() {
+  const span = historySpan();
+  if (!span) return null;
+  const scrollable = span.last - span.first > state.historyDays * DAY;
+  const newest = Math.round(span.last / MINUTE);
+  return {
+    scrollable,
+    min: scrollable ? Math.round((span.first + state.historyDays * DAY) / MINUTE) : newest - 1,
+    max: newest,
+    value: scrollable ? Math.round(historyWindow()[1] / MINUTE) : newest,
+    title: scrollable ? "Drag (or use the arrow keys) to move all charts through time" : "All data fits into the window",
+    text: windowText(historyWindow()),
+  };
+}
+
+// ===== 7. Run details tab ============================================================================================
+
+/** What t-details shows: per action the charts and tables, then the leak and twin checks. */
+function detailsModel() {
+  const run = runById(state.runId);
+  if (!run) return { run: null, actions: [], leak: null, twin: null, phaseLegend: [] };
+  const metrics = metricsByName(run);
+  return {
+    run,
+    phaseLegend: PHASES.map((phase, i) => ({ color: PHASE_COLORS[i], label: phase })),
+    actions: actionsOf(run).map(action => actionModel(run, metrics, action)),
+    leak: leakModel(run, metrics),
+    twin: twinModel(metrics),
+  };
+}
+
+function actionModel(run, metrics, action) {
+  const med = name => metrics.has(name) ? median(metrics.get(name).values) : NaN;
+  const variants = ["razor", "xaml"].filter(v => metrics.has(`${action}/${v}/time.total`));
+  const ratio = metrics.get(`${action}/ratio.time`);
+  return {
+    name: action,
+    ratio: ratio ? median(ratio.values) : null,
+    allocRatio: med(`${action}/ratio.alloc`),
+    variants,
+    phaseChart: stackedBars({
+      unit: "ms",
+      rows: variants.map(v => ({
+        label: v,
+        segments: PHASES.map((phase, i) => ({ name: phase, color: PHASE_COLORS[i], value: med(`${action}/${v}/time.${phase}`) || 0 })),
+      })),
+    }),
+    sampleLegend: [...variants.map(v => ({ color: VARIANT_COLORS[v], label: v })), { kind: "line", color: "--text-primary", label: "median" }],
+    sampleChart: stripPlot({
+      unit: "ms",
+      rows: variants.map(v => ({ label: v, color: VARIANT_COLORS[v], values: metrics.get(`${action}/${v}/time.total`).values })),
+    }),
+    quantities: allNumbers(run, action, variants),
+    onWhat: onWhatTables(run, action, variants),
+  };
+}
+
+/** Every measured quantity of an action: median and p25–p75 per variant (the table view of the charts). */
+function allNumbers(run, action, variants) {
+  const quantities = new Map();
+  for (const v of variants) {
+    const prefix = `${action}/${v}/`;
+    for (const metric of run.metrics) {
+      if (!metric.name.startsWith(prefix)) continue;
+      const what = metric.name.slice(prefix.length);
+      if (!quantities.has(what)) quantities.set(what, { what, unit: metric.unit, median: {}, spread: {} });
+      const q = quantities.get(what);
+      q.median[v] = format(median(metric.values), metric.unit);
+      q.spread[v] = metric.values.length > 2
+        ? `${formatShort(percentile(metric.values, 0.25), metric.unit)}–${formatShort(percentile(metric.values, 0.75), metric.unit)}` : "";
+    }
+  }
+  for (const q of quantities.values()) for (const v of variants) q.median[v] ??= "–";
+  // Total time first, then the phases, allocations, collections and counts.
+  const order = what => what === "time.total" ? 0 : what.startsWith("time.") ? 1 + PHASES.indexOf(what.slice(5)) / 10
+    : what === "alloc" ? 2 : what.startsWith("gc.") ? 3 : 4;
+  return [...quantities.values()].sort((a, b) => order(a.what) - order(b.what) || a.what.localeCompare(b.what));
+}
+
+/** "On what" from the counting runs: components, properties and activities per variant. */
+function onWhatTables(run, action, variants) {
+  const nameHeaders = { components: "Component type", properties: "Property", activities: "Activity" };
+  const tables = [];
+  for (const variant of variants) {
+    for (const kind of ["components", "properties", "activities"]) {
+      const rows = run.details[`${action}/${variant}/${kind}`];
+      if (rows && rows.length > 0) tables.push({ variant, kind, nameHeader: nameHeaders[kind], rows });
+    }
+  }
+  return tables;
+}
+
+/** The leak check: heap per checkpoint and the results with their verdicts. Null without one. */
+function leakModel(run, metrics) {
+  const variants = ["razor", "xaml"].filter(v => metrics.has(`leak/${v}/heap`));
+  if (variants.length === 0) return null;
+  const start = new Date(run.environment.date).getTime();
+  const series = variants.map(v => ({
+    name: v,
+    color: VARIANT_COLORS[v],
+    line: true,
+    // The x axis is the checkpoint: shown as minutes so the shared line chart can draw it.
+    points: metrics.get(`leak/${v}/heap`).values.map((value, i) => ({ x: new Date(start + i * 60000), y: value, label: `${v}, checkpoint ${i + 1}` })),
+  }));
+  const judged = new Map((run.vsBaseline || []).map(j => [j.name, j.verdict]));
+  return {
+    legend: variants.map(v => ({ kind: "line", color: VARIANT_COLORS[v], label: v })),
+    chart: lineChart({ series, unit: "B", title: "heap after each checkpoint (bytes)", direction: "flat", width: 460, height: 216 }),
+    results: run.metrics.filter(m => m.name.startsWith("leak/") && !m.name.endsWith("/heap")).map(m => ({
+      name: m.name.slice(5),
+      value: format(median(m.values), m.unit),
+      verdict: m.gate === "none" ? null : judged.get(m.name) || "same",
+    })),
+  };
+}
+
+/** The twin check: the Razor page and its XAML twin. Null without one. */
+function twinModel(metrics) {
+  const razor = metrics.get("twin/razor/visuals"), xaml = metrics.get("twin/xaml/visuals"), pixels = metrics.get("twin/pixel_difference");
+  if (!razor && !pixels) return null;
+  const first = (metric, unit) => format(metric ? metric.values[0] : NaN, unit);
+  return { razor: first(razor, ""), xaml: first(xaml, ""), pixels: first(pixels, "fraction") };
+}
+
+// ===== 8. Compare tab ================================================================================================
+
+/** What t-compare shows: the two runs, how far apart, and B judged against A for every common metric. */
+function compareModel() {
+  const a = runById(state.compareA), b = runById(state.compareB);
+  if (!a || !b) return { pair: null, rows: [] };
+  // Which run is older, and how far apart: a swapped pair (B older) shows in the column headers.
+  const ta = new Date(a.environment.date).getTime(), tb = new Date(b.environment.date).getTime();
+  return {
+    pair: {
+      a,
+      b,
+      ageA: ta < tb ? " (older)" : ta > tb ? " (newer)" : "",
+      ageB: ta < tb ? " (newer)" : ta > tb ? " (older)" : "",
+      apart: ta === tb ? "at the same time" : `${timeSpan(Math.abs(tb - ta))} ${tb > ta ? "later" : "earlier"}`,
+      otherSetup: sameMachine(a, b) ? "" : " (different machine or setup: times are not comparable)",
+    },
+    rows: compareRows(a, b),
+  };
+}
+
+/** The metrics both runs have (filtered), with B judged against A by the gate's rules. */
+function compareRows(a, b) {
+  const before = metricsByName(a);
+  const filter = state.compareFilter.trim();
+  const rows = [];
+  for (const metric of b.metrics) {
+    const old = before.get(metric.name);
+    if (!old || !metric.name.includes(filter)) continue;
+    if (state.compareGatedOnly && metric.gate === "none" && !metric.name.endsWith("/time.total")) continue;
+    const va = median(old.values), vb = median(metric.values);
+    const change = va ? (vb - va) / Math.abs(va) : 0;
+    const size = changeSize(old, metric, sameMachine(a, b));
+    // Direction only (lower is better): none where neither way is better or the change rounds to 0.0 %.
+    const colorB = goodDirection(metric.name) !== "lower" || Number((change * 100).toFixed(1)) === 0 ? ""
+      : vb < va ? "better" : "worse";
+    rows.push({
+      name: metric.name,
+      unit: metric.unit,
+      a: va,
+      b: vb,
+      change,
+      size,
+      colorA: { better: "worse", worse: "better" }[colorB] || "",
+      colorB,
+      // Ungated metrics and absolute times aren't judged; time ratios only on the same machine.
+      verdict: size ? size.verdict : metric.gate === "ratio" ? "skipped" : "ungated",
+      notGradedWhy: metric.gate !== "none" ? "Time ratios are graded on the same machine only"
+        : metric.unit === "ms" ? "Absolute times drift between sessions: not graded (use benchmarks/gate.sh --ab)" : "Not gated",
+    });
+  }
+  return rows;
+}
+
+// ===== 9. Actions ====================================================================================================
+
+function toggleVerdictGroup(group) {
+  if (state.verdictGroups.has(group)) state.verdictGroups.delete(group);
+  else state.verdictGroups.add(group);
+  renderMain();
+}
+
+function usePreset(preset) {
+  state.historyFilter = preset;
+  document.getElementById("history-search").value = preset;
+  renderMain();
+}
+
+function moveTimeWindow(slider) {
+  // At the right end, follow the newest data (also after new runs).
+  state.historyEnd = Number(slider.value) >= Number(slider.max) ? null : Number(slider.value) * MINUTE;
+  document.getElementById("time-window-text").textContent = windowText(historyWindow());
+  renderMain();
+}
+
+function swapCompareRuns() {
+  [state.compareA, state.compareB] = [state.compareB, state.compareA];
+  render();
+}
+
+const compareSwapped = () => {
+  const a = runById(state.compareA), b = runById(state.compareB);
+  return !!a && !!b && new Date(b.environment.date) < new Date(a.environment.date);
+};
+
+// ===== 10. What templates can use ====================================================================================
+
+/** Besides their parameters, template expressions can use these. */
+const templateHelpers = () => ({
+  data, state, TABS, RANGES, HISTORY_PRESETS, VERDICT_TEXT, VERDICT_ORDER,
+  render: () => render(), renderMain: () => renderMain(),
+  format, percent, shortDate, runLabel, colorOf, sizeSortValue,
+  runsNewestFirst: () => [...(data.runs || [])].reverse(),
+  timeWindowSlider, toggleVerdictGroup, usePreset, moveTimeWindow, swapCompareRuns, compareSwapped,
+  legendKeyStyle: item => item.kind === "ring" ? `border-color:${cssVar(item.color)}` : `background:${cssVar(item.color)}`,
+  changeVsBaseline: row => row.before && row.now !== null ? (row.now - row.before) / Math.abs(row.before) : 0,
+  sizeTitle: size => `${Number.isFinite(size.margin) ? `${size.margin.toFixed(1)}× the gate's threshold` : "beyond any threshold"}${size.direction ? `, ${size.direction}` : ""}`,
+  sinceThePreviousText: row => row.now === null ? null : `${percent(row.previous, row.now) || "no base"} since the previous run`,
+  trendText: row => {
+    const verdict = row.sincePrevious?.verdict;
+    if (verdict !== "worse" && verdict !== "better") return null;
+    return `${verdict === "worse" ? "Worse" : "Better"} than the previous run: ${percent(row.previous, row.now)} (${row.sincePrevious.label})`;
+  },
+});
+
+// ===== 11. Drawing and startup =======================================================================================
+
+const MODELS = { overview: overviewModel, history: historyModel, details: detailsModel, compare: compareModel };
+const FILTERS = { overview: "run-filters", details: "run-filters", history: "history-filters", compare: "compare-filters" };
+
+/** Redraws the whole page (tabs, filters, content). */
+const render = () => keepingFocus(() => {
+  document.getElementById("generated").textContent = data ? `generated ${shortDate(data.generated)} UTC` : "";
+  document.getElementById("tabs").replaceChildren(renderTemplate("tabs"));
+  if (data) document.getElementById("filters").replaceChildren(renderTemplate(FILTERS[state.tab]));
+  drawMain();
+  if (data) history.replaceState(null, "", `#${state.tab}`);
+});
+
+/** Redraws only the content below the filters (the filters keep their state and focus). */
+const renderMain = () => keepingFocus(drawMain);
+
+function drawMain() {
+  hideTooltip();
+  document.getElementById("main").replaceChildren(data ? renderTemplate(state.tab, MODELS[state.tab]()) : renderTemplate("no-data"));
+}
+
+/**
+ * Runs a redraw and puts the focus back on the element that replaces the focused one (same data-focus-key), so
+ * keyboard users stay where they were. Controls that aren't redrawn keep their focus anyway.
+ */
+function keepingFocus(redraw) {
+  const key = document.activeElement?.getAttribute("data-focus-key");
+  redraw();
+  if (key) document.querySelector(`[data-focus-key="${key}"]`)?.focus();
+}
+
+// Starts once the page is parsed, so the helpers script below has run.
+document.addEventListener("DOMContentLoaded", () => {
+  Object.assign(templateScope, templateHelpers());
+  if (data) {
+    const runs = data.runs || [];
+    const latest = runs[runs.length - 1] || data.baseline;
+    state.runId = latest ? latest.id : null;
+    state.compareB = state.runId;
+    state.compareA = (runs[runs.length - 2] || data.baseline || latest || {}).id || null;
+    const fromHash = location.hash.slice(1);
+    if (TABS.some(tab => tab.id === fromHash)) state.tab = fromHash;
+  }
+  render();
+});
+</script>
+
+<script>
+"use strict";
+/*
+ * Generic helpers, nothing specific to benchmarks. The logic script above uses them only once the page is parsed
+ * (it starts on DOMContentLoaded), so they can come after it. Contents (search for "// ===== "):
+ *
+ *    1. Template engine     fills in the templates (the syntax is described above them)
+ *    2. Numbers and text    median, percentiles, Welch's t, format, percent, timeSpan, axis ticks
+ *    3. Charts              tooltip, line chart, stacked bars, strip plot (SVG in code)
+ */
+// ===== 1. Template engine ============================================================================================
+
+const templateScope = Object.create(null); // what every template expression can use (filled by the logic script)
+const compiled = new Map();       // expression -> function, compiled once
+const DIRECTIVES = new Set(["each", "if", "sort", "sort-first", "sortable"]);
+
+/** Renders the template t-{name} with these parameters: a fragment. */
+function renderTemplate(name, parameters = {}) {
+  const template = document.getElementById(`t-${name}`);
+  if (!template) throw new Error(`No template t-${name}`);
+  const scope = Object.assign(Object.create(templateScope), parameters);
+  const fragment = document.createDocumentFragment();
+  for (const node of template.content.childNodes) fragment.append(...expand(node, scope));
+  return fragment;
+}
+
+function compile(code, statements) {
+  const key = `${statements ? "do" : "get"}:${code}`;
+  let fn = compiled.get(key);
+  if (!fn) {
+    // A Function body isn't strict mode, so `with` can look names up in the scope (parameters, loop variables,
+    // helpers), then globals (Math, Infinity, ...).
+    fn = new Function("scope", "$event", statements ? `with (scope) { ${code} }` : `with (scope) { return (${code}); }`);
+    compiled.set(key, fn);
+  }
+  return fn;
+}
+
+const evaluate = (code, scope) => compile(code, false)(scope);
+const child = (scope, values) => Object.assign(Object.create(scope), values);
+
+function interpolate(text, scope) {
+  if (!text.includes("{{")) return text;
+  return text.replace(/\{\{([\s\S]+?)\}\}/g, (_, code) => {
+    const value = evaluate(code, scope);
+    return value === null || value === undefined || value === false ? "" : String(value);
+  });
+}
+
+/** A template node to the nodes it stands for (none, one, or one per item of "each"). */
+function expand(node, scope) {
+  if (node.nodeType === Node.TEXT_NODE) {
+    // Line breaks and indentation between tags are layout of the template, not of the page.
+    if (!node.data.trim() && node.data.includes("\n")) return [];
+    return [document.createTextNode(interpolate(node.data, scope))];
+  }
+  if (node.nodeType !== Node.ELEMENT_NODE) return []; // comments
+  const each = node.getAttribute("each");
+  if (each === null) return expandElement(node, scope);
+  const [, name, listCode] = each.match(/^\s*(\w+)\s+of\s+([\s\S]+)$/);
+  // A sortable table hands its rows over sorted.
+  const list = scope.$sorted?.node === node ? scope.$sorted.rows : evaluate(listCode, scope);
+  return [...(list || [])].flatMap((item, index) => expandElement(node, child(scope, { [name]: item, $index: index })));
+}
+
+function expandElement(node, scope) {
+  const condition = node.getAttribute("if");
+  if (condition !== null && !evaluate(condition, scope)) return [];
+  if (node.localName === "x-use") return [...renderTemplate(node.getAttribute("template"), parametersOf(node, scope)).childNodes];
+  if (node.localName === "x-insert") return toNodes(evaluate(node.getAttribute("value"), scope));
+  if (node.hasAttribute("sortable") && scope.$drawing !== node) return [sortableTable(node, scope)];
+
+  const element = document.createElement(node.localName);
+  for (const { name, value } of node.attributes) {
+    if (DIRECTIVES.has(name)) continue;
+    if (name.startsWith(":")) {
+      const bound = evaluate(value, scope);
+      if (bound !== null && bound !== undefined && bound !== false) element.setAttribute(name.slice(1), bound === true ? "" : String(bound));
+    } else if (name.startsWith("@")) {
+      element.addEventListener(name.slice(1), event => compile(value, true)(scope, event));
+    } else {
+      element.setAttribute(name, value);
+    }
+  }
+  for (const childNode of node.childNodes) element.append(...expand(childNode, scope));
+  return [element];
+}
+
+/** The :parameters of an <x-use>, by name (:focus-key -> focusKey). */
+function parametersOf(node, scope) {
+  const parameters = {};
+  for (const { name, value } of node.attributes) {
+    if (name.startsWith(":")) parameters[name.slice(1).replace(/-(\w)/g, (_, c) => c.toUpperCase())] = evaluate(value, scope);
+  }
+  return parameters;
+}
+
+function toNodes(value) {
+  if (value === null || value === undefined || value === false) return [];
+  if (Array.isArray(value)) return value.flatMap(toNodes);
+  if (value instanceof Node) return [value];
+  return [document.createTextNode(String(value))];
+}
+
+/**
+ * <table sortable="list">: the rows (the <tr each="row of ...">) sorted by the column whose header was clicked,
+ * a <th sort="expression of the row">; sort-first marks the column sorted first (descending).
+ */
+function sortableTable(node, scope) {
+  const headers = [...node.querySelectorAll("thead th")];
+  const rowTemplate = node.querySelector("tbody tr[each]");
+  const rowName = rowTemplate.getAttribute("each").match(/^\s*(\w+)/)[1];
+  let sortIndex = Math.max(0, headers.findIndex(th => th.hasAttribute("sort-first")));
+  let descending = true;
+  let table = null;
+
+  const draw = () => {
+    const sortCode = headers[sortIndex].getAttribute("sort");
+    const rows = [...evaluate(node.getAttribute("sortable"), scope)]
+      .map(row => ({ row, key: evaluate(sortCode, child(scope, { [rowName]: row })) }))
+      .sort((a, b) => {
+        const order = typeof a.key === "number" && typeof b.key === "number" ? a.key - b.key : String(a.key).localeCompare(String(b.key));
+        return descending ? -order : order;
+      })
+      .map(entry => entry.row);
+    const drawn = expandElement(node, child(scope, { $drawing: node, $sorted: { node: rowTemplate, rows } }))[0];
+    drawn.querySelectorAll("thead th").forEach((th, i) => {
+      if (!headers[i]?.hasAttribute("sort")) return;
+      th.classList.add("sortable");
+      th.setAttribute("scope", "col");
+      if (i === sortIndex) {
+        th.setAttribute("aria-sort", descending ? "descending" : "ascending");
+        th.append(descending ? " ↓" : " ↑");
+      }
+      th.addEventListener("click", () => {
+        descending = i === sortIndex ? !descending : true;
+        sortIndex = i;
+        draw();
+      });
+    });
+    table?.replaceWith(drawn);
+    table = drawn;
+  };
+
+  draw();
+  return table;
+}
+
+/** An SVG element (charts are built in code: coordinates and scales read better as code than as markup). */
+function svg(tag, attributes, ...children) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [key, value] of Object.entries(attributes || {})) {
+    if (value === undefined || value === null) continue;
+    if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+    else node.setAttribute(key, value);
+  }
+  node.append(...toNodes(children));
+  return node;
+}
+
+const cssVar = name => `var(${name})`;
+
+// ===== 2. Numbers and text ===========================================================================================
+
+function median(values) {
+  if (!values || values.length === 0) return NaN;
+  const sorted = [...values].sort((a, b) => a - b);
+  const middle = sorted.length >> 1;
+  return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+}
+
+function percentile(values, p) {
+  const sorted = [...values].sort((a, b) => a - b);
+  if (sorted.length === 0) return NaN;
+  const index = (sorted.length - 1) * p;
+  const low = Math.floor(index), high = Math.ceil(index);
+  return sorted[low] + (sorted[high] - sorted[low]) * (index - low);
+}
+
+/** A value with its unit, for tables and tooltips: "12.34 ms", "104.1 KB", "1.140x". */
+function format(value, unit) {
+  if (value === null || value === undefined || Number.isNaN(value)) return "–";
+  switch (unit) {
+    case "ms": return `${value.toFixed(2)} ms`;
+    case "B": return Math.abs(value) >= 1024 * 1024 ? `${(value / 1048576).toFixed(2)} MB` : `${(value / 1024).toFixed(1)} KB`;
+    case "B/trip": return `${(value / 1024).toFixed(2)} KB/trip`;
+    case "x": return `${value.toFixed(3)}x`;
+    case "fraction": return `${(value * 100).toFixed(2)} %`;
+    default: return Number.isInteger(value) ? value.toLocaleString("en-US") : value.toFixed(2);
+  }
+}
+
+/** A value with its unit, short, for axis ticks: "12.5 ms", "104 KB", "1.14x", "43.1k". */
+function formatShort(value, unit) {
+  if (unit === "B") return Math.abs(value) >= 1048576 ? `${(value / 1048576).toFixed(1)} MB` : `${Math.round(value / 1024)} KB`;
+  if (unit === "ms") return `${+value.toFixed(1)} ms`;
+  if (unit === "x") return `${value.toFixed(2)}x`;
+  if (unit === "B/trip") return `${(value / 1024).toFixed(1)} KB`;
+  return Math.abs(value) >= 10000 ? `${+(value / 1000).toFixed(1)}k` : `${+value.toFixed(2)}`;
+}
+
+/** Short tick labels, with more digits when the short ones repeat (a narrow range, e.g. 54.91 to 54.93 MB). */
+function distinctLabels(ticks, unit) {
+  const labels = ticks.map(t => formatShort(t, unit));
+  if (new Set(labels).size === labels.length) return labels;
+  for (let digits = 2; digits <= 6; digits++) {
+    const precise = ticks.map(t => unit === "B" && Math.abs(t) >= 1048576 ? `${(t / 1048576).toFixed(digits)} MB`
+      : unit === "B" || unit === "B/trip" ? `${(t / 1024).toFixed(digits - 1)} KB`
+      : `${t.toFixed(digits)}${unit === "x" ? "x" : unit === "ms" ? " ms" : ""}`);
+    if (new Set(precise).size === precise.length) return precise;
+  }
+  return labels;
+}
+
+/** Relative change with its sign: "+22.1 %" up, "-50.0 %" down, "0.0 %" unchanged (by the number, not the verdict). */
+function percent(a, b) {
+  if (a === 0 || a === null || a === undefined || Number.isNaN(a)) return "";
+  const text = ((b - a) / Math.abs(a) * 100).toFixed(1);
+  return `${Number(text) > 0 ? "+" : ""}${Number(text) === 0 ? "0.0" : text} %`;
+}
+
+/** A duration in the largest fitting unit: "25 minutes", "3 hours", "2 days", "3 weeks", "4 months", "1.5 years". */
+function timeSpan(ms) {
+  const minutes = ms / 60e3, hours = minutes / 60, days = hours / 24;
+  const n = (value, unit) => {
+    const rounded = value >= 10 ? Math.round(value) : Math.round(value * 10) / 10;
+    return `${rounded} ${unit}${rounded === 1 ? "" : "s"}`;
+  };
+  if (hours < 1) return n(Math.max(1, Math.round(minutes)), "minute");
+  if (days < 1) return n(hours, "hour");
+  if (days < 7) return n(days, "day");
+  if (days < 60) return n(days / 7, "week");
+  if (days < 365) return n(days / 30.44, "month");
+  return n(days / 365.25, "year");
+}
+
+const shortCommit = commit => (commit || "").slice(0, 8);
+const shortDate = iso => (iso || "").slice(0, 16).replace("T", " ");
+
+/** About `count` round axis ticks covering min to max. */
+function niceTicks(min, max, count) {
+  if (!(max > min)) { const pad = Math.abs(min) * 0.1 || 1; min -= pad; max += pad; }
+  const step0 = (max - min) / count;
+  const magnitude = Math.pow(10, Math.floor(Math.log10(step0)));
+  const step = [1, 2, 2.5, 5, 10].map(f => f * magnitude).find(s => s >= step0) || step0;
+  const ticks = [];
+  for (let v = Math.floor(min / step) * step; v <= max + step * 1e-9; v += step) ticks.push(+v.toPrecision(12));
+  if (ticks[ticks.length - 1] < max) ticks.push(ticks[ticks.length - 1] + step);
+  return ticks;
+}
+
+function welchT(a, b) {
+  if (a.length < 2 || b.length < 2) return 0;
+  const meanAndVariance = xs => {
+    const mean = xs.reduce((sum, x) => sum + x, 0) / xs.length;
+    return [mean, xs.reduce((sum, x) => sum + (x - mean) ** 2, 0) / (xs.length - 1)];
+  };
+  const [meanA, varA] = meanAndVariance(a), [meanB, varB] = meanAndVariance(b);
+  const standardError = Math.sqrt(varA / a.length + varB / b.length);
+  if (standardError === 0) return meanB === meanA ? 0 : Math.sign(meanB - meanA) * Infinity;
+  return (meanB - meanA) / standardError;
+}
+
+// ===== 3. Charts =====================================================================================================
+
+// --- tooltip of the charts ---
+const tooltip = document.getElementById("tooltip");
+
+/** Shows the tooltip next to the pointer: rows = [{ color, value, label }]. */
+function showTooltip(event, rows, title) {
+  tooltip.replaceChildren(renderTemplate("tooltip", { rows, title }));
+  tooltip.style.display = "block";
+  const box = tooltip.getBoundingClientRect();
+  let x = event.clientX + 14, y = event.clientY + 14;
+  if (x + box.width > window.innerWidth - 8) x = event.clientX - box.width - 14;
+  if (y + box.height > window.innerHeight - 8) y = event.clientY - box.height - 14;
+  tooltip.style.left = `${x}px`;
+  tooltip.style.top = `${y}px`;
+}
+
+const hideTooltip = () => { tooltip.style.display = "none"; };
+
+let chartId = 0;
+
+/**
+ * Line chart over time: series = [{ name, color, points: [{ x: Date, y, label, hollow }], line: bool }]; title = the
+ * y axis with its unit; direction = goodDirection() ("lower": a strip beside the axis, red at the top, green at the
+ * bottom, and "lower is better" in words); xDomain = [from, to] in ms: the time window (else all points).
+ */
+function lineChart({ series, unit, title, direction, xDomain, markers = [], width = 380, height = 186 }) {
+  const margin = { top: 26, right: 12, bottom: 22, left: 58 };
+  const innerW = width - margin.left - margin.right, innerH = height - margin.top - margin.bottom;
+  // A time window shows only what falls into it; the y scale fits those points.
+  const inWindow = p => !xDomain || (p.x.getTime() >= xDomain[0] && p.x.getTime() <= xDomain[1]);
+  // A line keeps its nearest point on each side outside the window, so it runs to the edge (clipped there).
+  const linePoints = s => {
+    if (!xDomain || !s.line) return [];
+    const sorted = [...s.points].sort((a, b) => a.x - b.x);
+    const before = sorted.filter(p => p.x.getTime() < xDomain[0]).pop(), after = sorted.find(p => p.x.getTime() > xDomain[1]);
+    return [before, ...sorted.filter(inWindow), after].filter(p => p);
+  };
+  series = series.map(s => ({ ...s, linePoints: linePoints(s), points: s.points.filter(inWindow) }));
+  markers = markers.filter(inWindow);
+  const points = series.flatMap(s => s.points);
+  const root = svg("svg", { viewBox: `0 0 ${width} ${height}`, width: "100%", role: "img" });
+  if (points.length === 0) {
+    root.append(svg("text", { x: margin.left, y: height / 2 }, xDomain ? "no data in this time window" : "no data"));
+    return root;
+  }
+
+  // Scales
+  const xs = points.map(p => p.x.getTime());
+  let x0 = xDomain ? xDomain[0] : Math.min(...xs), x1 = xDomain ? xDomain[1] : Math.max(...xs);
+  if (x0 === x1) { x0 -= 3600e3; x1 += 3600e3; }
+  const ys = points.map(p => p.y);
+  const ticks = niceTicks(Math.min(...ys), Math.max(...ys), 4);
+  const y0 = ticks[0], y1 = ticks[ticks.length - 1];
+  const tickLabels = distinctLabels(ticks, unit);
+  const sx = t => margin.left + (t - x0) / (x1 - x0) * innerW;
+  const sy = v => margin.top + innerH - (v - y0) / (y1 - y0 || 1) * innerH;
+
+  // Axis title and the "good direction" strip
+  if (title) {
+    const hint = direction === "lower" ? " · lower is better" : direction === "flat" ? " · should stay flat" : "";
+    root.append(svg("text", { class: "axis-title", x: 0, y: 11 }, title, svg("tspan", {}, hint)));
+  }
+  if (direction === "lower") {
+    const id = `good-direction-${++chartId}`;
+    root.append(svg("defs", {}, svg("linearGradient", { id, x1: 0, y1: 0, x2: 0, y2: 1 },
+      svg("stop", { offset: "0", style: "stop-color: var(--critical)" }),
+      svg("stop", { offset: "0.5", style: "stop-color: var(--axis); stop-opacity: 0.35" }),
+      svg("stop", { offset: "1", style: "stop-color: var(--good)" }))));
+    root.append(svg("rect", { x: 0, y: margin.top, width: 4, height: innerH, rx: 2, fill: `url(#${id})` },
+      svg("title", {}, "Lower is better: red toward worse, green toward better.")));
+  }
+
+  // Grid and axes; three date labels: the time of day within two days, the day within ~10 months, else year-month
+  ticks.forEach((tick, i) => {
+    root.append(svg("line", { class: "grid-line", x1: margin.left, x2: margin.left + innerW, y1: sy(tick), y2: sy(tick) }));
+    root.append(svg("text", { x: margin.left - 6, y: sy(tick) + 3.5, "text-anchor": "end" }, tickLabels[i]));
+  });
+  root.append(svg("line", { class: "axis-line", x1: margin.left, x2: margin.left + innerW, y1: margin.top + innerH, y2: margin.top + innerH }));
+  const dateLabel = t => {
+    const iso = new Date(t).toISOString();
+    return x1 - x0 < 2 * 86400e3 ? iso.slice(11, 16) : x1 - x0 < 300 * 86400e3 ? iso.slice(5, 10) : iso.slice(0, 7);
+  };
+  [x0, (x0 + x1) / 2, x1].forEach((t, i) => root.append(svg("text", {
+    x: sx(t), y: height - 6, "text-anchor": i === 0 ? "start" : i === 2 ? "end" : "middle",
+  }, dateLabel(t))));
+
+  // Markers (environment changes)
+  for (const marker of markers) {
+    const x = sx(marker.x.getTime());
+    root.append(svg("line", { x1: x, x2: x, y1: margin.top, y2: margin.top + innerH, stroke: cssVar("--axis"), "stroke-dasharray": "3 3" }));
+    root.append(svg("text", { x: x + 3, y: margin.top + 9 }, marker.label));
+  }
+
+  // Lines and points
+  const clipId = `plot-${++chartId}`;
+  root.append(svg("clipPath", { id: clipId }, svg("rect", { x: margin.left, y: margin.top - 6, width: innerW, height: innerH + 12 })));
+  for (const s of series) {
+    const sorted = [...s.points].sort((a, b) => a.x - b.x);
+    const line = xDomain ? s.linePoints : sorted;
+    if (s.line && line.length > 1) {
+      // Outside points may lie beyond the y range too: the clip keeps the line inside the plot.
+      root.append(svg("polyline", {
+        "clip-path": `url(#${clipId})`,
+        points: line.map(p => `${sx(p.x.getTime())},${sy(p.y)}`).join(" "),
+        fill: "none", stroke: cssVar(s.color), "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round",
+      }));
+    }
+    for (const p of sorted) {
+      root.append(svg("circle", {
+        cx: sx(p.x.getTime()), cy: sy(p.y), r: 4,
+        fill: p.hollow ? cssVar("--surface-1") : cssVar(s.color),
+        stroke: p.hollow ? cssVar(s.color) : cssVar("--surface-1"), "stroke-width": 2,
+      }));
+    }
+  }
+
+  // Crosshair: snaps to the nearest point in x; the tooltip lists every point at that x.
+  const crosshair = svg("line", { y1: margin.top, y2: margin.top + innerH, stroke: cssVar("--text-secondary"), "stroke-width": 1, visibility: "hidden" });
+  root.append(crosshair);
+  root.append(svg("rect", {
+    class: "hit", x: margin.left, y: margin.top, width: innerW, height: innerH,
+    onpointermove: event => {
+      const box = root.getBoundingClientRect();
+      const t = x0 + ((event.clientX - box.left) * width / box.width - margin.left) / innerW * (x1 - x0);
+      let nearest = points[0];
+      for (const p of points) if (Math.abs(p.x - t) < Math.abs(nearest.x - t)) nearest = p;
+      const atX = series.flatMap(s => s.points.filter(p => p.x.getTime() === nearest.x.getTime()).map(p => ({ s, p })));
+      crosshair.setAttribute("x1", sx(nearest.x.getTime()));
+      crosshair.setAttribute("x2", sx(nearest.x.getTime()));
+      crosshair.setAttribute("visibility", "visible");
+      showTooltip(event, atX.map(({ s, p }) => ({ color: cssVar(s.color), value: format(p.y, unit), label: p.label })), shortDate(nearest.x.toISOString()));
+    },
+    onpointerleave: () => { crosshair.setAttribute("visibility", "hidden"); hideTooltip(); },
+  }));
+  return root;
+}
+
+/** Horizontal stacked bars: rows = [{ label, segments: [{ name, value, color }] }]. */
+function stackedBars({ rows, unit, width = 560 }) {
+  const rowHeight = 22, gap = 12, margin = { top: 4, right: 70, bottom: 22, left: 52 };
+  const height = margin.top + rows.length * (rowHeight + gap) - gap + margin.bottom;
+  const innerW = width - margin.left - margin.right;
+  const total = row => row.segments.reduce((sum, s) => sum + Math.max(0, s.value), 0);
+  const ticks = niceTicks(0, Math.max(...rows.map(total), 0.001), 4);
+  const max = ticks[ticks.length - 1];
+  const sx = v => v / max * innerW;
+  const root = svg("svg", { viewBox: `0 0 ${width} ${height}`, width: "100%", role: "img" });
+  const bottom = margin.top + rows.length * (rowHeight + gap) - gap;
+  for (const tick of ticks) {
+    const x = margin.left + sx(tick);
+    root.append(svg("line", { class: "grid-line", x1: x, x2: x, y1: margin.top, y2: bottom }));
+    root.append(svg("text", { x, y: height - 6, "text-anchor": "middle" }, formatShort(tick, unit)));
+  }
+  rows.forEach((row, i) => {
+    const y = margin.top + i * (rowHeight + gap);
+    root.append(svg("text", { x: margin.left - 8, y: y + rowHeight / 2 + 4, "text-anchor": "end", class: "label-strong" }, row.label));
+    let x = margin.left;
+    const visible = row.segments.filter(s => s.value > 0);
+    visible.forEach((segment, j) => {
+      const w = sx(segment.value);
+      const drawn = Math.max(0, w - (j < visible.length - 1 ? 2 : 0)); // 2px surface gap between segments
+      const r = j === visible.length - 1 ? Math.min(4, drawn / 2) : 0;  // rounded end of the bar
+      const path = r > 0
+        ? `M${x},${y} h${drawn - r} a${r},${r} 0 0 1 ${r},${r} v${rowHeight - 2 * r} a${r},${r} 0 0 1 ${-r},${r} h${-(drawn - r)} z`
+        : `M${x},${y} h${drawn} v${rowHeight} h${-drawn} z`;
+      const show = event => showTooltip(event, [{ color: cssVar(segment.color), value: format(segment.value, unit), label: segment.name }], row.label);
+      root.append(svg("path", { d: path, fill: cssVar(segment.color), class: "mark", tabindex: 0, onpointermove: show, onfocus: show, onpointerleave: hideTooltip, onblur: hideTooltip }));
+      x += w;
+    });
+    root.append(svg("text", { x: x + 6, y: y + rowHeight / 2 + 4, class: "label-strong" }, format(total(row), unit)));
+  });
+  return root;
+}
+
+/** Strip plot of samples per row (with a median tick): rows = [{ label, values, color }]. */
+function stripPlot({ rows, unit, width = 560 }) {
+  const rowHeight = 26, margin = { top: 6, right: 70, bottom: 22, left: 52 };
+  const height = margin.top + rows.length * rowHeight + margin.bottom;
+  const innerW = width - margin.left - margin.right;
+  const all = rows.flatMap(r => r.values);
+  const ticks = niceTicks(Math.min(...all), Math.max(...all), 4);
+  const x0 = ticks[0], x1 = ticks[ticks.length - 1];
+  const sx = v => margin.left + (v - x0) / (x1 - x0 || 1) * innerW;
+  const root = svg("svg", { viewBox: `0 0 ${width} ${height}`, width: "100%", role: "img" });
+  const bottom = margin.top + rows.length * rowHeight;
+  for (const tick of ticks) {
+    root.append(svg("line", { class: "grid-line", x1: sx(tick), x2: sx(tick), y1: margin.top, y2: bottom }));
+    root.append(svg("text", { x: sx(tick), y: height - 6, "text-anchor": "middle" }, formatShort(tick, unit)));
+  }
+  rows.forEach((row, i) => {
+    const cy = margin.top + i * rowHeight + rowHeight / 2;
+    root.append(svg("text", { x: margin.left - 8, y: cy + 4, "text-anchor": "end", class: "label-strong" }, row.label));
+    row.values.forEach((value, j) => {
+      const jitter = ((j * 7919) % 11 - 5) * 1.2; // deterministic jitter, so the picture is stable between renders
+      const show = event => showTooltip(event, [{ color: cssVar(row.color), value: format(value, unit), label: `sample ${j + 1} of ${row.values.length}` }], row.label);
+      root.append(svg("circle", { cx: sx(value), cy: cy + jitter, r: 3.5, fill: cssVar(row.color), "fill-opacity": 0.55, class: "mark" }));
+      root.append(svg("circle", { cx: sx(value), cy: cy + jitter, r: 8, class: "hit", onpointermove: show, onpointerleave: hideTooltip }));
+    });
+    const m = median(row.values);
+    root.append(svg("line", { x1: sx(m), x2: sx(m), y1: cy - 10, y2: cy + 10, stroke: cssVar("--text-primary"), "stroke-width": 2 }));
+    root.append(svg("text", { x: margin.left + innerW + 6, y: cy + 4, class: "label-strong" }, formatShort(m, unit)));
+  });
+  return root;
+}
+</script>
+</body>
+</html>

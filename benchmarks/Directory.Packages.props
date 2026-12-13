@@ -1,0 +1,9 @@
+<Project>
+  <!-- The repository's central versions, plus the benchmark's own packages. Kept here so that an A/B run (gate.sh, option ab) can
+       build this benchmark against the library of an older commit whose root file doesn't list them. -->
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Packages.props', '$(MSBuildThisFileDirectory)../'))" />
+
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.Diagnostics.Tracing.TraceEvent" Version="3.1.21" />
+  </ItemGroup>
+</Project>

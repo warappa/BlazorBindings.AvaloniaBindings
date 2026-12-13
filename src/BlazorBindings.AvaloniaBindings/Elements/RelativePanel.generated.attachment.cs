@@ -449,97 +449,97 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 switch (parameterValue.Name)
                 {
                     case nameof(Above):
-                        if (!Equals(Above, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Above, value))
                         {
                             Above = (object)value;
                         }
                         break;
                     case nameof(AlignBottomWithPanel):
-                        if (!Equals(AlignBottomWithPanel, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AlignBottomWithPanel, value))
                         {
                             AlignBottomWithPanel = (bool)value;
                         }
                         break;
                     case nameof(AlignBottomWith):
-                        if (!Equals(AlignBottomWith, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AlignBottomWith, value))
                         {
                             AlignBottomWith = (object)value;
                         }
                         break;
                     case nameof(AlignHorizontalCenterWithPanel):
-                        if (!Equals(AlignHorizontalCenterWithPanel, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AlignHorizontalCenterWithPanel, value))
                         {
                             AlignHorizontalCenterWithPanel = (bool)value;
                         }
                         break;
                     case nameof(AlignHorizontalCenterWith):
-                        if (!Equals(AlignHorizontalCenterWith, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AlignHorizontalCenterWith, value))
                         {
                             AlignHorizontalCenterWith = (object)value;
                         }
                         break;
                     case nameof(AlignLeftWithPanel):
-                        if (!Equals(AlignLeftWithPanel, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AlignLeftWithPanel, value))
                         {
                             AlignLeftWithPanel = (bool)value;
                         }
                         break;
                     case nameof(AlignLeftWith):
-                        if (!Equals(AlignLeftWith, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AlignLeftWith, value))
                         {
                             AlignLeftWith = (object)value;
                         }
                         break;
                     case nameof(AlignRightWithPanel):
-                        if (!Equals(AlignRightWithPanel, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AlignRightWithPanel, value))
                         {
                             AlignRightWithPanel = (bool)value;
                         }
                         break;
                     case nameof(AlignRightWith):
-                        if (!Equals(AlignRightWith, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AlignRightWith, value))
                         {
                             AlignRightWith = (object)value;
                         }
                         break;
                     case nameof(AlignTopWithPanel):
-                        if (!Equals(AlignTopWithPanel, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AlignTopWithPanel, value))
                         {
                             AlignTopWithPanel = (bool)value;
                         }
                         break;
                     case nameof(AlignTopWith):
-                        if (!Equals(AlignTopWith, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AlignTopWith, value))
                         {
                             AlignTopWith = (object)value;
                         }
                         break;
                     case nameof(AlignVerticalCenterWithPanel):
-                        if (!Equals(AlignVerticalCenterWithPanel, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AlignVerticalCenterWithPanel, value))
                         {
                             AlignVerticalCenterWithPanel = (bool)value;
                         }
                         break;
                     case nameof(AlignVerticalCenterWith):
-                        if (!Equals(AlignVerticalCenterWith, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AlignVerticalCenterWith, value))
                         {
                             AlignVerticalCenterWith = (object)value;
                         }
                         break;
                     case nameof(Below):
-                        if (!Equals(Below, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Below, value))
                         {
                             Below = (object)value;
                         }
                         break;
                     case nameof(LeftOf):
-                        if (!Equals(LeftOf, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(LeftOf, value))
                         {
                             LeftOf = (object)value;
                         }
                         break;
                     case nameof(RightOf):
-                        if (!Equals(RightOf, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(RightOf, value))
                         {
                             RightOf = (object)value;
                         }

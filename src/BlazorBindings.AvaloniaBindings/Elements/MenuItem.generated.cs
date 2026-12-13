@@ -44,7 +44,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Gets or sets an <see cref="T:Avalonia.Input.KeyGesture" /> associated with this control
         /// </summary>
-        [Parameter] public global::Avalonia.Input.KeyGesture HotKey { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.KeyGestureValue? HotKey { get; set; }
         /// <summary>
         /// Gets or sets the icon that appears in a <see cref="T:Avalonia.Controls.MenuItem" />.
         /// </summary>
@@ -52,7 +52,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Gets or sets the input gesture that will be displayed in the menu item.
         /// </summary>
-        [Parameter] public global::Avalonia.Input.KeyGesture InputGesture { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.KeyGestureValue? InputGesture { get; set; }
         /// <summary>
         /// Gets or sets if menu item is checked when <see cref="P:Avalonia.Controls.MenuItem.ToggleType" /> is <see cref="F:Avalonia.Controls.MenuItemToggleType.CheckBox" /> or <see cref="F:Avalonia.Controls.MenuItemToggleType.Radio" />.
         /// </summary>
@@ -87,77 +87,77 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(Command):
-                    if (!Equals(Command, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Command, value))
                     {
                         Command = (ICommand)value;
                         NativeControl.Command = Command;
                     }
                     break;
                 case nameof(CommandParameter):
-                    if (!Equals(CommandParameter, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(CommandParameter, value))
                     {
                         CommandParameter = (object)value;
                         NativeControl.CommandParameter = CommandParameter;
                     }
                     break;
                 case nameof(GroupName):
-                    if (!Equals(GroupName, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(GroupName, value))
                     {
                         GroupName = (string)value;
                         NativeControl.GroupName = GroupName;
                     }
                     break;
                 case nameof(HotKey):
-                    if (!Equals(HotKey, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HotKey, value))
                     {
-                        HotKey = (global::Avalonia.Input.KeyGesture)value;
-                        NativeControl.HotKey = HotKey;
+                        HotKey = (global::BlazorBindings.AvaloniaBindings.KeyGestureValue?)value;
+                        NativeControl.HotKey = HotKey?.ToNative();
                     }
                     break;
                 case nameof(Icon):
-                    if (!Equals(Icon, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Icon, value))
                     {
                         Icon = (object)value;
                         NativeControl.Icon = Icon;
                     }
                     break;
                 case nameof(InputGesture):
-                    if (!Equals(InputGesture, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(InputGesture, value))
                     {
-                        InputGesture = (global::Avalonia.Input.KeyGesture)value;
-                        NativeControl.InputGesture = InputGesture;
+                        InputGesture = (global::BlazorBindings.AvaloniaBindings.KeyGestureValue?)value;
+                        NativeControl.InputGesture = InputGesture?.ToNative();
                     }
                     break;
                 case nameof(IsChecked):
-                    if (!Equals(IsChecked, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsChecked, value))
                     {
                         IsChecked = (bool?)value;
                         NativeControl.IsChecked = IsChecked ?? (bool)AC.MenuItem.IsCheckedProperty.GetDefaultValue(AC.MenuItem.IsCheckedProperty.OwnerType);
                     }
                     break;
                 case nameof(IsSelected):
-                    if (!Equals(IsSelected, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsSelected, value))
                     {
                         IsSelected = (bool?)value;
                         NativeControl.IsSelected = IsSelected ?? default;
                     }
                     break;
                 case nameof(IsSubMenuOpen):
-                    if (!Equals(IsSubMenuOpen, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsSubMenuOpen, value))
                     {
                         IsSubMenuOpen = (bool?)value;
                         NativeControl.IsSubMenuOpen = IsSubMenuOpen ?? (bool)AC.MenuItem.IsSubMenuOpenProperty.GetDefaultValue(AC.MenuItem.IsSubMenuOpenProperty.OwnerType);
                     }
                     break;
                 case nameof(StaysOpenOnClick):
-                    if (!Equals(StaysOpenOnClick, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(StaysOpenOnClick, value))
                     {
                         StaysOpenOnClick = (bool?)value;
                         NativeControl.StaysOpenOnClick = StaysOpenOnClick ?? (bool)AC.MenuItem.StaysOpenOnClickProperty.GetDefaultValue(AC.MenuItem.StaysOpenOnClickProperty.OwnerType);
                     }
                     break;
                 case nameof(ToggleType):
-                    if (!Equals(ToggleType, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ToggleType, value))
                     {
                         ToggleType = (AC.MenuItemToggleType?)value;
                         NativeControl.ToggleType = ToggleType ?? (AC.MenuItemToggleType)AC.MenuItem.ToggleTypeProperty.GetDefaultValue(AC.MenuItem.ToggleTypeProperty.OwnerType);

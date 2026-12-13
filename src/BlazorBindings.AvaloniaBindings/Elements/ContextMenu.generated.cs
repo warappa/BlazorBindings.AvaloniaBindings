@@ -51,70 +51,70 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(CustomPopupPlacementCallback):
-                    if (!Equals(CustomPopupPlacementCallback, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(CustomPopupPlacementCallback, value))
                     {
                         CustomPopupPlacementCallback = (AC.Primitives.PopupPositioning.CustomPopupPlacementCallback)value;
                         NativeControl.CustomPopupPlacementCallback = CustomPopupPlacementCallback;
                     }
                     break;
                 case nameof(HorizontalOffset):
-                    if (!Equals(HorizontalOffset, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HorizontalOffset, value))
                     {
                         HorizontalOffset = (double?)value;
                         NativeControl.HorizontalOffset = HorizontalOffset ?? (double)AC.ContextMenu.HorizontalOffsetProperty.GetDefaultValue(AC.ContextMenu.HorizontalOffsetProperty.OwnerType);
                     }
                     break;
                 case nameof(Placement):
-                    if (!Equals(Placement, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Placement, value))
                     {
                         Placement = (AC.PlacementMode?)value;
                         NativeControl.Placement = Placement ?? (AC.PlacementMode)AC.ContextMenu.PlacementProperty.GetDefaultValue(AC.ContextMenu.PlacementProperty.OwnerType);
                     }
                     break;
                 case nameof(PlacementAnchor):
-                    if (!Equals(PlacementAnchor, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(PlacementAnchor, value))
                     {
                         PlacementAnchor = (AC.Primitives.PopupPositioning.PopupAnchor?)value;
                         NativeControl.PlacementAnchor = PlacementAnchor ?? (AC.Primitives.PopupPositioning.PopupAnchor)AC.ContextMenu.PlacementAnchorProperty.GetDefaultValue(AC.ContextMenu.PlacementAnchorProperty.OwnerType);
                     }
                     break;
                 case nameof(PlacementConstraintAdjustment):
-                    if (!Equals(PlacementConstraintAdjustment, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(PlacementConstraintAdjustment, value))
                     {
                         PlacementConstraintAdjustment = (AC.Primitives.PopupPositioning.PopupPositionerConstraintAdjustment?)value;
                         NativeControl.PlacementConstraintAdjustment = PlacementConstraintAdjustment ?? (AC.Primitives.PopupPositioning.PopupPositionerConstraintAdjustment)AC.ContextMenu.PlacementConstraintAdjustmentProperty.GetDefaultValue(AC.ContextMenu.PlacementConstraintAdjustmentProperty.OwnerType);
                     }
                     break;
                 case nameof(PlacementGravity):
-                    if (!Equals(PlacementGravity, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(PlacementGravity, value))
                     {
                         PlacementGravity = (AC.Primitives.PopupPositioning.PopupGravity?)value;
                         NativeControl.PlacementGravity = PlacementGravity ?? (AC.Primitives.PopupPositioning.PopupGravity)AC.ContextMenu.PlacementGravityProperty.GetDefaultValue(AC.ContextMenu.PlacementGravityProperty.OwnerType);
                     }
                     break;
                 case nameof(PlacementRect):
-                    if (!Equals(PlacementRect, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(PlacementRect, value))
                     {
                         PlacementRect = (Nullable<global::Avalonia.Rect>)value;
                         NativeControl.PlacementRect = PlacementRect;
                     }
                     break;
                 case nameof(PlacementTarget):
-                    if (!Equals(PlacementTarget, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(PlacementTarget, value))
                     {
                         PlacementTarget = (AC.Control)value;
                         NativeControl.PlacementTarget = PlacementTarget;
                     }
                     break;
                 case nameof(VerticalOffset):
-                    if (!Equals(VerticalOffset, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(VerticalOffset, value))
                     {
                         VerticalOffset = (double?)value;
                         NativeControl.VerticalOffset = VerticalOffset ?? (double)AC.ContextMenu.VerticalOffsetProperty.GetDefaultValue(AC.ContextMenu.VerticalOffsetProperty.OwnerType);
                     }
                     break;
                 case nameof(WindowManagerAddShadowHint):
-                    if (!Equals(WindowManagerAddShadowHint, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(WindowManagerAddShadowHint, value))
                     {
                         WindowManagerAddShadowHint = (bool?)value;
                         NativeControl.WindowManagerAddShadowHint = WindowManagerAddShadowHint ?? (bool)AC.ContextMenu.WindowManagerAddShadowHintProperty.GetDefaultValue(AC.ContextMenu.WindowManagerAddShadowHintProperty.OwnerType);

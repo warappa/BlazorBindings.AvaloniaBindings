@@ -224,43 +224,43 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 switch (parameterValue.Name)
                 {
                     case nameof(BaselineOffset):
-                        if (!Equals(BaselineOffset, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(BaselineOffset, value))
                         {
                             BaselineOffset = (double)value;
                         }
                         break;
                     case nameof(LetterSpacing):
-                        if (!Equals(LetterSpacing, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(LetterSpacing, value))
                         {
                             LetterSpacing = (double)value;
                         }
                         break;
                     case nameof(LineHeight):
-                        if (!Equals(LineHeight, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(LineHeight, value))
                         {
                             LineHeight = (double)value;
                         }
                         break;
                     case nameof(MaxLines):
-                        if (!Equals(MaxLines, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(MaxLines, value))
                         {
                             MaxLines = (int)value;
                         }
                         break;
                     case nameof(TextAlignment):
-                        if (!Equals(TextAlignment, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(TextAlignment, value))
                         {
                             TextAlignment = (global::Avalonia.Media.TextAlignment)value;
                         }
                         break;
                     case nameof(TextTrimming):
-                        if (!Equals(TextTrimming, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(TextTrimming, value))
                         {
                             TextTrimming = (global::Avalonia.Media.TextTrimming)value;
                         }
                         break;
                     case nameof(TextWrapping):
-                        if (!Equals(TextWrapping, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(TextWrapping, value))
                         {
                             TextWrapping = (global::Avalonia.Media.TextWrapping)value;
                         }

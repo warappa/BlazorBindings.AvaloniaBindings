@@ -59,21 +59,21 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(ContextFlyout):
-                    if (!Equals(ContextFlyout, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ContextFlyout, value))
                     {
                         ContextFlyout = (AC.Primitives.FlyoutBase)value;
                         NativeControl.ContextFlyout = ContextFlyout;
                     }
                     break;
                 case nameof(FocusAdorner):
-                    if (!Equals(FocusAdorner, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FocusAdorner, value))
                     {
                         FocusAdorner = (AC.ITemplate<AC.Control>)value;
                         NativeControl.FocusAdorner = FocusAdorner;
                     }
                     break;
                 case nameof(Tag):
-                    if (!Equals(Tag, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Tag, value))
                     {
                         Tag = (object)value;
                         NativeControl.Tag = Tag;

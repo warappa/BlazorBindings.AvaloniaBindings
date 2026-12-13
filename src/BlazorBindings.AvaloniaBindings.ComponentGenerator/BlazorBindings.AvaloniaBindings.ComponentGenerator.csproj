@@ -18,8 +18,11 @@
 		<!-- Don't raise this above the Roslyn version of the oldest supported .NET SDK, or the generator won't load there. -->
 		<PackageReference Include="Microsoft.CodeAnalysis.CSharp" PrivateAssets="all" />
 		<PackageReference Include="Microsoft.CodeAnalysis.Analyzers" PrivateAssets="all" />
-		<PackageReference Include="PolySharp" PrivateAssets="all" />
 		<PackageReference Update="Nerdbank.GitVersioning" />
+		<PackageReference Include="PolySharp">
+		  <PrivateAssets>all</PrivateAssets>
+		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
 		<!-- Compiles Templates/*.cshtml into C# classes at build time. PrivateAssets="all" makes RazorBlade embed its few
 		     base classes as source, so the generator has no runtime dependency on it. -->
 		<PackageReference Include="RazorBlade" PrivateAssets="all" ExcludeAssets="compile;runtime" />

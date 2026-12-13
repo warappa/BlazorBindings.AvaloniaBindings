@@ -149,25 +149,25 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 switch (parameterValue.Name)
                 {
                     case nameof(Bottom):
-                        if (!Equals(Bottom, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Bottom, value))
                         {
                             Bottom = (double)value;
                         }
                         break;
                     case nameof(Left):
-                        if (!Equals(Left, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Left, value))
                         {
                             Left = (double)value;
                         }
                         break;
                     case nameof(Right):
-                        if (!Equals(Right, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Right, value))
                         {
                             Right = (double)value;
                         }
                         break;
                     case nameof(Top):
-                        if (!Equals(Top, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Top, value))
                         {
                             Top = (double)value;
                         }

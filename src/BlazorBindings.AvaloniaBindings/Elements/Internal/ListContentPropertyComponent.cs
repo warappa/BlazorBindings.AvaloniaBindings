@@ -1,4 +1,5 @@
-﻿using BlazorBindings.AvaloniaBindings.Extensions;
+﻿using Avalonia.Collections;
+using BlazorBindings.AvaloniaBindings.Extensions;
 using System.Collections;
 using System.Diagnostics;
 
@@ -41,6 +42,22 @@ internal class ListContentPropertyComponent<TControl, TItem> : NativeControlComp
     {
         Debug.Assert(PropertyItems[physicalSiblingIndex] == child);
         PropertyItems.Remove(child.Cast<TItem>());
+    }
+
+    void IContainerElementHandler.MoveChild(object? child, int oldPhysicalSiblingIndex, int newPhysicalSiblingIndex)
+    {
+        Debug.Assert(PropertyItems[oldPhysicalSiblingIndex] == child);
+
+        // Avalonia's lists move in place; a panel then reorders its visual children without detaching the control.
+        if (PropertyItems is AvaloniaList<TItem> list)
+        {
+            list.Move(oldPhysicalSiblingIndex, newPhysicalSiblingIndex);
+        }
+        else
+        {
+            PropertyItems.RemoveAt(oldPhysicalSiblingIndex);
+            PropertyItems.Insert(newPhysicalSiblingIndex, child.Cast<TItem>());
+        }
     }
 
     void IContainerElementHandler.ReplaceChild(int physicalSiblingIndex, object? oldChild, object? newChild)

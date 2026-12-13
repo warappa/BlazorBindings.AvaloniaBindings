@@ -61,42 +61,42 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(Command):
-                    if (!Equals(Command, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Command, value))
                     {
                         Command = (ICommand)value;
                         NativeControl.Command = Command;
                     }
                     break;
                 case nameof(CommandParameter):
-                    if (!Equals(CommandParameter, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(CommandParameter, value))
                     {
                         CommandParameter = (object)value;
                         NativeControl.CommandParameter = CommandParameter;
                     }
                     break;
                 case nameof(Icon):
-                    if (!Equals(Icon, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Icon, value))
                     {
                         Icon = (AC.WindowIcon)value;
                         NativeControl.Icon = Icon;
                     }
                     break;
                 case nameof(IsVisible):
-                    if (!Equals(IsVisible, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsVisible, value))
                     {
                         IsVisible = (bool?)value;
                         NativeControl.IsVisible = IsVisible ?? (bool)AC.TrayIcon.IsVisibleProperty.GetDefaultValue(AC.TrayIcon.IsVisibleProperty.OwnerType);
                     }
                     break;
                 case nameof(Menu):
-                    if (!Equals(Menu, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Menu, value))
                     {
                         Menu = (AC.NativeMenu)value;
                         NativeControl.Menu = Menu;
                     }
                     break;
                 case nameof(ToolTipText):
-                    if (!Equals(ToolTipText, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ToolTipText, value))
                     {
                         ToolTipText = (string)value;
                         NativeControl.ToolTipText = ToolTipText;

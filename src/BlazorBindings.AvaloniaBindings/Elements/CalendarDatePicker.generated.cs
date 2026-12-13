@@ -116,98 +116,98 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(CustomDateFormatString):
-                    if (!Equals(CustomDateFormatString, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(CustomDateFormatString, value))
                     {
                         CustomDateFormatString = (string)value;
                         NativeControl.CustomDateFormatString = CustomDateFormatString;
                     }
                     break;
                 case nameof(DisplayDate):
-                    if (!Equals(DisplayDate, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(DisplayDate, value))
                     {
                         DisplayDate = (DateTime?)value;
                         NativeControl.DisplayDate = DisplayDate ?? (DateTime)AC.CalendarDatePicker.DisplayDateProperty.GetDefaultValue(AC.CalendarDatePicker.DisplayDateProperty.OwnerType);
                     }
                     break;
                 case nameof(DisplayDateEnd):
-                    if (!Equals(DisplayDateEnd, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(DisplayDateEnd, value))
                     {
                         DisplayDateEnd = (Nullable<DateTime>)value;
                         NativeControl.DisplayDateEnd = DisplayDateEnd;
                     }
                     break;
                 case nameof(DisplayDateStart):
-                    if (!Equals(DisplayDateStart, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(DisplayDateStart, value))
                     {
                         DisplayDateStart = (Nullable<DateTime>)value;
                         NativeControl.DisplayDateStart = DisplayDateStart;
                     }
                     break;
                 case nameof(FirstDayOfWeek):
-                    if (!Equals(FirstDayOfWeek, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FirstDayOfWeek, value))
                     {
                         FirstDayOfWeek = (DayOfWeek?)value;
                         NativeControl.FirstDayOfWeek = FirstDayOfWeek ?? (DayOfWeek)AC.CalendarDatePicker.FirstDayOfWeekProperty.GetDefaultValue(AC.CalendarDatePicker.FirstDayOfWeekProperty.OwnerType);
                     }
                     break;
                 case nameof(HorizontalContentAlignment):
-                    if (!Equals(HorizontalContentAlignment, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HorizontalContentAlignment, value))
                     {
                         HorizontalContentAlignment = (global::Avalonia.Layout.HorizontalAlignment?)value;
                         NativeControl.HorizontalContentAlignment = HorizontalContentAlignment ?? (global::Avalonia.Layout.HorizontalAlignment)AC.CalendarDatePicker.HorizontalContentAlignmentProperty.GetDefaultValue(AC.CalendarDatePicker.HorizontalContentAlignmentProperty.OwnerType);
                     }
                     break;
                 case nameof(IsDropDownOpen):
-                    if (!Equals(IsDropDownOpen, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsDropDownOpen, value))
                     {
                         IsDropDownOpen = (bool?)value;
                         NativeControl.IsDropDownOpen = IsDropDownOpen ?? (bool)AC.CalendarDatePicker.IsDropDownOpenProperty.GetDefaultValue(AC.CalendarDatePicker.IsDropDownOpenProperty.OwnerType);
                     }
                     break;
                 case nameof(IsTodayHighlighted):
-                    if (!Equals(IsTodayHighlighted, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsTodayHighlighted, value))
                     {
                         IsTodayHighlighted = (bool?)value;
                         NativeControl.IsTodayHighlighted = IsTodayHighlighted ?? (bool)AC.CalendarDatePicker.IsTodayHighlightedProperty.GetDefaultValue(AC.CalendarDatePicker.IsTodayHighlightedProperty.OwnerType);
                     }
                     break;
                 case nameof(SelectedDate):
-                    if (!Equals(SelectedDate, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectedDate, value))
                     {
                         SelectedDate = (Nullable<DateTime>)value;
                         NativeControl.SelectedDate = SelectedDate;
                     }
                     break;
                 case nameof(SelectedDateFormat):
-                    if (!Equals(SelectedDateFormat, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectedDateFormat, value))
                     {
                         SelectedDateFormat = (AC.CalendarDatePickerFormat?)value;
                         NativeControl.SelectedDateFormat = SelectedDateFormat ?? (AC.CalendarDatePickerFormat)AC.CalendarDatePicker.SelectedDateFormatProperty.GetDefaultValue(AC.CalendarDatePicker.SelectedDateFormatProperty.OwnerType);
                     }
                     break;
                 case nameof(Text):
-                    if (!Equals(Text, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Text, value))
                     {
                         Text = (string)value;
                         NativeControl.Text = Text;
                     }
                     break;
                 case nameof(UseFloatingWatermark):
-                    if (!Equals(UseFloatingWatermark, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(UseFloatingWatermark, value))
                     {
                         UseFloatingWatermark = (bool?)value;
                         NativeControl.UseFloatingWatermark = UseFloatingWatermark ?? (bool)AC.CalendarDatePicker.UseFloatingWatermarkProperty.GetDefaultValue(AC.CalendarDatePicker.UseFloatingWatermarkProperty.OwnerType);
                     }
                     break;
                 case nameof(VerticalContentAlignment):
-                    if (!Equals(VerticalContentAlignment, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(VerticalContentAlignment, value))
                     {
                         VerticalContentAlignment = (global::Avalonia.Layout.VerticalAlignment?)value;
                         NativeControl.VerticalContentAlignment = VerticalContentAlignment ?? (global::Avalonia.Layout.VerticalAlignment)AC.CalendarDatePicker.VerticalContentAlignmentProperty.GetDefaultValue(AC.CalendarDatePicker.VerticalContentAlignmentProperty.OwnerType);
                     }
                     break;
                 case nameof(Watermark):
-                    if (!Equals(Watermark, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Watermark, value))
                     {
                         Watermark = (string)value;
                         NativeControl.Watermark = Watermark;
@@ -249,6 +249,9 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         void NativeControlSelectedDateChanged(object sender, AC.SelectionChangedEventArgs e)
                         {
                             var value = NativeControl.SelectedDate;
+                            // The control echoes values the component set itself (from a parameter): not a change.
+                            if (global::BlazorBindings.AvaloniaBindings.ParameterEquality.IsBindEcho(SelectedDate, value, "CalendarDatePicker.SelectedDate"))
+                                return;
                             SelectedDate = value;
                             InvokeEventCallback(SelectedDateChanged, value);
                         }

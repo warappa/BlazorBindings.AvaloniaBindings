@@ -1,0 +1,8 @@
+@* Two native children and no control of its own: a keyed component the adapter moves as a group. *@
+<TextBlock Text="@($"{Id}a")" />
+<TextBlock Text="@($"{Id}b")" />
+
+@code
+{
+    [Parameter] public int Id { get; set; }
+}

@@ -12,6 +12,7 @@
 		<!-- The app's own controls (Controls/) get Blazor wrappers (Properties/BlazorWrappers.cs) that .razor files of
 		     this same project use: generate them before the compilation. -->
 		<BlazorBindingsWrappersBeforeCompile>true</BlazorBindingsWrappersBeforeCompile>
+        <LangVersion>latest</LangVersion>
 	</PropertyGroup>
 
 	<ItemGroup>

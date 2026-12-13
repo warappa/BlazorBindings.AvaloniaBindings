@@ -101,13 +101,13 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 switch (parameterValue.Name)
                 {
                     case nameof(TextBinding):
-                        if (!Equals(TextBinding, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(TextBinding, value))
                         {
                             TextBinding = (global::Avalonia.Data.IBinding)value;
                         }
                         break;
                     case nameof(Text):
-                        if (!Equals(Text, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Text, value))
                         {
                             Text = (string)value;
                         }

@@ -42,7 +42,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(GroupName):
-                    if (!Equals(GroupName, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(GroupName, value))
                     {
                         GroupName = (string)value;
                         NativeControl.GroupName = GroupName;

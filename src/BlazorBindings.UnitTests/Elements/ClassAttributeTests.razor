@@ -1,0 +1,78 @@
+﻿@inherits ElementTestBase
+
+@code
+{
+    private string _classes = "a b";
+    private int _counter;
+
+    [AvaloniaTest]
+    public async Task ClassAttribute_SetsClasses()
+    {
+        var border = await Render<AC.Border>(@<Border class="a b" />);
+
+        Assert.That(border.Classes, Is.EquivalentTo(new[] { "a", "b" }));
+    }
+
+    // Regression: a parent re-render re-applied an unchanged class with Classes.Replace, which removed and re-added
+    // every class; styles dropped out for a moment and Background transitions animated through it (visible flash).
+    [AvaloniaTest]
+    public async Task UnchangedClass_OnParentRerender_DoesNotTouchClasses()
+    {
+        var border = await Render<AC.Border>(@<Border class="a b" Tag="@_counter" />);
+        var changes = 0;
+        border.Classes.CollectionChanged += (_, _) => changes++;
+
+        _counter++;
+        StateHasChanged();
+
+        Assert.That(border.Tag, Is.EqualTo(1), "the parent did re-render");
+        Assert.That(changes, Is.Zero);
+        Assert.That(border.Classes, Is.EquivalentTo(new[] { "a", "b" }));
+    }
+
+    [AvaloniaTest]
+    public async Task ClassAddedByCode_IsKeptWhileTheAttributeIsUnchanged()
+    {
+        // Like any other parameter, an unchanged class attribute is not applied again (as in XAML, where Classes is set
+        // once): a class the app adds in code stays until the attribute itself changes.
+        var border = await Render<AC.Border>(@<Border class="@_classes" Tag="@_counter" />);
+        border.Classes.Add("added");
+
+        _counter++;
+        StateHasChanged();
+
+        Assert.That(border.Classes, Is.EquivalentTo(new[] { "a", "b", "added" }));
+
+        _classes = "b c";
+        StateHasChanged();
+
+        Assert.That(border.Classes, Is.EquivalentTo(new[] { "b", "c" }));
+    }
+
+    [AvaloniaTest]
+    public async Task ChangedClass_KeepsTheSharedClassThroughout()
+    {
+        var border = await Render<AC.Border>(@<Border class="@_classes" />);
+        var lostShared = false;
+        border.Classes.CollectionChanged += (_, _) => lostShared |= !border.Classes.Contains("a");
+
+        _classes = "a c";
+        StateHasChanged();
+
+        Assert.That(border.Classes, Is.EquivalentTo(new[] { "a", "c" }));
+        Assert.That(lostShared, Is.False, "class 'a' must never be removed while switching b -> c");
+    }
+
+    [AvaloniaTest]
+    public async Task ClassAttribute_LeavesPseudoClassesAlone()
+    {
+        var button = await Render<AC.Button>(@<Button class="@_classes" IsEnabled="false" />);
+        Assert.That(button.Classes, Does.Contain(":disabled"));
+
+        _classes = "c";
+        StateHasChanged();
+
+        Assert.That(button.Classes.Where(c => !c.StartsWith(':')), Is.EquivalentTo(new[] { "c" }));
+        Assert.That(button.Classes, Does.Contain(":disabled"));
+    }
+}

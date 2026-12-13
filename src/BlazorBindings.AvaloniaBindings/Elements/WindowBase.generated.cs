@@ -44,7 +44,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(Topmost):
-                    if (!Equals(Topmost, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Topmost, value))
                     {
                         Topmost = (bool?)value;
                         NativeControl.Topmost = Topmost ?? (bool)AC.WindowBase.TopmostProperty.GetDefaultValue(AC.WindowBase.TopmostProperty.OwnerType);

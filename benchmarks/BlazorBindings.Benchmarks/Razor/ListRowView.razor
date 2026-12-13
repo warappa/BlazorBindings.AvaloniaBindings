@@ -1,0 +1,10 @@
+<Grid ColumnDefinitions="60,*,80">
+    <TextBlock Text="@Row.Id.ToString()" />
+    <TextBlock Grid.Column="1" Text="@Row.Name" />
+    <TextBlock Grid.Column="2" Text="@Row.Value" />
+</Grid>
+
+@code
+{
+    [Parameter, EditorRequired] public ListRow Row { get; set; } = null!;
+}

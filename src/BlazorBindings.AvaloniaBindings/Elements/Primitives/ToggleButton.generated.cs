@@ -49,14 +49,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
             switch (name)
             {
                 case nameof(IsChecked):
-                    if (!Equals(IsChecked, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsChecked, value))
                     {
                         IsChecked = (Nullable<bool>)value;
                         NativeControl.IsChecked = IsChecked;
                     }
                     break;
                 case nameof(IsThreeState):
-                    if (!Equals(IsThreeState, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsThreeState, value))
                     {
                         IsThreeState = (bool?)value;
                         NativeControl.IsThreeState = IsThreeState ?? (bool)ACP.ToggleButton.IsThreeStateProperty.GetDefaultValue(ACP.ToggleButton.IsThreeStateProperty.OwnerType);
@@ -68,6 +68,9 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
                         void NativeControlIsCheckedChanged(object sender, global::Avalonia.Interactivity.RoutedEventArgs e)
                         {
                             var value = NativeControl.IsChecked;
+                            // The control echoes values the component set itself (from a parameter): not a change.
+                            if (global::BlazorBindings.AvaloniaBindings.ParameterEquality.IsBindEcho(IsChecked, value, "ToggleButton.IsChecked"))
+                                return;
                             IsChecked = value;
                             InvokeEventCallback(IsCheckedChanged, value);
                         }

@@ -1,0 +1,132 @@
+@inherits ElementTestBase
+@implements IDisposable
+
+@using System.Diagnostics.Metrics
+@using BlazorBindings.Core.Diagnostics
+@using BlazorBindings.UnitTests.Components.Hosted
+
+@*
+    The test project turns the metrics on (RuntimeHostConfigurationOption in the project file). That they are free
+    when off is checked by the trimming smoke test and the benchmark (benchmarks/README.md), not here: the switch is
+    read once per process.
+*@
+
+@code
+{
+    private readonly MeterListener _listener = new();
+    private readonly List<(string Instrument, double Value, string? Trigger, string? Property)> _measurements = new();
+
+    [SetUp]
+    public void StartListening()
+    {
+        _listener.InstrumentPublished = (instrument, listener) =>
+        {
+            if (instrument.Meter.Name == BlazorBindingsMetrics.MeterName)
+                listener.EnableMeasurementEvents(instrument);
+        };
+        _listener.SetMeasurementEventCallback<double>(Record);
+        _listener.SetMeasurementEventCallback<int>((i, v, t, s) => Record(i, v, t, s));
+        _listener.SetMeasurementEventCallback<long>((i, v, t, s) => Record(i, v, t, s));
+        _listener.Start();
+    }
+
+    public void Dispose() => _listener.Dispose();
+
+    private void Record(Instrument instrument, double value, ReadOnlySpan<KeyValuePair<string, object?>> tags, object? state)
+    {
+        string? trigger = null;
+        string? property = null;
+        foreach (var tag in tags)
+        {
+            if (tag.Key == "trigger")
+                trigger = tag.Value as string;
+            else if (tag.Key == "property")
+                property = tag.Value as string;
+        }
+
+        _measurements.Add((instrument.Name, value, trigger, property));
+    }
+
+    private int Count(string instrument, string? trigger = null) =>
+        _measurements.Count(m => m.Instrument == instrument && (trigger is null || m.Trigger == trigger));
+
+    [AvaloniaTest]
+    public void MetricsAreSupportedInTheTestProject()
+    {
+        Assert.That(BlazorBindingsMetrics.IsSupported, Is.True);
+    }
+
+    [AvaloniaTest]
+    public async Task RenderBatchRecordsDurationAndEdits()
+    {
+        await Render<AC.StackPanel>(@<StackPanel><TextBlock Text="a" /></StackPanel>);
+
+        Assert.That(Count("blazorbindings.apply_batch.duration"), Is.GreaterThan(0));
+        Assert.That(_measurements.Where(m => m.Instrument == "blazorbindings.apply_batch.edits").Sum(m => m.Value), Is.GreaterThan(0));
+    }
+
+    [AvaloniaTest]
+    public async Task DataContextRenderRequestsAreCountedByTrigger()
+    {
+        var viewModel = new TestViewModel("a");
+        var panel = await Render<AC.StackPanel>(@<RenderCountingView DataContext="viewModel" />);
+        _measurements.Clear();
+
+        viewModel.Title = "b";
+        Assert.That(Count("blazorbindings.data_context.render_requests", "property_changed"), Is.EqualTo(1));
+
+        // The handler changes the view model: one render after the handler, the PropertyChanged one is suppressed.
+        ((AC.Button)panel.Children[2]).ClickTrigger();
+        Assert.That(Count("blazorbindings.data_context.render_requests", "event"), Is.EqualTo(1));
+        Assert.That(Count("blazorbindings.data_context.render_requests", "property_changed"), Is.EqualTo(1));
+        Assert.That(Count("blazorbindings.data_context.suppressed_renders"), Is.EqualTo(1));
+    }
+
+    [AvaloniaTest]
+    public async Task BindingEchoesAreCountedNotPassedOn()
+    {
+        var text = "a";
+        var callbacks = 0;
+        var textBox = await Render<AC.TextBox>(@<TextBox Text="@text" TextChanged="@(v => { callbacks++; text = v; })" />);
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+        _measurements.Clear();
+
+        // A new parameter value: the TextBox reports it back (TextChanged), which is an echo, not a user change.
+        text = "b";
+        StateHasChanged();
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+
+        Assert.That(textBox.Text, Is.EqualTo("b"));
+        Assert.That(callbacks, Is.EqualTo(0));
+        Assert.That(_measurements.Count(m => m.Instrument == "blazorbindings.bind.dropped_echoes" && m.Property == "TextBox.Text"), Is.EqualTo(1));
+
+        // A change by the user is passed on and not counted.
+        _measurements.Clear();
+        textBox.Text = "c";
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+
+        Assert.That(callbacks, Is.EqualTo(1));
+        Assert.That(text, Is.EqualTo("c"));
+        Assert.That(_measurements.Count(m => m.Instrument == "blazorbindings.bind.dropped_echoes"), Is.EqualTo(0));
+    }
+
+    [AvaloniaTest]
+    public async Task LiveComponentsFollowCreationAndDisposal()
+    {
+        var show = true;
+        await Render<AC.StackPanel>(@<StackPanel>@if (show) { <TextBlock Text="a" /><TextBlock Text="b" /> }</StackPanel>);
+        var withChildren = LiveComponents();
+
+        show = false;
+        StateHasChanged();
+
+        Assert.That(withChildren - LiveComponents(), Is.EqualTo(2));
+    }
+
+    private long LiveComponents()
+    {
+        _measurements.Clear();
+        _listener.RecordObservableInstruments();
+        return (long)_measurements.Single(m => m.Instrument == "blazorbindings.components.live").Value;
+    }
+}

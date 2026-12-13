@@ -2,6 +2,7 @@
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Interactivity;
 using Avalonia.LogicalTree;
+using Avalonia.Media;
 using Avalonia.VisualTree;
 using Avalonia.Threading;
 using BlazorBindings.AvaloniaBindings;
@@ -56,6 +57,17 @@ internal static class SmokeTests
 
         var docked = Find<TextBlock>(root, "docked");
         Check(docked is not null && DockPanel.GetDock(docked) == Dock.Right, "attached property attribute converts a string to an enum");
+
+        // Parsed by Avalonia at runtime: a named color, for one, is looked up in Avalonia's KnownColors.
+        var stringForms = Find<Grid>(root, "string-forms");
+        var background = (stringForms?.Background as ISolidColorBrush)?.Color;
+        Check(stringForms is not null
+            && stringForms.Margin == new Avalonia.Thickness(8, 4)
+            && background == Colors.CornflowerBlue
+            && stringForms.ColumnDefinitions.Count == 3
+            && stringForms.RenderTransform is not null
+            && stringForms.Cursor is not null,
+            $"string forms of value parameters are parsed (background: {background?.ToString() ?? "nothing"})");
 
         var textBox = root.GetLogicalDescendants().OfType<TextBox>().Single();
         Check(textBox.Text == "initial", "@bind-Text writes to the control");

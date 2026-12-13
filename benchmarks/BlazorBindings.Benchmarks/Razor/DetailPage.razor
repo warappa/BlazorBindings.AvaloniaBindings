@@ -1,0 +1,9 @@
+@* Pushed through INavigation (push/pop action and leak check). On Avalonia 11 a page is any control. *@
+<ContentControl Tag="@("detail-page")">
+    <DetailContent />
+</ContentControl>
+
+@code
+{
+    protected override void OnInitialized() => LeakTracker.Track("razor.detail_page.component", this);
+}

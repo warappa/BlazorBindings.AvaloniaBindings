@@ -50,21 +50,21 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(HorizontalSpacing):
-                    if (!Equals(HorizontalSpacing, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HorizontalSpacing, value))
                     {
                         HorizontalSpacing = (double?)value;
                         NativeControl.HorizontalSpacing = HorizontalSpacing ?? (double)AC.DockPanel.HorizontalSpacingProperty.GetDefaultValue(AC.DockPanel.HorizontalSpacingProperty.OwnerType);
                     }
                     break;
                 case nameof(LastChildFill):
-                    if (!Equals(LastChildFill, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(LastChildFill, value))
                     {
                         LastChildFill = (bool?)value;
                         NativeControl.LastChildFill = LastChildFill ?? (bool)AC.DockPanel.LastChildFillProperty.GetDefaultValue(AC.DockPanel.LastChildFillProperty.OwnerType);
                     }
                     break;
                 case nameof(VerticalSpacing):
-                    if (!Equals(VerticalSpacing, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(VerticalSpacing, value))
                     {
                         VerticalSpacing = (double?)value;
                         NativeControl.VerticalSpacing = VerticalSpacing ?? (double)AC.DockPanel.VerticalSpacingProperty.GetDefaultValue(AC.DockPanel.VerticalSpacingProperty.OwnerType);

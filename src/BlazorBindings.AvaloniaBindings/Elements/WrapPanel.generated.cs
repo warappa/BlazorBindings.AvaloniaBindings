@@ -62,42 +62,42 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(ItemHeight):
-                    if (!Equals(ItemHeight, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ItemHeight, value))
                     {
                         ItemHeight = (double?)value;
                         NativeControl.ItemHeight = ItemHeight ?? (double)AC.WrapPanel.ItemHeightProperty.GetDefaultValue(AC.WrapPanel.ItemHeightProperty.OwnerType);
                     }
                     break;
                 case nameof(ItemsAlignment):
-                    if (!Equals(ItemsAlignment, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ItemsAlignment, value))
                     {
                         ItemsAlignment = (AC.WrapPanelItemsAlignment?)value;
                         NativeControl.ItemsAlignment = ItemsAlignment ?? (AC.WrapPanelItemsAlignment)AC.WrapPanel.ItemsAlignmentProperty.GetDefaultValue(AC.WrapPanel.ItemsAlignmentProperty.OwnerType);
                     }
                     break;
                 case nameof(ItemSpacing):
-                    if (!Equals(ItemSpacing, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ItemSpacing, value))
                     {
                         ItemSpacing = (double?)value;
                         NativeControl.ItemSpacing = ItemSpacing ?? (double)AC.WrapPanel.ItemSpacingProperty.GetDefaultValue(AC.WrapPanel.ItemSpacingProperty.OwnerType);
                     }
                     break;
                 case nameof(ItemWidth):
-                    if (!Equals(ItemWidth, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ItemWidth, value))
                     {
                         ItemWidth = (double?)value;
                         NativeControl.ItemWidth = ItemWidth ?? (double)AC.WrapPanel.ItemWidthProperty.GetDefaultValue(AC.WrapPanel.ItemWidthProperty.OwnerType);
                     }
                     break;
                 case nameof(LineSpacing):
-                    if (!Equals(LineSpacing, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(LineSpacing, value))
                     {
                         LineSpacing = (double?)value;
                         NativeControl.LineSpacing = LineSpacing ?? (double)AC.WrapPanel.LineSpacingProperty.GetDefaultValue(AC.WrapPanel.LineSpacingProperty.OwnerType);
                     }
                     break;
                 case nameof(Orientation):
-                    if (!Equals(Orientation, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Orientation, value))
                     {
                         Orientation = (global::Avalonia.Layout.Orientation?)value;
                         NativeControl.Orientation = Orientation ?? (global::Avalonia.Layout.Orientation)AC.WrapPanel.OrientationProperty.GetDefaultValue(AC.WrapPanel.OrientationProperty.OwnerType);

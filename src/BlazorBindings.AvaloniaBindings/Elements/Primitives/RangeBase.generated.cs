@@ -59,35 +59,35 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
             switch (name)
             {
                 case nameof(LargeChange):
-                    if (!Equals(LargeChange, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(LargeChange, value))
                     {
                         LargeChange = (double?)value;
                         NativeControl.LargeChange = LargeChange ?? (double)ACP.RangeBase.LargeChangeProperty.GetDefaultValue(ACP.RangeBase.LargeChangeProperty.OwnerType);
                     }
                     break;
                 case nameof(Maximum):
-                    if (!Equals(Maximum, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Maximum, value))
                     {
                         Maximum = (double?)value;
                         NativeControl.Maximum = Maximum ?? (double)ACP.RangeBase.MaximumProperty.GetDefaultValue(ACP.RangeBase.MaximumProperty.OwnerType);
                     }
                     break;
                 case nameof(Minimum):
-                    if (!Equals(Minimum, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Minimum, value))
                     {
                         Minimum = (double?)value;
                         NativeControl.Minimum = Minimum ?? (double)ACP.RangeBase.MinimumProperty.GetDefaultValue(ACP.RangeBase.MinimumProperty.OwnerType);
                     }
                     break;
                 case nameof(SmallChange):
-                    if (!Equals(SmallChange, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SmallChange, value))
                     {
                         SmallChange = (double?)value;
                         NativeControl.SmallChange = SmallChange ?? (double)ACP.RangeBase.SmallChangeProperty.GetDefaultValue(ACP.RangeBase.SmallChangeProperty.OwnerType);
                     }
                     break;
                 case nameof(Value):
-                    if (!Equals(Value, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Value, value))
                     {
                         Value = (double?)value;
                         NativeControl.Value = Value ?? (double)ACP.RangeBase.ValueProperty.GetDefaultValue(ACP.RangeBase.ValueProperty.OwnerType);
@@ -99,6 +99,9 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
                         void NativeControlValueChanged(object sender, ACP.RangeBaseValueChangedEventArgs e)
                         {
                             var value = NativeControl.Value is double item ? item : default(double?);
+                            // The control echoes values the component set itself (from a parameter): not a change.
+                            if (global::BlazorBindings.AvaloniaBindings.ParameterEquality.IsBindEcho(Value, value, "RangeBase.Value"))
+                                return;
                             Value = value;
                             InvokeEventCallback(ValueChanged, value);
                         }

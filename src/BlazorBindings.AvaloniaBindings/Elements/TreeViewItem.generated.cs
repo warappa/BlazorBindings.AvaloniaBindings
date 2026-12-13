@@ -48,14 +48,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(IsExpanded):
-                    if (!Equals(IsExpanded, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsExpanded, value))
                     {
                         IsExpanded = (bool?)value;
                         NativeControl.IsExpanded = IsExpanded ?? (bool)AC.TreeViewItem.IsExpandedProperty.GetDefaultValue(AC.TreeViewItem.IsExpandedProperty.OwnerType);
                     }
                     break;
                 case nameof(IsSelected):
-                    if (!Equals(IsSelected, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsSelected, value))
                     {
                         IsSelected = (bool?)value;
                         NativeControl.IsSelected = IsSelected ?? (bool)AC.TreeViewItem.IsSelectedProperty.GetDefaultValue(AC.TreeViewItem.IsSelectedProperty.OwnerType);
@@ -67,6 +67,9 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         void NativeControlExpanded(object sender, global::Avalonia.Interactivity.RoutedEventArgs e)
                         {
                             var value = NativeControl.IsExpanded is bool item ? item : default(bool?);
+                            // The control echoes values the component set itself (from a parameter): not a change.
+                            if (global::BlazorBindings.AvaloniaBindings.ParameterEquality.IsBindEcho(IsExpanded, value, "TreeViewItem.IsExpanded"))
+                                return;
                             IsExpanded = value;
                             InvokeEventCallback(IsExpandedChanged, value);
                         }
