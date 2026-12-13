@@ -261,7 +261,12 @@ details[open] > summary { margin-bottom: 8px; }
     if (unit === "B/trip") return `${(value / 1024).toFixed(1)} KB`;
     return Math.abs(value) >= 10000 ? `${+(value / 1000).toFixed(1)}k` : `${+value.toFixed(2)}`;
   }
-  const percent = (a, b) => (a === 0 || a === null || a === undefined || Number.isNaN(a)) ? "" : `${((b - a) / Math.abs(a) * 100).toFixed(1)} %`;
+  /** Relative change with its sign: "+22.1 %" up, "-50.0 %" down, "0.0 %" unchanged (by the number, not the verdict). */
+  function percent(a, b) {
+    if (a === 0 || a === null || a === undefined || Number.isNaN(a)) return "";
+    const text = ((b - a) / Math.abs(a) * 100).toFixed(1);
+    return `${Number(text) > 0 ? "+" : ""}${Number(text) === 0 ? "0.0" : text} %`;
+  }
   const shortCommit = commit => (commit || "").slice(0, 8);
   const shortDate = iso => (iso || "").slice(0, 16).replace("T", " ");
   function runLabel(run) {
@@ -796,7 +801,7 @@ details[open] > summary { margin-bottom: 8px; }
       { title: "Metric", value: r => r.name, render: r => el("span", { class: "mono" }, r.name) },
       { title: "A", num: true, value: r => r.a, render: r => format(r.a, r.unit) },
       { title: "B", num: true, value: r => r.b, render: r => format(r.b, r.unit) },
-      { title: "Change", num: true, value: r => Math.abs(r.change), render: r => `${r.change > 0 ? "+" : ""}${(r.change * 100).toFixed(1)} %` },
+      { title: "Change", num: true, value: r => Math.abs(r.change), render: r => percent(r.a, r.b) },
     ], rows, 3, true),
       el("p", { class: "note" }, "Medians and their change, largest first; not a verdict. The gate judges a run against the committed baseline (Overview); for time between two commits use benchmarks/gate.sh --ab.")));
   }
