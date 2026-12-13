@@ -114,7 +114,14 @@ input[type="search"] { min-width: 260px; }
 .grid.multiples { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); }
 .grid.multiples .card { margin: 0; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 12px 0; }
-.tile { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+.tile {
+  font: inherit; color: var(--text-primary); background: var(--surface-1); text-align: left; cursor: pointer;
+  border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px;
+}
+.tile:hover { background: var(--hover); }
+.tile[aria-pressed="true"] { border-color: var(--text-secondary); box-shadow: inset 0 0 0 1px var(--text-secondary); }
+.tile[aria-pressed="false"] { opacity: 0.45; }
+.tile .check { float: right; color: var(--text-secondary); font-size: 16px; line-height: 1; }
 .tile .value { font-size: 26px; font-weight: 600; }
 .tile .label { color: var(--text-secondary); display: flex; gap: 6px; align-items: center; }
 dl.env { display: grid; grid-template-columns: max-content 1fr; gap: 2px 16px; margin: 8px 0 0; }
@@ -192,7 +199,7 @@ details[open] > summary { margin-bottom: 8px; }
   const VARIANT_COLORS = { razor: "--series-1", xaml: "--series-2" };
   const VERDICT_TEXT = { worse: "worse", better: "better", same: "same", noise: "noise", skipped: "not judged (other machine)", new: "new", missing: "not run" };
 
-  const state = { tab: "overview", runId: null, compareA: null, compareB: null, historyFilter: "ratio.time", overviewAll: false, compareFilter: "", compareGatedOnly: true };
+  const state = { tab: "overview", runId: null, compareA: null, compareB: null, historyFilter: "ratio.time", verdictGroups: new Set(["worse", "better", "same", "notJudged"]), compareFilter: "", compareGatedOnly: true };
 
   // ---------- helpers ----------
   function el(tag, attrs, ...children) {
@@ -566,18 +573,16 @@ details[open] > summary { margin-bottom: 8px; }
       const counts = {};
       for (const j of run.vsBaseline) counts[j.verdict] = (counts[j.verdict] || 0) + 1;
       const notJudged = (counts.noise || 0) + (counts.skipped || 0) + (counts.new || 0) + (counts.missing || 0);
-      verdictCard.appendChild(el("div", { class: "tiles" },
-        tile(counts.worse || 0, "worse", "worse"),
-        tile(counts.better || 0, "better", "better"),
-        tile(counts.same || 0, "same", "same"),
-        tile(notJudged, "not judged", "noise")));
-      const toggle = el("input", { type: "checkbox", checked: state.overviewAll, "data-focus-key": "overview-all" });
-      toggle.addEventListener("change", () => { state.overviewAll = toggle.checked; renderMain(); });
-      verdictCard.appendChild(el("label", { class: "secondary" }, toggle, " show unchanged metrics too"));
-      const rows = run.vsBaseline.filter(j => state.overviewAll || !["same", "noise"].includes(j.verdict));
+      // The tiles are filters of the table (several at once; all on by default).
+      verdictCard.appendChild(el("div", { class: "tiles", role: "group", "aria-label": "Show verdicts" },
+        tile(counts.worse || 0, "worse", "worse", "worse"),
+        tile(counts.better || 0, "better", "better", "better"),
+        tile(counts.same || 0, "same", "same", "same"),
+        tile(notJudged, "not judged", "noise", "notJudged")));
+      const rows = run.vsBaseline.filter(j => state.verdictGroups.has(verdictGroup(j.verdict)));
       const order = { worse: 0, better: 1, new: 2, skipped: 3, missing: 4, noise: 5, same: 6 };
       if (rows.length === 0) {
-        verdictCard.appendChild(el("p", { class: "note" }, "No changes: every gated metric is the same as in the baseline."));
+        verdictCard.appendChild(el("p", { class: "note" }, state.verdictGroups.size === 0 ? "No verdict selected: click a tile above." : "No metric with the selected verdicts."));
       } else {
         verdictCard.appendChild(sortableTable([
           { title: "Verdict", value: j => -order[j.verdict], render: j => verdictBadge(j.verdict) },
@@ -601,8 +606,18 @@ details[open] > summary { margin-bottom: 8px; }
   // Worse red, better green, everything else in the normal text color (the verdict column says which).
   const verdictClass = j => j.verdict === "worse" || j.verdict === "better" ? j.verdict : null;
 
-  function tile(value, label, verdict) {
-    return el("div", { class: "tile" }, el("div", { class: "value" }, String(value)),
+  const verdictGroup = verdict => verdict === "worse" || verdict === "better" || verdict === "same" ? verdict : "notJudged";
+
+  /** A verdict tile that toggles its group in the table's filter. */
+  function tile(value, label, verdict, group) {
+    const on = state.verdictGroups.has(group);
+    return el("button", {
+      class: "tile", type: "button", "aria-pressed": on ? "true" : "false", "data-focus-key": `tile-${group}`,
+      title: on ? `Hide "${label}" in the table` : `Show "${label}" in the table`,
+      onclick: () => { if (on) state.verdictGroups.delete(group); else state.verdictGroups.add(group); renderMain(); },
+    },
+      el("span", { class: "check", "aria-hidden": "true" }, on ? "✓" : ""),
+      el("div", { class: "value" }, String(value)),
       el("div", { class: "label" }, el("span", { class: `verdict ${verdict}` }, el("span", { class: "dot", "aria-hidden": "true" })), label));
   }
 
