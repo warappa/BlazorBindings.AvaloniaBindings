@@ -56,7 +56,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         {
                             var value = NativeControl.IsChecked is bool item ? item : default(bool?);
                             // The control echoes values the component set itself (from a parameter): not a change.
-                            if (global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsChecked, value))
+                            if (global::BlazorBindings.AvaloniaBindings.ParameterEquality.IsBindEcho(IsChecked, value, "ToggleSplitButton.IsChecked"))
                                 return;
                             IsChecked = value;
                             InvokeEventCallback(IsCheckedChanged, value);

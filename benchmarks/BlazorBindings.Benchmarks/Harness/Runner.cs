@@ -179,6 +179,8 @@ public static class Runner
             Add(counts, "count.theme_variant_changes", probe.ThemeVariantChanges);
             Add(counts, "count.components_rendered", sample.Counters.GetValueOrDefault("aspnetcore.components.render_diff.size"));
             Add(counts, "count.edits", sample.Counters.GetValueOrDefault("blazorbindings.apply_batch.edits"));
+            // Not judged: fewer can be worse (echo filtering broken: then render requests and property changes rise).
+            Add(counts, "count.dropped_echoes", sample.Counters.GetValueOrDefault("blazorbindings.bind.dropped_echoes"));
             foreach (var trigger in new[] { "property_changed", "event", "async_event" })
                 Add(counts, $"count.render_requests.{trigger}", sample.Counters.GetValueOrDefault($"blazorbindings.data_context.render_requests.{trigger}"));
             foreach (var activity in new[] { "AttachingStyle", "EvaluatingStyle", "FindingResource" })
@@ -189,7 +191,7 @@ public static class Runner
         foreach (var (name, values) in counts)
         {
             if (values.Any(v => v != 0))
-                result.Metrics.Add(new($"{prefix}/{name}", "{count}", name == "count.visuals" ? Gate.None : gate, values.ToArray()));
+                result.Metrics.Add(new($"{prefix}/{name}", "{count}", name is "count.visuals" or "count.dropped_echoes" ? Gate.None : gate, values.ToArray()));
         }
 
         if (last is not null)

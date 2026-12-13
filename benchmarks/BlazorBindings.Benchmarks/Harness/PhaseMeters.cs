@@ -33,6 +33,7 @@ public sealed class PhaseMeters : IDisposable
         "blazorbindings.apply_batch.edits",
         "blazorbindings.data_context.render_requests",
         "blazorbindings.data_context.suppressed_renders",
+        "blazorbindings.bind.dropped_echoes",
     ];
 
     private readonly MeterListener _listener = new();

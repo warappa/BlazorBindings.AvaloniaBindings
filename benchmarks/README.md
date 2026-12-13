@@ -102,7 +102,7 @@ significance); anything else is the same, noise or better.
 |---|---|---|
 | ratio | `<action>/ratio.time` (Razor/XAML, paired samples of the same run) | more than 5 %, more than 0.02, and Welch's t above 2; only on the baseline's machine |
 | bytes | `<action>/razor/alloc` | more than 3 % and 4 KB |
-| count | `<action>/razor/count.*` (property changes, components, edits, render requests, style activities) | more than 1 % and more than 1 |
+| count | `<action>/razor/count.*` (property changes, components, edits, render requests, style activities; not visuals and dropped binding echoes, shown only) | more than 1 % and more than 1 |
 | zero | `leak/razor/alive.*`, `leak/razor/drift.*` | not 0, whatever the baseline says |
 | slope | `leak/razor/slope` | more than 8 KB per trip |
 | heap | `leak/razor/steady_heap` | more than 5 % and 512 KB |

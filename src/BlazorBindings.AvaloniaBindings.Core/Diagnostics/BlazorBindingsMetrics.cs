@@ -52,6 +52,13 @@ internal static class BlazorBindingsMetrics
     public static readonly Counter<long>? DataContextSuppressedRenders = s_meter?.CreateCounter<long>(
         "blazorbindings.data_context.suppressed_renders", "{render}", "PropertyChanged notifications covered by the render after the running event handler.");
 
+    /// <summary>
+    /// Two-way binding notifications of a native control that reported the value the component had applied itself
+    /// (an echo of a parameter), dropped instead of calling the app's change callback. Tagged with the property.
+    /// </summary>
+    public static readonly Counter<long>? BindDroppedEchoes = s_meter?.CreateCounter<long>(
+        "blazorbindings.bind.dropped_echoes", "{notification}", "Two-way binding notifications that only echoed the value the component applied, tagged with the property (Component.Property).");
+
     // A field, not a static constructor: keeps the class beforefieldinit, so optimized code reads IsSupported as a constant.
     private static readonly ObservableUpDownCounter<long>? s_liveComponentsCounter = s_meter?.CreateObservableUpDownCounter(
         "blazorbindings.components.live", () => Interlocked.Read(ref s_liveComponents), "{component}",

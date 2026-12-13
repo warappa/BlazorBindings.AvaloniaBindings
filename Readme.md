@@ -225,6 +225,7 @@ When they are off, they cost nothing: trimmed and Native AOT apps don't contain 
 | `blazorbindings.apply_batch.edits` | {edit} | Render tree edits in one batch |
 | `blazorbindings.data_context.render_requests` | {render} | Renders a `DataContextComponent` requested; tag `trigger`: `property_changed`, `event`, `async_event` |
 | `blazorbindings.data_context.suppressed_renders` | {render} | PropertyChanged notifications covered by the render after the running event handler |
+| `blazorbindings.bind.dropped_echoes` | {notification} | Two-way binding notifications that only reported back the value the component had applied (not passed to the `...Changed` callback); tag `property`: `Component.Property` of the declaring wrapper, e.g. `TextBox.Text` |
 | `blazorbindings.components.live` | {component} | Components created and not yet disposed (counted while metrics are on) |
 
 Blazor's own metrics complement these. Register them with `services.AddComponentsMetrics()` (namespace `Microsoft.AspNetCore.Components.Infrastructure`) in `UseAvaloniaBlazorBindings(services => ...)`. Its meter `Microsoft.AspNetCore.Components.Lifecycle` has `aspnetcore.components.render_diff.duration` (rendering, diffing, and applying a batch) and `aspnetcore.components.update_parameters.duration`. Avalonia reports layout and render times on `Avalonia.Diagnostic.Meter` when the switch `Avalonia.Diagnostics.Diagnostic.IsEnabled` is on.

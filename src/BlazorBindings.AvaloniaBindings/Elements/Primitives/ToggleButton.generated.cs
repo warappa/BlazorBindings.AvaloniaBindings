@@ -69,7 +69,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
                         {
                             var value = NativeControl.IsChecked;
                             // The control echoes values the component set itself (from a parameter): not a change.
-                            if (global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsChecked, value))
+                            if (global::BlazorBindings.AvaloniaBindings.ParameterEquality.IsBindEcho(IsChecked, value, "ToggleButton.IsChecked"))
                                 return;
                             IsChecked = value;
                             InvokeEventCallback(IsCheckedChanged, value);
