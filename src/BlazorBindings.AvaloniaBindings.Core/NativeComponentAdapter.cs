@@ -23,7 +23,16 @@ internal sealed class NativeComponentAdapter : IDisposable
     /// <summary>
     /// Used for debugging purposes.
     /// </summary>
-    public string? Name { get; internal set; }
+    /// <remarks>Built when read, not for every adapter: building a tree creates one adapter per component.</remarks>
+    public string? Name
+    {
+        get => _name ??= _componentType is not null ? $"For: '{_componentType.FullName}'" : _nameWithoutComponent;
+        internal set => _name = value;
+    }
+
+    private string? _name;
+    private Type? _componentType;
+    private string? _nameWithoutComponent;
 
     // Core is renderer-agnostic, so it only knows the native element as object. ToString() keeps this
     // debugger-only helper free of reflection/'dynamic' (trim- and NativeAOT-safe).
@@ -479,16 +488,16 @@ internal sealed class NativeComponentAdapter : IDisposable
 
     private NativeComponentAdapter AddChildAdapter(int siblingIndex, RenderTreeFrame frame)
     {
-        var name = frame.FrameType is RenderTreeFrameType.Component
-            ? $"For: '{frame.Component.GetType().FullName}'"
-            : $"{frame.FrameType}, sib#={siblingIndex}";
-
         var childAdapter = new NativeComponentAdapter(Renderer, PhysicalTarget)
         {
             Parent = this,
-            Name = name,
             DeepLevel = DeepLevel + 1
         };
+
+        if (frame.FrameType is RenderTreeFrameType.Component)
+            childAdapter._componentType = frame.Component.GetType();
+        else
+            childAdapter._nameWithoutComponent = $"{frame.FrameType}, sib#={siblingIndex}";
 
         if (frame.FrameType is RenderTreeFrameType.Component)
         {

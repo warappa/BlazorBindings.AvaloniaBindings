@@ -1,4 +1,4 @@
-# Rendering performance: where Razor views spend time compared with XAML (2026-12)
+﻿# Rendering performance: where Razor views spend time compared with XAML (2026-12)
 
 Findings from porting a real app (26 screens, a large start page of about 860 lines of
 markup) from Avalonia XAML to this library, then measuring and profiling both versions. Informative
@@ -154,6 +154,73 @@ Verified by decompiling `Microsoft.AspNetCore.Components` 11.0.0 (`ChangeDetecti
 - Color names in string forms (`Background="CornflowerBlue"`) resolve in trimmed and AOT binaries
   (smoke check added).
 
+## Navigation back to the board (2026-12-13)
+
+Question: where does the gap to XAML on "back to the board" go (the app's start page: about 1,400 visuals,
+data-templated lists), and can the library close it?
+
+**Measured gap (alternating runs in one session, headless, n=25 each, three rounds):** XAML 194–199 ms /
+58.1 MB, Razor (library `main`) 223–229 ms / 71.6 MB on a quiet machine. The gap is about **28 ms (14%)**,
+not the 60 ms the first, non-alternating measurements suggested; reload of the board: XAML 103–107 ms /
+26.7 MB, Razor 121–126 ms / 34.7 MB. With an IDE indexing in the background, every Razor number moved up
+by 20–40 ms while XAML moved less: compare only within one alternating run on an idle machine.
+
+**The CPU sampler does not show it.** The EventPipe sample profile of 60 back navigations had the same
+number of samples for both (9606 vs 9650): the sampler misses native time and the GC, and the probe effect
+is larger than the gap. Two methods worked instead:
+
+- A counting probe in the benchmark: subscribe to `Changed` of every registered Avalonia property
+  (`AvaloniaPropertyRegistry.Instance.GetRegistered/GetRegisteredAttached/GetRegisteredDirect` per type),
+  count changes, theme-variant notifications per object, visuals by type, GCs and allocated bytes per
+  navigation, and record the stack of a control notified more often than in XAML.
+- An allocation profile: `DOTNET_EventPipeConfig='Microsoft-Windows-DotNETRuntime:0x1:5'` (GC keyword,
+  verbose) gives `GCAllocationTick` events with stacks; group by type and by first non-BCL frame, for the
+  stacks that contain the phase method.
+
+**What the probe found (per back navigation):**
+
+| | XAML | Razor |
+|---|---|---|
+| Visuals | 1417 | 1504 (+44 `ContentControl` template roots, +43 `ContentPresenter`) |
+| Property changes | 60,556 | 64,164 |
+| Theme-variant notifications | 4486 on 3143 objects | 6162 on 3524 objects |
+| Controls notified three times | none | about 100 (TextBlocks, Buttons, ColumnDefinitions) |
+| gen0 GCs / allocated | 3.9 / 58 MB | 4.5 / 72 MB |
+
+The triple notifications came from data templates: the template returned an empty root, the item's content
+was rendered into it only after Avalonia attached the root (it inherits the item as `DataContext` then), so
+each control of an item was attached to the live tree on its own, and attached again in the next layout
+pass; when the view model then replaced the list, the containers were cleared and built again.
+
+**Allocation profile (sampled, back phase):** Avalonia's own style work dominates both (`StyleBase.Attach`,
+`Setter.Instance`, `DynamicResourceExpression`). Razor-only: `StyledElement.ApplyClasses` (the class
+difference via LINQ `Except` on every render, also when the attribute did not change), Blazor render tree
+frames (`RenderTreeFrame[]`, `OpenRegion`), `NativeComponentAdapter.ApplyPrependFrame` (an interpolated debug
+name string for every adapter), `RenderFragment` closures.
+
+**Changes tried, each in an alternating A/B against `main`:**
+
+| Change | Branch | Effect |
+|---|---|---|
+| Render a template item's content before its root is returned (the item is passed to `AddTemplateRoot`) | `bugfixes/template-content-before-attach` `643a959e` (merged as a correctness fix, see below) | triple notifications gone, theme notifications 6162 → 4952 per navigation; **time unchanged** (238/242/241 vs 241/250/239 ms) |
+| Skip an unchanged `class` attribute (like every other parameter) and diff classes without LINQ; build the adapter's debug name only when read | `bugfixes/render-allocations` | allocation per back 71.6 → 68.6 MB, reload 34.7 → 31.8 MB; **time unchanged** |
+
+**The template change is a correctness fix, not a speed-up** (maintainer, 2026-12-13). Before it,
+`IDataTemplate.Build(item)` broke Avalonia's contract: it returned an empty root, so a template built without
+being attached (measured, a drag preview, hosted by another control) stayed empty, and attach-time work
+(`AttachedToVisualTree`, `Loaded`, transitions, resource lookups) ran more often than with a XAML template. The
+`class` change is a consistency fix too: a class added in code was removed whenever the parent re-rendered for
+an unrelated reason; now, like every other parameter and like web Blazor's DOM diff, the attribute is applied
+only when it changes. Only the lazy adapter name is purely an allocation change.
+
+**Attribution.** The Avalonia work is about the same in both (same controls, same styles; the extra template
+wrappers and notifications cost no measurable time once removed). What is left is Blazor's render pipeline
+itself: creating components, building and diffing render trees, and the adapters, about 16% of the back
+phase in the CPU profile (Blazor core about 12%, BlazorBindings about 4%), roughly 35 ms of about 225 ms,
+the size of the gap. Like the gap per keystroke, it is the cost of the approach, not a defect that a library
+change removes; the remaining levers would be fewer components per control (a component per element is the
+design) or not rebuilding the page on navigation (keeping the page alive, an app decision).
+
 ## Decisions (maintainer, 2026-12-13)
 
 - Move to .NET 11 and C# 15 unions; breaking API changes are acceptable.
@@ -182,6 +249,9 @@ Verified by decompiling `Microsoft.AspNetCore.Components` 11.0.0 (`ChangeDetecti
 | 5a. BBAR002 also for generic components (`TypeInference.Create…` calls instead of `TypeCheck`) | `features/union-parameters` | found in the app: two `Margin="new(...)"` on `ItemsControl` threw at runtime; analyzer test added |
 | Measured: steps 1–5 in the app (headless, same benchmark, two runs) | | keystroke on the board 13.3 → 5.6 ms (583 → 283 KB; XAML 4.5 ms), keystroke on a form 4.6 → 3.1 ms, scroll 5.3 → 4.4 ms (= XAML), back to board 221 → 225 ms (unchanged; XAML 184 ms), reload 124 → 122 ms; app migration: 484 attributes, all found by BBAR002; app's full check tier green |
 | Follow-up: skip re-rendering leaf element components whose parameters did not change | (app investigation) | profile first; navigation back to the board is now the largest gap to XAML |
+| Navigation back to the board: gap attributed (Blazor render pipeline, about 28 ms of 225 ms), see above | (app investigation) | fixes 6 and 7 below; neither changes the time |
+| 7. Data template item rendered before its root is returned (`IDataTemplate.Build` returns the finished item) | `bugfixes/template-content-before-attach` `643a959e` | test: a template built without attaching has its content; no triple attach in the app |
+| 6. Unchanged `class` attribute not applied again; class difference without LINQ; adapter debug name built when read | `bugfixes/render-allocations` | test: a class added in code stays until the attribute changes; back to board 71.6 → 68.6 MB, time unchanged; 350 tests |
 
 Note for app migrations: a repack with the same version (0.2.0) does not re-run the analyzer in an
 incremental build of the app; build it with `--no-incremental`.

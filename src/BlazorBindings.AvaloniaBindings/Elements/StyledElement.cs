@@ -1,35 +1,54 @@
-using Avalonia.Controls;
+﻿using Avalonia.Controls;
 
 namespace BlazorBindings.AvaloniaBindings.Elements;
 
 public partial class StyledElement
 {
+    // The class attribute last applied: a parent's re-render passes it again even when it is unchanged.
+    private string? _appliedClass;
+
     protected override bool HandleAdditionalParameter(string name, object? value)
     {
         if (name == "class")
         {
-            ApplyClasses(NativeControl.Classes, Classes.Parse((string?)value ?? string.Empty));
+            var classes = (string?)value ?? string.Empty;
+            if (classes != _appliedClass)
+            {
+                _appliedClass = classes;
+                ApplyClasses(NativeControl.Classes, Classes.Parse(classes));
+            }
+
             return true;
         }
 
         return base.HandleAdditionalParameter(name, value);
     }
 
-    // Applies only the difference. A parent's re-render passes `class` again even when it is unchanged, and
-    // Classes.Replace removes every class before adding them back: the style system reacts to each step, so the
-    // control briefly loses its class styles and a style-set transition (e.g. a BrushTransition on Background)
-    // animates through the unstyled value - a visible flash. Adding before removing also keeps a changed class
-    // set from passing through an empty state.
+    // Applies only the difference. Classes.Replace removes every class before adding them back: the style system
+    // reacts to each step, so the control briefly loses its class styles and a style-set transition (e.g. a
+    // BrushTransition on Background) animates through the unstyled value - a visible flash. Adding before removing
+    // also keeps a changed class set from passing through an empty state. Pseudo-classes (":pointerover") belong to
+    // the control and are kept.
     private static void ApplyClasses(global::Avalonia.Controls.Classes target, IList<string> wanted)
     {
-        var current = target.Where(c => !c.StartsWith(':')).ToList();
+        List<string>? toAdd = null;
+        foreach (var name in wanted)
+        {
+            if (!target.Contains(name))
+                (toAdd ??= []).Add(name);
+        }
 
-        var toAdd = wanted.Except(current).ToList();
-        if (toAdd.Count > 0)
+        if (toAdd is not null)
             target.AddRange(toAdd);
 
-        var toRemove = current.Except(wanted).ToList();
-        if (toRemove.Count > 0)
+        List<string>? toRemove = null;
+        foreach (var name in target)
+        {
+            if (!name.StartsWith(':') && !wanted.Contains(name))
+                (toRemove ??= []).Add(name);
+        }
+
+        if (toRemove is not null)
             target.RemoveAll(toRemove);
     }
 }
