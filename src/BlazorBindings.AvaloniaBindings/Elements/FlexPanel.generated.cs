@@ -66,49 +66,49 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(AlignContent):
-                    if (!Equals(AlignContent, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AlignContent, value))
                     {
                         AlignContent = (AC.FlexAlignContent?)value;
                         NativeControl.AlignContent = AlignContent ?? (AC.FlexAlignContent)AC.FlexPanel.AlignContentProperty.GetDefaultValue(AC.FlexPanel.AlignContentProperty.OwnerType);
                     }
                     break;
                 case nameof(AlignItems):
-                    if (!Equals(AlignItems, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AlignItems, value))
                     {
                         AlignItems = (AC.FlexAlignItems?)value;
                         NativeControl.AlignItems = AlignItems ?? (AC.FlexAlignItems)AC.FlexPanel.AlignItemsProperty.GetDefaultValue(AC.FlexPanel.AlignItemsProperty.OwnerType);
                     }
                     break;
                 case nameof(ColumnSpacing):
-                    if (!Equals(ColumnSpacing, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ColumnSpacing, value))
                     {
                         ColumnSpacing = (double?)value;
                         NativeControl.ColumnSpacing = ColumnSpacing ?? (double)AC.FlexPanel.ColumnSpacingProperty.GetDefaultValue(AC.FlexPanel.ColumnSpacingProperty.OwnerType);
                     }
                     break;
                 case nameof(Direction):
-                    if (!Equals(Direction, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Direction, value))
                     {
                         Direction = (AC.FlexDirection?)value;
                         NativeControl.Direction = Direction ?? (AC.FlexDirection)AC.FlexPanel.DirectionProperty.GetDefaultValue(AC.FlexPanel.DirectionProperty.OwnerType);
                     }
                     break;
                 case nameof(JustifyContent):
-                    if (!Equals(JustifyContent, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(JustifyContent, value))
                     {
                         JustifyContent = (AC.FlexJustifyContent?)value;
                         NativeControl.JustifyContent = JustifyContent ?? (AC.FlexJustifyContent)AC.FlexPanel.JustifyContentProperty.GetDefaultValue(AC.FlexPanel.JustifyContentProperty.OwnerType);
                     }
                     break;
                 case nameof(RowSpacing):
-                    if (!Equals(RowSpacing, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(RowSpacing, value))
                     {
                         RowSpacing = (double?)value;
                         NativeControl.RowSpacing = RowSpacing ?? (double)AC.FlexPanel.RowSpacingProperty.GetDefaultValue(AC.FlexPanel.RowSpacingProperty.OwnerType);
                     }
                     break;
                 case nameof(Wrap):
-                    if (!Equals(Wrap, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Wrap, value))
                     {
                         Wrap = (AC.FlexWrap?)value;
                         NativeControl.Wrap = Wrap ?? (AC.FlexWrap)AC.FlexPanel.WrapProperty.GetDefaultValue(AC.FlexPanel.WrapProperty.OwnerType);

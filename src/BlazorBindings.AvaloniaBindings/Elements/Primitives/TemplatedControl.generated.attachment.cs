@@ -76,7 +76,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 switch (parameterValue.Name)
                 {
                     case nameof(IsTemplateFocusTarget):
-                        if (!Equals(IsTemplateFocusTarget, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsTemplateFocusTarget, value))
                         {
                             IsTemplateFocusTarget = (bool)value;
                         }

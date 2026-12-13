@@ -59,14 +59,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(DisplayMemberBinding):
-                    if (!Equals(DisplayMemberBinding, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(DisplayMemberBinding, value))
                     {
                         DisplayMemberBinding = (global::Avalonia.Data.BindingBase)value;
                         NativeControl.DisplayMemberBinding = DisplayMemberBinding;
                     }
                     break;
                 case nameof(ItemContainerTheme):
-                    if (!Equals(ItemContainerTheme, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ItemContainerTheme, value))
                     {
                         ItemContainerTheme = (global::Avalonia.Styling.ControlTheme)value;
                         NativeControl.ItemContainerTheme = ItemContainerTheme;

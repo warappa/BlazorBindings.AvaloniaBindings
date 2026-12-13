@@ -59,21 +59,21 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(KnobTransitions):
-                    if (!Equals(KnobTransitions, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(KnobTransitions, value))
                     {
                         KnobTransitions = (global::Avalonia.Animation.Transitions)value;
                         NativeControl.KnobTransitions = KnobTransitions;
                     }
                     break;
                 case nameof(OffContent):
-                    if (!Equals(OffContent, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(OffContent, value))
                     {
                         OffContent = (object)value;
                         NativeControl.OffContent = OffContent;
                     }
                     break;
                 case nameof(OnContent):
-                    if (!Equals(OnContent, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(OnContent, value))
                     {
                         OnContent = (object)value;
                         NativeControl.OnContent = OnContent;

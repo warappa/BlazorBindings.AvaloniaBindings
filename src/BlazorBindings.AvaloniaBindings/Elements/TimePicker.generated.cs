@@ -63,42 +63,42 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(ClockIdentifier):
-                    if (!Equals(ClockIdentifier, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ClockIdentifier, value))
                     {
                         ClockIdentifier = (string)value;
                         NativeControl.ClockIdentifier = ClockIdentifier;
                     }
                     break;
                 case nameof(MinuteIncrement):
-                    if (!Equals(MinuteIncrement, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(MinuteIncrement, value))
                     {
                         MinuteIncrement = (int?)value;
                         NativeControl.MinuteIncrement = MinuteIncrement ?? (int)AC.TimePicker.MinuteIncrementProperty.GetDefaultValue(AC.TimePicker.MinuteIncrementProperty.OwnerType);
                     }
                     break;
                 case nameof(SecondIncrement):
-                    if (!Equals(SecondIncrement, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SecondIncrement, value))
                     {
                         SecondIncrement = (int?)value;
                         NativeControl.SecondIncrement = SecondIncrement ?? (int)AC.TimePicker.SecondIncrementProperty.GetDefaultValue(AC.TimePicker.SecondIncrementProperty.OwnerType);
                     }
                     break;
                 case nameof(SelectedTime):
-                    if (!Equals(SelectedTime, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectedTime, value))
                     {
                         SelectedTime = (Nullable<TimeSpan>)value;
                         NativeControl.SelectedTime = SelectedTime;
                     }
                     break;
                 case nameof(UseSeconds):
-                    if (!Equals(UseSeconds, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(UseSeconds, value))
                     {
                         UseSeconds = (bool?)value;
                         NativeControl.UseSeconds = UseSeconds ?? (bool)AC.TimePicker.UseSecondsProperty.GetDefaultValue(AC.TimePicker.UseSecondsProperty.OwnerType);
                     }
                     break;
                 case nameof(VerticalContentAlignment):
-                    if (!Equals(VerticalContentAlignment, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(VerticalContentAlignment, value))
                     {
                         VerticalContentAlignment = (global::Avalonia.Layout.VerticalAlignment?)value;
                         NativeControl.VerticalContentAlignment = VerticalContentAlignment ?? (global::Avalonia.Layout.VerticalAlignment)AC.TimePicker.VerticalContentAlignmentProperty.GetDefaultValue(AC.TimePicker.VerticalContentAlignmentProperty.OwnerType);
@@ -111,7 +111,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         {
                             var value = NativeControl.SelectedTime;
                             // The control echoes values the component set itself (from a parameter): not a change.
-                            if (Equals(SelectedTime, value))
+                            if (global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectedTime, value))
                                 return;
                             SelectedTime = value;
                             InvokeEventCallback(SelectedTimeChanged, value);

@@ -88,7 +88,7 @@ public static class Badge
 <Project Sdk="Microsoft.NET.Sdk.Razor">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <BlazorBindingsWrappersBeforeCompile>true</BlazorBindingsWrappersBeforeCompile>
@@ -120,7 +120,7 @@ using MyApp.Controls;
 dotnet build
 ```
 
-Generated (in `obj/Debug/net10.0/bbwrappers/`):
+Generated (in `obj/Debug/net11.0/bbwrappers/`):
 
 ```
 MyApp/Badge.generated.attachment.cs

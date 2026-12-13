@@ -4,7 +4,7 @@
 	  components through BlazorHost: the way an existing app can move to Blazor one view at a time.
 	-->
 	<PropertyGroup>
-		<TargetFramework>net10.0</TargetFramework>
+		<TargetFramework>net11.0</TargetFramework>
 		<OutputType>WinExe</OutputType>
 		<RootNamespace>XamlHosting</RootNamespace>
 		<ImplicitUsings>enable</ImplicitUsings>

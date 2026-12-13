@@ -47,14 +47,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(IsTransitionReversed):
-                    if (!Equals(IsTransitionReversed, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsTransitionReversed, value))
                     {
                         IsTransitionReversed = (bool?)value;
                         NativeControl.IsTransitionReversed = IsTransitionReversed ?? (bool)AC.TransitioningContentControl.IsTransitionReversedProperty.GetDefaultValue(AC.TransitioningContentControl.IsTransitionReversedProperty.OwnerType);
                     }
                     break;
                 case nameof(PageTransition):
-                    if (!Equals(PageTransition, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(PageTransition, value))
                     {
                         PageTransition = (global::Avalonia.Animation.IPageTransition)value;
                         NativeControl.PageTransition = PageTransition;

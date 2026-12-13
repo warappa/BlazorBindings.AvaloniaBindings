@@ -59,28 +59,28 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(IsGestureEnabled):
-                    if (!Equals(IsGestureEnabled, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsGestureEnabled, value))
                     {
                         IsGestureEnabled = (bool?)value;
                         NativeControl.IsGestureEnabled = IsGestureEnabled ?? (bool)AC.TabbedPage.IsGestureEnabledProperty.GetDefaultValue(AC.TabbedPage.IsGestureEnabledProperty.OwnerType);
                     }
                     break;
                 case nameof(IsKeyboardNavigationEnabled):
-                    if (!Equals(IsKeyboardNavigationEnabled, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsKeyboardNavigationEnabled, value))
                     {
                         IsKeyboardNavigationEnabled = (bool?)value;
                         NativeControl.IsKeyboardNavigationEnabled = IsKeyboardNavigationEnabled ?? (bool)AC.TabbedPage.IsKeyboardNavigationEnabledProperty.GetDefaultValue(AC.TabbedPage.IsKeyboardNavigationEnabledProperty.OwnerType);
                     }
                     break;
                 case nameof(PageTransition):
-                    if (!Equals(PageTransition, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(PageTransition, value))
                     {
                         PageTransition = (global::Avalonia.Animation.IPageTransition)value;
                         NativeControl.PageTransition = PageTransition;
                     }
                     break;
                 case nameof(TabPlacement):
-                    if (!Equals(TabPlacement, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(TabPlacement, value))
                     {
                         TabPlacement = (AC.TabPlacement?)value;
                         NativeControl.TabPlacement = TabPlacement ?? (AC.TabPlacement)AC.TabbedPage.TabPlacementProperty.GetDefaultValue(AC.TabbedPage.TabPlacementProperty.OwnerType);

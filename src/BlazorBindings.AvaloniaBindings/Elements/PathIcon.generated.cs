@@ -25,7 +25,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             RegisterAdditionalHandlers();
         }
 
-        [Parameter] public global::Avalonia.Media.Geometry Data { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.GeometryValue? Data { get; set; }
 
         public new AC.PathIcon NativeControl => (AC.PathIcon)((AvaloniaObject)this).NativeControl;
 
@@ -36,10 +36,10 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(Data):
-                    if (!Equals(Data, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Data, value))
                     {
-                        Data = (global::Avalonia.Media.Geometry)value;
-                        NativeControl.Data = Data;
+                        Data = (global::BlazorBindings.AvaloniaBindings.GeometryValue?)value;
+                        NativeControl.Data = Data?.ToNative();
                     }
                     break;
 

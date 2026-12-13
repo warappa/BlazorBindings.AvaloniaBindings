@@ -44,7 +44,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Documents
             switch (name)
             {
                 case nameof(Text):
-                    if (!Equals(Text, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Text, value))
                     {
                         Text = (string)value;
                         NativeControl.Text = Text;

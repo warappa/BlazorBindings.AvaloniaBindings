@@ -43,7 +43,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(IsChecked):
-                    if (!Equals(IsChecked, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsChecked, value))
                     {
                         IsChecked = (bool?)value;
                         NativeControl.IsChecked = IsChecked ?? (bool)AC.ToggleSplitButton.IsCheckedProperty.GetDefaultValue(AC.ToggleSplitButton.IsCheckedProperty.OwnerType);
@@ -56,7 +56,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         {
                             var value = NativeControl.IsChecked is bool item ? item : default(bool?);
                             // The control echoes values the component set itself (from a parameter): not a change.
-                            if (Equals(IsChecked, value))
+                            if (global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsChecked, value))
                                 return;
                             IsChecked = value;
                             InvokeEventCallback(IsCheckedChanged, value);

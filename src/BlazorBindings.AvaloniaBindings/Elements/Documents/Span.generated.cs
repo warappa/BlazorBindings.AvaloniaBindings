@@ -44,7 +44,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Documents
             switch (name)
             {
                 case nameof(Inlines):
-                    if (!Equals(Inlines, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Inlines, value))
                     {
                         Inlines = (ACD.InlineCollection)value;
                         NativeControl.Inlines = Inlines;

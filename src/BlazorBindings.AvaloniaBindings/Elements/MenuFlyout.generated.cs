@@ -54,28 +54,28 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(FlyoutPresenterTheme):
-                    if (!Equals(FlyoutPresenterTheme, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FlyoutPresenterTheme, value))
                     {
                         FlyoutPresenterTheme = (global::Avalonia.Styling.ControlTheme)value;
                         NativeControl.FlyoutPresenterTheme = FlyoutPresenterTheme;
                     }
                     break;
                 case nameof(ItemContainerTheme):
-                    if (!Equals(ItemContainerTheme, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ItemContainerTheme, value))
                     {
                         ItemContainerTheme = (global::Avalonia.Styling.ControlTheme)value;
                         NativeControl.ItemContainerTheme = ItemContainerTheme;
                     }
                     break;
                 case nameof(ItemsSource):
-                    if (!Equals(ItemsSource, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ItemsSource, value))
                     {
                         ItemsSource = (IEnumerable)value;
                         NativeControl.ItemsSource = ItemsSource;
                     }
                     break;
                 case nameof(ItemTemplate):
-                    if (!Equals(ItemTemplate, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ItemTemplate, value))
                     {
                         ItemTemplate = (AC.Templates.IDataTemplate)value;
                         NativeControl.ItemTemplate = ItemTemplate;

@@ -49,7 +49,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
             switch (name)
             {
                 case nameof(Header):
-                    if (!Equals(Header, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Header, value))
                     {
                         Header = (object)value;
                         NativeControl.Header = Header;

@@ -31,7 +31,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Shapes
         /// Gets or sets how the interior of the polygon is determined when a <see cref="P:Avalonia.Controls.Shapes.Shape.Fill" /> is applied.
         /// </summary>
         [Parameter] public global::Avalonia.Media.FillRule? FillRule { get; set; }
-        [Parameter] public IList<global::Avalonia.Point> Points { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.PointListValue? Points { get; set; }
 
         public new ACS.Polygon NativeControl => (ACS.Polygon)((AvaloniaObject)this).NativeControl;
 
@@ -42,17 +42,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Shapes
             switch (name)
             {
                 case nameof(FillRule):
-                    if (!Equals(FillRule, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FillRule, value))
                     {
                         FillRule = (global::Avalonia.Media.FillRule?)value;
                         NativeControl.FillRule = FillRule ?? (global::Avalonia.Media.FillRule)ACS.Polygon.FillRuleProperty.GetDefaultValue(ACS.Polygon.FillRuleProperty.OwnerType);
                     }
                     break;
                 case nameof(Points):
-                    if (!Equals(Points, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Points, value))
                     {
-                        Points = (IList<global::Avalonia.Point>)value;
-                        NativeControl.Points = Points;
+                        Points = (global::BlazorBindings.AvaloniaBindings.PointListValue?)value;
+                        NativeControl.Points = Points?.ToNative();
                     }
                     break;
 

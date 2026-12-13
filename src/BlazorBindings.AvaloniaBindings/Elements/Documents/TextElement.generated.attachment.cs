@@ -276,55 +276,55 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 switch (parameterValue.Name)
                 {
                     case nameof(FontFamily):
-                        if (!Equals(FontFamily, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FontFamily, value))
                         {
                             FontFamily = (global::Avalonia.Media.FontFamily)value;
                         }
                         break;
                     case nameof(FontFeatures):
-                        if (!Equals(FontFeatures, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FontFeatures, value))
                         {
                             FontFeatures = (global::Avalonia.Media.FontFeatureCollection)value;
                         }
                         break;
                     case nameof(FontSize):
-                        if (!Equals(FontSize, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FontSize, value))
                         {
                             FontSize = (double)value;
                         }
                         break;
                     case nameof(FontStretch):
-                        if (!Equals(FontStretch, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FontStretch, value))
                         {
                             FontStretch = (global::Avalonia.Media.FontStretch)value;
                         }
                         break;
                     case nameof(FontStyle):
-                        if (!Equals(FontStyle, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FontStyle, value))
                         {
                             FontStyle = (global::Avalonia.Media.FontStyle)value;
                         }
                         break;
                     case nameof(FontVariations):
-                        if (!Equals(FontVariations, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FontVariations, value))
                         {
                             FontVariations = (global::Avalonia.Media.FontVariationSettings)value;
                         }
                         break;
                     case nameof(FontWeight):
-                        if (!Equals(FontWeight, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FontWeight, value))
                         {
                             FontWeight = (global::Avalonia.Media.FontWeight)value;
                         }
                         break;
                     case nameof(Foreground):
-                        if (!Equals(Foreground, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Foreground, value))
                         {
                             Foreground = (global::Avalonia.Media.IBrush)value;
                         }
                         break;
                     case nameof(LetterSpacing):
-                        if (!Equals(LetterSpacing, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(LetterSpacing, value))
                         {
                             LetterSpacing = (double)value;
                         }

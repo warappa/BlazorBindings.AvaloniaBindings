@@ -76,7 +76,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 switch (parameterValue.Name)
                 {
                     case nameof(TextDecorations):
-                        if (!Equals(TextDecorations, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(TextDecorations, value))
                         {
                             TextDecorations = (global::Avalonia.Media.TextDecorationCollection)value;
                         }

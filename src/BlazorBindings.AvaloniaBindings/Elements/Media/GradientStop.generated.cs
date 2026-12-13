@@ -30,7 +30,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Media
             RegisterAdditionalHandlers();
         }
 
-        [Parameter] public AM.Color? Color { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.ColorValue? Color { get; set; }
         [Parameter] public double? Offset { get; set; }
 
         public new AM.GradientStop NativeControl => (AM.GradientStop)((AvaloniaObject)this).NativeControl;
@@ -42,14 +42,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Media
             switch (name)
             {
                 case nameof(Color):
-                    if (!Equals(Color, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Color, value))
                     {
-                        Color = (AM.Color?)value;
-                        NativeControl.Color = Color ?? (AM.Color)AM.GradientStop.ColorProperty.GetDefaultValue(AM.GradientStop.ColorProperty.OwnerType);
+                        Color = (global::BlazorBindings.AvaloniaBindings.ColorValue?)value;
+                        NativeControl.Color = Color?.ToNative() ?? (AM.Color)AM.GradientStop.ColorProperty.GetDefaultValue(AM.GradientStop.ColorProperty.OwnerType);
                     }
                     break;
                 case nameof(Offset):
-                    if (!Equals(Offset, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Offset, value))
                     {
                         Offset = (double?)value;
                         NativeControl.Offset = Offset ?? (double)AM.GradientStop.OffsetProperty.GetDefaultValue(AM.GradientStop.OffsetProperty.OwnerType);

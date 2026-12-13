@@ -15,16 +15,16 @@
     <!--<PackageVersion Include="CommunityToolkit.Maui" Version="7.0.1" />-->
     <PackageVersion Include="coverlet.collector" Version="10.1.1" />
     <PackageVersion Include="DotNet.ReproducibleBuilds" Version="2.0.5" />
-    <PackageVersion Include="Microsoft.AspNetCore.Components" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.AspNetCore.Components" Version="11.0.1" />
     <!--<PackageVersion Include="Microsoft.AspNetCore.Components.WebView.Maui" Version="8.0.6" />-->
     <!-- The ComponentGenerator is a source generator: its Roslyn must not be newer than the compiler of the oldest
          supported .NET SDK (4.14 shipped with the .NET 9.0.300 SDK; .NET 10 ships 5.0). -->
     <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="3.11.0" />
     <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="4.14.0" />
-    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16" />
-    <PackageVersion Include="Microsoft.Extensions.Logging" Version="10.0.16" />
-    <PackageVersion Include="Microsoft.Extensions.Http" Version="10.0.16" />
-    <PackageVersion Include="Microsoft.Extensions.Logging.Debug" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Logging" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Http" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Debug" Version="11.0.1" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="10.0.405" />
     <PackageVersion Include="Nerdbank.GitVersioning" Version="3.10.94" />

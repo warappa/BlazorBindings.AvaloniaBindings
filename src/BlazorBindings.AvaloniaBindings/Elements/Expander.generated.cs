@@ -55,21 +55,21 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(ContentTransition):
-                    if (!Equals(ContentTransition, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ContentTransition, value))
                     {
                         ContentTransition = (global::Avalonia.Animation.IPageTransition)value;
                         NativeControl.ContentTransition = ContentTransition;
                     }
                     break;
                 case nameof(ExpandDirection):
-                    if (!Equals(ExpandDirection, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ExpandDirection, value))
                     {
                         ExpandDirection = (AC.ExpandDirection?)value;
                         NativeControl.ExpandDirection = ExpandDirection ?? (AC.ExpandDirection)AC.Expander.ExpandDirectionProperty.GetDefaultValue(AC.Expander.ExpandDirectionProperty.OwnerType);
                     }
                     break;
                 case nameof(IsExpanded):
-                    if (!Equals(IsExpanded, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsExpanded, value))
                     {
                         IsExpanded = (bool?)value;
                         NativeControl.IsExpanded = IsExpanded ?? (bool)AC.Expander.IsExpandedProperty.GetDefaultValue(AC.Expander.IsExpandedProperty.OwnerType);
@@ -84,7 +84,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                             {
                                 var value = NativeControl.IsExpanded is bool item ? item : default(bool?);
                                 // The control echoes values the component set itself (from a parameter): not a change.
-                                if (Equals(IsExpanded, value))
+                                if (global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsExpanded, value))
                                     return;
                                 IsExpanded = value;
                                 InvokeEventCallback(IsExpandedChanged, value);

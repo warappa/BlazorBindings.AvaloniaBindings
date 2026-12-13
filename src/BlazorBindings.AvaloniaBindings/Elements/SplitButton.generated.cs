@@ -44,7 +44,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Gets or sets an <see cref="T:Avalonia.Input.KeyGesture" /> associated with this control
         /// </summary>
-        [Parameter] public global::Avalonia.Input.KeyGesture HotKey { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.KeyGestureValue? HotKey { get; set; }
         [Parameter] public EventCallback<global::Avalonia.Interactivity.RoutedEventArgs> OnClick { get; set; }
 
         public new AC.SplitButton NativeControl => (AC.SplitButton)((AvaloniaObject)this).NativeControl;
@@ -56,31 +56,31 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(Command):
-                    if (!Equals(Command, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Command, value))
                     {
                         Command = (ICommand)value;
                         NativeControl.Command = Command;
                     }
                     break;
                 case nameof(CommandParameter):
-                    if (!Equals(CommandParameter, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(CommandParameter, value))
                     {
                         CommandParameter = (object)value;
                         NativeControl.CommandParameter = CommandParameter;
                     }
                     break;
                 case nameof(Flyout):
-                    if (!Equals(Flyout, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Flyout, value))
                     {
                         Flyout = (AC.Primitives.FlyoutBase)value;
                         NativeControl.Flyout = Flyout;
                     }
                     break;
                 case nameof(HotKey):
-                    if (!Equals(HotKey, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HotKey, value))
                     {
-                        HotKey = (global::Avalonia.Input.KeyGesture)value;
-                        NativeControl.HotKey = HotKey;
+                        HotKey = (global::BlazorBindings.AvaloniaBindings.KeyGestureValue?)value;
+                        NativeControl.HotKey = HotKey?.ToNative();
                     }
                     break;
                 case nameof(OnClick):

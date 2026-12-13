@@ -31,7 +31,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Gets or sets the font name.
         /// </summary>
-        [Parameter] public global::Avalonia.Media.FontFamily FontFamily { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.FontFamilyValue? FontFamily { get; set; }
         /// <summary>
         /// Gets or sets the font size.
         /// </summary>
@@ -51,7 +51,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Gets or sets a brush that describes the foreground of the column cells.
         /// </summary>
-        [Parameter] public global::Avalonia.Media.IBrush Foreground { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.BrushValue? Foreground { get; set; }
 
         public new AC.DataGridTextColumn NativeControl => (AC.DataGridTextColumn)((AvaloniaObject)this).NativeControl;
 
@@ -62,45 +62,45 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(FontFamily):
-                    if (!Equals(FontFamily, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FontFamily, value))
                     {
-                        FontFamily = (global::Avalonia.Media.FontFamily)value;
-                        NativeControl.FontFamily = FontFamily;
+                        FontFamily = (global::BlazorBindings.AvaloniaBindings.FontFamilyValue?)value;
+                        NativeControl.FontFamily = FontFamily?.ToNative();
                     }
                     break;
                 case nameof(FontSize):
-                    if (!Equals(FontSize, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FontSize, value))
                     {
                         FontSize = (double?)value;
                         NativeControl.FontSize = FontSize ?? (double)AC.DataGridTextColumn.FontSizeProperty.GetDefaultValue(AC.DataGridTextColumn.FontSizeProperty.OwnerType);
                     }
                     break;
                 case nameof(FontStretch):
-                    if (!Equals(FontStretch, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FontStretch, value))
                     {
                         FontStretch = (global::Avalonia.Media.FontStretch?)value;
                         NativeControl.FontStretch = FontStretch ?? (global::Avalonia.Media.FontStretch)AC.DataGridTextColumn.FontStretchProperty.GetDefaultValue(AC.DataGridTextColumn.FontStretchProperty.OwnerType);
                     }
                     break;
                 case nameof(FontStyle):
-                    if (!Equals(FontStyle, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FontStyle, value))
                     {
                         FontStyle = (global::Avalonia.Media.FontStyle?)value;
                         NativeControl.FontStyle = FontStyle ?? (global::Avalonia.Media.FontStyle)AC.DataGridTextColumn.FontStyleProperty.GetDefaultValue(AC.DataGridTextColumn.FontStyleProperty.OwnerType);
                     }
                     break;
                 case nameof(FontWeight):
-                    if (!Equals(FontWeight, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FontWeight, value))
                     {
                         FontWeight = (global::Avalonia.Media.FontWeight?)value;
                         NativeControl.FontWeight = FontWeight ?? (global::Avalonia.Media.FontWeight)AC.DataGridTextColumn.FontWeightProperty.GetDefaultValue(AC.DataGridTextColumn.FontWeightProperty.OwnerType);
                     }
                     break;
                 case nameof(Foreground):
-                    if (!Equals(Foreground, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Foreground, value))
                     {
-                        Foreground = (global::Avalonia.Media.IBrush)value;
-                        NativeControl.Foreground = Foreground;
+                        Foreground = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
+                        NativeControl.Foreground = Foreground?.ToNative();
                     }
                     break;
 

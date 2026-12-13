@@ -54,28 +54,28 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(BlendMode):
-                    if (!Equals(BlendMode, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(BlendMode, value))
                     {
                         BlendMode = (global::Avalonia.Media.Imaging.BitmapBlendingMode?)value;
                         NativeControl.BlendMode = BlendMode ?? (global::Avalonia.Media.Imaging.BitmapBlendingMode)AC.Image.BlendModeProperty.GetDefaultValue(AC.Image.BlendModeProperty.OwnerType);
                     }
                     break;
                 case nameof(Source):
-                    if (!Equals(Source, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Source, value))
                     {
                         Source = (global::Avalonia.Media.IImage)value;
                         NativeControl.Source = Source;
                     }
                     break;
                 case nameof(Stretch):
-                    if (!Equals(Stretch, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Stretch, value))
                     {
                         Stretch = (global::Avalonia.Media.Stretch?)value;
                         NativeControl.Stretch = Stretch ?? (global::Avalonia.Media.Stretch)AC.Image.StretchProperty.GetDefaultValue(AC.Image.StretchProperty.OwnerType);
                     }
                     break;
                 case nameof(StretchDirection):
-                    if (!Equals(StretchDirection, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(StretchDirection, value))
                     {
                         StretchDirection = (global::Avalonia.Media.StretchDirection?)value;
                         NativeControl.StretchDirection = StretchDirection ?? (global::Avalonia.Media.StretchDirection)AC.Image.StretchDirectionProperty.GetDefaultValue(AC.Image.StretchDirectionProperty.OwnerType);

@@ -24,7 +24,7 @@ As Avalonia is **cross-platform**, this
 And as this library builds on-top of the same foundation as the regular Blazor implementation, **Visual Studio's  🪄 IntelliSense works out-of-the-box**!
 
 ## 📋 Requirements
-- **.NET 10** (earlier releases targeted .NET 8)
+- **.NET 11** with C# 15 (earlier releases targeted .NET 10 and .NET 8)
 - **Avalonia 12** (for Avalonia 11.3 use the `avalonia-11` branch)
 
 ## 📥 Installation
@@ -77,6 +77,15 @@ The UI markup uses the **Blazor/Razor syntax** with **Avalonia specific wrapper 
  The **`@bind-` prefix** is used only if ↔️ **2-way binding** is required like on the `CheckBox` here.
 
  For more advanced bindings and a more complete picture please have a look at the <a href="https://learn.microsoft.com/en-us/aspnet/core/blazor/components/data-binding?view=aspnetcore-8.0">official Blazor documents</a>.
+
+### 🔤 Values Like In XAML
+Parameters of Avalonia types that have a string form in XAML take that string form: `Margin="8,4"`, `CornerRadius="6"`, `Background="#60A917"` or `Background="Red"`, `ColumnDefinitions="*,Auto"`, `RenderTransform="rotate(-90deg)"`.
+An expression still passes the Avalonia value itself: `Margin="@(new Thickness(8, 4))"`, `Background="@AccentBrush"`.
+A value that doesn't change between renders - a string, or the same object - is not set on the control again.
+
+> [!IMPORTANT]
+> A plain attribute value is a **string**: write C# as an expression, `Background="@Brushes.Red"`, not `Background="Brushes.Red"`.
+> The analyzer reports a string that is not a valid value of the type as build error **BBAR002**.
 
 ### ⤵️ Conditionals
 This code also showcases the use of a regualar `if` statement that adds or removes the Button from the UI tree.

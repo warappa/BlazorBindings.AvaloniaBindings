@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFrameworks>net10.0</TargetFrameworks>
+		<TargetFrameworks>net11.0</TargetFrameworks>
 		<Title>Avalonia DataGrid binding for Blazor</Title>
 		<Description>Blazor component for Avalonia's DataGrid (Avalonia.Controls.DataGrid), for use with BlazorBindings.AvaloniaBindings.</Description>
 		<PackageTags>blazor;blazorbindings;datagrid</PackageTags>

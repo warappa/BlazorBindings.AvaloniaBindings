@@ -77,7 +77,7 @@ namespace @Model.Namespace
     foreach (var parameter in Model.ValueParameters)
     {
 <text>                case nameof(@parameter.Name):
-                    if (!Equals(@parameter.Name, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(@parameter.Name, value))
                     {
                         @parameter.Name = (@parameter.Type)value;
                         NativeControl.@parameter.AvaloniaName = @parameter.ConvertedValue;
@@ -112,7 +112,7 @@ namespace @Model.Namespace
                         {
                             var value = @callback.Argument;
                             // The control echoes values the component set itself (from a parameter): not a change.
-                            if (Equals(@callback.BoundPropertyName, value))
+                            if (global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(@callback.BoundPropertyName, value))
                                 return;
                             @callback.BoundPropertyName = value;
                             InvokeEventCallback(@callback.Name, value);
@@ -126,7 +126,7 @@ namespace @Model.Namespace
                             {
                                 var value = @callback.Argument;
                                 // The control echoes values the component set itself (from a parameter): not a change.
-                                if (Equals(@callback.BoundPropertyName, value))
+                                if (global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(@callback.BoundPropertyName, value))
                                     return;
                                 @callback.BoundPropertyName = value;
                                 InvokeEventCallback(@callback.Name, value);

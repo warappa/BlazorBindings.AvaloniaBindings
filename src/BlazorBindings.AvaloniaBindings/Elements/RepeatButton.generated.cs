@@ -46,14 +46,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(Delay):
-                    if (!Equals(Delay, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Delay, value))
                     {
                         Delay = (int?)value;
                         NativeControl.Delay = Delay ?? (int)AC.RepeatButton.DelayProperty.GetDefaultValue(AC.RepeatButton.DelayProperty.OwnerType);
                     }
                     break;
                 case nameof(Interval):
-                    if (!Equals(Interval, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Interval, value))
                     {
                         Interval = (int?)value;
                         NativeControl.Interval = Interval ?? (int)AC.RepeatButton.IntervalProperty.GetDefaultValue(AC.RepeatButton.IntervalProperty.OwnerType);

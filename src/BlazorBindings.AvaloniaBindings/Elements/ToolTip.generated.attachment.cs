@@ -320,61 +320,61 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 switch (parameterValue.Name)
                 {
                     case nameof(BetweenShowDelay):
-                        if (!Equals(BetweenShowDelay, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(BetweenShowDelay, value))
                         {
                             BetweenShowDelay = (int)value;
                         }
                         break;
                     case nameof(CustomPopupPlacementCallback):
-                        if (!Equals(CustomPopupPlacementCallback, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(CustomPopupPlacementCallback, value))
                         {
                             CustomPopupPlacementCallback = (AC.Primitives.PopupPositioning.CustomPopupPlacementCallback)value;
                         }
                         break;
                     case nameof(HorizontalOffset):
-                        if (!Equals(HorizontalOffset, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HorizontalOffset, value))
                         {
                             HorizontalOffset = (double)value;
                         }
                         break;
                     case nameof(IsOpen):
-                        if (!Equals(IsOpen, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsOpen, value))
                         {
                             IsOpen = (bool)value;
                         }
                         break;
                     case nameof(Placement):
-                        if (!Equals(Placement, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Placement, value))
                         {
                             Placement = (AC.PlacementMode)value;
                         }
                         break;
                     case nameof(ServiceEnabled):
-                        if (!Equals(ServiceEnabled, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ServiceEnabled, value))
                         {
                             ServiceEnabled = (bool)value;
                         }
                         break;
                     case nameof(ShouldUseOverlayLayer):
-                        if (!Equals(ShouldUseOverlayLayer, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ShouldUseOverlayLayer, value))
                         {
                             ShouldUseOverlayLayer = (bool)value;
                         }
                         break;
                     case nameof(ShowDelay):
-                        if (!Equals(ShowDelay, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ShowDelay, value))
                         {
                             ShowDelay = (int)value;
                         }
                         break;
                     case nameof(ShowOnDisabled):
-                        if (!Equals(ShowOnDisabled, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ShowOnDisabled, value))
                         {
                             ShowOnDisabled = (bool)value;
                         }
                         break;
                     case nameof(ChildContent):
-                        if (!Equals(ChildContent, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ChildContent, value))
                         {
                             ChildContent = (RenderFragment)value;
                         }
@@ -386,7 +386,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                         }
                         break;
                     case nameof(VerticalOffset):
-                        if (!Equals(VerticalOffset, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(VerticalOffset, value))
                         {
                             VerticalOffset = (double)value;
                         }

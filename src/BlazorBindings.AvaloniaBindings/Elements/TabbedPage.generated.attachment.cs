@@ -74,7 +74,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 switch (parameterValue.Name)
                 {
                     case nameof(IsTabEnabled):
-                        if (!Equals(IsTabEnabled, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsTabEnabled, value))
                         {
                             IsTabEnabled = (bool)value;
                         }

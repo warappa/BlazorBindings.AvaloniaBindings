@@ -33,11 +33,11 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Media
         /// <summary>
         /// Gets or sets the end point for the gradient.
         /// </summary>
-        [Parameter] public global::Avalonia.RelativePoint? EndPoint { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.RelativePointValue? EndPoint { get; set; }
         /// <summary>
         /// Gets or sets the start point for the gradient.
         /// </summary>
-        [Parameter] public global::Avalonia.RelativePoint? StartPoint { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.RelativePointValue? StartPoint { get; set; }
 
         public new AM.LinearGradientBrush NativeControl => (AM.LinearGradientBrush)((AvaloniaObject)this).NativeControl;
 
@@ -48,17 +48,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Media
             switch (name)
             {
                 case nameof(EndPoint):
-                    if (!Equals(EndPoint, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(EndPoint, value))
                     {
-                        EndPoint = (global::Avalonia.RelativePoint?)value;
-                        NativeControl.EndPoint = EndPoint ?? (global::Avalonia.RelativePoint)AM.LinearGradientBrush.EndPointProperty.GetDefaultValue(AM.LinearGradientBrush.EndPointProperty.OwnerType);
+                        EndPoint = (global::BlazorBindings.AvaloniaBindings.RelativePointValue?)value;
+                        NativeControl.EndPoint = EndPoint?.ToNative() ?? (global::Avalonia.RelativePoint)AM.LinearGradientBrush.EndPointProperty.GetDefaultValue(AM.LinearGradientBrush.EndPointProperty.OwnerType);
                     }
                     break;
                 case nameof(StartPoint):
-                    if (!Equals(StartPoint, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(StartPoint, value))
                     {
-                        StartPoint = (global::Avalonia.RelativePoint?)value;
-                        NativeControl.StartPoint = StartPoint ?? (global::Avalonia.RelativePoint)AM.LinearGradientBrush.StartPointProperty.GetDefaultValue(AM.LinearGradientBrush.StartPointProperty.OwnerType);
+                        StartPoint = (global::BlazorBindings.AvaloniaBindings.RelativePointValue?)value;
+                        NativeControl.StartPoint = StartPoint?.ToNative() ?? (global::Avalonia.RelativePoint)AM.LinearGradientBrush.StartPointProperty.GetDefaultValue(AM.LinearGradientBrush.StartPointProperty.OwnerType);
                     }
                     break;
 

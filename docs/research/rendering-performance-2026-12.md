@@ -120,10 +120,39 @@ Verified by decompiling `Microsoft.AspNetCore.Components` 11.0.0 (`ChangeDetecti
   literal is emitted as C# code, error CS1501), nor does a union without a string case
   (`IntOrThick N="4"` is the int 4). `Margin="@(new Thickness(4))"` works as before.
 - A target-typed `@(new("*,Auto"))` against such a union picks the union's **string** constructor, so
-  existing markup compiles unchanged and becomes a value-compared string.
+  this existing markup compiles unchanged and becomes a value-compared string (but see the trap below
+  for markup without `@`).
 - Blazor's change detection does not treat the union as immutable: the child still receives its
   parameters on every parent render. The gain is in the native-apply step.
 - Consumers need the .NET 11 SDK for this Razor behavior.
+- **Trap found in the migration:** on a non-string parameter, Razor treats an attribute value without `@` as
+  a C# expression: `CornerRadius="new(1,2,3,4)"`, `Background="Brushes.Red"`, `Data="Triangle"` (a field).
+  With a union parameter the same markup is a string, still compiles, and throws at runtime
+  (`Invalid brush string: 'Avalonia.Media.Brushes.Silver'`). The library's own tests and samples had
+  108 of these, the app 471. This is why the analyzer is an **error** for literals (BBAR002), not a hint.
+- BBAR002 validates the literal per type (number counts for `Thickness`/`CornerRadius`/`Point`/…, grid
+  lengths, `#hex`/`rgb()`/known color names, cursor and decoration names, path data starting with `M`,
+  transform functions) and rejects C# lookalikes (`new(`, dotted names). A bare word is only accepted where
+  Avalonia knows it as a name: otherwise it is most likely a field written without `@`. Strings computed at
+  runtime (`Margin="@margin"`) cannot be checked and fail at runtime as before.
+- Razor maps the `nameof(Component.Param)` argument of `AddComponentParameter` to the attribute in the
+  `.razor` file (`#line`), but not the string literal: report the diagnostic on the `nameof` member name so
+  it lands in the `.razor` file.
+- Roslyn 4.14 (the analyzer's and generator's compiler package) cannot compile union conversions: analyzer
+  tests that compile Razor-shaped snippets need Roslyn 5.x (test project only, `VersionOverride`). The
+  analyzer itself needs no union API: it detects the unions by `System.Runtime.CompilerServices.IUnion`.
+
+## Native AOT with .NET 11
+
+- `Microsoft.DotNet.ILCompiler` 11 builds its input list from `ResolvedFileToPublish` in the target
+  `_ComputeIlcCompileInputs`; before (10.0.x) it read `ManagedAssemblyToLink`. Per-assembly
+  `TrimmerSingleWarn` metadata set on `ManagedAssemblyToLink` (our way to collapse the known IL2072 false
+  positives in `Microsoft.AspNetCore.Components`) therefore reaches ILLink but no longer ILC, and the
+  AOT smoke publish failed with four IL2072 errors after the move to .NET 11. Fix: set the metadata on
+  `ResolvedFileToPublish` too (`BlazorBindings.TrimmingTests.csproj`). Verified: net10 branch clean,
+  net11 commit 4 errors, fixed 0.
+- Color names in string forms (`Background="CornflowerBlue"`) resolve in trimmed and AOT binaries
+  (smoke check added).
 
 ## Decisions (maintainer, 2026-12-13)
 
@@ -144,3 +173,15 @@ Verified by decompiling `Microsoft.AspNetCore.Components` 11.0.0 (`ChangeDetecti
 | Step | Branch / commit | Result |
 |---|---|---|
 | 1. One render per event (`DataContextComponent` implements `IHandleEvent`) | `bugfixes/redundant-rerenders` `86466a07` | tests: renders once, local-state handlers and async handlers still render |
+| 2. Echoed change events dropped (generator template, 19 two-way handlers in 15 components) | `bugfixes/redundant-rerenders` `2e89c9f1` | tests: parameter value, user edit, normalizing handler, sync PropertyChanged |
+| Measured: fixes 1+2 (headless, same benchmark) | | keystroke 17.3 → 13.3 ms (1115 → 583 KB), back to board 252 → 221 ms, reload 136 → 124 ms, scrolling unchanged; app's full check tier green |
+| Target .NET 11 / C# 15 | `features/union-parameters` `49fc70e1` | builds and tests unchanged |
+| 3. `ParameterEquality.AreEqual` in generated components and attachments | `features/union-parameters` `61f8ccb1` | tests: equal new grid definitions, dash list, transform and brush keep the native instance; changes still apply |
+| 4. Union parameters: 23 `*Value` unions (`string` + native type) in `Values/`, generator maps 85 parameters in 40 components; markup of tests and samples migrated (breaking) | `features/union-parameters` | tests: string form parsed, native value kept, null not set, unchanged string not applied again, target-typed `new(...)` |
+| 5. Analyzer BBAR002 (error: invalid string form or C# without `@`), BBAR003 (info: constant object can be a string), BBAR004 (warning: new transitions/flyout/context menu/data template in markup) | `features/union-parameters` | 35 analyzer tests; full solution builds with 0 warnings; 348 tests; trimmed + AOT smoke 17/17 |
+| 5a. BBAR002 also for generic components (`TypeInference.Create…` calls instead of `TypeCheck`) | `features/union-parameters` | found in the app: two `Margin="new(...)"` on `ItemsControl` threw at runtime; analyzer test added |
+| Measured: steps 1–5 in the app (headless, same benchmark, two runs) | | keystroke on the board 13.3 → 5.6 ms (583 → 283 KB; XAML 4.5 ms), keystroke on a form 4.6 → 3.1 ms, scroll 5.3 → 4.4 ms (= XAML), back to board 221 → 225 ms (unchanged; XAML 184 ms), reload 124 → 122 ms; app migration: 484 attributes, all found by BBAR002; app's full check tier green |
+| Follow-up: skip re-rendering leaf element components whose parameters did not change | (app investigation) | profile first; navigation back to the board is now the largest gap to XAML |
+
+Note for app migrations: a repack with the same version (0.2.0) does not re-run the analyzer in an
+incremental build of the app; build it with `--no-incremental`.

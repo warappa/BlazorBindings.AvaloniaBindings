@@ -48,7 +48,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Gets or sets an <see cref="T:Avalonia.Input.KeyGesture" /> associated with this control
         /// </summary>
-        [Parameter] public global::Avalonia.Input.KeyGesture HotKey { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.KeyGestureValue? HotKey { get; set; }
         /// <summary>
         /// Gets or sets a value indicating whether the button is the Cancel button for the window.
         /// </summary>
@@ -68,49 +68,49 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(ClickMode):
-                    if (!Equals(ClickMode, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ClickMode, value))
                     {
                         ClickMode = (AC.ClickMode?)value;
                         NativeControl.ClickMode = ClickMode ?? (AC.ClickMode)AC.Button.ClickModeProperty.GetDefaultValue(AC.Button.ClickModeProperty.OwnerType);
                     }
                     break;
                 case nameof(Command):
-                    if (!Equals(Command, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Command, value))
                     {
                         Command = (ICommand)value;
                         NativeControl.Command = Command;
                     }
                     break;
                 case nameof(CommandParameter):
-                    if (!Equals(CommandParameter, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(CommandParameter, value))
                     {
                         CommandParameter = (object)value;
                         NativeControl.CommandParameter = CommandParameter;
                     }
                     break;
                 case nameof(Flyout):
-                    if (!Equals(Flyout, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Flyout, value))
                     {
                         Flyout = (AC.Primitives.FlyoutBase)value;
                         NativeControl.Flyout = Flyout;
                     }
                     break;
                 case nameof(HotKey):
-                    if (!Equals(HotKey, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HotKey, value))
                     {
-                        HotKey = (global::Avalonia.Input.KeyGesture)value;
-                        NativeControl.HotKey = HotKey;
+                        HotKey = (global::BlazorBindings.AvaloniaBindings.KeyGestureValue?)value;
+                        NativeControl.HotKey = HotKey?.ToNative();
                     }
                     break;
                 case nameof(IsCancel):
-                    if (!Equals(IsCancel, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsCancel, value))
                     {
                         IsCancel = (bool?)value;
                         NativeControl.IsCancel = IsCancel ?? (bool)AC.Button.IsCancelProperty.GetDefaultValue(AC.Button.IsCancelProperty.OwnerType);
                     }
                     break;
                 case nameof(IsDefault):
-                    if (!Equals(IsDefault, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsDefault, value))
                     {
                         IsDefault = (bool?)value;
                         NativeControl.IsDefault = IsDefault ?? (bool)AC.Button.IsDefaultProperty.GetDefaultValue(AC.Button.IsDefaultProperty.OwnerType);

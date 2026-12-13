@@ -117,6 +117,13 @@ public partial class GeneratedPropertyInfo
         {
             if (propertyType is INamedTypeSymbol namedType)
             {
+                if (!IsGeneric && ParameterValueTypes.GetUnionTypeName(namedType) is not null)
+                {
+                    return namedType.IsValueType
+                        ? $"{propName}?.ToNative() ?? {GetDefaultValue(propertyType, propName)}"
+                        : $"{propName}?.ToNative()";
+                }
+
                 if (namedType.IsGenericType
                     && namedType.ConstructedFrom.SpecialType == SpecialType.System_Collections_Generic_IList_T
                     && namedType.TypeArguments[0].SpecialType == SpecialType.System_String)
@@ -126,12 +133,7 @@ public partial class GeneratedPropertyInfo
 
                 if (namedType.IsValueType && !namedType.IsNullableStruct())
                 {
-                    var hasBindingProperty = !PropertyInfo.ContainingType.GetMembers($"{propName}Property").IsEmpty;
-                    var defaultValue = hasBindingProperty
-                        ? $"({GetTypeNameAndAddNamespace(propertyType)}){AvaloniaContainingTypeName}.{propName}Property.GetDefaultValue({AvaloniaContainingTypeName}.{propName}Property.OwnerType)"
-                        : "default";
-
-                    return $"{propName} ?? {defaultValue}";
+                    return $"{propName} ?? {GetDefaultValue(propertyType, propName)}";
                 }
 
                 if (IsGeneric && namedType.GetFullName() == "Microsoft.Avalonia.Controls.BindingBase")
@@ -146,6 +148,14 @@ public partial class GeneratedPropertyInfo
             }
 
             return propName;
+        }
+
+        string GetDefaultValue(ITypeSymbol propertyType, string propName)
+        {
+            var hasBindingProperty = !PropertyInfo.ContainingType.GetMembers($"{propName}Property").IsEmpty;
+            return hasBindingProperty
+                ? $"({GetTypeNameAndAddNamespace(propertyType)}){AvaloniaContainingTypeName}.{propName}Property.GetDefaultValue({AvaloniaContainingTypeName}.{propName}Property.OwnerType)"
+                : "default";
         }
     }
 
@@ -200,6 +210,11 @@ public partial class GeneratedPropertyInfo
         if (typeSymbol is not INamedTypeSymbol namedTypeSymbol)
         {
             return containingType.GetTypeNameAndAddNamespace(typeSymbol);
+        }
+        else if (!isRenderFragmentProperty && !isGeneric && ParameterValueTypes.GetUnionTypeName(namedTypeSymbol) is { } unionType)
+        {
+            // String form or native value (see ParameterValueTypes); null = not set.
+            return unionType + "?";
         }
         else if (namedTypeSymbol.IsGenericType
             && namedTypeSymbol.ConstructedFrom.SpecialType == SpecialType.System_Collections_Generic_IList_T

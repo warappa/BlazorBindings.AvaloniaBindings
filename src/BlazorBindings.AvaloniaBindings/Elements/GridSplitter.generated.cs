@@ -63,35 +63,35 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(DragIncrement):
-                    if (!Equals(DragIncrement, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(DragIncrement, value))
                     {
                         DragIncrement = (double?)value;
                         NativeControl.DragIncrement = DragIncrement ?? (double)AC.GridSplitter.DragIncrementProperty.GetDefaultValue(AC.GridSplitter.DragIncrementProperty.OwnerType);
                     }
                     break;
                 case nameof(KeyboardIncrement):
-                    if (!Equals(KeyboardIncrement, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(KeyboardIncrement, value))
                     {
                         KeyboardIncrement = (double?)value;
                         NativeControl.KeyboardIncrement = KeyboardIncrement ?? (double)AC.GridSplitter.KeyboardIncrementProperty.GetDefaultValue(AC.GridSplitter.KeyboardIncrementProperty.OwnerType);
                     }
                     break;
                 case nameof(ResizeBehavior):
-                    if (!Equals(ResizeBehavior, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ResizeBehavior, value))
                     {
                         ResizeBehavior = (AC.GridResizeBehavior?)value;
                         NativeControl.ResizeBehavior = ResizeBehavior ?? (AC.GridResizeBehavior)AC.GridSplitter.ResizeBehaviorProperty.GetDefaultValue(AC.GridSplitter.ResizeBehaviorProperty.OwnerType);
                     }
                     break;
                 case nameof(ResizeDirection):
-                    if (!Equals(ResizeDirection, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ResizeDirection, value))
                     {
                         ResizeDirection = (AC.GridResizeDirection?)value;
                         NativeControl.ResizeDirection = ResizeDirection ?? (AC.GridResizeDirection)AC.GridSplitter.ResizeDirectionProperty.GetDefaultValue(AC.GridSplitter.ResizeDirectionProperty.OwnerType);
                     }
                     break;
                 case nameof(ShowsPreview):
-                    if (!Equals(ShowsPreview, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ShowsPreview, value))
                     {
                         ShowsPreview = (bool?)value;
                         NativeControl.ShowsPreview = ShowsPreview ?? (bool)AC.GridSplitter.ShowsPreviewProperty.GetDefaultValue(AC.GridSplitter.ShowsPreviewProperty.OwnerType);

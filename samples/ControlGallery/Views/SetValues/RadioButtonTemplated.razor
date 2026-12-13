@@ -1,6 +1,6 @@
 <RadioButton GroupName="@GroupName" IsChecked="IsChecked" IsCheckedChanged="OnIsCheckedChanged">
     <Template>
-        <Border BorderThickness="new(2)" CornerRadius="new(4)" Padding="new(8, 4)"
+        <Border BorderThickness="2" CornerRadius="4" Padding="8,4"
                 BorderBrush="@(IsChecked ? Brushes.Green : Brushes.Red)">
             <Label Foreground="@(IsChecked ? Brushes.Green : Brushes.Red)">@Value</Label>
         </Border>

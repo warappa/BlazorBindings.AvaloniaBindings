@@ -52,21 +52,21 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(Content):
-                    if (!Equals(Content, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Content, value))
                     {
                         Content = (object)value;
                         NativeControl.Content = Content;
                     }
                     break;
                 case nameof(ContentTemplate):
-                    if (!Equals(ContentTemplate, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ContentTemplate, value))
                     {
                         ContentTemplate = (AC.Templates.IDataTemplate)value;
                         NativeControl.ContentTemplate = ContentTemplate;
                     }
                     break;
                 case nameof(FlyoutPresenterTheme):
-                    if (!Equals(FlyoutPresenterTheme, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FlyoutPresenterTheme, value))
                     {
                         FlyoutPresenterTheme = (global::Avalonia.Styling.ControlTheme)value;
                         NativeControl.FlyoutPresenterTheme = FlyoutPresenterTheme;

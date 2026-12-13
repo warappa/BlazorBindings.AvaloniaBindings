@@ -576,127 +576,127 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 switch (parameterValue.Name)
                 {
                     case nameof(AcceleratorKey):
-                        if (!Equals(AcceleratorKey, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AcceleratorKey, value))
                         {
                             AcceleratorKey = (string)value;
                         }
                         break;
                     case nameof(AccessibilityView):
-                        if (!Equals(AccessibilityView, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AccessibilityView, value))
                         {
                             AccessibilityView = (AA.AccessibilityView)value;
                         }
                         break;
                     case nameof(AccessKey):
-                        if (!Equals(AccessKey, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AccessKey, value))
                         {
                             AccessKey = (string)value;
                         }
                         break;
                     case nameof(AutomationId):
-                        if (!Equals(AutomationId, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AutomationId, value))
                         {
                             AutomationId = (string)value;
                         }
                         break;
                     case nameof(ClassNameOverride):
-                        if (!Equals(ClassNameOverride, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ClassNameOverride, value))
                         {
                             ClassNameOverride = (string)value;
                         }
                         break;
                     case nameof(ControlTypeOverride):
-                        if (!Equals(ControlTypeOverride, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ControlTypeOverride, value))
                         {
                             ControlTypeOverride = (Nullable<AA.Peers.AutomationControlType>)value;
                         }
                         break;
                     case nameof(HeadingLevel):
-                        if (!Equals(HeadingLevel, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HeadingLevel, value))
                         {
                             HeadingLevel = (int)value;
                         }
                         break;
                     case nameof(HelpText):
-                        if (!Equals(HelpText, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HelpText, value))
                         {
                             HelpText = (string)value;
                         }
                         break;
                     case nameof(IsColumnHeader):
-                        if (!Equals(IsColumnHeader, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsColumnHeader, value))
                         {
                             IsColumnHeader = (bool)value;
                         }
                         break;
                     case nameof(IsControlElementOverride):
-                        if (!Equals(IsControlElementOverride, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsControlElementOverride, value))
                         {
                             IsControlElementOverride = (Nullable<bool>)value;
                         }
                         break;
                     case nameof(IsOffscreenBehavior):
-                        if (!Equals(IsOffscreenBehavior, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsOffscreenBehavior, value))
                         {
                             IsOffscreenBehavior = (AA.IsOffscreenBehavior)value;
                         }
                         break;
                     case nameof(IsRequiredForForm):
-                        if (!Equals(IsRequiredForForm, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsRequiredForForm, value))
                         {
                             IsRequiredForForm = (bool)value;
                         }
                         break;
                     case nameof(IsRowHeader):
-                        if (!Equals(IsRowHeader, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsRowHeader, value))
                         {
                             IsRowHeader = (bool)value;
                         }
                         break;
                     case nameof(ItemStatus):
-                        if (!Equals(ItemStatus, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ItemStatus, value))
                         {
                             ItemStatus = (string)value;
                         }
                         break;
                     case nameof(ItemType):
-                        if (!Equals(ItemType, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ItemType, value))
                         {
                             ItemType = (string)value;
                         }
                         break;
                     case nameof(LabeledBy):
-                        if (!Equals(LabeledBy, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(LabeledBy, value))
                         {
                             LabeledBy = (AC.Control)value;
                         }
                         break;
                     case nameof(LandmarkType):
-                        if (!Equals(LandmarkType, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(LandmarkType, value))
                         {
                             LandmarkType = (Nullable<AA.Peers.AutomationLandmarkType>)value;
                         }
                         break;
                     case nameof(LiveSetting):
-                        if (!Equals(LiveSetting, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(LiveSetting, value))
                         {
                             LiveSetting = (AA.AutomationLiveSetting)value;
                         }
                         break;
                     case nameof(Name):
-                        if (!Equals(Name, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Name, value))
                         {
                             Name = (string)value;
                         }
                         break;
                     case nameof(PositionInSet):
-                        if (!Equals(PositionInSet, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(PositionInSet, value))
                         {
                             PositionInSet = (int)value;
                         }
                         break;
                     case nameof(SizeOfSet):
-                        if (!Equals(SizeOfSet, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SizeOfSet, value))
                         {
                             SizeOfSet = (int)value;
                         }

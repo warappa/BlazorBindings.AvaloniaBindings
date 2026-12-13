@@ -5,17 +5,17 @@
         <Label>Square BoxView</Label>
         <Border Height="30"
                  Width="30"
-                 Background="Brushes.OrangeRed"
-                 CornerRadius="new(8)" />
+                 Background="OrangeRed"
+                 CornerRadius="8" />
 
         <Label>BoxView with height 1</Label>
         <Border Height="1"
-                 Background="Brushes.LightGray" />
+                 Background="LightGray" />
 
         <Label>BoxView with gradient background</Label>
-        <Border Height="30" Background="new LinearGradientBrush() { EndPoint=new(1,0, RelativeUnit.Relative), GradientStops = [new GradientStop(Colors.Red, 0), new GradientStop(Colors.Green, 1) ]}">
+        <Border Height="30" Background="@(new LinearGradientBrush() { EndPoint=new(1,0, RelativeUnit.Relative), GradientStops = [new GradientStop(Colors.Red, 0), new GradientStop(Colors.Green, 1) ]})">
             @* <Background>
-                <LinearGradientBrush EndPoint="new(1,0)">
+                <LinearGradientBrush EndPoint="100%,0%">
                     <GradientStop Offset="0" Color="Colors.Red" />
                     <GradientStop Offset="1" Color="Colors.Green" />
                 </LinearGradientBrush>

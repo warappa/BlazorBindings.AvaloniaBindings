@@ -74,7 +74,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 switch (parameterValue.Name)
                 {
                     case nameof(Dock):
-                        if (!Equals(Dock, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Dock, value))
                         {
                             Dock = (AC.Dock)value;
                         }

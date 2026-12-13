@@ -1,5 +1,5 @@
 ﻿@* Common component features whose metadata the trimmer could remove: parameters, event callbacks, templates,
-   attached properties, two-way binding. *@
+   attached properties, two-way binding, string forms of value parameters (Margin="8,4"), which Avalonia parses. *@
 <StackPanel>
     <Button OnClick="@(() => clicks++)">Click me</Button>
     <TextBlock Tag="@("clicks")" Text="@($"Clicks: {clicks}")" />
@@ -26,6 +26,9 @@
     <DockPanel>
         <TextBlock Tag="@("docked")" DockPanel.Dock="Right" Text="Docked" />
     </DockPanel>
+
+    <Grid Tag="@("string-forms")" Margin="8,4" Background="CornflowerBlue" ColumnDefinitions="*,Auto,48"
+          RenderTransform="rotate(90deg)" Cursor="Hand" />
 
     <TextBox @bind-Text="text" />
     <TextBlock Tag="@("bound")" Text="@($"Bound: {text}")" />

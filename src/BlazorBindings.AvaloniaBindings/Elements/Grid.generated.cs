@@ -31,7 +31,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Returns a ColumnDefinitions of column definitions.
         /// </summary>
-        [Parameter] public AC.ColumnDefinitions ColumnDefinitions { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.ColumnDefinitionsValue? ColumnDefinitions { get; set; }
         /// <summary>
         /// Gets or sets the size of the spacing to place between grid columns.
         /// </summary>
@@ -39,7 +39,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
         /// <summary>
         /// Returns a RowDefinitions of row definitions.
         /// </summary>
-        [Parameter] public AC.RowDefinitions RowDefinitions { get; set; }
+        [Parameter] public global::BlazorBindings.AvaloniaBindings.RowDefinitionsValue? RowDefinitions { get; set; }
         /// <summary>
         /// Gets or sets the size of the spacing to place between grid rows.
         /// </summary>
@@ -58,35 +58,35 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(ColumnDefinitions):
-                    if (!Equals(ColumnDefinitions, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ColumnDefinitions, value))
                     {
-                        ColumnDefinitions = (AC.ColumnDefinitions)value;
-                        NativeControl.ColumnDefinitions = ColumnDefinitions;
+                        ColumnDefinitions = (global::BlazorBindings.AvaloniaBindings.ColumnDefinitionsValue?)value;
+                        NativeControl.ColumnDefinitions = ColumnDefinitions?.ToNative();
                     }
                     break;
                 case nameof(ColumnSpacing):
-                    if (!Equals(ColumnSpacing, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ColumnSpacing, value))
                     {
                         ColumnSpacing = (double?)value;
                         NativeControl.ColumnSpacing = ColumnSpacing ?? (double)AC.Grid.ColumnSpacingProperty.GetDefaultValue(AC.Grid.ColumnSpacingProperty.OwnerType);
                     }
                     break;
                 case nameof(RowDefinitions):
-                    if (!Equals(RowDefinitions, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(RowDefinitions, value))
                     {
-                        RowDefinitions = (AC.RowDefinitions)value;
-                        NativeControl.RowDefinitions = RowDefinitions;
+                        RowDefinitions = (global::BlazorBindings.AvaloniaBindings.RowDefinitionsValue?)value;
+                        NativeControl.RowDefinitions = RowDefinitions?.ToNative();
                     }
                     break;
                 case nameof(RowSpacing):
-                    if (!Equals(RowSpacing, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(RowSpacing, value))
                     {
                         RowSpacing = (double?)value;
                         NativeControl.RowSpacing = RowSpacing ?? (double)AC.Grid.RowSpacingProperty.GetDefaultValue(AC.Grid.RowSpacingProperty.OwnerType);
                     }
                     break;
                 case nameof(ShowGridLines):
-                    if (!Equals(ShowGridLines, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ShowGridLines, value))
                     {
                         ShowGridLines = (bool?)value;
                         NativeControl.ShowGridLines = ShowGridLines ?? (bool)AC.Grid.ShowGridLinesProperty.GetDefaultValue(AC.Grid.ShowGridLinesProperty.OwnerType);

@@ -42,14 +42,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Shapes
             switch (name)
             {
                 case nameof(RadiusX):
-                    if (!Equals(RadiusX, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(RadiusX, value))
                     {
                         RadiusX = (double?)value;
                         NativeControl.RadiusX = RadiusX ?? (double)ACS.Rectangle.RadiusXProperty.GetDefaultValue(ACS.Rectangle.RadiusXProperty.OwnerType);
                     }
                     break;
                 case nameof(RadiusY):
-                    if (!Equals(RadiusY, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(RadiusY, value))
                     {
                         RadiusY = (double?)value;
                         NativeControl.RadiusY = RadiusY ?? (double)ACS.Rectangle.RadiusYProperty.GetDefaultValue(ACS.Rectangle.RadiusYProperty.OwnerType);

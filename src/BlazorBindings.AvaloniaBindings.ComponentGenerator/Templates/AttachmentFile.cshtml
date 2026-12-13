@@ -138,7 +138,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
     foreach (var property in Model.Properties)
     {
 <text>                    case nameof(@property.Name):
-                        if (!Equals(@property.Name, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(@property.Name, value))
                         {
                             @property.Name = (@property.Type)value;
                         }

@@ -40,14 +40,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Media
             switch (name)
             {
                 case nameof(GradientStops):
-                    if (!Equals(GradientStops, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(GradientStops, value))
                     {
                         GradientStops = (AM.GradientStops)value;
                         NativeControl.GradientStops = GradientStops;
                     }
                     break;
                 case nameof(SpreadMethod):
-                    if (!Equals(SpreadMethod, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SpreadMethod, value))
                     {
                         SpreadMethod = (AM.GradientSpreadMethod?)value;
                         NativeControl.SpreadMethod = SpreadMethod ?? (AM.GradientSpreadMethod)AM.GradientBrush.SpreadMethodProperty.GetDefaultValue(AM.GradientBrush.SpreadMethodProperty.OwnerType);

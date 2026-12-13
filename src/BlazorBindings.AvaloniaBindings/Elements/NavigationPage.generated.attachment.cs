@@ -249,49 +249,49 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 switch (parameterValue.Name)
                 {
                     case nameof(BackButtonContent):
-                        if (!Equals(BackButtonContent, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(BackButtonContent, value))
                         {
                             BackButtonContent = (object)value;
                         }
                         break;
                     case nameof(BarHeightOverride):
-                        if (!Equals(BarHeightOverride, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(BarHeightOverride, value))
                         {
                             BarHeightOverride = (Nullable<double>)value;
                         }
                         break;
                     case nameof(BarLayoutBehavior):
-                        if (!Equals(BarLayoutBehavior, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(BarLayoutBehavior, value))
                         {
                             BarLayoutBehavior = (Nullable<AC.BarLayoutBehavior>)value;
                         }
                         break;
                     case nameof(BottomCommandBar):
-                        if (!Equals(BottomCommandBar, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(BottomCommandBar, value))
                         {
                             BottomCommandBar = (AC.Control)value;
                         }
                         break;
                     case nameof(HasBackButton):
-                        if (!Equals(HasBackButton, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HasBackButton, value))
                         {
                             HasBackButton = (bool)value;
                         }
                         break;
                     case nameof(HasNavigationBar):
-                        if (!Equals(HasNavigationBar, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HasNavigationBar, value))
                         {
                             HasNavigationBar = (bool)value;
                         }
                         break;
                     case nameof(IsBackButtonEnabled):
-                        if (!Equals(IsBackButtonEnabled, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsBackButtonEnabled, value))
                         {
                             IsBackButtonEnabled = (bool)value;
                         }
                         break;
                     case nameof(TopCommandBar):
-                        if (!Equals(TopCommandBar, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(TopCommandBar, value))
                         {
                             TopCommandBar = (AC.Control)value;
                         }

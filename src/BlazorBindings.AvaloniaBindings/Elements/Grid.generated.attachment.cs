@@ -174,31 +174,31 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                 switch (parameterValue.Name)
                 {
                     case nameof(Column):
-                        if (!Equals(Column, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Column, value))
                         {
                             Column = (int)value;
                         }
                         break;
                     case nameof(ColumnSpan):
-                        if (!Equals(ColumnSpan, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ColumnSpan, value))
                         {
                             ColumnSpan = (int)value;
                         }
                         break;
                     case nameof(IsSharedSizeScope):
-                        if (!Equals(IsSharedSizeScope, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsSharedSizeScope, value))
                         {
                             IsSharedSizeScope = (bool)value;
                         }
                         break;
                     case nameof(Row):
-                        if (!Equals(Row, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Row, value))
                         {
                             Row = (int)value;
                         }
                         break;
                     case nameof(RowSpan):
-                        if (!Equals(RowSpan, value))
+                        if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(RowSpan, value))
                         {
                             RowSpan = (int)value;
                         }

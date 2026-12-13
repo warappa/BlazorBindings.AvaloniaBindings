@@ -21,7 +21,7 @@ Existing categories (folder → namespace `ControlGallery.Views.<Category>`):
 
 ```razor
 <ContentControl Tag="@("MyControl")">
-    <StackPanel Margin="new(20)" Spacing="10">
+    <StackPanel Margin="20" Spacing="10">
         <TextBlock>Value: @value</TextBlock>
         <Slider Minimum="0" Maximum="100" @bind-Value="value" />
     </StackPanel>
