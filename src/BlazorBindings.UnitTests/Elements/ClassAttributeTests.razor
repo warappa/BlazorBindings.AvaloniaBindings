@@ -1,4 +1,4 @@
-@inherits ElementTestBase
+﻿@inherits ElementTestBase
 
 @code
 {
@@ -28,6 +28,25 @@
         Assert.That(border.Tag, Is.EqualTo(1), "the parent did re-render");
         Assert.That(changes, Is.Zero);
         Assert.That(border.Classes, Is.EquivalentTo(new[] { "a", "b" }));
+    }
+
+    [AvaloniaTest]
+    public async Task ClassAddedByCode_IsKeptWhileTheAttributeIsUnchanged()
+    {
+        // Like any other parameter, an unchanged class attribute is not applied again (as in XAML, where Classes is set
+        // once): a class the app adds in code stays until the attribute itself changes.
+        var border = await Render<AC.Border>(@<Border class="@_classes" Tag="@_counter" />);
+        border.Classes.Add("added");
+
+        _counter++;
+        StateHasChanged();
+
+        Assert.That(border.Classes, Is.EquivalentTo(new[] { "a", "b", "added" }));
+
+        _classes = "b c";
+        StateHasChanged();
+
+        Assert.That(border.Classes, Is.EquivalentTo(new[] { "b", "c" }));
     }
 
     [AvaloniaTest]
