@@ -10,6 +10,21 @@ namespace BlazorBindings.Benchmarks.Harness;
 /// </summary>
 public static class Comparer
 {
+    /// <summary>The thresholds of the gates that compare with the baseline (see <see cref="Gate"/>).</summary>
+    internal static readonly IReadOnlyDictionary<Gate, GateRule> Rules = new Dictionary<Gate, GateRule>
+    {
+        [Gate.Ratio] = new(0.05, 0.02),
+        [Gate.Count] = new(0.01, 1),
+        [Gate.Bytes] = new(0.03, 4096),
+        [Gate.Heap] = new(0.05, 512 * 1024),
+    };
+
+    /// <summary>Heap growth per round trip above which <see cref="Gate.Slope"/> is worse (bytes).</summary>
+    internal const double SlopeLimit = 8 * 1024;
+
+    /// <summary>Welch's t a time ratio change needs to count as significant.</summary>
+    internal const double MinimumT = 2;
+
     public static int Compare(string baselinePath, string currentPath, string? updateBaseline, string? history)
     {
         var current = RunResult.Load(currentPath);
@@ -96,7 +111,7 @@ public static class Comparer
             return now.Median == 0 ? Verdict.Same : Verdict.Worse;
 
         if (now.Gate == Gate.Slope)
-            return now.Median > 8 * 1024 ? Verdict.Worse : Verdict.Same;
+            return now.Median > SlopeLimit ? Verdict.Worse : Verdict.Same;
 
         if (before is null)
             return Verdict.New;
@@ -111,24 +126,18 @@ public static class Comparer
                 if (!sameMachine)
                     return Verdict.Skipped;
                 var t = Statistics.WelchT(before.Values, now.Values);
-                if (Math.Abs(relative) <= 0.05 || Math.Abs(absolute) <= 0.02)
+                if (Within(Rules[Gate.Ratio]))
                     return Verdict.Same;
-                if (Math.Abs(t) < 2)
+                if (Math.Abs(t) < MinimumT)
                     return Verdict.Noise;
                 return relative > 0 ? Verdict.Worse : Verdict.Better;
-            case Gate.Count:
-                return Classify(relative, absolute, 0.01, 1);
-            case Gate.Bytes:
-                return Classify(relative, absolute, 0.03, 4096);
-            case Gate.Heap:
-                return Classify(relative, absolute, 0.05, 512 * 1024);
+            case Gate.Count or Gate.Bytes or Gate.Heap:
+                return Within(Rules[now.Gate]) ? Verdict.Same : relative > 0 ? Verdict.Worse : Verdict.Better;
             default:
                 return Verdict.Same;
         }
 
-        static Verdict Classify(double relative, double absolute, double threshold, double floor) =>
-            Math.Abs(relative) <= threshold || Math.Abs(absolute) <= floor ? Verdict.Same
-            : relative > 0 ? Verdict.Worse : Verdict.Better;
+        bool Within(GateRule rule) => Math.Abs(relative) <= rule.Relative || Math.Abs(absolute) <= rule.Absolute;
     }
 
     /// <summary>
