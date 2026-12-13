@@ -7,6 +7,8 @@
 #                                           decisive answer for time; <git-ref>'s library with this benchmark
 #   benchmarks/gate.sh --trace cpu|alloc <action> [razor|xaml]   where the time or the allocations of one action go
 #   benchmarks/gate.sh --history [filter]   medians over the accepted baselines
+#   benchmarks/gate.sh --dashboard          write artifacts/benchmarks/dashboard.html (history, runs, details; also
+#                                           written after every run, A/B or not)
 #
 # Options passed through to the benchmark (before or after the mode): --samples N, --actions a,b, --trips N,
 # --no-leak, --no-drawing, --rounds N (A/B only).
@@ -35,10 +37,11 @@ while [[ $# -gt 0 ]]; do
     --history)
       mode=history; shift
       if [[ $# -gt 0 && "$1" != --* ]]; then history_filter="$1"; shift; fi ;;
+    --dashboard) mode=dashboard; shift ;;
     --rounds) rounds="$2"; shift 2 ;;
     --no-leak|--no-drawing) passthrough+=("$1"); shift ;;
     --samples|--actions|--trips|--warmup) passthrough+=("$1" "$2"); shift 2 ;;
-    -h|--help) sed -n '2,15p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,14p' "$0"; exit 0 ;;
     *) echo "Unknown option: $1" >&2; exit 2 ;;
   esac
 done
@@ -56,6 +59,11 @@ exe() { # $1: checkout root
   echo "$1/benchmarks/BlazorBindings.Benchmarks/bin/Release/net11.0/BlazorBindings.Benchmarks"
 }
 
+dashboard() {
+  "$(exe "$root")" dashboard --baseline "$bench/baseline.json" --history "$bench/history.jsonl" --artifacts "$artifacts" \
+    --out "$artifacts/dashboard.html"
+}
+
 stamp=$(date -u +%Y%m%d-%H%M%S)
 mkdir -p "$artifacts"
 
@@ -65,11 +73,15 @@ case "$mode" in
     current="$artifacts/run-$stamp.json"
     "$(exe "$root")" run --out "$current" --artifacts "$artifacts" "${passthrough[@]}"
     echo
+    status=0
     if [[ "$mode" == update ]]; then
-      "$(exe "$root")" compare "$bench/baseline.json" "$current" --update-baseline "$bench/baseline.json" --history "$bench/history.jsonl"
+      "$(exe "$root")" compare "$bench/baseline.json" "$current" --update-baseline "$bench/baseline.json" --history "$bench/history.jsonl" || status=$?
     else
-      "$(exe "$root")" compare "$bench/baseline.json" "$current"
+      "$(exe "$root")" compare "$bench/baseline.json" "$current" || status=$?
     fi
+    echo
+    dashboard
+    exit "$status"
     ;;
 
   ab)
@@ -95,7 +107,11 @@ case "$mode" in
     done
     echo
     echo "A/B: base = $ref, head = working tree ($(git -C "$root" rev-parse --short HEAD))"
-    "$(exe "$root")" ab --base "$(IFS=,; echo "${base_runs[*]}")" --head "$(IFS=,; echo "${head_runs[*]}")"
+    status=0
+    "$(exe "$root")" ab --base "$(IFS=,; echo "${base_runs[*]}")" --head "$(IFS=,; echo "${head_runs[*]}")" || status=$?
+    echo
+    dashboard
+    exit "$status"
     ;;
 
   trace)
@@ -106,5 +122,10 @@ case "$mode" in
   history)
     build "$root"
     "$(exe "$root")" history "$bench/history.jsonl" ${history_filter:+--filter "$history_filter"}
+    ;;
+
+  dashboard)
+    build "$root"
+    dashboard
     ;;
 esac

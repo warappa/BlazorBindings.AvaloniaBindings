@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Diagnostics.Metrics;
+using System.Text.RegularExpressions;
 using Avalonia;
 
 namespace BlazorBindings.Benchmarks.Harness;
@@ -9,7 +10,7 @@ namespace BlazorBindings.Benchmarks.Harness;
 /// every native property change (all registered Avalonia properties), theme-variant notifications, Avalonia's style
 /// and resource activities, and Blazor's parameter updates per component type.
 /// </summary>
-public sealed class CountingProbe : IDisposable
+public sealed partial class CountingProbe : IDisposable
 {
     private readonly List<IDisposable> _subscriptions = [];
     private readonly ActivityListener _activities;
@@ -116,8 +117,30 @@ public sealed class CountingProbe : IDisposable
         table[key] = (count + 1, total + ms);
     }
 
-    private static string ShortTypeName(string? fullName) =>
-        fullName is null ? "?" : fullName[(fullName.LastIndexOf('.') + 1)..];
+    /// <summary>
+    /// <c>Namespace.Name`1[[Namespace.Argument, Assembly, Version=…]]</c> as <c>Name&lt;Argument&gt;</c>: without
+    /// namespaces and assembly qualifiers (whose version numbers contain dots too).
+    /// </summary>
+    internal static string ShortTypeName(string? fullName)
+    {
+        if (fullName is null)
+            return "?";
+
+        var name = AssemblyQualifier().Replace(fullName, "");
+        // The arity marker sits on the declaring type of a nested type (Outer`2+Inner[[A],[B]]): drop it everywhere.
+        name = GenericArity().Replace(name, "")
+            .Replace("[[", "<", StringComparison.Ordinal).Replace("],[", ", ", StringComparison.Ordinal).Replace("]]", ">", StringComparison.Ordinal);
+        return Namespace().Replace(name, "").Replace('+', '.');
+    }
+
+    [GeneratedRegex(@", [^,\[\]]+, Version=[^,\]]+, Culture=[^,\]]+, PublicKeyToken=[^\]]+")]
+    private static partial Regex AssemblyQualifier();
+
+    [GeneratedRegex(@"`\d+")]
+    private static partial Regex GenericArity();
+
+    [GeneratedRegex(@"(?:[A-Za-z_]\w*\.)+(?=[A-Za-z_])")]
+    private static partial Regex Namespace();
 
     private static IEnumerable<Type> SafeTypes(System.Reflection.Assembly assembly)
     {

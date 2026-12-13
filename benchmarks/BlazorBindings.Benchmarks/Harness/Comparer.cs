@@ -27,36 +27,21 @@ public static class Comparer
             if (!sameMachine)
                 Console.WriteLine("warning: the baseline was recorded on another machine or setup (fingerprint differs): time ratios are not gated.");
 
-            var baselineMetrics = baseline.Metrics.ToDictionary(m => m.Name);
             Console.WriteLine();
             Console.WriteLine($"{"metric",-64}{"baseline",14}{"current",14}{"change",9}  verdict");
             var failingActions = new SortedSet<string>(StringComparer.Ordinal);
-            foreach (var metric in current.Metrics.Where(m => m.Gate != Gate.None))
+            foreach (var (now, before, verdict) in JudgeAll(baseline, current))
             {
-                baselineMetrics.TryGetValue(metric.Name, out var before);
-                var verdict = Judge(before, metric, sameMachine);
-                var failed = verdict == Verdict.Worse;
-                if (failed)
+                if (verdict == Verdict.Worse)
                 {
                     failures++;
-                    failingActions.Add(metric.Name.Split('/')[0]);
+                    failingActions.Add(now.Name.Split('/')[0]);
                 }
 
                 if (verdict is Verdict.Same or Verdict.Noise)
                     continue;
 
-                Print(metric, before, verdict);
-            }
-
-            foreach (var missing in baseline.Metrics.Where(m => m.Gate != Gate.None && current.Metrics.All(c => c.Name != m.Name)))
-            {
-                // Counts are recorded only when not zero: a count of an action that ran and has other results is 0 now.
-                var countAt = missing.Name.IndexOf("/count.", StringComparison.Ordinal);
-                var ran = countAt > 0 && current.Metrics.Any(c => c.Name.StartsWith(missing.Name[..countAt] + "/", StringComparison.Ordinal));
-                if (missing.Gate == Gate.Count && ran)
-                    Print(missing with { Values = [0] }, missing, Verdict.Better);
-                else
-                    Print(missing, missing, Verdict.Missing);
+                Print(now, before, verdict);
             }
 
             var unchanged = current.Metrics.Count(m => m.Gate != Gate.None) - failures;
@@ -77,6 +62,32 @@ public static class Comparer
         }
 
         return failures == 0 ? 0 : 1;
+    }
+
+    /// <summary>
+    /// Every gated metric of <paramref name="current"/> judged against <paramref name="baseline"/>, then the gated
+    /// metrics of the baseline that the current run lacks (a count that is gone dropped to 0: better).
+    /// </summary>
+    internal static IEnumerable<(Metric Now, Metric? Before, Verdict Verdict)> JudgeAll(RunResult baseline, RunResult current)
+    {
+        var sameMachine = baseline.Environment.Fingerprint == current.Environment.Fingerprint;
+        var baselineMetrics = baseline.Metrics.ToDictionary(m => m.Name);
+        var currentNames = current.Metrics.Select(m => m.Name).ToHashSet(StringComparer.Ordinal);
+        foreach (var metric in current.Metrics.Where(m => m.Gate != Gate.None))
+        {
+            baselineMetrics.TryGetValue(metric.Name, out var before);
+            yield return (metric, before, Judge(before, metric, sameMachine));
+        }
+
+        foreach (var missing in baseline.Metrics.Where(m => m.Gate != Gate.None && !currentNames.Contains(m.Name)))
+        {
+            // Counts are recorded only when not zero: a count of an action that ran and has other results is 0 now.
+            var countAt = missing.Name.IndexOf("/count.", StringComparison.Ordinal);
+            var ran = countAt > 0 && current.Metrics.Any(c => c.Name.StartsWith(missing.Name[..countAt] + "/", StringComparison.Ordinal));
+            yield return missing.Gate == Gate.Count && ran
+                ? (missing with { Values = [0] }, missing, Verdict.Better)
+                : (missing, missing, Verdict.Missing);
+        }
     }
 
     internal static Verdict Judge(Metric? before, Metric now, bool sameMachine)
@@ -175,10 +186,7 @@ public static class Comparer
             return 0;
         }
 
-        var entries = File.ReadLines(history)
-            .Where(l => !string.IsNullOrWhiteSpace(l))
-            .Select(l => JsonSerializer.Deserialize<HistoryEntry>(l, RunResult.JsonOptions)!)
-            .ToList();
+        var entries = ReadHistory(history);
         var names = entries.SelectMany(e => e.Medians.Keys).Distinct().Where(n => n.Contains(filter, StringComparison.Ordinal)).Order().ToList();
         Console.WriteLine($"{"metric",-56}{string.Join("", entries.Select(e => $"{Short(e.Environment.Commit),14}"))}");
         foreach (var name in names)
@@ -189,6 +197,14 @@ public static class Comparer
 
         return 0;
     }
+
+    /// <summary>The accepted baselines in benchmarks/history.jsonl, oldest first; empty if there is no file.</summary>
+    internal static List<HistoryEntry> ReadHistory(string history) =>
+        !File.Exists(history) ? []
+        : [.. File.ReadLines(history)
+            .Where(l => !string.IsNullOrWhiteSpace(l))
+            .Select(l => JsonSerializer.Deserialize<HistoryEntry>(l, RunResult.JsonOptions)
+                ?? throw new InvalidDataException($"{history}: a line is not a history entry."))];
 
     private static void AppendHistory(RunResult result, string history)
     {

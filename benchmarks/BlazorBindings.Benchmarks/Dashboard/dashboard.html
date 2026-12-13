@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlazorBindings benchmarks</title>
+<!--
+  Template of the benchmark dashboard. `BlazorBindings.Benchmarks dashboard` (or benchmarks/gate.sh --dashboard)
+  replaces the data placeholder below with the history, the baseline and the local runs, and writes one
+  self-contained file: no external references, works offline from file://.
+-->
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-1: #ffffff;
+  --page: #f9f9f9;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --border: rgba(11, 11, 11, 0.10);
+  --hover: rgba(11, 11, 11, 0.05);
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --neutral: #9c9c9c;
+  --good: #0aac23;
+  --good-text: #006c10;
+  --critical: #dc3c3d;
+  --warning: #fbb315;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface-1: #191919;
+    --page: #0b0b0b;
+    --text-primary: #efefef;
+    --text-secondary: #9c9c9c;
+    --grid: #303030;
+    --axis: #474747;
+    --border: rgba(255, 255, 255, 0.10);
+    --hover: rgba(255, 255, 255, 0.06);
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --series-3: #00a888;
+    --series-4: #d28e05;
+    --series-5: #e24d8b;
+    --series-6: #0aac23;
+    --neutral: #6f6f6f;
+    --good: #0aac23;
+    --good-text: #53c556;
+    --critical: #dc3c3d;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --surface-1: #191919;
+  --page: #0b0b0b;
+  --text-primary: #efefef;
+  --text-secondary: #9c9c9c;
+  --grid: #303030;
+  --axis: #474747;
+  --border: rgba(255, 255, 255, 0.10);
+  --hover: rgba(255, 255, 255, 0.06);
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+  --neutral: #6f6f6f;
+  --good: #0aac23;
+  --good-text: #53c556;
+  --critical: #dc3c3d;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+.viz-root {
+  min-height: 100vh;
+  background: var(--page);
+  color: var(--text-primary);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  padding: 20px 24px 48px;
+}
+h1 { font-size: 20px; margin: 0; font-weight: 600; }
+h2 { font-size: 16px; margin: 0 0 4px; font-weight: 600; }
+h3 { font-size: 14px; margin: 0 0 6px; font-weight: 600; }
+.secondary { color: var(--text-secondary); }
+.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px; }
+header { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+nav { display: flex; gap: 4px; margin-left: auto; }
+nav button, .chip {
+  font: inherit; color: var(--text-primary); background: transparent; border: 1px solid var(--border);
+  border-radius: 6px; padding: 4px 12px; cursor: pointer;
+}
+nav button:hover, .chip:hover { background: var(--hover); }
+nav button[aria-selected="true"] { background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); }
+.filters { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+.filters label { display: flex; gap: 6px; align-items: center; color: var(--text-secondary); }
+select, input[type="search"] {
+  font: inherit; color: var(--text-primary); background: var(--surface-1);
+  border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px;
+}
+input[type="search"] { min-width: 260px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+.grid { display: grid; gap: 16px; }
+.grid.multiples { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); }
+.grid.multiples .card { margin: 0; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 12px 0; }
+.tile { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+.tile .value { font-size: 26px; font-weight: 600; }
+.tile .label { color: var(--text-secondary); display: flex; gap: 6px; align-items: center; }
+dl.env { display: grid; grid-template-columns: max-content 1fr; gap: 2px 16px; margin: 8px 0 0; }
+dl.env dt { color: var(--text-secondary); }
+dl.env dd { margin: 0; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 4px 10px 4px 0; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { color: var(--text-secondary); font-weight: 500; white-space: nowrap; }
+th.sortable { cursor: pointer; }
+th.sortable:hover { color: var(--text-primary); }
+td.num, th.num { text-align: right; padding-right: 14px; }
+.verdict { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.verdict .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.verdict.worse .dot { background: var(--critical); }
+.verdict.better .dot { background: var(--good); }
+.verdict.same .dot, .verdict.noise .dot { background: transparent; border: 1.5px solid var(--axis); }
+.verdict.new .dot, .verdict.missing .dot, .verdict.skipped .dot { background: var(--warning); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--text-secondary); margin: 4px 0 8px; font-size: 12.5px; }
+.legend .key { display: inline-flex; align-items: center; gap: 6px; }
+.legend .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.legend .line { width: 16px; height: 2px; display: inline-block; }
+.legend .ring { width: 9px; height: 9px; border-radius: 50%; display: inline-block; border: 2px solid; }
+svg { display: block; overflow: visible; }
+svg text { fill: var(--text-secondary); font-size: 11px; font-variant-numeric: tabular-nums; }
+svg .grid-line { stroke: var(--grid); stroke-width: 1; }
+svg .axis-line { stroke: var(--axis); stroke-width: 1; }
+svg .label-strong { fill: var(--text-primary); }
+svg .hit { fill: transparent; }
+svg .mark:hover, svg .mark.active { filter: brightness(1.15); }
+.action-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.two-col { display: grid; grid-template-columns: minmax(320px, 1fr) minmax(320px, 1fr); gap: 20px; }
+@media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+details > summary { cursor: pointer; color: var(--text-secondary); margin-top: 10px; }
+details[open] > summary { margin-bottom: 8px; }
+.details-tables { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px 24px; }
+.details-tables > div { min-width: 0; }
+.details-tables td.mono { overflow-wrap: anywhere; }
+.warning-list { margin: 6px 0 0; padding-left: 18px; }
+.note { color: var(--text-secondary); font-size: 12.5px; margin: 6px 0 0; }
+.empty { color: var(--text-secondary); padding: 24px 0; }
+#tooltip {
+  position: fixed; pointer-events: none; z-index: 10; display: none; max-width: 340px;
+  background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 10px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18); font-size: 12.5px;
+}
+#tooltip .tt-row { display: flex; align-items: center; gap: 8px; }
+#tooltip .tt-key { width: 12px; height: 2px; display: inline-block; flex: none; }
+#tooltip .tt-value { font-weight: 600; }
+#tooltip .tt-label { color: var(--text-secondary); }
+@media (forced-colors: active) { .verdict .dot { forced-color-adjust: none; } }
+</style>
+</head>
+<body>
+<div class="viz-root">
+  <header>
+    <h1>BlazorBindings benchmarks</h1>
+    <span class="secondary" id="generated"></span>
+    <nav role="tablist" id="tabs"></nav>
+  </header>
+  <div class="filters" id="filters"></div>
+  <main id="main"></main>
+  <div id="tooltip" role="tooltip"></div>
+</div>
+
+<script>window.benchmarkData = /*__BENCHMARK_DATA__*/null;</script>
+<script>
+"use strict";
+(() => {
+  const data = window.benchmarkData;
+  const SVG = "http://www.w3.org/2000/svg";
+  const PHASES = ["blazor", "apply", "measure", "arrange", "render", "input", "other"];
+  const PHASE_COLORS = ["--series-1", "--series-2", "--series-3", "--series-4", "--series-5", "--series-6", "--neutral"];
+  const VARIANT_COLORS = { razor: "--series-1", xaml: "--series-2" };
+  const VERDICT_TEXT = { worse: "worse", better: "better", same: "same", noise: "noise", skipped: "not judged (other machine)", new: "new", missing: "not run" };
+
+  const state = { tab: "overview", runId: null, compareA: null, compareB: null, historyFilter: "ratio.time", overviewAll: false, compareFilter: "", compareGatedOnly: true };
+
+  // ---------- helpers ----------
+  function el(tag, attrs, ...children) {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(attrs || {})) {
+      if (value === undefined || value === null || value === false) continue;
+      if (key === "class") node.className = value;
+      else if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+      else node.setAttribute(key, value === true ? "" : value);
+    }
+    append(node, children);
+    return node;
+  }
+  function svg(tag, attrs, ...children) {
+    const node = document.createElementNS(SVG, tag);
+    for (const [key, value] of Object.entries(attrs || {})) {
+      if (value === undefined || value === null) continue;
+      if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+      else node.setAttribute(key, value);
+    }
+    append(node, children);
+    return node;
+  }
+  function append(node, children) {
+    for (const child of children.flat()) {
+      if (child === null || child === undefined || child === false) continue;
+      node.appendChild(typeof child === "string" || typeof child === "number" ? document.createTextNode(String(child)) : child);
+    }
+  }
+  const cssVar = name => `var(${name})`;
+  function median(values) {
+    if (!values || values.length === 0) return NaN;
+    const sorted = [...values].sort((a, b) => a - b);
+    const middle = sorted.length >> 1;
+    return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+  }
+  function percentile(values, p) {
+    const sorted = [...values].sort((a, b) => a - b);
+    if (sorted.length === 0) return NaN;
+    const index = (sorted.length - 1) * p;
+    const low = Math.floor(index), high = Math.ceil(index);
+    return sorted[low] + (sorted[high] - sorted[low]) * (index - low);
+  }
+  function format(value, unit) {
+    if (value === null || value === undefined || Number.isNaN(value)) return "–";
+    switch (unit) {
+      case "ms": return `${value.toFixed(2)} ms`;
+      case "B": return Math.abs(value) >= 1024 * 1024 ? `${(value / 1048576).toFixed(2)} MB` : `${(value / 1024).toFixed(1)} KB`;
+      case "B/trip": return `${(value / 1024).toFixed(2)} KB/trip`;
+      case "x": return `${value.toFixed(3)}x`;
+      case "fraction": return `${(value * 100).toFixed(2)} %`;
+      default: return Number.isInteger(value) ? value.toLocaleString("en-US") : value.toFixed(2);
+    }
+  }
+  function formatShort(value, unit) {
+    if (unit === "B") return Math.abs(value) >= 1048576 ? `${(value / 1048576).toFixed(1)} MB` : `${Math.round(value / 1024)} KB`;
+    if (unit === "ms") return `${+value.toFixed(1)}`;
+    if (unit === "x") return `${value.toFixed(2)}x`;
+    if (unit === "B/trip") return `${(value / 1024).toFixed(1)} KB`;
+    return Math.abs(value) >= 10000 ? `${+(value / 1000).toFixed(1)}k` : `${+value.toFixed(2)}`;
+  }
+  const percent = (a, b) => (a === 0 || a === null || a === undefined || Number.isNaN(a)) ? "" : `${((b - a) / Math.abs(a) * 100).toFixed(1)} %`;
+  const shortCommit = commit => (commit || "").slice(0, 8);
+  const shortDate = iso => (iso || "").slice(0, 16).replace("T", " ");
+  function runLabel(run) {
+    const env = run.environment;
+    const kind = run.kind === "run" ? "" : ` · ${run.kind}`;
+    return `${shortDate(env.date)} · ${shortCommit(env.commit)}${env.dirty ? " (dirty)" : ""}${kind}`;
+  }
+  function niceTicks(min, max, count) {
+    if (!(max > min)) { const pad = Math.abs(min) * 0.1 || 1; min -= pad; max += pad; }
+    const step0 = (max - min) / count;
+    const magnitude = Math.pow(10, Math.floor(Math.log10(step0)));
+    const step = [1, 2, 2.5, 5, 10].map(f => f * magnitude).find(s => s >= step0) || step0;
+    const ticks = [];
+    for (let v = Math.floor(min / step) * step; v <= max + step * 1e-9; v += step) ticks.push(+v.toPrecision(12));
+    if (ticks[ticks.length - 1] < max) ticks.push(ticks[ticks.length - 1] + step);
+    return ticks;
+  }
+  function verdictBadge(verdict) {
+    return el("span", { class: `verdict ${verdict}` }, el("span", { class: "dot", "aria-hidden": "true" }), VERDICT_TEXT[verdict] || verdict);
+  }
+  function metricsByName(run) {
+    const map = new Map();
+    for (const metric of run.metrics) map.set(metric.name, metric);
+    return map;
+  }
+  const allRuns = () => [...(data.runs || []), ...(data.baseline ? [data.baseline] : [])];
+  const runById = id => allRuns().find(r => r.id === id);
+  function actionsOf(run) {
+    const actions = [];
+    for (const metric of run.metrics) {
+      const action = metric.name.split("/")[0];
+      if (action !== "twin" && action !== "leak" && !actions.includes(action)) actions.push(action);
+    }
+    return actions;
+  }
+
+  // ---------- tooltip ----------
+  const tooltip = document.getElementById("tooltip");
+  function showTooltip(event, rows, title) {
+    tooltip.replaceChildren();
+    if (title) tooltip.appendChild(el("div", { class: "tt-label" }, title));
+    for (const row of rows) {
+      tooltip.appendChild(el("div", { class: "tt-row" },
+        row.color ? el("span", { class: "tt-key", style: `background:${row.color}` }) : null,
+        el("span", { class: "tt-value" }, row.value),
+        row.label ? el("span", { class: "tt-label" }, row.label) : null));
+    }
+    tooltip.style.display = "block";
+    const { innerWidth, innerHeight } = window;
+    const box = tooltip.getBoundingClientRect();
+    let x = event.clientX + 14, y = event.clientY + 14;
+    if (x + box.width > innerWidth - 8) x = event.clientX - box.width - 14;
+    if (y + box.height > innerHeight - 8) y = event.clientY - box.height - 14;
+    tooltip.style.left = `${x}px`;
+    tooltip.style.top = `${y}px`;
+  }
+  const hideTooltip = () => { tooltip.style.display = "none"; };
+
+  // ---------- charts ----------
+  /** Line chart over time: series = [{ name, color, points: [{ x: Date, y, label, hollow }], line: bool }]. */
+  function lineChart({ series, unit, markers = [], width = 380, height = 170 }) {
+    const margin = { top: 10, right: 12, bottom: 22, left: 52 };
+    const innerW = width - margin.left - margin.right, innerH = height - margin.top - margin.bottom;
+    const points = series.flatMap(s => s.points);
+    const root = svg("svg", { viewBox: `0 0 ${width} ${height}`, width: "100%", role: "img" });
+    if (points.length === 0) { root.appendChild(svg("text", { x: margin.left, y: height / 2 }, "no data")); return root; }
+
+    const xs = points.map(p => p.x.getTime());
+    let x0 = Math.min(...xs), x1 = Math.max(...xs);
+    if (x0 === x1) { x0 -= 3600e3; x1 += 3600e3; }
+    const ys = points.map(p => p.y);
+    const ticks = niceTicks(Math.min(...ys), Math.max(...ys), 4);
+    const y0 = ticks[0], y1 = ticks[ticks.length - 1];
+    const sx = t => margin.left + (t - x0) / (x1 - x0) * innerW;
+    const sy = v => margin.top + innerH - (v - y0) / (y1 - y0 || 1) * innerH;
+
+    for (const tick of ticks) {
+      root.appendChild(svg("line", { class: "grid-line", x1: margin.left, x2: margin.left + innerW, y1: sy(tick), y2: sy(tick) }));
+      root.appendChild(svg("text", { x: margin.left - 6, y: sy(tick) + 3.5, "text-anchor": "end" }, formatShort(tick, unit)));
+    }
+    root.appendChild(svg("line", { class: "axis-line", x1: margin.left, x2: margin.left + innerW, y1: margin.top + innerH, y2: margin.top + innerH }));
+    // Three date labels; the time of day only when the range is within two days.
+    const tickLabel = t => { const iso = new Date(t).toISOString(); return x1 - x0 < 2 * 86400e3 ? iso.slice(11, 16) : iso.slice(5, 10); };
+    [x0, (x0 + x1) / 2, x1].forEach((t, i) => root.appendChild(svg("text", {
+      x: sx(t), y: height - 6, "text-anchor": i === 0 ? "start" : i === 2 ? "end" : "middle",
+    }, tickLabel(t))));
+
+    for (const marker of markers) {
+      const x = sx(marker.x.getTime());
+      root.appendChild(svg("line", { x1: x, x2: x, y1: margin.top, y2: margin.top + innerH, stroke: cssVar("--axis"), "stroke-dasharray": "3 3" }));
+      root.appendChild(svg("text", { x: x + 3, y: margin.top + 9 }, marker.label));
+    }
+
+    for (const s of series) {
+      const sorted = [...s.points].sort((a, b) => a.x - b.x);
+      if (s.line && sorted.length > 1) {
+        root.appendChild(svg("polyline", {
+          points: sorted.map(p => `${sx(p.x.getTime())},${sy(p.y)}`).join(" "),
+          fill: "none", stroke: cssVar(s.color), "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round",
+        }));
+      }
+      for (const p of sorted) {
+        root.appendChild(svg("circle", {
+          cx: sx(p.x.getTime()), cy: sy(p.y), r: 4,
+          fill: p.hollow ? cssVar("--surface-1") : cssVar(s.color),
+          stroke: p.hollow ? cssVar(s.color) : cssVar("--surface-1"), "stroke-width": 2,
+        }));
+      }
+    }
+
+    // Crosshair: snaps to the nearest point in x; the tooltip lists every point at that x.
+    const crosshair = svg("line", { y1: margin.top, y2: margin.top + innerH, stroke: cssVar("--text-secondary"), "stroke-width": 1, visibility: "hidden" });
+    root.appendChild(crosshair);
+    root.appendChild(svg("rect", {
+      class: "hit", x: margin.left, y: margin.top, width: innerW, height: innerH,
+      onpointermove: event => {
+        const box = root.getBoundingClientRect();
+        const t = x0 + ((event.clientX - box.left) * width / box.width - margin.left) / innerW * (x1 - x0);
+        let nearest = points[0];
+        for (const p of points) if (Math.abs(p.x - t) < Math.abs(nearest.x - t)) nearest = p;
+        const atX = series.flatMap(s => s.points.filter(p => p.x.getTime() === nearest.x.getTime()).map(p => ({ s, p })));
+        crosshair.setAttribute("x1", sx(nearest.x.getTime()));
+        crosshair.setAttribute("x2", sx(nearest.x.getTime()));
+        crosshair.setAttribute("visibility", "visible");
+        showTooltip(event, atX.map(({ s, p }) => ({ color: cssVar(s.color), value: format(p.y, unit), label: p.label })), shortDate(nearest.x.toISOString()));
+      },
+      onpointerleave: () => { crosshair.setAttribute("visibility", "hidden"); hideTooltip(); },
+    }));
+    return root;
+  }
+
+  /** Horizontal stacked bars: rows = [{ label, segments: [{ name, value, color }] }]. */
+  function stackedBars({ rows, unit, width = 560 }) {
+    const rowHeight = 22, gap = 12, margin = { top: 4, right: 70, bottom: 22, left: 52 };
+    const height = margin.top + rows.length * (rowHeight + gap) - gap + margin.bottom;
+    const innerW = width - margin.left - margin.right;
+    const total = row => row.segments.reduce((sum, s) => sum + Math.max(0, s.value), 0);
+    const ticks = niceTicks(0, Math.max(...rows.map(total), 0.001), 4);
+    const max = ticks[ticks.length - 1];
+    const sx = v => v / max * innerW;
+    const root = svg("svg", { viewBox: `0 0 ${width} ${height}`, width: "100%", role: "img" });
+    const bottom = margin.top + rows.length * (rowHeight + gap) - gap;
+    for (const tick of ticks) {
+      const x = margin.left + sx(tick);
+      root.appendChild(svg("line", { class: "grid-line", x1: x, x2: x, y1: margin.top, y2: bottom }));
+      root.appendChild(svg("text", { x, y: height - 6, "text-anchor": "middle" }, formatShort(tick, unit)));
+    }
+    rows.forEach((row, i) => {
+      const y = margin.top + i * (rowHeight + gap);
+      root.appendChild(svg("text", { x: margin.left - 8, y: y + rowHeight / 2 + 4, "text-anchor": "end", class: "label-strong" }, row.label));
+      let x = margin.left;
+      const visible = row.segments.filter(s => s.value > 0);
+      visible.forEach((segment, j) => {
+        const w = sx(segment.value);
+        const drawn = Math.max(0, w - (j < visible.length - 1 ? 2 : 0)); // 2px surface gap between segments
+        const last = j === visible.length - 1;
+        const r = last ? Math.min(4, drawn / 2) : 0;
+        const path = r > 0
+          ? `M${x},${y} h${drawn - r} a${r},${r} 0 0 1 ${r},${r} v${rowHeight - 2 * r} a${r},${r} 0 0 1 ${-r},${r} h${-(drawn - r)} z`
+          : `M${x},${y} h${drawn} v${rowHeight} h${-drawn} z`;
+        const show = event => showTooltip(event, [{ color: cssVar(segment.color), value: format(segment.value, unit), label: segment.name }], row.label);
+        root.appendChild(svg("path", { d: path, fill: cssVar(segment.color), class: "mark", tabindex: 0, onpointermove: show, onfocus: show, onpointerleave: hideTooltip, onblur: hideTooltip }));
+        x += w;
+      });
+      root.appendChild(svg("text", { x: x + 6, y: y + rowHeight / 2 + 4, class: "label-strong" }, format(total(row), unit)));
+    });
+    return root;
+  }
+
+  /** Strip plot of samples per row (with a median tick): rows = [{ label, values, color }]. */
+  function stripPlot({ rows, unit, width = 560 }) {
+    const rowHeight = 26, margin = { top: 6, right: 70, bottom: 22, left: 52 };
+    const height = margin.top + rows.length * rowHeight + margin.bottom;
+    const innerW = width - margin.left - margin.right;
+    const all = rows.flatMap(r => r.values);
+    const ticks = niceTicks(Math.min(...all), Math.max(...all), 4);
+    const x0 = ticks[0], x1 = ticks[ticks.length - 1];
+    const sx = v => margin.left + (v - x0) / (x1 - x0 || 1) * innerW;
+    const root = svg("svg", { viewBox: `0 0 ${width} ${height}`, width: "100%", role: "img" });
+    const bottom = margin.top + rows.length * rowHeight;
+    for (const tick of ticks) {
+      root.appendChild(svg("line", { class: "grid-line", x1: sx(tick), x2: sx(tick), y1: margin.top, y2: bottom }));
+      root.appendChild(svg("text", { x: sx(tick), y: height - 6, "text-anchor": "middle" }, formatShort(tick, unit)));
+    }
+    rows.forEach((row, i) => {
+      const cy = margin.top + i * rowHeight + rowHeight / 2;
+      root.appendChild(svg("text", { x: margin.left - 8, y: cy + 4, "text-anchor": "end", class: "label-strong" }, row.label));
+      row.values.forEach((value, j) => {
+        const jitter = ((j * 7919) % 11 - 5) * 1.2; // deterministic jitter, so the picture is stable between renders
+        const show = event => showTooltip(event, [{ color: cssVar(row.color), value: format(value, unit), label: `sample ${j + 1} of ${row.values.length}` }], row.label);
+        root.appendChild(svg("circle", { cx: sx(value), cy: cy + jitter, r: 3.5, fill: cssVar(row.color), "fill-opacity": 0.55, class: "mark" }));
+        root.appendChild(svg("circle", { cx: sx(value), cy: cy + jitter, r: 8, class: "hit", onpointermove: show, onpointerleave: hideTooltip }));
+      });
+      const m = median(row.values);
+      root.appendChild(svg("line", { x1: sx(m), x2: sx(m), y1: cy - 10, y2: cy + 10, stroke: cssVar("--text-primary"), "stroke-width": 2 }));
+      root.appendChild(svg("text", { x: margin.left + innerW + 6, y: cy + 4, class: "label-strong" }, `${formatShort(m, unit)} ${unit === "ms" ? "ms" : ""}`));
+    });
+    return root;
+  }
+
+  function legend(items) {
+    return el("div", { class: "legend" }, items.map(item => el("span", { class: "key" },
+      el("span", { class: item.kind || "swatch", style: item.kind === "ring" ? `border-color:${cssVar(item.color)}` : `background:${cssVar(item.color)}` }),
+      item.label)));
+  }
+
+  // ---------- tables ----------
+  /** Sortable table: columns = [{ title, value: row => sortable, render: row => node|string, num }]. */
+  function sortableTable(columns, rows, initialSort = 0, descending = true) {
+    let sortIndex = initialSort, desc = descending;
+    const table = el("table");
+    const render = () => {
+      const sorted = [...rows].sort((a, b) => {
+        const va = columns[sortIndex].value(a), vb = columns[sortIndex].value(b);
+        const order = typeof va === "number" && typeof vb === "number" ? va - vb : String(va).localeCompare(String(vb));
+        return desc ? -order : order;
+      });
+      table.replaceChildren(
+        el("thead", {}, el("tr", {}, columns.map((column, i) => el("th", {
+          class: `sortable${column.num ? " num" : ""}`, scope: "col", "aria-sort": i === sortIndex ? (desc ? "descending" : "ascending") : null,
+          onclick: () => { desc = i === sortIndex ? !desc : true; sortIndex = i; render(); },
+        }, column.title + (i === sortIndex ? (desc ? " ↓" : " ↑") : ""))))),
+        el("tbody", {}, sorted.map(row => el("tr", {}, columns.map(column => el("td", { class: column.num ? "num" : null }, column.render(row)))))));
+    };
+    render();
+    return table;
+  }
+
+  // ---------- tabs ----------
+  const TABS = [
+    ["overview", "Overview"],
+    ["history", "History"],
+    ["details", "Run details"],
+    ["compare", "Compare runs"],
+  ];
+
+  function renderShell() {
+    document.getElementById("generated").textContent = data ? `generated ${shortDate(data.generated)} UTC` : "";
+    const tabs = document.getElementById("tabs");
+    tabs.replaceChildren(...TABS.map(([id, title]) => el("button", {
+      role: "tab", "aria-selected": state.tab === id ? "true" : "false",
+      onclick: () => { state.tab = id; render(); },
+    }, title)));
+  }
+
+  function runSelect(selected, onchange, includeBaseline = true) {
+    const runs = [...(data.runs || [])].reverse();
+    return el("select", { onchange: event => onchange(event.target.value) },
+      runs.map(run => el("option", { value: run.id, selected: run.id === selected }, runLabel(run))),
+      includeBaseline && data.baseline ? el("option", { value: data.baseline.id, selected: data.baseline.id === selected }, `${runLabel(data.baseline)} (committed baseline)`) : null);
+  }
+
+  function renderFilters() {
+    const filters = document.getElementById("filters");
+    filters.replaceChildren();
+    if (state.tab === "overview" || state.tab === "details") {
+      filters.appendChild(el("label", {}, "Run", runSelect(state.runId, id => { state.runId = id; render(); })));
+      if ((data.omittedRuns || 0) > 0)
+        filters.appendChild(el("span", { class: "secondary" }, `${data.omittedRuns} older runs left out (option --runs)`));
+    } else if (state.tab === "history") {
+      const input = el("input", { type: "search", value: state.historyFilter, placeholder: "filter metrics, e.g. razor/alloc", "aria-label": "Filter metrics" });
+      input.addEventListener("input", () => { state.historyFilter = input.value; renderMain(); });
+      filters.appendChild(el("label", {}, "Metrics", input));
+      for (const preset of ["ratio.time", "razor/alloc", "time.total", "count.property_changes", "leak/razor"]) {
+        filters.appendChild(el("button", { class: "chip", onclick: () => { state.historyFilter = preset; input.value = preset; renderMain(); } }, preset));
+      }
+    } else if (state.tab === "compare") {
+      filters.appendChild(el("label", {}, "A", runSelect(state.compareA, id => { state.compareA = id; renderMain(); })));
+      filters.appendChild(el("label", {}, "B", runSelect(state.compareB, id => { state.compareB = id; renderMain(); })));
+      const input = el("input", { type: "search", value: state.compareFilter, placeholder: "filter metrics", "aria-label": "Filter metrics" });
+      input.addEventListener("input", () => { state.compareFilter = input.value; renderMain(); });
+      filters.appendChild(input);
+      const gated = el("input", { type: "checkbox", checked: state.compareGatedOnly });
+      gated.addEventListener("change", () => { state.compareGatedOnly = gated.checked; renderMain(); });
+      filters.appendChild(el("label", {}, gated, "gated metrics and total times only"));
+    }
+  }
+
+  // ---------- overview ----------
+  function renderOverview(main) {
+    const run = runById(state.runId);
+    if (!run) { main.appendChild(el("p", { class: "empty" }, "No runs yet: run benchmarks/gate.sh.")); return; }
+    const env = run.environment;
+    const baseline = data.baseline;
+    const sameMachine = baseline && baseline.environment.fingerprint === env.fingerprint;
+
+    const dl = el("dl", { class: "env" });
+    for (const [term, description] of [
+      ["Commit", el("span", { class: "mono" }, `${env.commit}${env.dirty ? " (uncommitted changes)" : ""}`)],
+      ["Date", `${shortDate(env.date)} UTC`],
+      ["Machine", `${env.cpu} (${env.cores} threads), ${env.os}`],
+      ["Runtime", `${env.runtime}, ${env.configuration}, GC ${env.gc}`],
+      ["Avalonia", `${env.avalonia}, ASP.NET Core Components ${env.components}`],
+      ["Samples", `${env.samples} per action and variant, drawing ${env.drawing ? "on" : "off"}`],
+      ["Baseline", baseline ? `${shortCommit(baseline.environment.commit)} from ${shortDate(baseline.environment.date)} UTC, ${sameMachine ? "same machine: time ratios are judged" : "other machine or setup: time ratios are not judged"}` : "none committed"],
+    ]) {
+      dl.appendChild(el("dt", {}, term));
+      dl.appendChild(el("dd", {}, description));
+    }
+    main.appendChild(el("section", { class: "card" }, el("h2", {}, runLabel(run)), dl));
+
+    const verdictCard = el("section", { class: "card" }, el("h2", {}, "Against the committed baseline"));
+    if (!run.vsBaseline) {
+      verdictCard.appendChild(el("p", { class: "note" }, run.kind === "baseline" ? "This is the baseline." : "No baseline committed."));
+    } else {
+      const counts = {};
+      for (const j of run.vsBaseline) counts[j.verdict] = (counts[j.verdict] || 0) + 1;
+      const notJudged = (counts.noise || 0) + (counts.skipped || 0) + (counts.new || 0) + (counts.missing || 0);
+      verdictCard.appendChild(el("div", { class: "tiles" },
+        tile(counts.worse || 0, "worse", "worse"),
+        tile(counts.better || 0, "better", "better"),
+        tile(counts.same || 0, "same", "same"),
+        tile(notJudged, "not judged", "noise")));
+      const toggle = el("input", { type: "checkbox", checked: state.overviewAll });
+      toggle.addEventListener("change", () => { state.overviewAll = toggle.checked; render(); });
+      verdictCard.appendChild(el("label", { class: "secondary" }, toggle, " show unchanged metrics too"));
+      const rows = run.vsBaseline.filter(j => state.overviewAll || !["same", "noise"].includes(j.verdict));
+      const order = { worse: 0, better: 1, new: 2, skipped: 3, missing: 4, noise: 5, same: 6 };
+      if (rows.length === 0) {
+        verdictCard.appendChild(el("p", { class: "note" }, "No changes: every gated metric is the same as in the baseline."));
+      } else {
+        verdictCard.appendChild(sortableTable([
+          { title: "Verdict", value: j => -order[j.verdict], render: j => verdictBadge(j.verdict) },
+          { title: "Metric", value: j => j.name, render: j => el("span", { class: "mono" }, j.name) },
+          { title: "Baseline", num: true, value: j => j.before ?? -Infinity, render: j => format(j.before, j.unit) },
+          { title: "This run", num: true, value: j => j.now ?? -Infinity, render: j => j.now === null ? "not run" : format(j.now, j.unit) },
+          { title: "Change", num: true, value: j => j.before && j.now !== null ? (j.now - j.before) / Math.abs(j.before) : 0, render: j => j.now === null ? "" : percent(j.before, j.now) },
+        ], rows, 0, true));
+      }
+      verdictCard.appendChild(el("p", { class: "note" },
+        "Same rules as benchmarks/gate.sh: time as the Razor/XAML ratio of one run (5 %, 0.02 and Welch's t > 2), bytes 3 % and 4 KB, counts 1 % and 1, leaks must be 0. Absolute times are not judged against the baseline; use gate.sh --ab for them."));
+    }
+    main.appendChild(verdictCard);
+
+    const warnings = [...(run.warnings || []), ...(data.warnings || [])];
+    if (warnings.length > 0) {
+      main.appendChild(el("section", { class: "card" }, el("h2", {}, "Warnings"),
+        el("ul", { class: "warning-list" }, warnings.map(w => el("li", {}, w)))));
+    }
+  }
+  function tile(value, label, verdict) {
+    return el("div", { class: "tile" }, el("div", { class: "value" }, String(value)),
+      el("div", { class: "label" }, el("span", { class: `verdict ${verdict}` }, el("span", { class: "dot", "aria-hidden": "true" })), label));
+  }
+
+  // ---------- history ----------
+  function renderHistory(main) {
+    const history = data.history || [];
+    const localRuns = (data.runs || []).filter(r => r.kind === "run");
+    const filter = state.historyFilter.trim();
+    const names = new Set();
+    for (const entry of history) for (const name of Object.keys(entry.medians)) names.add(name);
+    for (const run of localRuns) for (const metric of run.metrics) if (metric.gate !== "none" || metric.name.endsWith("/time.total")) names.add(metric.name);
+    const matching = [...names].filter(n => n.includes(filter)).sort();
+    const shown = matching.slice(0, 36);
+
+    main.appendChild(legend([
+      { kind: "line", color: "--series-1", label: "accepted baselines (benchmarks/history.jsonl, committed)" },
+      { kind: "ring", color: "--series-2", label: "local runs (artifacts/benchmarks, not committed)" },
+    ]));
+    if (matching.length === 0) { main.appendChild(el("p", { class: "empty" }, "No metric matches the filter.")); return; }
+
+    // Numbers are only comparable within one environment: mark where it changes between baselines.
+    const markers = [];
+    for (let i = 1; i < history.length; i++) {
+      const a = history[i - 1].environment, b = history[i].environment;
+      const changes = [];
+      if (a.avalonia !== b.avalonia) changes.push(`Avalonia ${b.avalonia}`);
+      if (a.runtime !== b.runtime) changes.push(b.runtime);
+      if (a.fingerprint !== b.fingerprint) changes.push("other machine");
+      if (changes.length > 0) markers.push({ x: new Date(b.date), label: changes.join(", ") });
+    }
+
+    const grid = el("div", { class: "grid multiples" });
+    for (const name of shown) {
+      const unit = history.map(e => e.units[name]).find(u => u) || localRuns.flatMap(r => r.metrics).find(m => m.name === name)?.unit || "";
+      const baselinePoints = history.filter(e => name in e.medians).map(e => ({
+        x: new Date(e.environment.date), y: e.medians[name],
+        label: `baseline ${shortCommit(e.environment.commit)}${e.environment.dirty ? " (dirty)" : ""}`,
+      }));
+      const runPoints = localRuns.map(r => ({ run: r, metric: r.metrics.find(m => m.name === name) })).filter(x => x.metric).map(({ run, metric }) => ({
+        x: new Date(run.environment.date), y: median(metric.values), hollow: true,
+        label: `run ${shortCommit(run.environment.commit)}${run.environment.dirty ? " (dirty)" : ""}`,
+      }));
+      grid.appendChild(el("section", { class: "card" },
+        el("h3", { class: "mono" }, name),
+        lineChart({ series: [
+          { name: "baselines", color: "--series-1", points: baselinePoints, line: true },
+          { name: "local runs", color: "--series-2", points: runPoints, line: false },
+        ], unit, markers })));
+    }
+    main.appendChild(grid);
+    if (matching.length > shown.length) main.appendChild(el("p", { class: "note" }, `${matching.length - shown.length} more metrics match: refine the filter.`));
+  }
+
+  // ---------- run details ----------
+  function renderDetails(main) {
+    const run = runById(state.runId);
+    if (!run) { main.appendChild(el("p", { class: "empty" }, "No runs yet.")); return; }
+    const metrics = metricsByName(run);
+    const get = name => metrics.get(name);
+    const med = name => { const m = get(name); return m ? median(m.values) : NaN; };
+
+    main.appendChild(el("p", { class: "secondary" }, runLabel(run),
+      ". Per action: time split into phases (medians; exclusive times from the meters), the samples, and what was counted."));
+
+    for (const action of actionsOf(run)) {
+      const variants = ["razor", "xaml"].filter(v => get(`${action}/${v}/time.total`));
+      const card = el("section", { class: "card" });
+      const ratio = get(`${action}/ratio.time`);
+      card.appendChild(el("div", { class: "action-head" }, el("h2", { class: "mono" }, action),
+        ratio ? el("span", { class: "secondary" }, `Razor/XAML ${format(median(ratio.values), "x")} time, ${format(med(`${action}/ratio.alloc`), "x")} allocations`) : null));
+
+      const phaseRows = variants.map(v => ({
+        label: v,
+        segments: PHASES.map((phase, i) => ({ name: phase, color: PHASE_COLORS[i], value: med(`${action}/${v}/time.${phase}`) || 0 })),
+      }));
+      const sampleRows = variants.map(v => ({ label: v, color: VARIANT_COLORS[v], values: get(`${action}/${v}/time.total`).values }));
+      card.appendChild(el("div", { class: "two-col" },
+        el("div", {}, el("h3", {}, "Time by phase (ms, median per phase; the sum can differ slightly from the median total)"),
+          legend(PHASES.map((phase, i) => ({ color: PHASE_COLORS[i], label: phase }))),
+          stackedBars({ rows: phaseRows, unit: "ms" })),
+        el("div", {}, el("h3", {}, "Samples: total time (ms)"),
+          legend(variants.map(v => ({ color: VARIANT_COLORS[v], label: v })).concat([{ kind: "line", color: "--text-primary", label: "median" }])),
+          stripPlot({ rows: sampleRows, unit: "ms" }))));
+
+      // Key numbers: one row per measured quantity, one column per variant (the table view of the charts).
+      const quantities = new Map();
+      for (const v of variants) {
+        for (const metric of run.metrics) {
+          const prefix = `${action}/${v}/`;
+          if (!metric.name.startsWith(prefix)) continue;
+          const what = metric.name.slice(prefix.length);
+          if (!quantities.has(what)) quantities.set(what, { unit: metric.unit, values: {} });
+          quantities.get(what).values[v] = metric.values;
+        }
+      }
+      const order = what => what === "time.total" ? 0 : what.startsWith("time.") ? 1 + PHASES.indexOf(what.slice(5)) / 10 : what === "alloc" ? 2 : what.startsWith("gc.") ? 3 : 4;
+      const keyTable = el("table", {},
+        el("thead", {}, el("tr", {}, el("th", {}, "Quantity"), variants.map(v => el("th", { class: "num" }, `${v} median`)), variants.map(v => el("th", { class: "num" }, `${v} p25–p75`)))),
+        el("tbody", {}, [...quantities.entries()].sort((a, b) => order(a[0]) - order(b[0]) || a[0].localeCompare(b[0])).map(([what, q]) => el("tr", {},
+          el("td", { class: "mono" }, what),
+          variants.map(v => el("td", { class: "num" }, q.values[v] ? format(median(q.values[v]), q.unit) : "–")),
+          variants.map(v => el("td", { class: "num secondary" }, q.values[v] && q.values[v].length > 2 ? `${formatShort(percentile(q.values[v], 0.25), q.unit)}–${formatShort(percentile(q.values[v], 0.75), q.unit)}` : ""))))));
+      card.appendChild(el("details", {}, el("summary", {}, "All numbers"), keyTable));
+
+      const detailTables = [];
+      for (const v of variants) {
+        for (const kind of ["components", "properties", "activities"]) {
+          const rows = run.details[`${action}/${v}/${kind}`];
+          if (!rows || rows.length === 0) continue;
+          detailTables.push(el("div", {}, el("h3", {}, `${v}: ${kind}`), sortableTable([
+            { title: kind === "components" ? "Component type" : kind === "properties" ? "Property" : "Activity", value: r => r.name, render: r => el("span", { class: "mono" }, r.name) },
+            { title: "Count", num: true, value: r => r.count, render: r => format(r.count, "") },
+            { title: "ms", num: true, value: r => r.ms, render: r => r.ms ? r.ms.toFixed(2) : "" },
+          ], rows, 1, true)));
+        }
+      }
+      if (detailTables.length > 0)
+        card.appendChild(el("details", {}, el("summary", {}, "On what (from the counting runs)"), el("div", { class: "details-tables" }, detailTables)));
+      main.appendChild(card);
+    }
+
+    renderLeak(main, run, metrics);
+    renderTwin(main, metrics);
+  }
+
+  function renderLeak(main, run, metrics) {
+    const variants = ["razor", "xaml"].filter(v => metrics.get(`leak/${v}/heap`));
+    if (variants.length === 0) return;
+    const card = el("section", { class: "card" }, el("h2", {}, "Leak check"),
+      el("p", { class: "note" }, "Heap after a forced full collection every 10 round trips (build the large page, push and pop the detail page). Judged for razor only; xaml is the reference."));
+    const base = new Date(run.environment.date).getTime();
+    const series = variants.map(v => ({
+      name: v, color: VARIANT_COLORS[v], line: true,
+      // The x axis is the checkpoint: shown as minutes so the shared line chart can draw it.
+      points: metrics.get(`leak/${v}/heap`).values.map((value, i) => ({ x: new Date(base + i * 60000), y: value, label: `${v}, checkpoint ${i + 1}` })),
+    }));
+    const rows = run.metrics.filter(m => m.name.startsWith("leak/") && !m.name.endsWith("/heap"));
+    const judged = new Map((run.vsBaseline || []).map(j => [j.name, j.verdict]));
+    card.appendChild(el("div", { class: "two-col" },
+      el("div", {}, el("h3", {}, "Heap per checkpoint"), legend(variants.map(v => ({ kind: "line", color: VARIANT_COLORS[v], label: v }))),
+        lineChart({ series, unit: "B", width: 460, height: 200 }),
+        el("p", { class: "note" }, "x: checkpoints in order (the time labels are placeholders).")),
+      el("div", {}, el("h3", {}, "Results"), el("table", {},
+        el("thead", {}, el("tr", {}, el("th", {}, "Metric"), el("th", { class: "num" }, "Value"), el("th", {}, "Verdict"))),
+        el("tbody", {}, rows.map(m => el("tr", {},
+          el("td", { class: "mono" }, m.name.slice(5)),
+          el("td", { class: "num" }, format(median(m.values), m.unit)),
+          el("td", {}, m.gate === "none" ? el("span", { class: "secondary" }, "not judged") : verdictBadge(judged.get(m.name) || "same")))))))));
+    main.appendChild(card);
+  }
+
+  function renderTwin(main, metrics) {
+    const razor = metrics.get("twin/razor/visuals"), xaml = metrics.get("twin/xaml/visuals"), pixels = metrics.get("twin/pixel_difference");
+    if (!razor && !pixels) return;
+    main.appendChild(el("section", { class: "card" }, el("h2", {}, "Twin check (large page)"),
+      el("p", {}, `Visuals: razor ${format(razor ? razor.values[0] : NaN, "")}, xaml ${format(xaml ? xaml.values[0] : NaN, "")} (razor adds a ContentControl and a ContentPresenter per data-template item). Pixels that differ: ${format(pixels ? pixels.values[0] : NaN, "fraction")}.`)));
+  }
+
+  // ---------- compare ----------
+  function renderCompare(main) {
+    const a = runById(state.compareA), b = runById(state.compareB);
+    if (!a || !b) { main.appendChild(el("p", { class: "empty" }, "Two runs are needed to compare.")); return; }
+    const ma = metricsByName(a), mb = metricsByName(b);
+    const filter = state.compareFilter.trim();
+    const rows = [];
+    for (const [name, metric] of mb) {
+      const before = ma.get(name);
+      if (!before || !name.includes(filter)) continue;
+      if (state.compareGatedOnly && metric.gate === "none" && !name.endsWith("/time.total")) continue;
+      const va = median(before.values), vb = median(metric.values);
+      rows.push({ name, unit: metric.unit, a: va, b: vb, change: va ? (vb - va) / Math.abs(va) : 0 });
+    }
+    main.appendChild(el("p", { class: "secondary" }, `A: ${runLabel(a)}  →  B: ${runLabel(b)}${a.environment.fingerprint !== b.environment.fingerprint ? " (different machine or setup: times are not comparable)" : ""}`));
+    if (rows.length === 0) { main.appendChild(el("p", { class: "empty" }, "No common metrics match.")); return; }
+    main.appendChild(el("section", { class: "card" }, sortableTable([
+      { title: "Metric", value: r => r.name, render: r => el("span", { class: "mono" }, r.name) },
+      { title: "A", num: true, value: r => r.a, render: r => format(r.a, r.unit) },
+      { title: "B", num: true, value: r => r.b, render: r => format(r.b, r.unit) },
+      { title: "Change", num: true, value: r => Math.abs(r.change), render: r => `${r.change > 0 ? "+" : ""}${(r.change * 100).toFixed(1)} %` },
+    ], rows, 3, true),
+      el("p", { class: "note" }, "Medians and their change, largest first; not a verdict. The gate judges a run against the committed baseline (Overview); for time between two commits use benchmarks/gate.sh --ab.")));
+  }
+
+  // ---------- main ----------
+  function renderMain() {
+    const main = document.getElementById("main");
+    main.replaceChildren();
+    hideTooltip();
+    if (!data) { main.appendChild(el("p", { class: "empty" }, "No data: generate this page with benchmarks/gate.sh --dashboard.")); return; }
+    if (state.tab === "overview") renderOverview(main);
+    else if (state.tab === "history") renderHistory(main);
+    else if (state.tab === "details") renderDetails(main);
+    else renderCompare(main);
+  }
+
+  function render() {
+    renderShell();
+    if (data) renderFilters();
+    renderMain();
+    if (data) history.replaceState(null, "", `#${state.tab}`);
+  }
+
+  if (data) {
+    const runs = data.runs || [];
+    const latest = runs[runs.length - 1] || data.baseline;
+    state.runId = latest ? latest.id : null;
+    state.compareB = state.runId;
+    state.compareA = (runs[runs.length - 2] || data.baseline || latest || {}).id || null;
+    const fromHash = location.hash.slice(1);
+    if (TABS.some(([id]) => id === fromHash)) state.tab = fromHash;
+  }
+  render();
+})();
+</script>
+</body>
+</html>
