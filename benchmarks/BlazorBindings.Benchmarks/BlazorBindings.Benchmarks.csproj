@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <!--
+    Headless benchmark of the library: a synthetic large page (Razor) and its XAML twin, timed and counted per action,
+    plus a leak check and an opt-in EventPipe trace. Not a test: run it through benchmarks/gate.sh (see README.md).
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>BlazorBindings.Benchmarks</RootNamespace>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <!-- Metrics of the library (meter BlazorBindings.AvaloniaBindings), from the imported package targets below. -->
+    <BlazorBindingsMetricsSupport>true</BlazorBindingsMetricsSupport>
+    <!-- Workstation GC, non-concurrent: fewer background effects on allocation and heap numbers. -->
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Avalonia's own meters (layout, render, visual and handler counts) and activities (style, resource work). -->
+    <RuntimeHostConfigurationOption Include="Avalonia.Diagnostics.Diagnostic.IsEnabled" Value="true" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.HarfBuzz" />
+    <PackageReference Include="Avalonia.Headless" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="Avalonia.Fonts.Inter" />
+    <PackageReference Include="Microsoft.Diagnostics.Tracing.TraceEvent" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\BlazorBindings.AvaloniaBindings\BlazorBindings.AvaloniaBindings.csproj" />
+    <!-- Unknown component attributes are errors (BBAR001), as in the rest of the repository. -->
+    <ProjectReference Include="..\..\src\BlazorBindings.AvaloniaBindings.Analyzers\BlazorBindings.AvaloniaBindings.Analyzers.csproj"
+                      OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <!-- A package reference imports this automatically; a project reference does not. -->
+  <Import Project="..\..\src\BlazorBindings.AvaloniaBindings\buildTransitive\BlazorBindings.AvaloniaBindings.targets" />
+</Project>

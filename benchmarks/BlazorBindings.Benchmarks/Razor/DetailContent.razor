@@ -1,0 +1,18 @@
+@* A moderate page (about 100 visuals): the other side of a page switch, and the content of a pushed page. *@
+<StackPanel Tag="@("detail")" Margin="12" Spacing="4">
+    <TextBlock Text="Detail" FontSize="24" />
+    @for (var i = 0; i < 20; i++)
+    {
+        var row = i;
+        <Grid ColumnDefinitions="120,*" ColumnSpacing="8">
+            <TextBlock Text="@($"Field {row + 1}")" />
+            <TextBlock Grid.Column="1" Text="@($"Value {row * 7 % 13}")" />
+        </Grid>
+    }
+    <Button>Back</Button>
+</StackPanel>
+
+@code
+{
+    protected override void OnInitialized() => LeakTracker.Track("razor.detail.component", this);
+}

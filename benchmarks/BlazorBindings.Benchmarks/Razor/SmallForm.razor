@@ -1,0 +1,12 @@
+@* A small form: a keystroke here is the cheap counterpart of one on the dashboard. Twin: Xaml/SmallFormView.axaml. *@
+@inherits DataContextComponent<FormViewModel>
+
+<StackPanel Tag="@("form")" Margin="12" Spacing="6">
+    <TextBlock Text="Form" FontSize="24" />
+    <TextBox Tag="@("form-name")" @bind-Text="DataContext.Name" @bind-Text:event="TextChanged" />
+    <TextBox @bind-Text="DataContext.Email" @bind-Text:event="TextChanged" />
+    <TextBox @bind-Text="DataContext.Street" @bind-Text:event="TextChanged" />
+    <TextBox @bind-Text="DataContext.City" @bind-Text:event="TextChanged" />
+    <TextBox @bind-Text="DataContext.Notes" @bind-Text:event="TextChanged" />
+    <Button>Save</Button>
+</StackPanel>

@@ -1,0 +1,16 @@
+<!-- The XAML twin of Razor/SmallForm.razor. -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:BlazorBindings.Benchmarks.ViewModels"
+             x:Class="BlazorBindings.Benchmarks.Xaml.SmallFormView"
+             x:DataType="vm:FormViewModel">
+  <StackPanel Tag="form" Margin="12" Spacing="6">
+    <TextBlock Text="Form" FontSize="24" />
+    <TextBox Tag="form-name" Text="{Binding Name}" />
+    <TextBox Text="{Binding Email}" />
+    <TextBox Text="{Binding Street}" />
+    <TextBox Text="{Binding City}" />
+    <TextBox Text="{Binding Notes}" />
+    <Button>Save</Button>
+  </StackPanel>
+</UserControl>

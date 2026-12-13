@@ -258,6 +258,9 @@ The library is trim- and Native AOT-compatible (`PublishTrimmed`, `PublishAot`);
 ### 🤖 AI Coding Agents
 This repository ships vendor-neutral instructions for AI coding agents ([`AGENTS.md`](AGENTS.md) and skills in [`.agents/skills/`](.agents/skills/)) - see [docs/ai-agents.md](docs/ai-agents.md).
 
+### 📏 Benchmarks
+[`benchmarks/`](benchmarks/README.md) holds a headless benchmark: a large Razor page and its XAML twin, with time split into phases, allocations, counts and a leak check. `benchmarks/gate.sh` compares a run with the committed baseline. Use `benchmarks/gate.sh --ab main` to compare two commits.
+
 ### 🪛 (Re-)Generate Blazor Wrappers
 Just build. A source generator (`BlazorBindings.AvaloniaBindings.ComponentGenerator`) creates the wrapper classes on every build of `BlazorBindings.AvaloniaBindings` and writes them to `Elements/**/*.generated*.cs`. Those files are committed, so changes show up in diffs - commit them with the change that caused them (CI checks they are up to date). Controls from separate Avalonia packages have their own project with its own `Properties/AttributeInfo.cs` (currently `BlazorBindings.AvaloniaBindings.DataGrid`).
 

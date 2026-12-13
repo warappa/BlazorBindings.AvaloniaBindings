@@ -1,0 +1,213 @@
+using System.Text.Json;
+
+namespace BlazorBindings.Benchmarks.Harness;
+
+/// <summary>
+/// The gate. A metric is worse only if all of the rule's conditions hold (like the .NET performance bot: a relative
+/// threshold, a minimum absolute change and, for times, statistical significance); everything else is "same" or
+/// "noise". Absolute times are never gated against a stored baseline: they drift between sessions. Time is gated as
+/// the Razor/XAML ratio measured in the same run, and only on the machine the baseline was recorded on.
+/// </summary>
+public static class Comparer
+{
+    public static int Compare(string baselinePath, string currentPath, string? updateBaseline, string? history)
+    {
+        var current = RunResult.Load(currentPath);
+        RunResult? baseline = File.Exists(baselinePath) ? RunResult.Load(baselinePath) : null;
+        var failures = 0;
+
+        if (baseline is null)
+        {
+            Console.WriteLine($"No baseline at {baselinePath}: nothing to compare.");
+        }
+        else
+        {
+            var sameMachine = baseline.Environment.Fingerprint == current.Environment.Fingerprint;
+            Console.WriteLine($"Baseline {Short(baseline.Environment.Commit)} ({baseline.Environment.Date}) -> current {Short(current.Environment.Commit)}{(current.Environment.Dirty ? " (dirty)" : "")}");
+            if (!sameMachine)
+                Console.WriteLine("warning: the baseline was recorded on another machine or setup (fingerprint differs): time ratios are not gated.");
+
+            var baselineMetrics = baseline.Metrics.ToDictionary(m => m.Name);
+            Console.WriteLine();
+            Console.WriteLine($"{"metric",-64}{"baseline",14}{"current",14}{"change",9}  verdict");
+            var failingActions = new SortedSet<string>(StringComparer.Ordinal);
+            foreach (var metric in current.Metrics.Where(m => m.Gate != Gate.None))
+            {
+                baselineMetrics.TryGetValue(metric.Name, out var before);
+                var verdict = Judge(before, metric, sameMachine);
+                var failed = verdict == Verdict.Worse;
+                if (failed)
+                {
+                    failures++;
+                    failingActions.Add(metric.Name.Split('/')[0]);
+                }
+
+                if (verdict is Verdict.Same or Verdict.Noise)
+                    continue;
+
+                Print(metric, before, verdict);
+            }
+
+            foreach (var missing in baseline.Metrics.Where(m => m.Gate != Gate.None && current.Metrics.All(c => c.Name != m.Name)))
+                Print(missing, missing, Verdict.Missing);
+
+            var unchanged = current.Metrics.Count(m => m.Gate != Gate.None) - failures;
+            Console.WriteLine($"\n{failures} worse, {unchanged} same, better or not judged (only changes are listed).");
+            foreach (var action in failingActions.Where(a => a != "leak"))
+                Console.WriteLine($"  next step: benchmarks/gate.sh --trace alloc {action}   (or cpu)");
+            if (failingActions.Contains("leak"))
+                Console.WriteLine("  next step: see artifacts/benchmarks/leak-*.json; a dotnet-gcdump of the leak run shows what holds the objects.");
+        }
+
+        if (updateBaseline is not null)
+        {
+            current.Save(updateBaseline);
+            if (history is not null)
+                AppendHistory(current, history);
+            Console.WriteLine($"Baseline updated: {updateBaseline}{(history is null ? "" : $", appended to {history}")}");
+            return 0;
+        }
+
+        return failures == 0 ? 0 : 1;
+    }
+
+    internal static Verdict Judge(Metric? before, Metric now, bool sameMachine)
+    {
+        if (now.Gate == Gate.Zero)
+            return now.Median == 0 ? Verdict.Same : Verdict.Worse;
+
+        if (now.Gate == Gate.Slope)
+            return now.Median > 8 * 1024 ? Verdict.Worse : Verdict.Same;
+
+        if (before is null)
+            return Verdict.New;
+
+        var a = before.Median;
+        var b = now.Median;
+        var relative = a == 0 ? (b == 0 ? 0 : double.PositiveInfinity) : (b - a) / Math.Abs(a);
+        var absolute = b - a;
+        switch (now.Gate)
+        {
+            case Gate.Ratio:
+                if (!sameMachine)
+                    return Verdict.Skipped;
+                var t = Statistics.WelchT(before.Values, now.Values);
+                if (Math.Abs(relative) <= 0.05 || Math.Abs(absolute) <= 0.02)
+                    return Verdict.Same;
+                if (Math.Abs(t) < 2)
+                    return Verdict.Noise;
+                return relative > 0 ? Verdict.Worse : Verdict.Better;
+            case Gate.Count:
+                return Classify(relative, absolute, 0.01, 1);
+            case Gate.Bytes:
+                return Classify(relative, absolute, 0.03, 4096);
+            case Gate.Heap:
+                return Classify(relative, absolute, 0.05, 512 * 1024);
+            default:
+                return Verdict.Same;
+        }
+
+        static Verdict Classify(double relative, double absolute, double threshold, double floor) =>
+            Math.Abs(relative) <= threshold || Math.Abs(absolute) <= floor ? Verdict.Same
+            : relative > 0 ? Verdict.Worse : Verdict.Better;
+    }
+
+    /// <summary>
+    /// A/B of two builds alternated in one session (gate.sh --ab): all metrics, absolute times included, with a
+    /// bootstrap confidence interval of the median difference. Worse: the interval excludes 0 and the change passes
+    /// the thresholds (3 % and 0.2 ms for times).
+    /// </summary>
+    public static int CompareAb(IReadOnlyList<string> basePaths, IReadOnlyList<string> headPaths)
+    {
+        var baseMetrics = Merge(basePaths.Select(RunResult.Load));
+        var headMetrics = Merge(headPaths.Select(RunResult.Load));
+        var worse = 0;
+        Console.WriteLine($"{"metric",-60}{"base",12}{"head",12}{"change",9}{"95% CI of difference",28}  verdict");
+        foreach (var (name, head) in headMetrics)
+        {
+            if (!baseMetrics.TryGetValue(name, out var @base) || name.StartsWith("twin/", StringComparison.Ordinal))
+                continue;
+
+            var isTime = head.Unit == "ms";
+            if (head.Gate == Gate.None && !(isTime && name.EndsWith("/time.total", StringComparison.Ordinal)))
+                continue;
+
+            var a = @base.Median;
+            var b = head.Median;
+            var relative = a == 0 ? (b == 0 ? 0 : double.PositiveInfinity) : (b - a) / Math.Abs(a);
+            var (low, high) = Statistics.BootstrapMedianDifference(@base.Values, head.Values);
+            var significant = low > 0 || high < 0;
+            var (threshold, floor) = head.Unit switch
+            {
+                "ms" => (0.03, 0.2),
+                "x" => (0.03, 0.02),
+                "B" => (0.03, 4096.0),
+                _ => (0.01, 1.0),
+            };
+            var verdict = head.Gate == Gate.Zero ? (b == 0 ? Verdict.Same : Verdict.Worse)
+                : !significant || Math.Abs(relative) <= threshold || Math.Abs(b - a) <= floor ? Verdict.Same
+                : relative > 0 ? Verdict.Worse : Verdict.Better;
+            if (verdict == Verdict.Worse)
+                worse++;
+
+            if (verdict != Verdict.Same || name.EndsWith("/time.total", StringComparison.Ordinal))
+                Console.WriteLine($"{name,-60}{Report.Format(a, head.Unit),12}{Report.Format(b, head.Unit),12}{relative,9:P1}{$"[{Report.Format(low, head.Unit)}, {Report.Format(high, head.Unit)}]",28}  {verdict}");
+        }
+
+        Console.WriteLine($"\n{worse} worse (base: {basePaths.Count} runs, head: {headPaths.Count} runs).");
+        return worse == 0 ? 0 : 1;
+    }
+
+    /// <summary>Medians of selected metrics over the recorded baselines (benchmarks/history.jsonl).</summary>
+    public static int PrintHistory(string history, string filter)
+    {
+        if (!File.Exists(history))
+        {
+            Console.WriteLine($"No history at {history}.");
+            return 0;
+        }
+
+        var entries = File.ReadLines(history)
+            .Where(l => !string.IsNullOrWhiteSpace(l))
+            .Select(l => JsonSerializer.Deserialize<HistoryEntry>(l, RunResult.JsonOptions)!)
+            .ToList();
+        var names = entries.SelectMany(e => e.Medians.Keys).Distinct().Where(n => n.Contains(filter, StringComparison.Ordinal)).Order().ToList();
+        Console.WriteLine($"{"metric",-56}{string.Join("", entries.Select(e => $"{Short(e.Environment.Commit),14}"))}");
+        foreach (var name in names)
+        {
+            var unit = entries.Select(e => e.Units.GetValueOrDefault(name)).FirstOrDefault(u => u is not null) ?? "";
+            Console.WriteLine($"{name,-56}{string.Join("", entries.Select(e => e.Medians.TryGetValue(name, out var v) ? $"{Report.Format(v, unit),14}" : $"{"-",14}"))}");
+        }
+
+        return 0;
+    }
+
+    private static void AppendHistory(RunResult result, string history)
+    {
+        var entry = new HistoryEntry
+        {
+            Environment = result.Environment,
+            Medians = result.Metrics.Where(m => m.Gate != Gate.None || m.Name.EndsWith("/time.total", StringComparison.Ordinal))
+                .ToDictionary(m => m.Name, m => Math.Round(m.Median, 4)),
+            Units = result.Metrics.Where(m => m.Gate != Gate.None || m.Name.EndsWith("/time.total", StringComparison.Ordinal))
+                .ToDictionary(m => m.Name, m => m.Unit),
+        };
+        var options = new JsonSerializerOptions(RunResult.JsonOptions) { WriteIndented = false };
+        File.AppendAllText(history, JsonSerializer.Serialize(entry, options) + "\n");
+    }
+
+    private static Dictionary<string, Metric> Merge(IEnumerable<RunResult> results) =>
+        results.SelectMany(r => r.Metrics)
+            .GroupBy(m => m.Name)
+            .ToDictionary(g => g.Key, g => g.First() with { Values = g.SelectMany(m => m.Values).ToArray() });
+
+    private static void Print(Metric metric, Metric? before, Verdict verdict)
+    {
+        var a = before?.Median ?? double.NaN;
+        var b = metric.Median;
+        var change = before is null || a == 0 ? "" : $"{(b - a) / Math.Abs(a),9:P1}";
+        Console.WriteLine($"{metric.Name,-64}{Report.Format(a, metric.Unit),14}{Report.Format(b, metric.Unit),14}{change,9}  {(verdict == Verdict.Worse ? "WORSE" : verdict.ToString().ToLowerInvariant())}");
+    }
+
+    private static string Short(string commit) => commit[..Math.Min(10, commit.Length)];
+}

@@ -1,0 +1,18 @@
+@* Switches pages by building them anew, like navigating back to a page that is not kept alive. *@
+@inherits DataContextComponent<ShellViewModel>
+
+@switch (DataContext.Page)
+{
+    case ShellPage.Dashboard:
+        <Dashboard DataContext="DataContext.Dashboard" />
+        break;
+    case ShellPage.Detail:
+        <DetailContent />
+        break;
+    case ShellPage.Form:
+        <SmallForm DataContext="DataContext.Form" />
+        break;
+    case ShellPage.List:
+        <ListPage DataContext="DataContext.List" />
+        break;
+}
