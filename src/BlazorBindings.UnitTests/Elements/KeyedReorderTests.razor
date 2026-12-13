@@ -1,0 +1,108 @@
+@using BlazorBindings.Core
+@using BlazorBindings.UnitTests.Components
+@using System.Collections.Specialized
+@inherits ElementTestBase
+
+@*
+    Reordering keyed children: the native order must follow, the controls must be kept, and only the controls that
+    have to move are taken out of the panel (moving one detaches it from the visual tree, which re-applies its styles).
+*@
+
+@code
+{
+    private List<int> _ids = [];
+
+    private RenderFragment KeyedTextBlocks() =>
+        @<StackPanel>
+            @foreach (var id in _ids)
+            {
+                <TextBlock @key="id" Text="@id.ToString()" />
+            }
+        </StackPanel>;
+
+    private static IEnumerable<TestCaseData> Reorderings()
+    {
+        var range = Enumerable.Range(0, 10).ToList();
+        yield return new TestCaseData(range, (List<int>)[.. range.Skip(1), 0], 1).SetName("Rotate left by one");
+        yield return new TestCaseData(range, (List<int>)[9, .. range.Take(9)], 1).SetName("Rotate right by one");
+        yield return new TestCaseData(range, (List<int>)[0, 1, 5, 3, 4, 2, 6, 7, 8, 9], 2).SetName("Swap two");
+        yield return new TestCaseData(range, (List<int>)[0, 2, 3, 4, 1, 5, 6, 8, 9, 7], 2).SetName("Two separate moves");
+        yield return new TestCaseData(range, Enumerable.Reverse(range).ToList(), 9).SetName("Reverse");
+        yield return new TestCaseData(range, (List<int>)[3, 9, 0, 7, 1, 5, 8, 2, 6, 4], 6).SetName("Shuffle (longest ordered run 0, 1, 5, 6: 4 of 10 stay)");
+    }
+
+    [AvaloniaTest]
+    [TestCaseSource(nameof(Reorderings))]
+    public async Task KeyedChildrenFollowWithFewestMoves(List<int> before, List<int> after, int expectedMoves)
+    {
+        _ids = before;
+        var panel = await Render<AC.StackPanel>(KeyedTextBlocks());
+        var controls = panel.Children.ToDictionary(c => int.Parse(((AC.TextBlock)c).Text!));
+        var removals = 0;
+        // A removal and an addition at the same index arrive as one Replace.
+        panel.Children.CollectionChanged += (_, e) => removals += e.Action is NotifyCollectionChangedAction.Remove or NotifyCollectionChangedAction.Replace ? e.OldItems!.Count : 0;
+
+        _ids = after;
+        StateHasChanged();
+
+        Assert.That(panel.Children.Select(c => ((AC.TextBlock)c).Text), Is.EqualTo(after.Select(id => id.ToString())));
+        Assert.That(panel.Children, Is.EqualTo(after.Select(id => controls[id])), "the controls are kept, not recreated");
+        Assert.That(removals, Is.EqualTo(expectedMoves));
+    }
+
+    [AvaloniaTest]
+    public async Task RotatingManyRowsMovesOneControl()
+    {
+        _ids = Enumerable.Range(0, 100).ToList();
+        var panel = await Render<AC.StackPanel>(KeyedTextBlocks());
+        var first = panel.Children[0];
+        var detached = 0;
+        foreach (var child in panel.Children)
+            child.DetachedFromVisualTree += (_, _) => detached++;
+
+        _ids = [.. _ids.Skip(1), 0];
+        StateHasChanged();
+
+        Assert.That(panel.Children[^1], Is.SameAs(first));
+        Assert.That(panel.Children.Select(c => ((AC.TextBlock)c).Text), Is.EqualTo(_ids.Select(id => id.ToString())));
+        Assert.That(detached, Is.EqualTo(1));
+    }
+
+    [AvaloniaTest]
+    public async Task KeyedComponentsWithSeveralControlsMoveAsGroups()
+    {
+        _ids = [0, 1, 2, 3];
+        var panel = await Render<AC.StackPanel>(
+            @<StackPanel>
+                <TextBlock Text="start" />
+                @foreach (var id in _ids)
+                {
+                    <TextPair @key="id" Id="id" />
+                }
+                <TextBlock Text="end" />
+            </StackPanel>);
+
+        foreach (List<int> order in new List<int>[] { [1, 2, 3, 0], [3, 2, 1, 0], [2, 0, 3, 1] })
+        {
+            _ids = order;
+            StateHasChanged();
+
+            string[] expected = ["start", .. order.SelectMany(id => new[] { $"{id}a", $"{id}b" }), "end"];
+            Assert.That(panel.Children.Select(c => ((AC.TextBlock)c).Text), Is.EqualTo(expected));
+        }
+    }
+
+    [Test]
+    public void MinimalMovesKeepTheLongestOrderedRun()
+    {
+        // Rotating 100 positions left: Blazor lists all 100, one move is enough.
+        var rotate = Enumerable.Range(0, 100).Select(i => (From: i, To: (i + 99) % 100)).ToList();
+        Assert.That(NativeComponentAdapter.MinimalMoves(rotate), Is.EqualTo(new[] { (0, 99) }));
+
+        // Children between the listed ones count too: moving 2 -> 5 across 3 and 4 (which shift and are listed).
+        List<(int From, int To)> across = [(2, 4), (3, 2), (4, 3)];
+        Assert.That(NativeComponentAdapter.MinimalMoves(across), Is.EqualTo(new[] { (2, 4) }));
+
+        Assert.That(NativeComponentAdapter.MinimalMoves([]), Is.Empty);
+    }
+}

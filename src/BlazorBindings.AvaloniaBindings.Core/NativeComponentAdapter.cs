@@ -142,9 +142,14 @@ internal sealed class NativeComponentAdapter : IDisposable
     /// Blazor emits a permutation when keyed children change their order. All entries refer to positions
     /// before the permutation, and the set of source positions equals the set of target positions.
     /// </summary>
+    /// <remarks>
+    /// Blazor lists every child whose position changes: rotating 100 rows by one lists all 100. Moving a native control
+    /// takes it out of the visual tree and puts it back, so Avalonia applies its styles and inherited values again.
+    /// Only the children outside the longest run that is already in target order are moved (rotating: one).
+    /// </remarks>
     private void ApplyPermutation(List<(int From, int To)> moves, HashSet<NativeComponentAdapter> adaptersWithPendingEdits)
     {
-        var moved = moves.Select(m => (m.From, m.To, Adapter: Children[m.From])).ToList();
+        var moved = MinimalMoves(moves).Select(m => (m.From, m.To, Adapter: Children[m.From])).ToList();
 
         // Take the moved children out, from the back so indexes stay valid, removing their native elements.
         foreach (var (from, _, adapter) in moved.OrderByDescending(m => m.From))
@@ -163,6 +168,67 @@ internal sealed class NativeComponentAdapter : IDisposable
             foreach (var physical in GetTopmostPhysicalAdapters(adapter))
                 physical.Parent!.AddElementAsChildElement(physical, adaptersWithPendingEdits);
         }
+    }
+
+    /// <summary>
+    /// The moves that put the children in target order with the fewest children moved: every child of the span the
+    /// permutation covers (children outside it keep their position) that is not part of a longest subsequence whose
+    /// target positions already increase. The others stay where they are; their relative order is already final.
+    /// </summary>
+    internal static List<(int From, int To)> MinimalMoves(List<(int From, int To)> moves)
+    {
+        if (moves.Count == 0)
+            return moves;
+
+        var first = int.MaxValue;
+        var last = int.MinValue;
+        foreach (var (from, _) in moves)
+        {
+            first = Math.Min(first, from);
+            last = Math.Max(last, from);
+        }
+
+        // Target position of every child in the span, by current position (children not listed stay).
+        var targets = new int[last - first + 1];
+        for (var i = 0; i < targets.Length; i++)
+            targets[i] = first + i;
+        foreach (var (from, to) in moves)
+            targets[from - first] = to;
+
+        // Longest increasing subsequence of the targets (patience sorting, O(n log n)).
+        var tails = new List<int>();          // tails[k]: span index ending the best subsequence of length k + 1
+        var previous = new int[targets.Length]; // predecessor in that subsequence, -1 for none
+        for (var i = 0; i < targets.Length; i++)
+        {
+            int low = 0, high = tails.Count;
+            while (low < high)
+            {
+                var middle = (low + high) / 2;
+                if (targets[tails[middle]] < targets[i])
+                    low = middle + 1;
+                else
+                    high = middle;
+            }
+
+            previous[i] = low > 0 ? tails[low - 1] : -1;
+            if (low == tails.Count)
+                tails.Add(i);
+            else
+                tails[low] = i;
+        }
+
+        var stays = new bool[targets.Length];
+        for (var i = tails.Count > 0 ? tails[^1] : -1; i >= 0; i = previous[i])
+            stays[i] = true;
+
+        var result = new List<(int From, int To)>(targets.Length - tails.Count);
+        for (var i = 0; i < targets.Length; i++)
+        {
+            if (!stays[i])
+                result.Add((first + i, targets[i]));
+        }
+
+        return result;
     }
 
     /// <summary>
