@@ -30,6 +30,7 @@
   --good: #0aac23;
   --good-text: #006c10;
   --critical: #dc3c3d;
+  --critical-text: #c02a2b;
   --warning: #fbb315;
 }
 @media (prefers-color-scheme: dark) {
@@ -53,6 +54,7 @@
     --good: #0aac23;
     --good-text: #53c556;
     --critical: #dc3c3d;
+    --critical-text: #f06a6b;
   }
 }
 :root[data-theme="dark"] .viz-root {
@@ -75,6 +77,7 @@
   --good: #0aac23;
   --good-text: #53c556;
   --critical: #dc3c3d;
+  --critical-text: #f06a6b;
 }
 
 * { box-sizing: border-box; }
@@ -124,6 +127,8 @@ th.sortable { cursor: pointer; }
 th.sortable:hover { color: var(--text-primary); }
 td.num, th.num { text-align: right; padding-right: 14px; }
 .verdict { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+td.worse { color: var(--critical-text); }
+td.better { color: var(--good-text); }
 .verdict .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 .verdict.worse .dot { background: var(--critical); }
 .verdict.better .dot { background: var(--good); }
@@ -472,7 +477,9 @@ details[open] > summary { margin-bottom: 8px; }
           class: `sortable${column.num ? " num" : ""}`, scope: "col", "aria-sort": i === sortIndex ? (desc ? "descending" : "ascending") : null,
           onclick: () => { desc = i === sortIndex ? !desc : true; sortIndex = i; render(); },
         }, column.title + (i === sortIndex ? (desc ? " ↓" : " ↑") : ""))))),
-        el("tbody", {}, sorted.map(row => el("tr", {}, columns.map(column => el("td", { class: column.num ? "num" : null }, column.render(row)))))));
+        el("tbody", {}, sorted.map(row => el("tr", {}, columns.map(column => el("td", {
+          class: [column.num ? "num" : "", column.cellClass ? column.cellClass(row) : ""].join(" ").trim() || null,
+        }, column.render(row)))))));
     };
     render();
     return table;
@@ -576,8 +583,8 @@ details[open] > summary { margin-bottom: 8px; }
           { title: "Verdict", value: j => -order[j.verdict], render: j => verdictBadge(j.verdict) },
           { title: "Metric", value: j => j.name, render: j => el("span", { class: "mono" }, j.name) },
           { title: "Baseline", num: true, value: j => j.before ?? -Infinity, render: j => format(j.before, j.unit) },
-          { title: "This run", num: true, value: j => j.now ?? -Infinity, render: j => j.now === null ? "not run" : format(j.now, j.unit) },
-          { title: "Change", num: true, value: j => j.before && j.now !== null ? (j.now - j.before) / Math.abs(j.before) : 0, render: j => j.now === null ? "" : percent(j.before, j.now) },
+          { title: "This run", num: true, value: j => j.now ?? -Infinity, render: j => j.now === null ? "not run" : format(j.now, j.unit), cellClass: verdictClass },
+          { title: "Change", num: true, value: j => j.before && j.now !== null ? (j.now - j.before) / Math.abs(j.before) : 0, render: j => j.now === null ? "" : percent(j.before, j.now), cellClass: verdictClass },
         ], rows, 0, true));
       }
       verdictCard.appendChild(el("p", { class: "note" },
@@ -591,6 +598,9 @@ details[open] > summary { margin-bottom: 8px; }
         el("ul", { class: "warning-list" }, warnings.map(w => el("li", {}, w)))));
     }
   }
+  // Worse red, better green, everything else in the normal text color (the verdict column says which).
+  const verdictClass = j => j.verdict === "worse" || j.verdict === "better" ? j.verdict : null;
+
   function tile(value, label, verdict) {
     return el("div", { class: "tile" }, el("div", { class: "value" }, String(value)),
       el("div", { class: "label" }, el("span", { class: `verdict ${verdict}` }, el("span", { class: "dot", "aria-hidden": "true" })), label));
