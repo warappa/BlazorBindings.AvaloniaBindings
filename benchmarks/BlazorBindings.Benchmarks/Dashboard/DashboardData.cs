@@ -18,4 +18,13 @@ public sealed record DashboardData
     public int OmittedRuns { get; init; }
 
     public required List<string> Warnings { get; init; }
+
+    /// <summary>The gate's thresholds by gate name (ratio, count, bytes, heap), for the size grades.</summary>
+    public required Dictionary<string, GateRule> GateRules { get; init; }
+
+    /// <summary>See <see cref="Comparer.SlopeLimit"/>.</summary>
+    public double SlopeLimit { get; init; }
+
+    /// <summary>See <see cref="Comparer.MinimumT"/>.</summary>
+    public double MinimumT { get; init; }
 }

@@ -133,19 +133,28 @@ When a metric is worse, the gate names the next step, e.g. `benchmarks/gate.sh -
 committed `history.jsonl` and `baseline.json`, and the newest 30 local runs, option `--runs`) is embedded into it,
 because a page opened from `file://` may not load other local files.
 
-- **Overview**: a run's environment, and every gated metric judged against the committed baseline, by the gate's own
-  rules (`Comparer.JudgeAll`), so the page and `compare` always agree.
-- **History**: a chart per metric over the accepted baselines (line) and the local runs (rings), with a filter and
-  presets (`ratio.time`, `razor/alloc`, ...); a dashed line marks a change of Avalonia, .NET or machine between
+- **Overview**: a run's environment, and every gated metric judged against the committed baseline (with the previous
+  local run's value next to it, to see what changed since), by the gate's own
+  rules (`Comparer.JudgeAll`), so the page and `compare` always agree. "Size" grades a change in multiples of the
+  gate's threshold (`Comparer.Rules`, exported into the page): noise up to 1×, slight up to 2×, clear up to 5×, large
+  up to 20×, huge beyond; a leak is always huge.
+- **History**: a time window (1 hour to 1 year, default 1 month) with one scrollbar that moves all charts together;
+  a chart per metric (Razor and its XAML twin in one chart, on one scale) over the accepted baselines (line) and the local runs (rings), with a filter and
+  presets (`ratio.time`, `razor/alloc`, ...); each chart names its unit and which way is better ("lower is better",
+  with a strip beside the axis, red toward worse and green toward better); a dashed line marks a change of Avalonia, .NET or machine between
   baselines, where numbers stop being comparable.
 - **Run details**: per action the time by phase (Razor and XAML), every sample, all numbers with their spread, and
   the "on what" tables of the counting runs; the leak check (heap per checkpoint, live objects, drift) and the twin
   check.
-- **Compare runs**: the medians of two runs and their change, largest first. Not a verdict: for time between two
-  commits use `--ab`.
+- **Compare runs**: the medians of two runs and their change, largest first, with the gate's verdict and size grade
+  of B against A. Absolute
+  times aren't graded (they drift between sessions): for time between two commits use `--ab`.
 
 The page is a template (`BlazorBindings.Benchmarks/Dashboard/dashboard.html`, plain HTML, CSS and JavaScript); the
-`dashboard` command (`Dashboard/DashboardWriter.cs`) embeds the data.
+`dashboard` command (`Dashboard/DashboardWriter.cs`) embeds the data. The markup is in `<template>` elements with a
+little code in them, Blazor style (`{{ }}`, `:attribute`, `@event`, `each`, `if`, `<x-use>`; described above them);
+a logic script prepares what they show, and a helpers script after it holds the template engine, number formatting and
+the charts.
 
 ## Traces
 

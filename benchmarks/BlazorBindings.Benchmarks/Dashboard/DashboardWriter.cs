@@ -46,6 +46,10 @@ public static class DashboardWriter
             Runs = runs[omitted..],
             OmittedRuns = omitted,
             Warnings = warnings,
+            // Keyed like Metric.Gate in the JSON ("ratio", "bytes", ...).
+            GateRules = Comparer.Rules.ToDictionary(rule => rule.Key.ToString().ToLowerInvariant(), rule => rule.Value),
+            SlopeLimit = Comparer.SlopeLimit,
+            MinimumT = Comparer.MinimumT,
         };
 
         // The default encoder escapes <, > and &, so the JSON can't end the <script> element it sits in.
