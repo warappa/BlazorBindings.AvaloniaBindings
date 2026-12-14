@@ -164,6 +164,29 @@ by component (the innermost frame outside the .NET base library), by method and,
 sampler sees managed stacks only: native drawing and the GC show up at the calling managed frame; read allocations next
 to it. The `.nettrace` file stays in `artifacts/benchmarks/` for PerfView or `dotnet-trace`.
 
+⚠ **The EventPipe sampler is biased on Linux.** It suspends threads only at GC safe points, so in optimized code a
+sample lands on the next polling point, not where the time went: in one profile 87 % of the samples sat "in" a
+zero-length `Array.Copy` under `RenderTreeBuilder.OpenRegion`. Use `--trace cpu` for the rough picture (which
+component, which phase); for "which method" use `perf` (below), counts, or an A/B run.
+
+**`perf` gives unbiased samples with resolved managed frames** (Linux, no root, verified with
+`kernel.perf_event_paranoid = 2`):
+
+```sh
+DOTNET_PerfMapEnabled=1 DOTNET_EnableWriteXorExecute=0 \
+  perf record -e cpu-clock:u -F 2999 -g --user-callchains -o out.data -- \
+  benchmarks/BlazorBindings.Benchmarks/bin/Release/net11.0/BlazorBindings.Benchmarks steady --action <action> --variant razor
+perf script -i out.data -F ip,sym > out.txt   # fold the stacks; keep those through the timed method
+```
+
+- Plain `-g` also asks for **kernel** call chains, which `perf_event_paranoid = 2` forbids, so the whole event is
+  refused ("Failure to open event 'cpu-clock:u'", even with `:u`). `--user-callchains` fixes it.
+- `DOTNET_PerfMapEnabled=1` writes `/tmp/perf-<pid>.map`, but with the default W^X double mapping the JIT code runs
+  from a mapping perf does not match to it: every managed frame is `[unknown]`. `DOTNET_EnableWriteXorExecute=0`
+  fixes it (for profiling only; it changes the code's memory protection).
+- Frames carry their tier (`[Optimized]`, `[QuickJitted]`, `[OptimizedTier1]`, …): a profile of a warming process
+  mixes tiers. For the steady cost, warm the action fully first or run with `DOTNET_TieredCompilation=0`.
+
 ## Traps found while building this
 
 Each made the numbers wrong before it was fixed; keep them in mind when changing the harness.
@@ -184,6 +207,24 @@ Each made the numbers wrong before it was fixed; keep them in mind when changing
 - **`avalonia.ui.event.handler.count` is no leak signal**: it goes down when a handler is removed, not when its control
   is collected, and grows with every page built, in XAML too. It is shown, not judged.
 - **Warm-up:** tiered compilation kept the first ~10 samples of the large page slower.
+- **JIT tiering decides keystroke numbers, and action order decides tiering.** `keystroke-dashboard` runs after
+  `build-dashboard`'s warm-up and samples, which already ran most of the page's render code: its number is close to
+  the steady state. Run as the first action, the same keystroke measured a Blazor phase of 3.7 ms instead of 0.8 ms,
+  and 1.53× XAML instead of 1.14×. A real page is worse: every nested `ChildContent` lambda of a large `.razor` file
+  is its own method, so one keystroke runs hundreds of methods once each. In a private app's 1,250-line page,
+  `System.Runtime.JitInfo.GetCompiledMethodCount()` still rose by 1,000–4,000 per 100 keystrokes after ten warm-up
+  keystrokes, and only went quiet (≤ 10 per 100) after about 900–1,400 keystrokes. XAML went quiet after the
+  first few hundred. So a keystroke ratio means "warming" or "warm" depending on what ran before; say which.
+  Ways to tell: compare with `DOTNET_TieredCompilation=0` (everything fully optimized from the start), or count
+  compiled methods per batch of repetitions and time only once a batch compiles (almost) nothing, with a minimum
+  number of repetitions, because while the runtime counts calls before the next tier, nothing compiles either.
+  The private app's benchmark now measures both (cheap actions plain and again as "warm"); see the research
+  doc's "JIT warm-up" section.
+- **Theme transitions keep running after an action.** A theme whose controls animate (e.g. a 120 ms brush
+  transition on hover or press, driven by wall-clock time) leaves layout and render work after the dispatcher queue
+  is empty, at a random point of the animation: the "work left after settling" warning, noise in every sample.
+  Set the theme's transition durations to zero in the benchmark (the private app's theme reads one resource for
+  that), or the measured action ends mid-animation.
 
 ## Not covered
 

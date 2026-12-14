@@ -330,6 +330,13 @@ frame in each stack, UI thread only). Read: `TraceLog.CreateFromEventPipeDataFil
 at the allocating frame (for example `Buffer.BulkMoveWithWriteBarrier` at odd places), so read allocation
 numbers next to the profile.
 
+⚠ (2026-12-14) On Linux the sampler suspends threads only at GC safe points: in optimized code its samples land
+on the next polling point, not where the time went (87 % of one profile "in" a zero-length `Array.Copy` under
+`RenderTreeBuilder.OpenRegion`). Its exclusive and its inclusive attribution are unreliable below the phase level.
+`perf` has no such bias; the recipe (`--user-callchains`, `DOTNET_PerfMapEnabled=1`,
+`DOTNET_EnableWriteXorExecute=0`) and its two traps are in [`benchmarks/README.md`](../../benchmarks/README.md)
+under "Traces".
+
 ### Counting probe
 
 For gaps the sampler cannot see. In the benchmark, subscribe to `Changed` of every registered Avalonia property
@@ -374,10 +381,68 @@ Each item is a trap that produced a wrong or misleading number in this work.
 - **The CPU sampler misses native time and the GC.** Equal sample counts do not mean equal time; count events and
   allocations.
 - **A prototype that skips work: count what it skipped** before timing it.
+- **Which JIT state was measured?** A keystroke on a large page can take twice as long while the JIT is still
+  tiering its render lambdas up (hundreds of keystrokes), and what ran before the action decides how far that got.
+  Say "warming" or "warm"; cross-check with `DOTNET_TieredCompilation=0`. See "JIT warm-up" above.
+- **Profiles from the EventPipe sampler are safepoint-biased** in optimized code; settle "which method" with
+  `perf`, counts or an A/B run.
 - **A rising memory chart is not a leak** until the heap after a forced full GC rises per trip.
 - **Reproduce the reported path.** The first leak runs used a different navigation path than the one reported.
 - Record with each number: commit of the library and the app, SDK, Avalonia version, Release/Debug, headless or
   real window, n, and whether the run alternated.
+
+## JIT warm-up and where the steady time goes (2026-12-14)
+
+A second private app (a 1,250-line start page, 944 components re-rendered per keystroke, 6,077 render-tree
+frames, all from one `@bind` on the page's `DataContextComponent`) measured a keystroke at about **2×** XAML's time
+while the synthetic benchmark showed 1.14×. The native work per keystroke was identical in both builds (11
+property changes, all on the TextBox). The gap was the JIT, plus Blazor's whole-page render:
+
+| Runtime configuration (same session, n = 20) | XAML | Razor | Ratio | Razor Blazor phase |
+|---|---:|---:|---:|---:|
+| default (tiered JIT, Dynamic PGO) | 3.84 ms | 7.22 ms | 1.88× | 3.30 ms |
+| `TieredPGO=0` | 3.27 ms | 5.77 ms | 1.76× | 2.43 ms |
+| `TC_CallCountingDelayMs=0` | 3.35 ms | 5.04 ms | 1.50× | 1.66 ms |
+| ReadyToRun publish | 3.45 ms | 5.88 ms | 1.70× | 2.40 ms |
+| `TieredCompilation=0` (everything fully optimized) | 2.72 ms | 3.91 ms | 1.44× | 1.13 ms |
+| warm: after the JIT went quiet (~1,400 keystrokes), 3 × 30 | 2.63 ms | 3.66 ms | 1.39× | 0.99 ms |
+
+- **Why Razor warms up so slowly.** Each nested `ChildContent` (and each data-template body) compiles to its own
+  lambda, so a large page is hundreds of small methods that each run once per render. Every method starts at
+  tier 0 (or as ReadyToRun code) and is promoted only after about 30 calls, counted only after 100 ms without
+  any new tier-0 compilation; a page that keeps compiling keeps restarting that delay, and with Dynamic PGO a
+  method passes an extra instrumented tier. OFFICIAL (learn.microsoft.com, "Runtime configuration options for
+  compilation", 2026-12-14): the knobs `TieredCompilation`, `TC_QuickJitForLoops`, `TieredPGO`, `ReadyToRun`
+  and their `runtimeconfig.json` names. The 30-call threshold and 100 ms delay come from the runtime's design
+  doc (github.com/dotnet/runtime, `docs/design/features/tiered-compilation.md`), not from the official docs.
+- **A library-side lever without app changes.** `System.Runtime.TieredCompilation.CallCountingDelayMs = 0` is read
+  from `runtimeconfig.json` (verified: the keystroke went from 7.96 ms to 5.1–5.2 ms), so the package could set it
+  for consuming apps through `buildTransitive` (`RuntimeHostConfigurationOption`, as `BlazorBindingsMetricsSupport`
+  does), with an opt-out property. Navigation did not change, and cold start on the desktop did not get slower
+  (4.05–4.12 s vs 4.16–4.36 s, 5 runs, 16 threads). Open: startup on a slow Android device, and whether a UI
+  library should change a process-wide runtime setting at all (maintainer decision).
+- **Fewer wrapper components: small gain.** About half of the 944 rendered components were the library's own
+  wrappers (`ContentPropertyComponent`, `ListContentPropertyComponent`, data-template parts). A prototype that lets
+  `Panel` and `Decorator` take their `ChildContent` directly (the element implements `IContainerElementHandler`
+  against `Children`/`Child`) cut 944 → 736 renders per keystroke, pixel-identical, 370 of 371 tests passing (text
+  inside a `Border` lost the wrapper's "does not accept text" error). It gave nothing measurable under the default
+  JIT and about 10 % of the Blazor phase fully optimized: a wrapper render costs ~0.6 µs. Not pursued.
+- **Where the warm time goes** (`perf`, fully optimized, 45,000 samples; shares of Blazor's render queue, which is
+  42 % of the keystroke, the rest being layout, drawing and the TextBox): diffing 62 % (`ComputeDiff`), of which
+  pushing parameters into child components 43 %; the library's element `SetParametersAsync` 32 %; reflection
+  parameter setting for non-element components 8.6 %. The library's `HandleParameter` is 21 %:
+  - ~12 % is the **dispatch itself**: a parameter falls through one string `switch` per class level, 8–10 deep for
+    a `Button` (Button → ContentControl → TemplatedControl → Control → InputElement → Layoutable → Visual →
+    StyledElement → Animatable → AvaloniaObject);
+  - ~6 % is **`ParameterEquality.AreEqual(object, object)`**: generated code passes the typed union value as
+    `object`, which boxes a nullable struct per comparison and unwraps it through an `IUnion` type check;
+  - ~2 % is **attached properties** (`Grid.Column`, `AutomationProperties.AutomationId`) applied to the control on
+    every render, without an equality check.
+
+  Those three are library fixes that need no app change, worth roughly a third of the steady render-queue time
+  together; tracked in the private app's backlog for now. The rest is Blazor re-rendering the whole page because
+  the `@bind` handler belongs to it; a smaller render scope (the bound control in its own component) is an app
+  change.
 
 ## Open questions
 
