@@ -479,6 +479,27 @@ For this library, such unions would remove the creation box only for computed va
 to switch from `Value` (which would then box) to the union's typed equality. Not worth it while the string form is
 the common case; revisit if profiles show union creation.
 
+## Attached properties: unchanged values skipped, no reflection call (2026-12-15)
+
+Attached property values (the attribute form `Grid.Column="1"`, `AutomationProperties.AutomationId="…"`, and the
+`Attached` callback) were set on the native control on every render, even when unchanged. `AvaloniaObject` now skips
+a value equal to the last applied one (`ParameterEquality.AreEqual`), like element parameters; `UnsetValue` still
+clears. The `Attached` callback is called typed: generated elements override `InvokeAttached` with
+`attached is Action<Self>` (contravariance covers callbacks typed for a base component); `DynamicInvoke` remains only
+for hand-written wrappers. Its dictionary is reused and the removed-keys check is a loop instead of LINQ.
+
+One quick A/B round each, against the non-boxing comparison above: the synthetic page (15 attached values) shows no
+measurable change. A private app's page with 1,026 attribute-form attached values: warm keystroke 3.72 → 3.55 ms
+(−4.6 %), data reload 93.0 → 89.7 ms (−3.6 %), keystroke allocations 109 → 106 KB; the warming keystroke's +16 % in
+that round was noise (alternating single-action runs: medians 7.13 vs 7.07 ms).
+
+**Correction:** the reflection invoke stub that keeps compiling during the warm keystroke (benchmark README, "Traps")
+is Blazor's, not this path: `EventCallback<T>.InvokeAsync` with an `IHandleEvent` receiver calls
+`EventCallbackWorkItem.InvokeAsync(object)`, which invokes a typed delegate (the `@bind` setter's `Action<string>`)
+through `MethodInfo.Invoke` (stack trace, Microsoft.AspNetCore.Components 11.0.0). Every `@bind` event of a
+`DataContextComponent` pays it. The library could avoid it for its own receivers (`GetReceiver`/`GetDelegate` exist,
+the generated handlers know `T`); not done.
+
 ## Open questions
 
 - What makes up the constant 17 MB of extra steady heap, and the 0.4–0.7 MB from fix 7?
