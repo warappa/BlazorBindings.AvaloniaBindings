@@ -30,6 +30,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.DropDownButton NativeControl => (AC.DropDownButton)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<DropDownButton> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.DropDownButton CreateNativeElement() => new();
 
         static partial void RegisterAdditionalHandlers();

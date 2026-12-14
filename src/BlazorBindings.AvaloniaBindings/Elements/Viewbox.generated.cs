@@ -43,6 +43,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.Viewbox NativeControl => (AC.Viewbox)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<Viewbox> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.Viewbox CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

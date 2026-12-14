@@ -37,6 +37,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Documents
 
         public new ACD.InlineUIContainer NativeControl => (ACD.InlineUIContainer)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<InlineUIContainer> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override ACD.InlineUIContainer CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

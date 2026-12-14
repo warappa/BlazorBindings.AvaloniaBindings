@@ -58,6 +58,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
 
         public new ACP.ScrollBar NativeControl => (ACP.ScrollBar)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<ScrollBar> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override ACP.ScrollBar CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

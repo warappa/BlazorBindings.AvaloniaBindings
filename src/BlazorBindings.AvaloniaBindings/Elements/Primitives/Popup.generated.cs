@@ -120,6 +120,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
 
         public new ACP.Popup NativeControl => (ACP.Popup)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<Popup> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override ACP.Popup CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

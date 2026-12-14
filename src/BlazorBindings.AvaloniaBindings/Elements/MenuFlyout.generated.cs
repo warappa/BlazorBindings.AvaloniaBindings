@@ -47,6 +47,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.MenuFlyout NativeControl => (AC.MenuFlyout)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<MenuFlyout> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.MenuFlyout CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

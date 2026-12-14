@@ -44,6 +44,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.Decorator NativeControl => (AC.Decorator)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<Decorator> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.Decorator CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

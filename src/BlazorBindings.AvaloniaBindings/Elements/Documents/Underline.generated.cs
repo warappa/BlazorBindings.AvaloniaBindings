@@ -32,6 +32,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Documents
 
         public new ACD.Underline NativeControl => (ACD.Underline)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<Underline> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override ACD.Underline CreateNativeElement() => new();
 
         static partial void RegisterAdditionalHandlers();

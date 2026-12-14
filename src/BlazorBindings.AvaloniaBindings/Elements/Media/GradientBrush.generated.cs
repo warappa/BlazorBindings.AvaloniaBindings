@@ -35,6 +35,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Media
 
         public new AM.GradientBrush NativeControl => (AM.GradientBrush)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<GradientBrush> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override void HandleParameter(string name, object value)
         {
             switch (name)

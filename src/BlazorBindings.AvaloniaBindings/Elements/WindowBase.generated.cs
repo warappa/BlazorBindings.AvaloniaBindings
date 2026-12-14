@@ -39,6 +39,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.WindowBase NativeControl => (AC.WindowBase)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<WindowBase> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override void HandleParameter(string name, object value)
         {
             switch (name)

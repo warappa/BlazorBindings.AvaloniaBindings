@@ -75,6 +75,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Layout
 
         public new AL.Layoutable NativeControl => (AL.Layoutable)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<Layoutable> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AL.Layoutable CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

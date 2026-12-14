@@ -44,6 +44,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.TopLevel NativeControl => (AC.TopLevel)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<TopLevel> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override void HandleParameter(string name, object value)
         {
             switch (name)

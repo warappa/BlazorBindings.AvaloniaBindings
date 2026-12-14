@@ -69,6 +69,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.ComboBox NativeControl => (AC.ComboBox)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<ComboBox<T>> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.ComboBox CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

@@ -51,6 +51,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.Grid NativeControl => (AC.Grid)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<Grid> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.Grid CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

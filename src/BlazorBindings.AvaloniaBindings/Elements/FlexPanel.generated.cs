@@ -59,6 +59,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.FlexPanel NativeControl => (AC.FlexPanel)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<FlexPanel> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.FlexPanel CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

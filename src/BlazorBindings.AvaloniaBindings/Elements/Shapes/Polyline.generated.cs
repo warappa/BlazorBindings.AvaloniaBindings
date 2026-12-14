@@ -35,6 +35,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Shapes
 
         public new ACS.Polyline NativeControl => (ACS.Polyline)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<Polyline> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override ACS.Polyline CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

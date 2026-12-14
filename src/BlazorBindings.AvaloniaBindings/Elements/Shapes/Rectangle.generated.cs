@@ -35,6 +35,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Shapes
 
         public new ACS.Rectangle NativeControl => (ACS.Rectangle)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<Rectangle> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override ACS.Rectangle CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

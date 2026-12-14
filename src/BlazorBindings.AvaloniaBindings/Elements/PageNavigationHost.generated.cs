@@ -30,6 +30,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.PageNavigationHost NativeControl => (AC.PageNavigationHost)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<PageNavigationHost> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.PageNavigationHost CreateNativeElement() => new();
 
         static partial void RegisterAdditionalHandlers();

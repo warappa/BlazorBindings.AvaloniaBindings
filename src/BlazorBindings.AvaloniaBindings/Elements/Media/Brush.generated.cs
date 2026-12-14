@@ -46,6 +46,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Media
 
         public new AM.Brush NativeControl => (AM.Brush)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<Brush> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override void HandleParameter(string name, object value)
         {
             switch (name)

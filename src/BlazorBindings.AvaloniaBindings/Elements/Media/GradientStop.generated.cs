@@ -35,6 +35,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Media
 
         public new AM.GradientStop NativeControl => (AM.GradientStop)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<GradientStop> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AM.GradientStop CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

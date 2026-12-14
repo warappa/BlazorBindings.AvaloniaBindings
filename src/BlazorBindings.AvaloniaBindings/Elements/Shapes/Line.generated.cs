@@ -32,6 +32,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Shapes
 
         public new ACS.Line NativeControl => (ACS.Line)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<Line> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override ACS.Line CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

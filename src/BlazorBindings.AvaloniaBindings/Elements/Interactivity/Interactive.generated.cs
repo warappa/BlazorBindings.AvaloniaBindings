@@ -32,6 +32,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Interactivity
 
         public new AI.Interactive NativeControl => (AI.Interactive)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<Interactive> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AI.Interactive CreateNativeElement() => new();
 
         static partial void RegisterAdditionalHandlers();

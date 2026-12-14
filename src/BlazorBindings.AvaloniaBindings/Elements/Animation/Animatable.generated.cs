@@ -37,6 +37,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Animation
 
         public new AA.Animatable NativeControl => (AA.Animatable)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<Animatable> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AA.Animatable CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

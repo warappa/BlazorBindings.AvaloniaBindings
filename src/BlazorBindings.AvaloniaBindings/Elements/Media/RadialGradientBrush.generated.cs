@@ -49,6 +49,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Media
 
         public new AM.RadialGradientBrush NativeControl => (AM.RadialGradientBrush)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<RadialGradientBrush> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AM.RadialGradientBrush CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

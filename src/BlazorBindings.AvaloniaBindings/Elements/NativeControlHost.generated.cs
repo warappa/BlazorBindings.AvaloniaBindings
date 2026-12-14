@@ -27,6 +27,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.NativeControlHost NativeControl => (AC.NativeControlHost)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<NativeControlHost> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.NativeControlHost CreateNativeElement() => new();
 
         static partial void RegisterAdditionalHandlers();

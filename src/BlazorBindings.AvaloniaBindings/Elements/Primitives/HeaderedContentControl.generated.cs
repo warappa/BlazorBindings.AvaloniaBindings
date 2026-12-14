@@ -42,6 +42,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
 
         public new ACP.HeaderedContentControl NativeControl => (ACP.HeaderedContentControl)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<HeaderedContentControl> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override ACP.HeaderedContentControl CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

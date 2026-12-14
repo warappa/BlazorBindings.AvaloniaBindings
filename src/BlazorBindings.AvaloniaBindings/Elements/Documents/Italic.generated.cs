@@ -32,6 +32,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Documents
 
         public new ACD.Italic NativeControl => (ACD.Italic)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<Italic> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override ACD.Italic CreateNativeElement() => new();
 
         static partial void RegisterAdditionalHandlers();

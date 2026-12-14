@@ -52,6 +52,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.ToggleSwitch NativeControl => (AC.ToggleSwitch)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<ToggleSwitch> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.ToggleSwitch CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

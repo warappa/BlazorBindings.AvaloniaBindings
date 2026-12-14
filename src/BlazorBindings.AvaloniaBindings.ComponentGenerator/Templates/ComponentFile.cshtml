@@ -63,6 +63,17 @@ namespace @Model.Namespace
 }
 
         public new @Model.AvaloniaTypeName NativeControl => (@Model.AvaloniaTypeName)((AvaloniaObject)this).NativeControl;
+
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<@(Model.Name)@Model.GenericModifier> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
 @if (!Model.IsAbstract)
 {<text>
         protected override @Model.AvaloniaTypeName CreateNativeElement() => new();

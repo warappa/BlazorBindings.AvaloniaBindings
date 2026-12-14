@@ -53,6 +53,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
 
         public new ACP.UniformGrid NativeControl => (ACP.UniformGrid)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<UniformGrid> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override ACP.UniformGrid CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

@@ -55,6 +55,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.WrapPanel NativeControl => (AC.WrapPanel)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<WrapPanel> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.WrapPanel CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

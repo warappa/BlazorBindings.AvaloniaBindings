@@ -61,6 +61,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.Button NativeControl => (AC.Button)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<Button> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.Button CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

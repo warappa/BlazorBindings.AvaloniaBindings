@@ -1,0 +1,69 @@
+@inherits ElementTestBase
+
+@* Regression: attached property values (Grid.Column="1", Attached="@(...)") were applied to the native control on
+   every render, also when unchanged, and the Attached callback was invoked through reflection. An unchanged value is
+   now skipped, like an element parameter: a value changed natively in between stays. *@
+
+@code
+{
+    private int _column = 1;
+    private bool _withRow = true;
+
+    [AvaloniaTest]
+    public async Task UnchangedAttributeIsNotAppliedAgain()
+    {
+        // The brush makes Blazor pass the parameters again on every render (only all-primitive parameters are skipped).
+        var grid = await Render<AC.Grid>(@<Grid><TextBlock Grid.Column="@_column" Text="a" Foreground="@Avalonia.Media.Brushes.Red" /></Grid>);
+        var text = grid.Children[0];
+        Assert.That(AC.Grid.GetColumn(text), Is.EqualTo(1));
+
+        AC.Grid.SetColumn(text, 5);
+        StateHasChanged();
+        Assert.That(AC.Grid.GetColumn(text), Is.EqualTo(5), "an unchanged attribute must not be applied again");
+
+        _column = 2;
+        StateHasChanged();
+        Assert.That(AC.Grid.GetColumn(text), Is.EqualTo(2), "a changed attribute is applied");
+    }
+
+    [AvaloniaTest]
+    public async Task UnchangedAttachedCallbackValueIsNotAppliedAgain()
+    {
+        var grid = await Render<AC.Grid>(@<Grid><TextBlock Attached="@((TextBlock t) => t.Grid_Column(_column))" Text="a" /></Grid>);
+        var text = grid.Children[0];
+        Assert.That(AC.Grid.GetColumn(text), Is.EqualTo(1));
+
+        AC.Grid.SetColumn(text, 5);
+        StateHasChanged();
+        Assert.That(AC.Grid.GetColumn(text), Is.EqualTo(5), "an unchanged attached value must not be applied again");
+
+        _column = 3;
+        StateHasChanged();
+        Assert.That(AC.Grid.GetColumn(text), Is.EqualTo(3), "a changed attached value is applied");
+    }
+
+    [AvaloniaTest]
+    public async Task AttachedValueLeftOutIsClearedAndCanComeBack()
+    {
+        var grid = await Render<AC.Grid>(@<Grid><TextBlock Attached="@((TextBlock t) => { t.Grid_Column(1); if (_withRow) t.Grid_Row(2); })" Text="a" /></Grid>);
+        var text = grid.Children[0];
+        Assert.That(AC.Grid.GetRow(text), Is.EqualTo(2));
+
+        _withRow = false;
+        StateHasChanged();
+        Assert.That(AC.Grid.GetRow(text), Is.EqualTo(0), "a value the callback no longer sets is cleared");
+        Assert.That(AC.Grid.GetColumn(text), Is.EqualTo(1));
+
+        _withRow = true;
+        StateHasChanged();
+        Assert.That(AC.Grid.GetRow(text), Is.EqualTo(2), "the same value set again after a clear is applied");
+    }
+
+    [AvaloniaTest]
+    public async Task CallbackTypedForABaseComponentIsInvoked()
+    {
+        // Contravariance: an Action<Control> is an Action<TextBlock> for the generated typed call.
+        var grid = await Render<AC.Grid>(@<Grid><TextBlock Attached="@((Control c) => c.Grid_Column(4))" Text="a" /></Grid>);
+        Assert.That(AC.Grid.GetColumn(grid.Children[0]), Is.EqualTo(4));
+    }
+}

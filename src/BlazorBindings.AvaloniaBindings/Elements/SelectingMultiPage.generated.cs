@@ -36,6 +36,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.SelectingMultiPage NativeControl => (AC.SelectingMultiPage)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<SelectingMultiPage> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override void HandleParameter(string name, object value)
         {
             switch (name)

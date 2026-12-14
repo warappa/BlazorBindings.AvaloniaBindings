@@ -80,6 +80,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.MenuItem NativeControl => (AC.MenuItem)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<MenuItem<T>> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.MenuItem CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)
