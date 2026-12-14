@@ -13,6 +13,12 @@ public sealed class BenchmarkAction
     /// <summary>Whether the action exists for both variants (then its Razor/XAML time ratio is gated).</summary>
     public bool Twin { get; init; } = true;
 
+    /// <summary>
+    /// Also measured warm (<c>&lt;name&gt;.warm</c>, after all actions): repeated until the JIT has finished tiering its
+    /// code up, then timed. Only for cheap actions; the plain measurement keeps the JIT warm-up.
+    /// </summary>
+    public bool Warm { get; init; }
+
     public Action<IVariant>? Setup { get; init; }
 
     public Action<IVariant>? Prepare { get; init; }

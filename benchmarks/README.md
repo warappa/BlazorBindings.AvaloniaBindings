@@ -27,7 +27,7 @@ benchmarks/gate.sh --history ratio.time  # medians over the accepted baselines
 benchmarks/gate.sh --dashboard           # artifacts/benchmarks/dashboard.html (also written after every run)
 ```
 
-Options for a run: `--samples N` (30), `--warmup N` (10), `--actions a,b`, `--trips N` (60), `--no-leak`, `--no-drawing`;
+Options for a run: `--samples N` (30), `--warmup N` (10), `--actions a,b`, `--trips N` (60), `--no-leak`, `--no-warm`, `--no-drawing`;
 for `--ab` also `--rounds N` (3). Results go to `artifacts/benchmarks/` (not committed): the run's JSON, the leak checks'
 JSON, the twin pictures and traces. The benchmark itself is `BlazorBindings.Benchmarks` (`dotnet run -c Release --
 list` shows the actions); `gate.sh` builds it in Release with `--no-incremental` and wraps its commands.
@@ -53,10 +53,10 @@ saved as pictures and compared pixel by pixel.
 
 | Action | Variants | What |
 |---|---|---|
-| `build-dashboard` | both | switch from the detail page to the large page, built anew (the research's "back to the dashboard") |
 | `keystroke-dashboard` | both | type or delete a character in a bound `TextBox` of the large page (real keyboard input) |
 | `keystroke-form` | both | the same on a small form |
 | `scroll-40px` | both | scroll the large page by 40 px |
+| `build-dashboard` | both | switch from the detail page to the large page, built anew (the research's "back to the dashboard") |
 | `reload-data` | both | replace the large page's data with new objects of the same content |
 | `unrelated-change` | both | change one view-model property shown by one `TextBlock`: XAML updates one binding, Razor re-renders the page |
 | `push-pop-detail` | both | push a page onto the navigation page and pop it |
@@ -64,6 +64,13 @@ saved as pictures and compared pixel by pixel.
 | `list-components-1000` | razor | the same rows as one component each (Blazor's grid benchmark: the cost of component granularity) |
 | `list-rotate-inline-100`, `list-rotate-keyed-100` | razor | move every row by one, without and with `@key` |
 | `list-reverse-inline-100`, `list-reverse-keyed-100` | razor | reverse the rows (a sort toggle), without and with `@key` |
+| `keystroke-dashboard.warm`, `keystroke-form.warm`, `scroll-40px.warm` | both | the same actions once the JIT is done with them (below) |
+
+**Two measurements of the cheap actions.** They run first, so their plain numbers include the JIT warm-up of a fresh
+process: 10 warm-up runs, then the samples, as a user meets them in the first minutes. Their `.warm` twins run after
+all other actions: the action repeats (both variants in turn) until a batch of 100 compiles at most 30 methods (not
+zero: the large page keeps rebuilding a reflection invoke stub, see "Traps"; at least 300, at most 3,000 repetitions; a warning if the JIT is still busy), then the same samples.
+`warmup.repetitions` records how long that took (shown, not judged). Both are gated. `--no-warm` skips the warm pass.
 
 **A sample** (`Harness/Runner.cs`): prepare (untimed), a full garbage collection (untimed), then the action and
 everything it causes: queued dispatcher jobs (Razor renders in one, a `TextBox` raises `TextChanged` from one), layout
@@ -207,10 +214,10 @@ Each made the numbers wrong before it was fixed; keep them in mind when changing
 - **`avalonia.ui.event.handler.count` is no leak signal**: it goes down when a handler is removed, not when its control
   is collected, and grows with every page built, in XAML too. It is shown, not judged.
 - **Warm-up:** tiered compilation kept the first ~10 samples of the large page slower.
-- **JIT tiering decides keystroke numbers, and action order decides tiering.** `keystroke-dashboard` runs after
-  `build-dashboard`'s warm-up and samples, which already ran most of the page's render code: its number is close to
-  the steady state. Run as the first action, the same keystroke measured a Blazor phase of 3.7 ms instead of 0.8 ms,
-  and 1.53× XAML instead of 1.14×. A real page is worse: every nested `ChildContent` lambda of a large `.razor` file
+- **JIT tiering decides keystroke numbers, and action order decides tiering.** `keystroke-dashboard` used to run
+  after `build-dashboard`'s warm-up and samples, which had already run most of the page's render code: its number was
+  close to the steady state (Blazor phase 0.8 ms, 1.14× XAML). Run as the first action, the same keystroke measured a
+  Blazor phase of 3.7 ms and 1.53×. Hence the order above and the `.warm` twins. A real page is worse: every nested `ChildContent` lambda of a large `.razor` file
   is its own method, so one keystroke runs hundreds of methods once each. In a private app's 1,250-line page,
   `System.Runtime.JitInfo.GetCompiledMethodCount()` still rose by 1,000–4,000 per 100 keystrokes after ten warm-up
   keystrokes, and only went quiet (≤ 10 per 100) after about 900–1,400 keystrokes. XAML went quiet after the
@@ -218,8 +225,13 @@ Each made the numbers wrong before it was fixed; keep them in mind when changing
   Ways to tell: compare with `DOTNET_TieredCompilation=0` (everything fully optimized from the start), or count
   compiled methods per batch of repetitions and time only once a batch compiles (almost) nothing, with a minimum
   number of repetitions, because while the runtime counts calls before the next tier, nothing compiles either.
-  The private app's benchmark now measures both (cheap actions plain and again as "warm"); see the research
-  doc's "JIT warm-up" section.
+  This benchmark measures both (above); see also the research doc's "JIT warm-up" section.
+- **Some compilation never stops.** After the warm-up, the large page's keystroke still compiled ~18 methods per 100
+  repetitions once the other actions had run: all of them `dynamicClass::InvokeStub_Action`1.Invoke`, the reflection
+  stub behind `Delegate.DynamicInvoke`, which `AvaloniaObject` uses for the `Attached` parameter on every render. Why
+  the runtime rebuilds the stub (instead of reusing it) is not verified. Found with an `EventListener` on the
+  runtime's JIT events (`Microsoft-Windows-DotNETRuntime`, keyword `0x10`, `MethodLoadVerbose`): count by
+  namespace + name to see what a "still busy" JIT is doing.
 - **Theme transitions keep running after an action.** A theme whose controls animate (e.g. a 120 ms brush
   transition on hover or press, driven by wall-clock time) leaves layout and render work after the dispatcher queue
   is empty, at a random point of the animation: the "work left after settling" warning, noise in every sample.
