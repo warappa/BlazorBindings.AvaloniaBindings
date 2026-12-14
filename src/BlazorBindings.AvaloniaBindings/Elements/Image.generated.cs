@@ -54,7 +54,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(BlendMode):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(BlendMode, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(BlendMode, value))
                     {
                         BlendMode = (global::Avalonia.Media.Imaging.BitmapBlendingMode?)value;
                         NativeControl.BlendMode = BlendMode ?? (global::Avalonia.Media.Imaging.BitmapBlendingMode)AC.Image.BlendModeProperty.GetDefaultValue(AC.Image.BlendModeProperty.OwnerType);
@@ -68,14 +68,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(Stretch):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Stretch, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(Stretch, value))
                     {
                         Stretch = (global::Avalonia.Media.Stretch?)value;
                         NativeControl.Stretch = Stretch ?? (global::Avalonia.Media.Stretch)AC.Image.StretchProperty.GetDefaultValue(AC.Image.StretchProperty.OwnerType);
                     }
                     break;
                 case nameof(StretchDirection):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(StretchDirection, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(StretchDirection, value))
                     {
                         StretchDirection = (global::Avalonia.Media.StretchDirection?)value;
                         NativeControl.StretchDirection = StretchDirection ?? (global::Avalonia.Media.StretchDirection)AC.Image.StretchDirectionProperty.GetDefaultValue(AC.Image.StretchDirectionProperty.OwnerType);

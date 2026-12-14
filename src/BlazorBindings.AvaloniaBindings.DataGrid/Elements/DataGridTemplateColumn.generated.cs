@@ -44,7 +44,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(IsReadOnly):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsReadOnly, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsReadOnly, value))
                     {
                         IsReadOnly = (bool?)value;
                         NativeControl.IsReadOnly = IsReadOnly ?? default;

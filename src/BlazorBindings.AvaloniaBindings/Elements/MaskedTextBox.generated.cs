@@ -64,7 +64,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(AsciiOnly):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AsciiOnly, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(AsciiOnly, value))
                     {
                         AsciiOnly = (bool?)value;
                         NativeControl.AsciiOnly = AsciiOnly ?? (bool)AC.MaskedTextBox.AsciiOnlyProperty.GetDefaultValue(AC.MaskedTextBox.AsciiOnlyProperty.OwnerType);
@@ -78,7 +78,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(HidePromptOnLeave):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HidePromptOnLeave, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(HidePromptOnLeave, value))
                     {
                         HidePromptOnLeave = (bool?)value;
                         NativeControl.HidePromptOnLeave = HidePromptOnLeave ?? (bool)AC.MaskedTextBox.HidePromptOnLeaveProperty.GetDefaultValue(AC.MaskedTextBox.HidePromptOnLeaveProperty.OwnerType);
@@ -92,21 +92,21 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(PromptChar):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(PromptChar, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(PromptChar, value))
                     {
                         PromptChar = (char?)value;
                         NativeControl.PromptChar = PromptChar ?? (char)AC.MaskedTextBox.PromptCharProperty.GetDefaultValue(AC.MaskedTextBox.PromptCharProperty.OwnerType);
                     }
                     break;
                 case nameof(ResetOnPrompt):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ResetOnPrompt, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(ResetOnPrompt, value))
                     {
                         ResetOnPrompt = (bool?)value;
                         NativeControl.ResetOnPrompt = ResetOnPrompt ?? (bool)AC.MaskedTextBox.ResetOnPromptProperty.GetDefaultValue(AC.MaskedTextBox.ResetOnPromptProperty.OwnerType);
                     }
                     break;
                 case nameof(ResetOnSpace):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ResetOnSpace, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(ResetOnSpace, value))
                     {
                         ResetOnSpace = (bool?)value;
                         NativeControl.ResetOnSpace = ResetOnSpace ?? (bool)AC.MaskedTextBox.ResetOnSpaceProperty.GetDefaultValue(AC.MaskedTextBox.ResetOnSpaceProperty.OwnerType);

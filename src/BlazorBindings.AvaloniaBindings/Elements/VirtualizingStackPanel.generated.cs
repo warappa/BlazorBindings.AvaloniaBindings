@@ -59,28 +59,28 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(AreHorizontalSnapPointsRegular):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AreHorizontalSnapPointsRegular, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(AreHorizontalSnapPointsRegular, value))
                     {
                         AreHorizontalSnapPointsRegular = (bool?)value;
                         NativeControl.AreHorizontalSnapPointsRegular = AreHorizontalSnapPointsRegular ?? (bool)AC.VirtualizingStackPanel.AreHorizontalSnapPointsRegularProperty.GetDefaultValue(AC.VirtualizingStackPanel.AreHorizontalSnapPointsRegularProperty.OwnerType);
                     }
                     break;
                 case nameof(AreVerticalSnapPointsRegular):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AreVerticalSnapPointsRegular, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(AreVerticalSnapPointsRegular, value))
                     {
                         AreVerticalSnapPointsRegular = (bool?)value;
                         NativeControl.AreVerticalSnapPointsRegular = AreVerticalSnapPointsRegular ?? (bool)AC.VirtualizingStackPanel.AreVerticalSnapPointsRegularProperty.GetDefaultValue(AC.VirtualizingStackPanel.AreVerticalSnapPointsRegularProperty.OwnerType);
                     }
                     break;
                 case nameof(CacheLength):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(CacheLength, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(CacheLength, value))
                     {
                         CacheLength = (double?)value;
                         NativeControl.CacheLength = CacheLength ?? (double)AC.VirtualizingStackPanel.CacheLengthProperty.GetDefaultValue(AC.VirtualizingStackPanel.CacheLengthProperty.OwnerType);
                     }
                     break;
                 case nameof(Orientation):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Orientation, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(Orientation, value))
                     {
                         Orientation = (global::Avalonia.Layout.Orientation?)value;
                         NativeControl.Orientation = Orientation ?? (global::Avalonia.Layout.Orientation)AC.VirtualizingStackPanel.OrientationProperty.GetDefaultValue(AC.VirtualizingStackPanel.OrientationProperty.OwnerType);

@@ -65,42 +65,42 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
             switch (name)
             {
                 case nameof(AllowAutoHide):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AllowAutoHide, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(AllowAutoHide, value))
                     {
                         AllowAutoHide = (bool?)value;
                         NativeControl.AllowAutoHide = AllowAutoHide ?? (bool)ACP.ScrollBar.AllowAutoHideProperty.GetDefaultValue(ACP.ScrollBar.AllowAutoHideProperty.OwnerType);
                     }
                     break;
                 case nameof(HideDelay):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HideDelay, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(HideDelay, value))
                     {
                         HideDelay = (TimeSpan?)value;
                         NativeControl.HideDelay = HideDelay ?? (TimeSpan)ACP.ScrollBar.HideDelayProperty.GetDefaultValue(ACP.ScrollBar.HideDelayProperty.OwnerType);
                     }
                     break;
                 case nameof(Orientation):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Orientation, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(Orientation, value))
                     {
                         Orientation = (global::Avalonia.Layout.Orientation?)value;
                         NativeControl.Orientation = Orientation ?? (global::Avalonia.Layout.Orientation)ACP.ScrollBar.OrientationProperty.GetDefaultValue(ACP.ScrollBar.OrientationProperty.OwnerType);
                     }
                     break;
                 case nameof(ShowDelay):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ShowDelay, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(ShowDelay, value))
                     {
                         ShowDelay = (TimeSpan?)value;
                         NativeControl.ShowDelay = ShowDelay ?? (TimeSpan)ACP.ScrollBar.ShowDelayProperty.GetDefaultValue(ACP.ScrollBar.ShowDelayProperty.OwnerType);
                     }
                     break;
                 case nameof(ViewportSize):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ViewportSize, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(ViewportSize, value))
                     {
                         ViewportSize = (double?)value;
                         NativeControl.ViewportSize = ViewportSize ?? (double)ACP.ScrollBar.ViewportSizeProperty.GetDefaultValue(ACP.ScrollBar.ViewportSizeProperty.OwnerType);
                     }
                     break;
                 case nameof(Visibility):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Visibility, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(Visibility, value))
                     {
                         Visibility = (ACP.ScrollBarVisibility?)value;
                         NativeControl.Visibility = Visibility ?? (ACP.ScrollBarVisibility)ACP.ScrollBar.VisibilityProperty.GetDefaultValue(ACP.ScrollBar.VisibilityProperty.OwnerType);

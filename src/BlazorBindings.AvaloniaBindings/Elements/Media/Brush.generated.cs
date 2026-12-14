@@ -51,28 +51,28 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Media
             switch (name)
             {
                 case nameof(Opacity):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Opacity, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(Opacity, value))
                     {
                         Opacity = (double?)value;
                         NativeControl.Opacity = Opacity ?? (double)AM.Brush.OpacityProperty.GetDefaultValue(AM.Brush.OpacityProperty.OwnerType);
                     }
                     break;
                 case nameof(RelativeTransform):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(RelativeTransform, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(RelativeTransform, value))
                     {
                         RelativeTransform = (global::BlazorBindings.AvaloniaBindings.TransformValue?)value;
                         NativeControl.RelativeTransform = RelativeTransform?.ToNative();
                     }
                     break;
                 case nameof(Transform):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Transform, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(Transform, value))
                     {
                         Transform = (global::BlazorBindings.AvaloniaBindings.TransformValue?)value;
                         NativeControl.Transform = Transform?.ToNative();
                     }
                     break;
                 case nameof(TransformOrigin):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(TransformOrigin, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(TransformOrigin, value))
                     {
                         TransformOrigin = (global::BlazorBindings.AvaloniaBindings.RelativePointValue?)value;
                         NativeControl.TransformOrigin = TransformOrigin?.ToNative() ?? (global::Avalonia.RelativePoint)AM.Brush.TransformOriginProperty.GetDefaultValue(AM.Brush.TransformOriginProperty.OwnerType);

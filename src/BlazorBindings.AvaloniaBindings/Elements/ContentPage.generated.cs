@@ -71,7 +71,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(AutomaticallyApplySafeAreaPadding):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AutomaticallyApplySafeAreaPadding, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(AutomaticallyApplySafeAreaPadding, value))
                     {
                         AutomaticallyApplySafeAreaPadding = (bool?)value;
                         NativeControl.AutomaticallyApplySafeAreaPadding = AutomaticallyApplySafeAreaPadding ?? (bool)AC.ContentPage.AutomaticallyApplySafeAreaPaddingProperty.GetDefaultValue(AC.ContentPage.AutomaticallyApplySafeAreaPaddingProperty.OwnerType);
@@ -85,14 +85,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(HorizontalContentAlignment):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HorizontalContentAlignment, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(HorizontalContentAlignment, value))
                     {
                         HorizontalContentAlignment = (global::Avalonia.Layout.HorizontalAlignment?)value;
                         NativeControl.HorizontalContentAlignment = HorizontalContentAlignment ?? (global::Avalonia.Layout.HorizontalAlignment)AC.ContentPage.HorizontalContentAlignmentProperty.GetDefaultValue(AC.ContentPage.HorizontalContentAlignmentProperty.OwnerType);
                     }
                     break;
                 case nameof(VerticalContentAlignment):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(VerticalContentAlignment, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(VerticalContentAlignment, value))
                     {
                         VerticalContentAlignment = (global::Avalonia.Layout.VerticalAlignment?)value;
                         NativeControl.VerticalContentAlignment = VerticalContentAlignment ?? (global::Avalonia.Layout.VerticalAlignment)AC.ContentPage.VerticalContentAlignmentProperty.GetDefaultValue(AC.ContentPage.VerticalContentAlignmentProperty.OwnerType);

@@ -54,14 +54,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(IsIndeterminate):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsIndeterminate, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsIndeterminate, value))
                     {
                         IsIndeterminate = (bool?)value;
                         NativeControl.IsIndeterminate = IsIndeterminate ?? (bool)AC.ProgressBar.IsIndeterminateProperty.GetDefaultValue(AC.ProgressBar.IsIndeterminateProperty.OwnerType);
                     }
                     break;
                 case nameof(Orientation):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Orientation, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(Orientation, value))
                     {
                         Orientation = (global::Avalonia.Layout.Orientation?)value;
                         NativeControl.Orientation = Orientation ?? (global::Avalonia.Layout.Orientation)AC.ProgressBar.OrientationProperty.GetDefaultValue(AC.ProgressBar.OrientationProperty.OwnerType);
@@ -75,7 +75,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(ShowProgressText):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ShowProgressText, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(ShowProgressText, value))
                     {
                         ShowProgressText = (bool?)value;
                         NativeControl.ShowProgressText = ShowProgressText ?? (bool)AC.ProgressBar.ShowProgressTextProperty.GetDefaultValue(AC.ProgressBar.ShowProgressTextProperty.OwnerType);

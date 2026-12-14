@@ -42,7 +42,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(IsSelected):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsSelected, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsSelected, value))
                     {
                         IsSelected = (bool?)value;
                         NativeControl.IsSelected = IsSelected ?? (bool)AC.ListBoxItem.IsSelectedProperty.GetDefaultValue(AC.ListBoxItem.IsSelectedProperty.OwnerType);

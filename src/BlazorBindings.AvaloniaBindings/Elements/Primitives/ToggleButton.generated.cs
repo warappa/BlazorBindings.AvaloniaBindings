@@ -49,14 +49,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
             switch (name)
             {
                 case nameof(IsChecked):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsChecked, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsChecked, value))
                     {
                         IsChecked = (Nullable<bool>)value;
                         NativeControl.IsChecked = IsChecked;
                     }
                     break;
                 case nameof(IsThreeState):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsThreeState, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsThreeState, value))
                     {
                         IsThreeState = (bool?)value;
                         NativeControl.IsThreeState = IsThreeState ?? (bool)ACP.ToggleButton.IsThreeStateProperty.GetDefaultValue(ACP.ToggleButton.IsThreeStateProperty.OwnerType);

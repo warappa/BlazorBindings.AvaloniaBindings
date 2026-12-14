@@ -68,7 +68,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(ClickMode):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ClickMode, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(ClickMode, value))
                     {
                         ClickMode = (AC.ClickMode?)value;
                         NativeControl.ClickMode = ClickMode ?? (AC.ClickMode)AC.Button.ClickModeProperty.GetDefaultValue(AC.Button.ClickModeProperty.OwnerType);
@@ -96,21 +96,21 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(HotKey):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HotKey, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(HotKey, value))
                     {
                         HotKey = (global::BlazorBindings.AvaloniaBindings.KeyGestureValue?)value;
                         NativeControl.HotKey = HotKey?.ToNative();
                     }
                     break;
                 case nameof(IsCancel):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsCancel, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsCancel, value))
                     {
                         IsCancel = (bool?)value;
                         NativeControl.IsCancel = IsCancel ?? (bool)AC.Button.IsCancelProperty.GetDefaultValue(AC.Button.IsCancelProperty.OwnerType);
                     }
                     break;
                 case nameof(IsDefault):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsDefault, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsDefault, value))
                     {
                         IsDefault = (bool?)value;
                         NativeControl.IsDefault = IsDefault ?? (bool)AC.Button.IsDefaultProperty.GetDefaultValue(AC.Button.IsDefaultProperty.OwnerType);

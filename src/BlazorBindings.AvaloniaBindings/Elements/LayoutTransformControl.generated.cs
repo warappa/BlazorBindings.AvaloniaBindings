@@ -46,14 +46,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(LayoutTransform):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(LayoutTransform, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(LayoutTransform, value))
                     {
                         LayoutTransform = (global::BlazorBindings.AvaloniaBindings.TransformValue?)value;
                         NativeControl.LayoutTransform = LayoutTransform?.ToNative();
                     }
                     break;
                 case nameof(UseRenderTransform):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(UseRenderTransform, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(UseRenderTransform, value))
                     {
                         UseRenderTransform = (bool?)value;
                         NativeControl.UseRenderTransform = UseRenderTransform ?? (bool)AC.LayoutTransformControl.UseRenderTransformProperty.GetDefaultValue(AC.LayoutTransformControl.UseRenderTransformProperty.OwnerType);

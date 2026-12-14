@@ -63,7 +63,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(HorizontalContentAlignment):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HorizontalContentAlignment, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(HorizontalContentAlignment, value))
                     {
                         HorizontalContentAlignment = (global::Avalonia.Layout.HorizontalAlignment?)value;
                         NativeControl.HorizontalContentAlignment = HorizontalContentAlignment ?? (global::Avalonia.Layout.HorizontalAlignment)AC.TabControl.HorizontalContentAlignmentProperty.GetDefaultValue(AC.TabControl.HorizontalContentAlignmentProperty.OwnerType);
@@ -84,14 +84,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(TabStripPlacement):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(TabStripPlacement, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(TabStripPlacement, value))
                     {
                         TabStripPlacement = (AC.Dock?)value;
                         NativeControl.TabStripPlacement = TabStripPlacement ?? (AC.Dock)AC.TabControl.TabStripPlacementProperty.GetDefaultValue(AC.TabControl.TabStripPlacementProperty.OwnerType);
                     }
                     break;
                 case nameof(VerticalContentAlignment):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(VerticalContentAlignment, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(VerticalContentAlignment, value))
                     {
                         VerticalContentAlignment = (global::Avalonia.Layout.VerticalAlignment?)value;
                         NativeControl.VerticalContentAlignment = VerticalContentAlignment ?? (global::Avalonia.Layout.VerticalAlignment)AC.TabControl.VerticalContentAlignmentProperty.GetDefaultValue(AC.TabControl.VerticalContentAlignmentProperty.OwnerType);

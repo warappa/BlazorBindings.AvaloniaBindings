@@ -75,7 +75,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(IsSelected):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsSelected, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsSelected, value))
                     {
                         IsSelected = (bool?)value;
                         NativeControl.IsSelected = IsSelected ?? (bool)AC.TabItem.IsSelectedProperty.GetDefaultValue(AC.TabItem.IsSelectedProperty.OwnerType);

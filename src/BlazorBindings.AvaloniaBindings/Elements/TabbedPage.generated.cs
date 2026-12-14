@@ -59,14 +59,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(IsGestureEnabled):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsGestureEnabled, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsGestureEnabled, value))
                     {
                         IsGestureEnabled = (bool?)value;
                         NativeControl.IsGestureEnabled = IsGestureEnabled ?? (bool)AC.TabbedPage.IsGestureEnabledProperty.GetDefaultValue(AC.TabbedPage.IsGestureEnabledProperty.OwnerType);
                     }
                     break;
                 case nameof(IsKeyboardNavigationEnabled):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsKeyboardNavigationEnabled, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsKeyboardNavigationEnabled, value))
                     {
                         IsKeyboardNavigationEnabled = (bool?)value;
                         NativeControl.IsKeyboardNavigationEnabled = IsKeyboardNavigationEnabled ?? (bool)AC.TabbedPage.IsKeyboardNavigationEnabledProperty.GetDefaultValue(AC.TabbedPage.IsKeyboardNavigationEnabledProperty.OwnerType);
@@ -80,7 +80,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(TabPlacement):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(TabPlacement, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(TabPlacement, value))
                     {
                         TabPlacement = (AC.TabPlacement?)value;
                         NativeControl.TabPlacement = TabPlacement ?? (AC.TabPlacement)AC.TabbedPage.TabPlacementProperty.GetDefaultValue(AC.TabbedPage.TabPlacementProperty.OwnerType);

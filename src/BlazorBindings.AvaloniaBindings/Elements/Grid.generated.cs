@@ -58,35 +58,35 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(ColumnDefinitions):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ColumnDefinitions, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(ColumnDefinitions, value))
                     {
                         ColumnDefinitions = (global::BlazorBindings.AvaloniaBindings.ColumnDefinitionsValue?)value;
                         NativeControl.ColumnDefinitions = ColumnDefinitions?.ToNative();
                     }
                     break;
                 case nameof(ColumnSpacing):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ColumnSpacing, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(ColumnSpacing, value))
                     {
                         ColumnSpacing = (double?)value;
                         NativeControl.ColumnSpacing = ColumnSpacing ?? (double)AC.Grid.ColumnSpacingProperty.GetDefaultValue(AC.Grid.ColumnSpacingProperty.OwnerType);
                     }
                     break;
                 case nameof(RowDefinitions):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(RowDefinitions, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(RowDefinitions, value))
                     {
                         RowDefinitions = (global::BlazorBindings.AvaloniaBindings.RowDefinitionsValue?)value;
                         NativeControl.RowDefinitions = RowDefinitions?.ToNative();
                     }
                     break;
                 case nameof(RowSpacing):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(RowSpacing, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(RowSpacing, value))
                     {
                         RowSpacing = (double?)value;
                         NativeControl.RowSpacing = RowSpacing ?? (double)AC.Grid.RowSpacingProperty.GetDefaultValue(AC.Grid.RowSpacingProperty.OwnerType);
                     }
                     break;
                 case nameof(ShowGridLines):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ShowGridLines, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(ShowGridLines, value))
                     {
                         ShowGridLines = (bool?)value;
                         NativeControl.ShowGridLines = ShowGridLines ?? (bool)AC.Grid.ShowGridLinesProperty.GetDefaultValue(AC.Grid.ShowGridLinesProperty.OwnerType);

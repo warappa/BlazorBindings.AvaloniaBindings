@@ -41,7 +41,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
             switch (name)
             {
                 case nameof(IsOpen):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsOpen, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsOpen, value))
                     {
                         IsOpen = (bool?)value;
                         NativeControl.IsOpen = IsOpen ?? (bool)ACP.FlyoutBase.IsOpenProperty.GetDefaultValue(ACP.FlyoutBase.IsOpenProperty.OwnerType);

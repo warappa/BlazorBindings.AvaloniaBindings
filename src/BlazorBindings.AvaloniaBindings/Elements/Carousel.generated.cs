@@ -50,7 +50,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(IsSwipeEnabled):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsSwipeEnabled, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsSwipeEnabled, value))
                     {
                         IsSwipeEnabled = (bool?)value;
                         NativeControl.IsSwipeEnabled = IsSwipeEnabled ?? (bool)AC.Carousel.IsSwipeEnabledProperty.GetDefaultValue(AC.Carousel.IsSwipeEnabledProperty.OwnerType);
@@ -64,7 +64,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(ViewportFraction):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ViewportFraction, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(ViewportFraction, value))
                     {
                         ViewportFraction = (double?)value;
                         NativeControl.ViewportFraction = ViewportFraction ?? (double)AC.Carousel.ViewportFractionProperty.GetDefaultValue(AC.Carousel.ViewportFractionProperty.OwnerType);

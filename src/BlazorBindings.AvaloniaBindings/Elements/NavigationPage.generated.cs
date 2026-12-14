@@ -69,28 +69,28 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(BarHeight):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(BarHeight, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(BarHeight, value))
                     {
                         BarHeight = (double?)value;
                         NativeControl.BarHeight = BarHeight ?? (double)AC.NavigationPage.BarHeightProperty.GetDefaultValue(AC.NavigationPage.BarHeightProperty.OwnerType);
                     }
                     break;
                 case nameof(HasShadow):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HasShadow, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(HasShadow, value))
                     {
                         HasShadow = (bool?)value;
                         NativeControl.HasShadow = HasShadow ?? (bool)AC.NavigationPage.HasShadowProperty.GetDefaultValue(AC.NavigationPage.HasShadowProperty.OwnerType);
                     }
                     break;
                 case nameof(IsBackButtonVisible):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsBackButtonVisible, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsBackButtonVisible, value))
                     {
                         IsBackButtonVisible = (bool?)value;
                         NativeControl.IsBackButtonVisible = IsBackButtonVisible ?? (bool)AC.NavigationPage.IsBackButtonVisibleProperty.GetDefaultValue(AC.NavigationPage.IsBackButtonVisibleProperty.OwnerType);
                     }
                     break;
                 case nameof(IsGestureEnabled):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsGestureEnabled, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsGestureEnabled, value))
                     {
                         IsGestureEnabled = (bool?)value;
                         NativeControl.IsGestureEnabled = IsGestureEnabled ?? (bool)AC.NavigationPage.IsGestureEnabledProperty.GetDefaultValue(AC.NavigationPage.IsGestureEnabledProperty.OwnerType);

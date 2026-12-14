@@ -56,28 +56,28 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(AreHorizontalSnapPointsRegular):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AreHorizontalSnapPointsRegular, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(AreHorizontalSnapPointsRegular, value))
                     {
                         AreHorizontalSnapPointsRegular = (bool?)value;
                         NativeControl.AreHorizontalSnapPointsRegular = AreHorizontalSnapPointsRegular ?? (bool)AC.StackPanel.AreHorizontalSnapPointsRegularProperty.GetDefaultValue(AC.StackPanel.AreHorizontalSnapPointsRegularProperty.OwnerType);
                     }
                     break;
                 case nameof(AreVerticalSnapPointsRegular):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AreVerticalSnapPointsRegular, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(AreVerticalSnapPointsRegular, value))
                     {
                         AreVerticalSnapPointsRegular = (bool?)value;
                         NativeControl.AreVerticalSnapPointsRegular = AreVerticalSnapPointsRegular ?? (bool)AC.StackPanel.AreVerticalSnapPointsRegularProperty.GetDefaultValue(AC.StackPanel.AreVerticalSnapPointsRegularProperty.OwnerType);
                     }
                     break;
                 case nameof(Orientation):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Orientation, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(Orientation, value))
                     {
                         Orientation = (global::Avalonia.Layout.Orientation?)value;
                         NativeControl.Orientation = Orientation ?? (global::Avalonia.Layout.Orientation)AC.StackPanel.OrientationProperty.GetDefaultValue(AC.StackPanel.OrientationProperty.OwnerType);
                     }
                     break;
                 case nameof(Spacing):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Spacing, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(Spacing, value))
                     {
                         Spacing = (double?)value;
                         NativeControl.Spacing = Spacing ?? (double)AC.StackPanel.SpacingProperty.GetDefaultValue(AC.StackPanel.SpacingProperty.OwnerType);

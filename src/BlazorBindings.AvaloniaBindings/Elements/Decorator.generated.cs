@@ -58,7 +58,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(Padding):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Padding, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(Padding, value))
                     {
                         Padding = (global::BlazorBindings.AvaloniaBindings.ThicknessValue?)value;
                         NativeControl.Padding = Padding?.ToNative() ?? (global::Avalonia.Thickness)AC.Decorator.PaddingProperty.GetDefaultValue(AC.Decorator.PaddingProperty.OwnerType);

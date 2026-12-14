@@ -54,14 +54,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(IsGestureEnabled):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsGestureEnabled, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsGestureEnabled, value))
                     {
                         IsGestureEnabled = (bool?)value;
                         NativeControl.IsGestureEnabled = IsGestureEnabled ?? (bool)AC.CarouselPage.IsGestureEnabledProperty.GetDefaultValue(AC.CarouselPage.IsGestureEnabledProperty.OwnerType);
                     }
                     break;
                 case nameof(IsKeyboardNavigationEnabled):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsKeyboardNavigationEnabled, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsKeyboardNavigationEnabled, value))
                     {
                         IsKeyboardNavigationEnabled = (bool?)value;
                         NativeControl.IsKeyboardNavigationEnabled = IsKeyboardNavigationEnabled ?? (bool)AC.CarouselPage.IsKeyboardNavigationEnabledProperty.GetDefaultValue(AC.CarouselPage.IsKeyboardNavigationEnabledProperty.OwnerType);

@@ -148,35 +148,35 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
                     }
                     break;
                 case nameof(HorizontalOffset):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HorizontalOffset, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(HorizontalOffset, value))
                     {
                         HorizontalOffset = (double?)value;
                         NativeControl.HorizontalOffset = HorizontalOffset ?? (double)ACP.Popup.HorizontalOffsetProperty.GetDefaultValue(ACP.Popup.HorizontalOffsetProperty.OwnerType);
                     }
                     break;
                 case nameof(InheritsTransform):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(InheritsTransform, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(InheritsTransform, value))
                     {
                         InheritsTransform = (bool?)value;
                         NativeControl.InheritsTransform = InheritsTransform ?? (bool)ACP.Popup.InheritsTransformProperty.GetDefaultValue(ACP.Popup.InheritsTransformProperty.OwnerType);
                     }
                     break;
                 case nameof(IsLightDismissEnabled):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsLightDismissEnabled, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsLightDismissEnabled, value))
                     {
                         IsLightDismissEnabled = (bool?)value;
                         NativeControl.IsLightDismissEnabled = IsLightDismissEnabled ?? (bool)ACP.Popup.IsLightDismissEnabledProperty.GetDefaultValue(ACP.Popup.IsLightDismissEnabledProperty.OwnerType);
                     }
                     break;
                 case nameof(IsOpen):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsOpen, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsOpen, value))
                     {
                         IsOpen = (bool?)value;
                         NativeControl.IsOpen = IsOpen ?? (bool)ACP.Popup.IsOpenProperty.GetDefaultValue(ACP.Popup.IsOpenProperty.OwnerType);
                     }
                     break;
                 case nameof(OverlayDismissEventPassThrough):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(OverlayDismissEventPassThrough, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(OverlayDismissEventPassThrough, value))
                     {
                         OverlayDismissEventPassThrough = (bool?)value;
                         NativeControl.OverlayDismissEventPassThrough = OverlayDismissEventPassThrough ?? (bool)ACP.Popup.OverlayDismissEventPassThroughProperty.GetDefaultValue(ACP.Popup.OverlayDismissEventPassThroughProperty.OwnerType);
@@ -190,35 +190,35 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
                     }
                     break;
                 case nameof(Placement):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Placement, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(Placement, value))
                     {
                         Placement = (AC.PlacementMode?)value;
                         NativeControl.Placement = Placement ?? (AC.PlacementMode)ACP.Popup.PlacementProperty.GetDefaultValue(ACP.Popup.PlacementProperty.OwnerType);
                     }
                     break;
                 case nameof(PlacementAnchor):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(PlacementAnchor, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(PlacementAnchor, value))
                     {
                         PlacementAnchor = (AC.Primitives.PopupPositioning.PopupAnchor?)value;
                         NativeControl.PlacementAnchor = PlacementAnchor ?? (AC.Primitives.PopupPositioning.PopupAnchor)ACP.Popup.PlacementAnchorProperty.GetDefaultValue(ACP.Popup.PlacementAnchorProperty.OwnerType);
                     }
                     break;
                 case nameof(PlacementConstraintAdjustment):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(PlacementConstraintAdjustment, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(PlacementConstraintAdjustment, value))
                     {
                         PlacementConstraintAdjustment = (AC.Primitives.PopupPositioning.PopupPositionerConstraintAdjustment?)value;
                         NativeControl.PlacementConstraintAdjustment = PlacementConstraintAdjustment ?? (AC.Primitives.PopupPositioning.PopupPositionerConstraintAdjustment)ACP.Popup.PlacementConstraintAdjustmentProperty.GetDefaultValue(ACP.Popup.PlacementConstraintAdjustmentProperty.OwnerType);
                     }
                     break;
                 case nameof(PlacementGravity):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(PlacementGravity, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(PlacementGravity, value))
                     {
                         PlacementGravity = (AC.Primitives.PopupPositioning.PopupGravity?)value;
                         NativeControl.PlacementGravity = PlacementGravity ?? (AC.Primitives.PopupPositioning.PopupGravity)ACP.Popup.PlacementGravityProperty.GetDefaultValue(ACP.Popup.PlacementGravityProperty.OwnerType);
                     }
                     break;
                 case nameof(PlacementRect):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(PlacementRect, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(PlacementRect, value))
                     {
                         PlacementRect = (Nullable<global::Avalonia.Rect>)value;
                         NativeControl.PlacementRect = PlacementRect;
@@ -232,35 +232,35 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
                     }
                     break;
                 case nameof(ShouldUseOverlayLayer):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ShouldUseOverlayLayer, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(ShouldUseOverlayLayer, value))
                     {
                         ShouldUseOverlayLayer = (bool?)value;
                         NativeControl.ShouldUseOverlayLayer = ShouldUseOverlayLayer ?? (bool)ACP.Popup.ShouldUseOverlayLayerProperty.GetDefaultValue(ACP.Popup.ShouldUseOverlayLayerProperty.OwnerType);
                     }
                     break;
                 case nameof(TakesFocusFromNativeControl):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(TakesFocusFromNativeControl, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(TakesFocusFromNativeControl, value))
                     {
                         TakesFocusFromNativeControl = (bool?)value;
                         NativeControl.TakesFocusFromNativeControl = TakesFocusFromNativeControl ?? (bool)ACP.Popup.TakesFocusFromNativeControlProperty.GetDefaultValue(ACP.Popup.TakesFocusFromNativeControlProperty.OwnerType);
                     }
                     break;
                 case nameof(Topmost):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Topmost, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(Topmost, value))
                     {
                         Topmost = (bool?)value;
                         NativeControl.Topmost = Topmost ?? (bool)ACP.Popup.TopmostProperty.GetDefaultValue(ACP.Popup.TopmostProperty.OwnerType);
                     }
                     break;
                 case nameof(VerticalOffset):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(VerticalOffset, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(VerticalOffset, value))
                     {
                         VerticalOffset = (double?)value;
                         NativeControl.VerticalOffset = VerticalOffset ?? (double)ACP.Popup.VerticalOffsetProperty.GetDefaultValue(ACP.Popup.VerticalOffsetProperty.OwnerType);
                     }
                     break;
                 case nameof(WindowManagerAddShadowHint):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(WindowManagerAddShadowHint, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(WindowManagerAddShadowHint, value))
                     {
                         WindowManagerAddShadowHint = (bool?)value;
                         NativeControl.WindowManagerAddShadowHint = WindowManagerAddShadowHint ?? (bool)ACP.Popup.WindowManagerAddShadowHintProperty.GetDefaultValue(ACP.Popup.WindowManagerAddShadowHintProperty.OwnerType);

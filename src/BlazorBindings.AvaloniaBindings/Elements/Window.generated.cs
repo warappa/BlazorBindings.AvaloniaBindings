@@ -103,42 +103,42 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(CanMaximize):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(CanMaximize, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(CanMaximize, value))
                     {
                         CanMaximize = (bool?)value;
                         NativeControl.CanMaximize = CanMaximize ?? (bool)AC.Window.CanMaximizeProperty.GetDefaultValue(AC.Window.CanMaximizeProperty.OwnerType);
                     }
                     break;
                 case nameof(CanMinimize):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(CanMinimize, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(CanMinimize, value))
                     {
                         CanMinimize = (bool?)value;
                         NativeControl.CanMinimize = CanMinimize ?? (bool)AC.Window.CanMinimizeProperty.GetDefaultValue(AC.Window.CanMinimizeProperty.OwnerType);
                     }
                     break;
                 case nameof(CanResize):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(CanResize, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(CanResize, value))
                     {
                         CanResize = (bool?)value;
                         NativeControl.CanResize = CanResize ?? (bool)AC.Window.CanResizeProperty.GetDefaultValue(AC.Window.CanResizeProperty.OwnerType);
                     }
                     break;
                 case nameof(ClosingBehavior):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ClosingBehavior, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(ClosingBehavior, value))
                     {
                         ClosingBehavior = (AC.WindowClosingBehavior?)value;
                         NativeControl.ClosingBehavior = ClosingBehavior ?? (AC.WindowClosingBehavior)AC.Window.ClosingBehaviorProperty.GetDefaultValue(AC.Window.ClosingBehaviorProperty.OwnerType);
                     }
                     break;
                 case nameof(ExtendClientAreaTitleBarHeightHint):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ExtendClientAreaTitleBarHeightHint, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(ExtendClientAreaTitleBarHeightHint, value))
                     {
                         ExtendClientAreaTitleBarHeightHint = (double?)value;
                         NativeControl.ExtendClientAreaTitleBarHeightHint = ExtendClientAreaTitleBarHeightHint ?? (double)AC.Window.ExtendClientAreaTitleBarHeightHintProperty.GetDefaultValue(AC.Window.ExtendClientAreaTitleBarHeightHintProperty.OwnerType);
                     }
                     break;
                 case nameof(ExtendClientAreaToDecorationsHint):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ExtendClientAreaToDecorationsHint, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(ExtendClientAreaToDecorationsHint, value))
                     {
                         ExtendClientAreaToDecorationsHint = (bool?)value;
                         NativeControl.ExtendClientAreaToDecorationsHint = ExtendClientAreaToDecorationsHint ?? (bool)AC.Window.ExtendClientAreaToDecorationsHintProperty.GetDefaultValue(AC.Window.ExtendClientAreaToDecorationsHintProperty.OwnerType);
@@ -152,28 +152,28 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(Position):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Position, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(Position, value))
                     {
                         Position = (global::Avalonia.PixelPoint?)value;
                         NativeControl.Position = Position ?? default;
                     }
                     break;
                 case nameof(ShowActivated):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ShowActivated, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(ShowActivated, value))
                     {
                         ShowActivated = (bool?)value;
                         NativeControl.ShowActivated = ShowActivated ?? (bool)AC.Window.ShowActivatedProperty.GetDefaultValue(AC.Window.ShowActivatedProperty.OwnerType);
                     }
                     break;
                 case nameof(ShowInTaskbar):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ShowInTaskbar, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(ShowInTaskbar, value))
                     {
                         ShowInTaskbar = (bool?)value;
                         NativeControl.ShowInTaskbar = ShowInTaskbar ?? (bool)AC.Window.ShowInTaskbarProperty.GetDefaultValue(AC.Window.ShowInTaskbarProperty.OwnerType);
                     }
                     break;
                 case nameof(SizeToContent):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SizeToContent, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(SizeToContent, value))
                     {
                         SizeToContent = (AC.SizeToContent?)value;
                         NativeControl.SizeToContent = SizeToContent ?? (AC.SizeToContent)AC.Window.SizeToContentProperty.GetDefaultValue(AC.Window.SizeToContentProperty.OwnerType);
@@ -187,7 +187,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(WindowDecorations):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(WindowDecorations, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(WindowDecorations, value))
                     {
                         WindowDecorations = (AC.WindowDecorations?)value;
                         NativeControl.WindowDecorations = WindowDecorations ?? (AC.WindowDecorations)AC.Window.WindowDecorationsProperty.GetDefaultValue(AC.Window.WindowDecorationsProperty.OwnerType);
@@ -201,14 +201,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(WindowStartupLocation):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(WindowStartupLocation, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(WindowStartupLocation, value))
                     {
                         WindowStartupLocation = (AC.WindowStartupLocation?)value;
                         NativeControl.WindowStartupLocation = WindowStartupLocation ?? (AC.WindowStartupLocation)AC.Window.WindowStartupLocationProperty.GetDefaultValue(AC.Window.WindowStartupLocationProperty.OwnerType);
                     }
                     break;
                 case nameof(WindowState):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(WindowState, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(WindowState, value))
                     {
                         WindowState = (AC.WindowState?)value;
                         NativeControl.WindowState = WindowState ?? (AC.WindowState)AC.Window.WindowStateProperty.GetDefaultValue(AC.Window.WindowStateProperty.OwnerType);

@@ -47,7 +47,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Media
                     }
                     break;
                 case nameof(SpreadMethod):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SpreadMethod, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(SpreadMethod, value))
                     {
                         SpreadMethod = (AM.GradientSpreadMethod?)value;
                         NativeControl.SpreadMethod = SpreadMethod ?? (AM.GradientSpreadMethod)AM.GradientBrush.SpreadMethodProperty.GetDefaultValue(AM.GradientBrush.SpreadMethodProperty.OwnerType);

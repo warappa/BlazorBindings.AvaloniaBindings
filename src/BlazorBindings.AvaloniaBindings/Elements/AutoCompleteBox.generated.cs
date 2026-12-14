@@ -195,21 +195,21 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(CaretIndex):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(CaretIndex, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(CaretIndex, value))
                     {
                         CaretIndex = (int?)value;
                         NativeControl.CaretIndex = CaretIndex ?? (int)AC.AutoCompleteBox.CaretIndexProperty.GetDefaultValue(AC.AutoCompleteBox.CaretIndexProperty.OwnerType);
                     }
                     break;
                 case nameof(ClearSelectionOnLostFocus):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ClearSelectionOnLostFocus, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(ClearSelectionOnLostFocus, value))
                     {
                         ClearSelectionOnLostFocus = (bool?)value;
                         NativeControl.ClearSelectionOnLostFocus = ClearSelectionOnLostFocus ?? (bool)AC.AutoCompleteBox.ClearSelectionOnLostFocusProperty.GetDefaultValue(AC.AutoCompleteBox.ClearSelectionOnLostFocusProperty.OwnerType);
                     }
                     break;
                 case nameof(FilterMode):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FilterMode, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(FilterMode, value))
                     {
                         FilterMode = (AC.AutoCompleteFilterMode?)value;
                         NativeControl.FilterMode = FilterMode ?? (AC.AutoCompleteFilterMode)AC.AutoCompleteBox.FilterModeProperty.GetDefaultValue(AC.AutoCompleteBox.FilterModeProperty.OwnerType);
@@ -230,14 +230,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(IsDropDownOpen):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsDropDownOpen, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsDropDownOpen, value))
                     {
                         IsDropDownOpen = (bool?)value;
                         NativeControl.IsDropDownOpen = IsDropDownOpen ?? (bool)AC.AutoCompleteBox.IsDropDownOpenProperty.GetDefaultValue(AC.AutoCompleteBox.IsDropDownOpenProperty.OwnerType);
                     }
                     break;
                 case nameof(IsTextCompletionEnabled):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsTextCompletionEnabled, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsTextCompletionEnabled, value))
                     {
                         IsTextCompletionEnabled = (bool?)value;
                         NativeControl.IsTextCompletionEnabled = IsTextCompletionEnabled ?? (bool)AC.AutoCompleteBox.IsTextCompletionEnabledProperty.GetDefaultValue(AC.AutoCompleteBox.IsTextCompletionEnabledProperty.OwnerType);
@@ -265,35 +265,35 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(MaxDropDownHeight):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(MaxDropDownHeight, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(MaxDropDownHeight, value))
                     {
                         MaxDropDownHeight = (double?)value;
                         NativeControl.MaxDropDownHeight = MaxDropDownHeight ?? (double)AC.AutoCompleteBox.MaxDropDownHeightProperty.GetDefaultValue(AC.AutoCompleteBox.MaxDropDownHeightProperty.OwnerType);
                     }
                     break;
                 case nameof(MaxLength):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(MaxLength, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(MaxLength, value))
                     {
                         MaxLength = (int?)value;
                         NativeControl.MaxLength = MaxLength ?? (int)AC.AutoCompleteBox.MaxLengthProperty.GetDefaultValue(AC.AutoCompleteBox.MaxLengthProperty.OwnerType);
                     }
                     break;
                 case nameof(MinimumPopulateDelay):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(MinimumPopulateDelay, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(MinimumPopulateDelay, value))
                     {
                         MinimumPopulateDelay = (TimeSpan?)value;
                         NativeControl.MinimumPopulateDelay = MinimumPopulateDelay ?? (TimeSpan)AC.AutoCompleteBox.MinimumPopulateDelayProperty.GetDefaultValue(AC.AutoCompleteBox.MinimumPopulateDelayProperty.OwnerType);
                     }
                     break;
                 case nameof(MinimumPrefixLength):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(MinimumPrefixLength, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(MinimumPrefixLength, value))
                     {
                         MinimumPrefixLength = (int?)value;
                         NativeControl.MinimumPrefixLength = MinimumPrefixLength ?? (int)AC.AutoCompleteBox.MinimumPrefixLengthProperty.GetDefaultValue(AC.AutoCompleteBox.MinimumPrefixLengthProperty.OwnerType);
                     }
                     break;
                 case nameof(PlaceholderForeground):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(PlaceholderForeground, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(PlaceholderForeground, value))
                     {
                         PlaceholderForeground = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
                         NativeControl.PlaceholderForeground = PlaceholderForeground?.ToNative();
@@ -335,7 +335,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(UseFloatingPlaceholder):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(UseFloatingPlaceholder, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(UseFloatingPlaceholder, value))
                     {
                         UseFloatingPlaceholder = (bool?)value;
                         NativeControl.UseFloatingPlaceholder = UseFloatingPlaceholder ?? (bool)AC.AutoCompleteBox.UseFloatingPlaceholderProperty.GetDefaultValue(AC.AutoCompleteBox.UseFloatingPlaceholderProperty.OwnerType);

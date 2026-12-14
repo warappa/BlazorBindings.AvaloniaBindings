@@ -78,42 +78,42 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Documents
             switch (name)
             {
                 case nameof(Background):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Background, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(Background, value))
                     {
                         Background = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
                         NativeControl.Background = Background?.ToNative();
                     }
                     break;
                 case nameof(FontFamily):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FontFamily, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(FontFamily, value))
                     {
                         FontFamily = (global::BlazorBindings.AvaloniaBindings.FontFamilyValue?)value;
                         NativeControl.FontFamily = FontFamily?.ToNative();
                     }
                     break;
                 case nameof(FontFeatures):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FontFeatures, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(FontFeatures, value))
                     {
                         FontFeatures = (global::BlazorBindings.AvaloniaBindings.FontFeaturesValue?)value;
                         NativeControl.FontFeatures = FontFeatures?.ToNative();
                     }
                     break;
                 case nameof(FontSize):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FontSize, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(FontSize, value))
                     {
                         FontSize = (double?)value;
                         NativeControl.FontSize = FontSize ?? (double)ACD.TextElement.FontSizeProperty.GetDefaultValue(ACD.TextElement.FontSizeProperty.OwnerType);
                     }
                     break;
                 case nameof(FontStretch):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FontStretch, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(FontStretch, value))
                     {
                         FontStretch = (global::Avalonia.Media.FontStretch?)value;
                         NativeControl.FontStretch = FontStretch ?? (global::Avalonia.Media.FontStretch)ACD.TextElement.FontStretchProperty.GetDefaultValue(ACD.TextElement.FontStretchProperty.OwnerType);
                     }
                     break;
                 case nameof(FontStyle):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FontStyle, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(FontStyle, value))
                     {
                         FontStyle = (global::Avalonia.Media.FontStyle?)value;
                         NativeControl.FontStyle = FontStyle ?? (global::Avalonia.Media.FontStyle)ACD.TextElement.FontStyleProperty.GetDefaultValue(ACD.TextElement.FontStyleProperty.OwnerType);
@@ -127,21 +127,21 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Documents
                     }
                     break;
                 case nameof(FontWeight):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FontWeight, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(FontWeight, value))
                     {
                         FontWeight = (global::Avalonia.Media.FontWeight?)value;
                         NativeControl.FontWeight = FontWeight ?? (global::Avalonia.Media.FontWeight)ACD.TextElement.FontWeightProperty.GetDefaultValue(ACD.TextElement.FontWeightProperty.OwnerType);
                     }
                     break;
                 case nameof(Foreground):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Foreground, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(Foreground, value))
                     {
                         Foreground = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
                         NativeControl.Foreground = Foreground?.ToNative();
                     }
                     break;
                 case nameof(LetterSpacing):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(LetterSpacing, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(LetterSpacing, value))
                     {
                         LetterSpacing = (double?)value;
                         NativeControl.LetterSpacing = LetterSpacing ?? (double)ACD.TextElement.LetterSpacingProperty.GetDefaultValue(ACD.TextElement.LetterSpacingProperty.OwnerType);

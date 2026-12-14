@@ -77,7 +77,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(HotKey):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HotKey, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(HotKey, value))
                     {
                         HotKey = (global::BlazorBindings.AvaloniaBindings.KeyGestureValue?)value;
                         NativeControl.HotKey = HotKey?.ToNative();

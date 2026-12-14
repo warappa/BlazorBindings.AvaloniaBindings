@@ -122,49 +122,49 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(Background):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Background, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(Background, value))
                     {
                         Background = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
                         NativeControl.Background = Background?.ToNative();
                     }
                     break;
                 case nameof(BaselineOffset):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(BaselineOffset, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(BaselineOffset, value))
                     {
                         BaselineOffset = (double?)value;
                         NativeControl.BaselineOffset = BaselineOffset ?? (double)AC.TextBlock.BaselineOffsetProperty.GetDefaultValue(AC.TextBlock.BaselineOffsetProperty.OwnerType);
                     }
                     break;
                 case nameof(FontFamily):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FontFamily, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(FontFamily, value))
                     {
                         FontFamily = (global::BlazorBindings.AvaloniaBindings.FontFamilyValue?)value;
                         NativeControl.FontFamily = FontFamily?.ToNative();
                     }
                     break;
                 case nameof(FontFeatures):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FontFeatures, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(FontFeatures, value))
                     {
                         FontFeatures = (global::BlazorBindings.AvaloniaBindings.FontFeaturesValue?)value;
                         NativeControl.FontFeatures = FontFeatures?.ToNative();
                     }
                     break;
                 case nameof(FontSize):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FontSize, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(FontSize, value))
                     {
                         FontSize = (double?)value;
                         NativeControl.FontSize = FontSize ?? (double)AC.TextBlock.FontSizeProperty.GetDefaultValue(AC.TextBlock.FontSizeProperty.OwnerType);
                     }
                     break;
                 case nameof(FontStretch):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FontStretch, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(FontStretch, value))
                     {
                         FontStretch = (global::Avalonia.Media.FontStretch?)value;
                         NativeControl.FontStretch = FontStretch ?? (global::Avalonia.Media.FontStretch)AC.TextBlock.FontStretchProperty.GetDefaultValue(AC.TextBlock.FontStretchProperty.OwnerType);
                     }
                     break;
                 case nameof(FontStyle):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FontStyle, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(FontStyle, value))
                     {
                         FontStyle = (global::Avalonia.Media.FontStyle?)value;
                         NativeControl.FontStyle = FontStyle ?? (global::Avalonia.Media.FontStyle)AC.TextBlock.FontStyleProperty.GetDefaultValue(AC.TextBlock.FontStyleProperty.OwnerType);
@@ -178,14 +178,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(FontWeight):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FontWeight, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(FontWeight, value))
                     {
                         FontWeight = (global::Avalonia.Media.FontWeight?)value;
                         NativeControl.FontWeight = FontWeight ?? (global::Avalonia.Media.FontWeight)AC.TextBlock.FontWeightProperty.GetDefaultValue(AC.TextBlock.FontWeightProperty.OwnerType);
                     }
                     break;
                 case nameof(Foreground):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Foreground, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(Foreground, value))
                     {
                         Foreground = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
                         NativeControl.Foreground = Foreground?.ToNative();
@@ -199,35 +199,35 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(LetterSpacing):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(LetterSpacing, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(LetterSpacing, value))
                     {
                         LetterSpacing = (double?)value;
                         NativeControl.LetterSpacing = LetterSpacing ?? (double)AC.TextBlock.LetterSpacingProperty.GetDefaultValue(AC.TextBlock.LetterSpacingProperty.OwnerType);
                     }
                     break;
                 case nameof(LineHeight):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(LineHeight, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(LineHeight, value))
                     {
                         LineHeight = (double?)value;
                         NativeControl.LineHeight = LineHeight ?? (double)AC.TextBlock.LineHeightProperty.GetDefaultValue(AC.TextBlock.LineHeightProperty.OwnerType);
                     }
                     break;
                 case nameof(LineSpacing):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(LineSpacing, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(LineSpacing, value))
                     {
                         LineSpacing = (double?)value;
                         NativeControl.LineSpacing = LineSpacing ?? (double)AC.TextBlock.LineSpacingProperty.GetDefaultValue(AC.TextBlock.LineSpacingProperty.OwnerType);
                     }
                     break;
                 case nameof(MaxLines):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(MaxLines, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(MaxLines, value))
                     {
                         MaxLines = (int?)value;
                         NativeControl.MaxLines = MaxLines ?? (int)AC.TextBlock.MaxLinesProperty.GetDefaultValue(AC.TextBlock.MaxLinesProperty.OwnerType);
                     }
                     break;
                 case nameof(Padding):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Padding, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(Padding, value))
                     {
                         Padding = (global::BlazorBindings.AvaloniaBindings.ThicknessValue?)value;
                         NativeControl.Padding = Padding?.ToNative() ?? (global::Avalonia.Thickness)AC.TextBlock.PaddingProperty.GetDefaultValue(AC.TextBlock.PaddingProperty.OwnerType);
@@ -241,14 +241,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(TextAlignment):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(TextAlignment, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(TextAlignment, value))
                     {
                         TextAlignment = (global::Avalonia.Media.TextAlignment?)value;
                         NativeControl.TextAlignment = TextAlignment ?? (global::Avalonia.Media.TextAlignment)AC.TextBlock.TextAlignmentProperty.GetDefaultValue(AC.TextBlock.TextAlignmentProperty.OwnerType);
                     }
                     break;
                 case nameof(TextDecorations):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(TextDecorations, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(TextDecorations, value))
                     {
                         TextDecorations = (global::BlazorBindings.AvaloniaBindings.TextDecorationsValue?)value;
                         NativeControl.TextDecorations = TextDecorations?.ToNative();
@@ -262,7 +262,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(TextWrapping):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(TextWrapping, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(TextWrapping, value))
                     {
                         TextWrapping = (global::Avalonia.Media.TextWrapping?)value;
                         NativeControl.TextWrapping = TextWrapping ?? (global::Avalonia.Media.TextWrapping)AC.TextBlock.TextWrappingProperty.GetDefaultValue(AC.TextBlock.TextWrappingProperty.OwnerType);

@@ -42,14 +42,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Shapes
             switch (name)
             {
                 case nameof(FillRule):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FillRule, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(FillRule, value))
                     {
                         FillRule = (global::Avalonia.Media.FillRule?)value;
                         NativeControl.FillRule = FillRule ?? (global::Avalonia.Media.FillRule)ACS.Polygon.FillRuleProperty.GetDefaultValue(ACS.Polygon.FillRuleProperty.OwnerType);
                     }
                     break;
                 case nameof(Points):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Points, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(Points, value))
                     {
                         Points = (global::BlazorBindings.AvaloniaBindings.PointListValue?)value;
                         NativeControl.Points = Points?.ToNative();
