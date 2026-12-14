@@ -52,6 +52,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.VirtualizingStackPanel NativeControl => (AC.VirtualizingStackPanel)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<VirtualizingStackPanel> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.VirtualizingStackPanel CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

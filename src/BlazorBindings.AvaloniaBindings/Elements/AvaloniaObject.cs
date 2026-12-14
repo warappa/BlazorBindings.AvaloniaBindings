@@ -25,6 +25,14 @@ public abstract class AvaloniaObject : NativeControlComponentBase, IElementHandl
     // (ElementManager: "doesn't support adding a child").
     private RenderFragment? _attachmentContent;
 
+    // Attached property values as last applied to the native control (by registry name): an equal value on the next
+    // render is not applied again, like element parameters (ParameterEquality). Created on first use.
+    private Dictionary<string, object?>? _appliedAttachedValues;
+
+    // The previous render's AttachedProperties, kept for reuse: the Attached callback fills a fresh dictionary on
+    // every render, and swapping two avoids allocating one each time.
+    private Dictionary<string, object?>? _spareAttachedProperties;
+
     public AvaloniaBindableObject NativeControl => _nativeControl ??= CreateNativeElement();
 
     public override async Task SetParametersAsync(ParameterView parameters)
@@ -61,10 +69,12 @@ public abstract class AvaloniaObject : NativeControlComponentBase, IElementHandl
         if (name == "Attached")
         {
             var last = AttachedProperties;
-            AttachedProperties = new Dictionary<string, object?>();
-            if (value is Delegate attached)
+            var next = _spareAttachedProperties ?? new Dictionary<string, object?>();
+            next.Clear();
+            AttachedProperties = next;
+            if (value is Delegate attached && !InvokeAttached(attached))
             {
-                // The delegate is typed for the concrete component (e.g. Action<Label>), so it is invoked
+                // A delegate no generated InvokeAttached knows (e.g. typed for a hand-written wrapper): invoked
                 // dynamically. DynamicInvoke (unlike 'dynamic') is trim- and NativeAOT-safe.
                 try
                 {
@@ -76,10 +86,15 @@ public abstract class AvaloniaObject : NativeControlComponentBase, IElementHandl
                 }
             }
 
-            var toReset = last?.Keys.Except(AttachedProperties.Keys) ?? Array.Empty<string>();
-            foreach (var reset in toReset)
+            if (last is not null && !ReferenceEquals(last, next))
             {
-                HandleParameter(reset, AvaloniaProperty.UnsetValue);
+                foreach (var key in last.Keys)
+                {
+                    if (!next.ContainsKey(key))
+                        HandleParameter(key, AvaloniaProperty.UnsetValue);
+                }
+
+                _spareAttachedProperties = last;
             }
 
             return;
@@ -97,7 +112,7 @@ public abstract class AvaloniaObject : NativeControlComponentBase, IElementHandl
 
         if (AttachedPropertyRegistry.AttachedPropertyHandlers.TryGetValue(name, out var handler))
         {
-            handler(NativeControl, value);
+            ApplyAttachedValue(name, value, handler);
             return;
         }
 
@@ -113,6 +128,41 @@ public abstract class AvaloniaObject : NativeControlComponentBase, IElementHandl
     protected virtual void RenderAdditionalPartialElementContent(RenderTreeBuilder builder, ref int sequence) { }
 
     protected virtual bool HandleAdditionalParameter(string name, object? value) => false;
+
+    /// <summary>
+    /// Calls the <see cref="Attached"/> callback with this component, typed: generated components override this for
+    /// their own type (an <c>Action&lt;Label&gt;</c>, and by contravariance an <c>Action&lt;Control&gt;</c>, on a
+    /// <c>Label</c>). Returns <see langword="false"/> for a delegate of another shape; the caller then invokes it
+    /// dynamically.
+    /// </summary>
+    protected virtual bool InvokeAttached(Delegate attached)
+    {
+        if (attached is Action<AvaloniaObject> typed)
+        {
+            typed(this);
+            return true;
+        }
+
+        return false;
+    }
+
+    private void ApplyAttachedValue(string name, object? value, Action<AvaloniaBindableObject, object?> handler)
+    {
+        var unset = value == AvaloniaProperty.UnsetValue;
+        if (!unset
+            && _appliedAttachedValues is not null
+            && _appliedAttachedValues.TryGetValue(name, out var applied)
+            && ParameterEquality.AreEqual(applied, value))
+        {
+            return;
+        }
+
+        handler(NativeControl, value);
+        if (unset)
+            _appliedAttachedValues?.Remove(name);
+        else
+            (_appliedAttachedValues ??= new Dictionary<string, object?>())[name] = value;
+    }
 
     protected override RenderFragment? GetChildContent() => _attachmentContent;
 

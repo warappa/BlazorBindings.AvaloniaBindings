@@ -32,6 +32,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Documents
 
         public new ACD.Bold NativeControl => (ACD.Bold)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<Bold> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override ACD.Bold CreateNativeElement() => new();
 
         static partial void RegisterAdditionalHandlers();

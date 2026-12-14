@@ -56,6 +56,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.TabControl NativeControl => (AC.TabControl)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<TabControl<T>> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.TabControl CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

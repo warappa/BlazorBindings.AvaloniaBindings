@@ -84,6 +84,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.DataGridColumn NativeControl => (AC.DataGridColumn)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<DataGridColumn<T>> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override void HandleParameter(string name, object value)
         {
             switch (name)

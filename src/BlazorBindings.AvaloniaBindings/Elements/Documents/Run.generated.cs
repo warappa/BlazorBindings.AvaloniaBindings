@@ -37,6 +37,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Documents
 
         public new ACD.Run NativeControl => (ACD.Run)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<Run> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override ACD.Run CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

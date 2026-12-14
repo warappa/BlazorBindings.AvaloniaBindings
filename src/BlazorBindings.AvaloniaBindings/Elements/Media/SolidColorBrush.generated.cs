@@ -37,6 +37,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Media
 
         public new AM.SolidColorBrush NativeControl => (AM.SolidColorBrush)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<SolidColorBrush> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AM.SolidColorBrush CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

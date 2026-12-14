@@ -40,6 +40,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.TransitioningContentControl NativeControl => (AC.TransitioningContentControl)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<TransitioningContentControl> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.TransitioningContentControl CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

@@ -200,6 +200,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.DataGrid NativeControl => (AC.DataGrid)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<DataGrid<T>> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.DataGrid CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

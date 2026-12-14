@@ -161,6 +161,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.TextBox NativeControl => (AC.TextBox)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<TextBox> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.TextBox CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

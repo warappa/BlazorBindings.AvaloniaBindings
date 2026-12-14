@@ -36,6 +36,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.ToggleSplitButton NativeControl => (AC.ToggleSplitButton)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<ToggleSplitButton> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.ToggleSplitButton CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

@@ -29,6 +29,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.PathIcon NativeControl => (AC.PathIcon)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<PathIcon> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.PathIcon CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

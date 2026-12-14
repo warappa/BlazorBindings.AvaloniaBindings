@@ -47,6 +47,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.CarouselPage NativeControl => (AC.CarouselPage)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<CarouselPage> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.CarouselPage CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

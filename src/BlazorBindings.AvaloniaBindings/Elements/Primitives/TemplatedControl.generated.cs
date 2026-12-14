@@ -99,6 +99,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
 
         public new ACP.TemplatedControl NativeControl => (ACP.TemplatedControl)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<TemplatedControl> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override ACP.TemplatedControl CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

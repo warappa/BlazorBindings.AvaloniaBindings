@@ -47,6 +47,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.Image NativeControl => (AC.Image)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<Image> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.Image CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

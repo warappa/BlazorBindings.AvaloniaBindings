@@ -62,6 +62,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
 
         public new ACP.SelectingItemsControl NativeControl => (ACP.SelectingItemsControl)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<SelectingItemsControl<T>> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override ACP.SelectingItemsControl CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

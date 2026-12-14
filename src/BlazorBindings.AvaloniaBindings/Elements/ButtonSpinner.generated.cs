@@ -43,6 +43,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.ButtonSpinner NativeControl => (AC.ButtonSpinner)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<ButtonSpinner> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.ButtonSpinner CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

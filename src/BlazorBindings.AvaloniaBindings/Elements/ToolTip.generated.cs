@@ -30,6 +30,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.ToolTip NativeControl => (AC.ToolTip)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<ToolTip> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.ToolTip CreateNativeElement() => new();
 
         static partial void RegisterAdditionalHandlers();

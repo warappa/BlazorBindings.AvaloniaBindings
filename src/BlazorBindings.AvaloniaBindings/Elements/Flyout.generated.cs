@@ -45,6 +45,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.Flyout NativeControl => (AC.Flyout)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<Flyout> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.Flyout CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

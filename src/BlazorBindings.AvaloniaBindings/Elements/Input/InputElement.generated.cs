@@ -90,6 +90,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Input
 
         public new AI.InputElement NativeControl => (AI.InputElement)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<InputElement> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AI.InputElement CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

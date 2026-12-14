@@ -39,6 +39,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.LayoutTransformControl NativeControl => (AC.LayoutTransformControl)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<LayoutTransformControl> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.LayoutTransformControl CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

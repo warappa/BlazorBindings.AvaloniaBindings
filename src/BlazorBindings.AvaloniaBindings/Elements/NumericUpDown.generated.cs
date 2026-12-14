@@ -118,6 +118,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.NumericUpDown NativeControl => (AC.NumericUpDown)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<NumericUpDown> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.NumericUpDown CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

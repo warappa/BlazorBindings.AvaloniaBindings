@@ -39,6 +39,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.RepeatButton NativeControl => (AC.RepeatButton)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<RepeatButton> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.RepeatButton CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

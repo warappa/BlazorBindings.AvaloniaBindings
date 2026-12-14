@@ -35,6 +35,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.RadioButton NativeControl => (AC.RadioButton)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<RadioButton> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.RadioButton CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

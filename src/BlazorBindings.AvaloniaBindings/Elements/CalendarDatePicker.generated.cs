@@ -123,6 +123,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.CalendarDatePicker NativeControl => (AC.CalendarDatePicker)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<CalendarDatePicker> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.CalendarDatePicker CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

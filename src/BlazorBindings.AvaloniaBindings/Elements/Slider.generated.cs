@@ -58,6 +58,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.Slider NativeControl => (AC.Slider)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<Slider> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.Slider CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

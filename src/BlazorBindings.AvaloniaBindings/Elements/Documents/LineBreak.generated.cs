@@ -32,6 +32,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Documents
 
         public new ACD.LineBreak NativeControl => (ACD.LineBreak)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<LineBreak> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override ACD.LineBreak CreateNativeElement() => new();
 
         static partial void RegisterAdditionalHandlers();

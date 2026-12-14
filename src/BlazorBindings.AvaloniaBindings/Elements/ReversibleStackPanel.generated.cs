@@ -35,6 +35,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.ReversibleStackPanel NativeControl => (AC.ReversibleStackPanel)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<ReversibleStackPanel> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.ReversibleStackPanel CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

@@ -38,6 +38,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.ListBox NativeControl => (AC.ListBox)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<ListBox<T>> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.ListBox CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

@@ -37,6 +37,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Documents
 
         public new ACD.Span NativeControl => (ACD.Span)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<Span> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override ACD.Span CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

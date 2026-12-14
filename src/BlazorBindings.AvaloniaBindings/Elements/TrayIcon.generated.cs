@@ -54,6 +54,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.TrayIcon NativeControl => (AC.TrayIcon)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<TrayIcon> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.TrayIcon CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

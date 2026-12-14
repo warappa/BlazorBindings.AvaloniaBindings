@@ -39,6 +39,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.HyperlinkButton NativeControl => (AC.HyperlinkButton)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<HyperlinkButton> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.HyperlinkButton CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

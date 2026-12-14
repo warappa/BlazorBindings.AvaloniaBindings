@@ -44,6 +44,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.RefreshContainer NativeControl => (AC.RefreshContainer)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<RefreshContainer> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.RefreshContainer CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

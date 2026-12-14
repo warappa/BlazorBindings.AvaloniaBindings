@@ -41,6 +41,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Shapes
 
         public new ACS.Sector NativeControl => (ACS.Sector)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<Sector> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override ACS.Sector CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

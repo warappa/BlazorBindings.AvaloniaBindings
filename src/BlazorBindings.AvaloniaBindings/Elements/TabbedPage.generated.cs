@@ -52,6 +52,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements
 
         public new AC.TabbedPage NativeControl => (AC.TabbedPage)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<TabbedPage> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AC.TabbedPage CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)

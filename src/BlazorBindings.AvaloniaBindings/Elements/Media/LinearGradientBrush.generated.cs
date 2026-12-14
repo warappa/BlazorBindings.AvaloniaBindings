@@ -41,6 +41,17 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Media
 
         public new AM.LinearGradientBrush NativeControl => (AM.LinearGradientBrush)((AvaloniaObject)this).NativeControl;
 
+        protected override bool InvokeAttached(global::System.Delegate attached)
+        {
+            if (attached is global::System.Action<LinearGradientBrush> typed)
+            {
+                typed(this);
+                return true;
+            }
+
+            return base.InvokeAttached(attached);
+        }
+
         protected override AM.LinearGradientBrush CreateNativeElement() => new();
 
         protected override void HandleParameter(string name, object value)
