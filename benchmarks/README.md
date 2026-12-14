@@ -69,7 +69,7 @@ saved as pictures and compared pixel by pixel.
 **Two measurements of the cheap actions.** They run first, so their plain numbers include the JIT warm-up of a fresh
 process: 10 warm-up runs, then the samples, as a user meets them in the first minutes. Their `.warm` twins run after
 all other actions: the action repeats (both variants in turn) until a batch of 100 compiles at most 30 methods (not
-zero: the large page keeps rebuilding a reflection invoke stub, see "Traps"; at least 300, at most 3,000 repetitions; a warning if the JIT is still busy), then the same samples.
+zero: the large page keeps rebuilding a reflection invoke stub, see "Traps"; at least 300, at most 1,000 repetitions, which bounds the warm pass at under a minute per action; a warning if the JIT is still busy), then the same samples.
 `warmup.repetitions` records how long that took (shown, not judged). Both are gated. `--no-warm` skips the warm pass.
 
 **A sample** (`Harness/Runner.cs`): prepare (untimed), a full garbage collection (untimed), then the action and

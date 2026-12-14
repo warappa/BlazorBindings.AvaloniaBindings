@@ -131,7 +131,7 @@ public static class Runner
         return samples;
     }
 
-    private const int WarmMinimum = 300, WarmBatch = 100, WarmQuietMethods = 30, WarmMaximum = 3000;
+    private const int WarmMinimum = 300, WarmBatch = 100, WarmQuietMethods = 30, WarmMaximum = 1000;
 
     /// <summary>
     /// <c>&lt;action&gt;.warm</c>: the action repeated (both variants in turn) until the JIT is done with it, then timed
