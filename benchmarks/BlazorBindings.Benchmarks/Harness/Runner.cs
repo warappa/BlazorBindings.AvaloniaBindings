@@ -138,8 +138,8 @@ public static class Runner
     /// like a plain action. Done = a batch of <see cref="WarmBatch"/> repetitions compiled at most
     /// <see cref="WarmQuietMethods"/> methods, after at least <see cref="WarmMinimum"/> (quiet alone is not enough: while
     /// the runtime counts calls before the next tier, nothing compiles). Not zero: the large page's keystroke keeps
-    /// rebuilding a reflection invoke stub (~18 per 100, from <c>Delegate.DynamicInvoke</c> of the <c>Attached</c>
-    /// parameter), which is no warm-up and never stops. A large real page needed ~1,000 keystrokes
+    /// rebuilding a reflection invoke stub (~18 per 100, from Blazor's <c>EventCallbackWorkItem.InvokeAsync(object)</c>,
+    /// which calls the typed <c>@bind</c> setter through reflection), which is no warm-up and never stops. A large real page needed ~1,000 keystrokes
     /// (README, "Traps"). The warm-up length is recorded: a change that slows tiering shows there even when the warm
     /// time does not.
     /// </summary>

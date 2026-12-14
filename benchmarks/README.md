@@ -69,7 +69,7 @@ saved as pictures and compared pixel by pixel.
 **Two measurements of the cheap actions.** They run first, so their plain numbers include the JIT warm-up of a fresh
 process: 10 warm-up runs, then the samples, as a user meets them in the first minutes. Their `.warm` twins run after
 all other actions: the action repeats (both variants in turn) until a batch of 100 compiles at most 30 methods (not
-zero: the large page keeps rebuilding a reflection invoke stub, see "Traps"; at least 300, at most 1,000 repetitions, which bounds the warm pass at under a minute per action; a warning if the JIT is still busy), then the same samples.
+zero: the keystroke keeps rebuilding a reflection invoke stub in Blazor's event path, see "Traps"; at least 300, at most 1,000 repetitions, which bounds the warm pass at under a minute per action; a warning if the JIT is still busy), then the same samples.
 `warmup.repetitions` records how long that took (shown, not judged). Both are gated. `--no-warm` skips the warm pass.
 
 **A sample** (`Harness/Runner.cs`): prepare (untimed), a full garbage collection (untimed), then the action and
@@ -227,9 +227,12 @@ Each made the numbers wrong before it was fixed; keep them in mind when changing
   number of repetitions, because while the runtime counts calls before the next tier, nothing compiles either.
   This benchmark measures both (above); see also the research doc's "JIT warm-up" section.
 - **Some compilation never stops.** After the warm-up, the large page's keystroke still compiled ~18 methods per 100
-  repetitions once the other actions had run: all of them `dynamicClass::InvokeStub_Action`1.Invoke`, the reflection
-  stub behind `Delegate.DynamicInvoke`, which `AvaloniaObject` uses for the `Attached` parameter on every render. Why
-  the runtime rebuilds the stub (instead of reusing it) is not verified. Found with an `EventListener` on the
+  repetitions once the other actions had run: all of them `dynamicClass::InvokeStub_Action`1.Invoke`, a reflection
+  invoke stub. It is **Blazor's**: `EventCallback<T>.InvokeAsync` with an `IHandleEvent` receiver (every
+  `DataContextComponent`, every `ComponentBase`) passes an `EventCallbackWorkItem`, whose `InvokeAsync(object)` calls
+  a typed delegate such as the `@bind` setter's `Action<string>` through `MethodInfo.Invoke` (verified with a stack
+  trace, Microsoft.AspNetCore.Components 11.0.0). Why the runtime keeps rebuilding the stub instead of reusing it is
+  not verified. Found with an `EventListener` on the
   runtime's JIT events (`Microsoft-Windows-DotNETRuntime`, keyword `0x10`, `MethodLoadVerbose`): count by
   namespace + name to see what a "still busy" JIT is doing.
 - **Theme transitions keep running after an action.** A theme whose controls animate (e.g. a 120 ms brush
