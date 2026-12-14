@@ -444,6 +444,41 @@ property changes, all on the TextBox). The gap was the JIT, plus Blazor's whole-
   the `@bind` handler belongs to it; a smaller render scope (the bound control in its own component) is an app
   change.
 
+## Union and value-type parameters compared without boxing (2026-12-15)
+
+Generated components used to call `ParameterEquality.AreEqual(object, object)` with the stored parameter value: a
+`double?`, an enum or a union (`BrushValue?`) was boxed on every comparison, for every parameter of every render. The
+generator now emits `AreEqualUnion<T>(T?, object?)` for union parameters (reads `Value` through a constrained call:
+a C# 15 union keeps its case as an object already, so nothing is boxed) and `AreEqualValue<T>(T?, object?)` for other
+value types (`EqualityComparer<T>.Default`); reference and generic parameters keep `AreEqual`. Same results (tests),
+0 bytes per typed comparison (test). One quick A/B round each: the synthetic dashboard keystroke allocates
+106.5 → 98.5 KB (−7.5 %); a private app's 944-component page 131.5 → 108.8 KB (−17.3 %). Times did not move beyond
+single-round noise.
+
+**Still boxed: value-type cases of the unions themselves.** `union ThicknessValue(string?, Thickness?)` stores its
+case in one `object` field, so `Margin="@(new Thickness(4))"` boxes the `Thickness` on every render (the string form
+`Margin="4"` does not). C# 15 also accepts hand-shaped *custom unions*, which several generators produce
+(NonboxingUnion, Purview.Unions, Non-Boxing-Unions, Ferrous.Unions; read 2026-12-15, not adopted). Common shape and
+the edge cases they solve:
+
+- `[System.Runtime.CompilerServices.Union]` struct implementing `IUnion`; a constructor per case; `HasValue`; one
+  `TryGetValue(out T)` per case, which the compiler uses for `is`/`switch` without boxing. `object? Value` is still
+  part of the contract and boxes a value-type case on every read, in all of them.
+- Storage: a typed field per case plus a tag (`byte` up to 255 cases; 0 = no case, so `default` is empty and every
+  `TryGetValue` is false). NonboxingUnion keeps the fields sequential on purpose (explicit layouts hurt the JIT and are
+  unsound with references); Non-Boxing-Unions overlaps unmanaged cases with `FieldOffset(0)` and shares one `object`
+  field for all reference cases.
+- A nullable case (`Thickness?`, `int?`) collapses to its underlying type; null means no case. Reference cases are
+  stored nullable, exposed non-null with `NotNullWhen(true)`.
+- Equality: only NonboxingUnion generates `IEquatable<T>`/`==` (same case and `EqualityComparer<T>` on the value);
+  without it a struct union falls back to `ValueType.Equals`, which boxes and reflects. Purview rejects two case
+  types that convert into each other (UNI0008).
+- Generic cases: Non-Boxing-Unions binds a generic path through reflection (`MakeGenericMethod`): not trim/AOT safe.
+
+For this library, such unions would remove the creation box only for computed values, and `AreEqualUnion` would have
+to switch from `Value` (which would then box) to the union's typed equality. Not worth it while the string form is
+the common case; revisit if profiles show union creation.
+
 ## Open questions
 
 - What makes up the constant 17 MB of extra steady heap, and the 0.4–0.7 MB from fix 7?
