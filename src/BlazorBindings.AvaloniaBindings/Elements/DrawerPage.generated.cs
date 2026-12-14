@@ -154,14 +154,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(BackdropBrush):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(BackdropBrush, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(BackdropBrush, value))
                     {
                         BackdropBrush = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
                         NativeControl.BackdropBrush = BackdropBrush?.ToNative();
                     }
                     break;
                 case nameof(CompactDrawerLength):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(CompactDrawerLength, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(CompactDrawerLength, value))
                     {
                         CompactDrawerLength = (double?)value;
                         NativeControl.CompactDrawerLength = CompactDrawerLength ?? (double)AC.DrawerPage.CompactDrawerLengthProperty.GetDefaultValue(AC.DrawerPage.CompactDrawerLengthProperty.OwnerType);
@@ -175,105 +175,105 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(DisplayMode):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(DisplayMode, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(DisplayMode, value))
                     {
                         DisplayMode = (AC.SplitViewDisplayMode?)value;
                         NativeControl.DisplayMode = DisplayMode ?? (AC.SplitViewDisplayMode)AC.DrawerPage.DisplayModeProperty.GetDefaultValue(AC.DrawerPage.DisplayModeProperty.OwnerType);
                     }
                     break;
                 case nameof(DrawerBackground):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(DrawerBackground, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(DrawerBackground, value))
                     {
                         DrawerBackground = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
                         NativeControl.DrawerBackground = DrawerBackground?.ToNative();
                     }
                     break;
                 case nameof(DrawerBehavior):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(DrawerBehavior, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(DrawerBehavior, value))
                     {
                         DrawerBehavior = (AC.DrawerBehavior?)value;
                         NativeControl.DrawerBehavior = DrawerBehavior ?? (AC.DrawerBehavior)AC.DrawerPage.DrawerBehaviorProperty.GetDefaultValue(AC.DrawerPage.DrawerBehaviorProperty.OwnerType);
                     }
                     break;
                 case nameof(DrawerBreakpointLength):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(DrawerBreakpointLength, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(DrawerBreakpointLength, value))
                     {
                         DrawerBreakpointLength = (double?)value;
                         NativeControl.DrawerBreakpointLength = DrawerBreakpointLength ?? (double)AC.DrawerPage.DrawerBreakpointLengthProperty.GetDefaultValue(AC.DrawerPage.DrawerBreakpointLengthProperty.OwnerType);
                     }
                     break;
                 case nameof(DrawerFooterBackground):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(DrawerFooterBackground, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(DrawerFooterBackground, value))
                     {
                         DrawerFooterBackground = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
                         NativeControl.DrawerFooterBackground = DrawerFooterBackground?.ToNative();
                     }
                     break;
                 case nameof(DrawerFooterForeground):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(DrawerFooterForeground, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(DrawerFooterForeground, value))
                     {
                         DrawerFooterForeground = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
                         NativeControl.DrawerFooterForeground = DrawerFooterForeground?.ToNative();
                     }
                     break;
                 case nameof(DrawerHeaderBackground):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(DrawerHeaderBackground, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(DrawerHeaderBackground, value))
                     {
                         DrawerHeaderBackground = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
                         NativeControl.DrawerHeaderBackground = DrawerHeaderBackground?.ToNative();
                     }
                     break;
                 case nameof(DrawerHeaderForeground):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(DrawerHeaderForeground, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(DrawerHeaderForeground, value))
                     {
                         DrawerHeaderForeground = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
                         NativeControl.DrawerHeaderForeground = DrawerHeaderForeground?.ToNative();
                     }
                     break;
                 case nameof(DrawerLayoutBehavior):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(DrawerLayoutBehavior, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(DrawerLayoutBehavior, value))
                     {
                         DrawerLayoutBehavior = (AC.DrawerLayoutBehavior?)value;
                         NativeControl.DrawerLayoutBehavior = DrawerLayoutBehavior ?? (AC.DrawerLayoutBehavior)AC.DrawerPage.DrawerLayoutBehaviorProperty.GetDefaultValue(AC.DrawerPage.DrawerLayoutBehaviorProperty.OwnerType);
                     }
                     break;
                 case nameof(DrawerLength):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(DrawerLength, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(DrawerLength, value))
                     {
                         DrawerLength = (double?)value;
                         NativeControl.DrawerLength = DrawerLength ?? (double)AC.DrawerPage.DrawerLengthProperty.GetDefaultValue(AC.DrawerPage.DrawerLengthProperty.OwnerType);
                     }
                     break;
                 case nameof(DrawerPlacement):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(DrawerPlacement, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(DrawerPlacement, value))
                     {
                         DrawerPlacement = (AC.DrawerPlacement?)value;
                         NativeControl.DrawerPlacement = DrawerPlacement ?? (AC.DrawerPlacement)AC.DrawerPage.DrawerPlacementProperty.GetDefaultValue(AC.DrawerPage.DrawerPlacementProperty.OwnerType);
                     }
                     break;
                 case nameof(HorizontalContentAlignment):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HorizontalContentAlignment, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(HorizontalContentAlignment, value))
                     {
                         HorizontalContentAlignment = (global::Avalonia.Layout.HorizontalAlignment?)value;
                         NativeControl.HorizontalContentAlignment = HorizontalContentAlignment ?? (global::Avalonia.Layout.HorizontalAlignment)AC.DrawerPage.HorizontalContentAlignmentProperty.GetDefaultValue(AC.DrawerPage.HorizontalContentAlignmentProperty.OwnerType);
                     }
                     break;
                 case nameof(IsGestureEnabled):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsGestureEnabled, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsGestureEnabled, value))
                     {
                         IsGestureEnabled = (bool?)value;
                         NativeControl.IsGestureEnabled = IsGestureEnabled ?? (bool)AC.DrawerPage.IsGestureEnabledProperty.GetDefaultValue(AC.DrawerPage.IsGestureEnabledProperty.OwnerType);
                     }
                     break;
                 case nameof(IsOpen):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsOpen, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsOpen, value))
                     {
                         IsOpen = (bool?)value;
                         NativeControl.IsOpen = IsOpen ?? (bool)AC.DrawerPage.IsOpenProperty.GetDefaultValue(AC.DrawerPage.IsOpenProperty.OwnerType);
                     }
                     break;
                 case nameof(VerticalContentAlignment):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(VerticalContentAlignment, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(VerticalContentAlignment, value))
                     {
                         VerticalContentAlignment = (global::Avalonia.Layout.VerticalAlignment?)value;
                         NativeControl.VerticalContentAlignment = VerticalContentAlignment ?? (global::Avalonia.Layout.VerticalAlignment)AC.DrawerPage.VerticalContentAlignmentProperty.GetDefaultValue(AC.DrawerPage.VerticalContentAlignmentProperty.OwnerType);

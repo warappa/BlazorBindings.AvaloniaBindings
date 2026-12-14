@@ -51,14 +51,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(IsMouseEnabled):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsMouseEnabled, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsMouseEnabled, value))
                     {
                         IsMouseEnabled = (bool?)value;
                         NativeControl.IsMouseEnabled = IsMouseEnabled ?? (bool)AC.RefreshContainer.IsMouseEnabledProperty.GetDefaultValue(AC.RefreshContainer.IsMouseEnabledProperty.OwnerType);
                     }
                     break;
                 case nameof(PullDirection):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(PullDirection, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(PullDirection, value))
                     {
                         PullDirection = (global::Avalonia.Input.PullDirection?)value;
                         NativeControl.PullDirection = PullDirection ?? (global::Avalonia.Input.PullDirection)AC.RefreshContainer.PullDirectionProperty.GetDefaultValue(AC.RefreshContainer.PullDirectionProperty.OwnerType);

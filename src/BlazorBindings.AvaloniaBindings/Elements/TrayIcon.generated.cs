@@ -82,7 +82,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(IsVisible):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsVisible, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsVisible, value))
                     {
                         IsVisible = (bool?)value;
                         NativeControl.IsVisible = IsVisible ?? (bool)AC.TrayIcon.IsVisibleProperty.GetDefaultValue(AC.TrayIcon.IsVisibleProperty.OwnerType);

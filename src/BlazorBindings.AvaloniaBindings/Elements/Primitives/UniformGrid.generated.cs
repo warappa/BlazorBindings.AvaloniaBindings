@@ -60,35 +60,35 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
             switch (name)
             {
                 case nameof(Columns):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Columns, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(Columns, value))
                     {
                         Columns = (int?)value;
                         NativeControl.Columns = Columns ?? (int)ACP.UniformGrid.ColumnsProperty.GetDefaultValue(ACP.UniformGrid.ColumnsProperty.OwnerType);
                     }
                     break;
                 case nameof(ColumnSpacing):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ColumnSpacing, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(ColumnSpacing, value))
                     {
                         ColumnSpacing = (double?)value;
                         NativeControl.ColumnSpacing = ColumnSpacing ?? (double)ACP.UniformGrid.ColumnSpacingProperty.GetDefaultValue(ACP.UniformGrid.ColumnSpacingProperty.OwnerType);
                     }
                     break;
                 case nameof(FirstColumn):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FirstColumn, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(FirstColumn, value))
                     {
                         FirstColumn = (int?)value;
                         NativeControl.FirstColumn = FirstColumn ?? (int)ACP.UniformGrid.FirstColumnProperty.GetDefaultValue(ACP.UniformGrid.FirstColumnProperty.OwnerType);
                     }
                     break;
                 case nameof(Rows):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Rows, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(Rows, value))
                     {
                         Rows = (int?)value;
                         NativeControl.Rows = Rows ?? (int)ACP.UniformGrid.RowsProperty.GetDefaultValue(ACP.UniformGrid.RowsProperty.OwnerType);
                     }
                     break;
                 case nameof(RowSpacing):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(RowSpacing, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(RowSpacing, value))
                     {
                         RowSpacing = (double?)value;
                         NativeControl.RowSpacing = RowSpacing ?? (double)ACP.UniformGrid.RowSpacingProperty.GetDefaultValue(ACP.UniformGrid.RowSpacingProperty.OwnerType);

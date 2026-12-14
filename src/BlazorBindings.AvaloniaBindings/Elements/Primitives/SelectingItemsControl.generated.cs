@@ -69,21 +69,21 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
             switch (name)
             {
                 case nameof(AutoScrollToSelectedItem):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AutoScrollToSelectedItem, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(AutoScrollToSelectedItem, value))
                     {
                         AutoScrollToSelectedItem = (bool?)value;
                         NativeControl.AutoScrollToSelectedItem = AutoScrollToSelectedItem ?? (bool)ACP.SelectingItemsControl.AutoScrollToSelectedItemProperty.GetDefaultValue(ACP.SelectingItemsControl.AutoScrollToSelectedItemProperty.OwnerType);
                     }
                     break;
                 case nameof(IsTextSearchEnabled):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsTextSearchEnabled, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsTextSearchEnabled, value))
                     {
                         IsTextSearchEnabled = (bool?)value;
                         NativeControl.IsTextSearchEnabled = IsTextSearchEnabled ?? (bool)ACP.SelectingItemsControl.IsTextSearchEnabledProperty.GetDefaultValue(ACP.SelectingItemsControl.IsTextSearchEnabledProperty.OwnerType);
                     }
                     break;
                 case nameof(SelectedIndex):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectedIndex, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(SelectedIndex, value))
                     {
                         SelectedIndex = (int?)value;
                         NativeControl.SelectedIndex = SelectedIndex ?? (int)ACP.SelectingItemsControl.SelectedIndexProperty.GetDefaultValue(ACP.SelectingItemsControl.SelectedIndexProperty.OwnerType);
@@ -111,7 +111,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
                     }
                     break;
                 case nameof(WrapSelection):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(WrapSelection, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(WrapSelection, value))
                     {
                         WrapSelection = (bool?)value;
                         NativeControl.WrapSelection = WrapSelection ?? (bool)ACP.SelectingItemsControl.WrapSelectionProperty.GetDefaultValue(ACP.SelectingItemsControl.WrapSelectionProperty.OwnerType);

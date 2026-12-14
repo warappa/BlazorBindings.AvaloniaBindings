@@ -90,84 +90,84 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(AllowAutoHide):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AllowAutoHide, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(AllowAutoHide, value))
                     {
                         AllowAutoHide = (bool?)value;
                         NativeControl.AllowAutoHide = AllowAutoHide ?? (bool)AC.ScrollViewer.AllowAutoHideProperty.GetDefaultValue(AC.ScrollViewer.AllowAutoHideProperty.OwnerType);
                     }
                     break;
                 case nameof(BringIntoViewOnFocusChange):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(BringIntoViewOnFocusChange, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(BringIntoViewOnFocusChange, value))
                     {
                         BringIntoViewOnFocusChange = (bool?)value;
                         NativeControl.BringIntoViewOnFocusChange = BringIntoViewOnFocusChange ?? (bool)AC.ScrollViewer.BringIntoViewOnFocusChangeProperty.GetDefaultValue(AC.ScrollViewer.BringIntoViewOnFocusChangeProperty.OwnerType);
                     }
                     break;
                 case nameof(HorizontalScrollBarVisibility):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HorizontalScrollBarVisibility, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(HorizontalScrollBarVisibility, value))
                     {
                         HorizontalScrollBarVisibility = (AC.Primitives.ScrollBarVisibility?)value;
                         NativeControl.HorizontalScrollBarVisibility = HorizontalScrollBarVisibility ?? (AC.Primitives.ScrollBarVisibility)AC.ScrollViewer.HorizontalScrollBarVisibilityProperty.GetDefaultValue(AC.ScrollViewer.HorizontalScrollBarVisibilityProperty.OwnerType);
                     }
                     break;
                 case nameof(HorizontalSnapPointsAlignment):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HorizontalSnapPointsAlignment, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(HorizontalSnapPointsAlignment, value))
                     {
                         HorizontalSnapPointsAlignment = (AC.Primitives.SnapPointsAlignment?)value;
                         NativeControl.HorizontalSnapPointsAlignment = HorizontalSnapPointsAlignment ?? (AC.Primitives.SnapPointsAlignment)AC.ScrollViewer.HorizontalSnapPointsAlignmentProperty.GetDefaultValue(AC.ScrollViewer.HorizontalSnapPointsAlignmentProperty.OwnerType);
                     }
                     break;
                 case nameof(HorizontalSnapPointsType):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HorizontalSnapPointsType, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(HorizontalSnapPointsType, value))
                     {
                         HorizontalSnapPointsType = (AC.Primitives.SnapPointsType?)value;
                         NativeControl.HorizontalSnapPointsType = HorizontalSnapPointsType ?? (AC.Primitives.SnapPointsType)AC.ScrollViewer.HorizontalSnapPointsTypeProperty.GetDefaultValue(AC.ScrollViewer.HorizontalSnapPointsTypeProperty.OwnerType);
                     }
                     break;
                 case nameof(IsDeferredScrollingEnabled):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsDeferredScrollingEnabled, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsDeferredScrollingEnabled, value))
                     {
                         IsDeferredScrollingEnabled = (bool?)value;
                         NativeControl.IsDeferredScrollingEnabled = IsDeferredScrollingEnabled ?? (bool)AC.ScrollViewer.IsDeferredScrollingEnabledProperty.GetDefaultValue(AC.ScrollViewer.IsDeferredScrollingEnabledProperty.OwnerType);
                     }
                     break;
                 case nameof(IsScrollChainingEnabled):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsScrollChainingEnabled, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsScrollChainingEnabled, value))
                     {
                         IsScrollChainingEnabled = (bool?)value;
                         NativeControl.IsScrollChainingEnabled = IsScrollChainingEnabled ?? (bool)AC.ScrollViewer.IsScrollChainingEnabledProperty.GetDefaultValue(AC.ScrollViewer.IsScrollChainingEnabledProperty.OwnerType);
                     }
                     break;
                 case nameof(IsScrollInertiaEnabled):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsScrollInertiaEnabled, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsScrollInertiaEnabled, value))
                     {
                         IsScrollInertiaEnabled = (bool?)value;
                         NativeControl.IsScrollInertiaEnabled = IsScrollInertiaEnabled ?? (bool)AC.ScrollViewer.IsScrollInertiaEnabledProperty.GetDefaultValue(AC.ScrollViewer.IsScrollInertiaEnabledProperty.OwnerType);
                     }
                     break;
                 case nameof(Offset):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Offset, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(Offset, value))
                     {
                         Offset = (global::BlazorBindings.AvaloniaBindings.VectorValue?)value;
                         NativeControl.Offset = Offset?.ToNative() ?? (global::Avalonia.Vector)AC.ScrollViewer.OffsetProperty.GetDefaultValue(AC.ScrollViewer.OffsetProperty.OwnerType);
                     }
                     break;
                 case nameof(VerticalScrollBarVisibility):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(VerticalScrollBarVisibility, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(VerticalScrollBarVisibility, value))
                     {
                         VerticalScrollBarVisibility = (AC.Primitives.ScrollBarVisibility?)value;
                         NativeControl.VerticalScrollBarVisibility = VerticalScrollBarVisibility ?? (AC.Primitives.ScrollBarVisibility)AC.ScrollViewer.VerticalScrollBarVisibilityProperty.GetDefaultValue(AC.ScrollViewer.VerticalScrollBarVisibilityProperty.OwnerType);
                     }
                     break;
                 case nameof(VerticalSnapPointsAlignment):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(VerticalSnapPointsAlignment, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(VerticalSnapPointsAlignment, value))
                     {
                         VerticalSnapPointsAlignment = (AC.Primitives.SnapPointsAlignment?)value;
                         NativeControl.VerticalSnapPointsAlignment = VerticalSnapPointsAlignment ?? (AC.Primitives.SnapPointsAlignment)AC.ScrollViewer.VerticalSnapPointsAlignmentProperty.GetDefaultValue(AC.ScrollViewer.VerticalSnapPointsAlignmentProperty.OwnerType);
                     }
                     break;
                 case nameof(VerticalSnapPointsType):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(VerticalSnapPointsType, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(VerticalSnapPointsType, value))
                     {
                         VerticalSnapPointsType = (AC.Primitives.SnapPointsType?)value;
                         NativeControl.VerticalSnapPointsType = VerticalSnapPointsType ?? (AC.Primitives.SnapPointsType)AC.ScrollViewer.VerticalSnapPointsTypeProperty.GetDefaultValue(AC.ScrollViewer.VerticalSnapPointsTypeProperty.OwnerType);

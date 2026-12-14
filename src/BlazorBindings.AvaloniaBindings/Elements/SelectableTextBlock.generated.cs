@@ -55,28 +55,28 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(SelectionBrush):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectionBrush, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(SelectionBrush, value))
                     {
                         SelectionBrush = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
                         NativeControl.SelectionBrush = SelectionBrush?.ToNative();
                     }
                     break;
                 case nameof(SelectionEnd):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectionEnd, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(SelectionEnd, value))
                     {
                         SelectionEnd = (int?)value;
                         NativeControl.SelectionEnd = SelectionEnd ?? (int)AC.SelectableTextBlock.SelectionEndProperty.GetDefaultValue(AC.SelectableTextBlock.SelectionEndProperty.OwnerType);
                     }
                     break;
                 case nameof(SelectionForegroundBrush):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectionForegroundBrush, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(SelectionForegroundBrush, value))
                     {
                         SelectionForegroundBrush = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
                         NativeControl.SelectionForegroundBrush = SelectionForegroundBrush?.ToNative();
                     }
                     break;
                 case nameof(SelectionStart):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectionStart, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(SelectionStart, value))
                     {
                         SelectionStart = (int?)value;
                         NativeControl.SelectionStart = SelectionStart ?? (int)AC.SelectableTextBlock.SelectionStartProperty.GetDefaultValue(AC.SelectableTextBlock.SelectionStartProperty.OwnerType);

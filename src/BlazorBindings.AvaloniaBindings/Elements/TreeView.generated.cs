@@ -56,7 +56,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(AutoScrollToSelectedItem):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AutoScrollToSelectedItem, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(AutoScrollToSelectedItem, value))
                     {
                         AutoScrollToSelectedItem = (bool?)value;
                         NativeControl.AutoScrollToSelectedItem = AutoScrollToSelectedItem ?? (bool)AC.TreeView.AutoScrollToSelectedItemProperty.GetDefaultValue(AC.TreeView.AutoScrollToSelectedItemProperty.OwnerType);
@@ -77,7 +77,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(SelectionMode):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectionMode, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(SelectionMode, value))
                     {
                         SelectionMode = (AC.SelectionMode?)value;
                         NativeControl.SelectionMode = SelectionMode ?? (AC.SelectionMode)AC.TreeView.SelectionModeProperty.GetDefaultValue(AC.TreeView.SelectionModeProperty.OwnerType);

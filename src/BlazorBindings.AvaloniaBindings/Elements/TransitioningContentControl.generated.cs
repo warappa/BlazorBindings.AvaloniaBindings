@@ -47,7 +47,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(IsTransitionReversed):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsTransitionReversed, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsTransitionReversed, value))
                     {
                         IsTransitionReversed = (bool?)value;
                         NativeControl.IsTransitionReversed = IsTransitionReversed ?? (bool)AC.TransitioningContentControl.IsTransitionReversedProperty.GetDefaultValue(AC.TransitioningContentControl.IsTransitionReversedProperty.OwnerType);

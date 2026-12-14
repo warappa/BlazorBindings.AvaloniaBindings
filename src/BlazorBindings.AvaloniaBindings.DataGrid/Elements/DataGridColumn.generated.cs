@@ -89,21 +89,21 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(CanUserReorder):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(CanUserReorder, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(CanUserReorder, value))
                     {
                         CanUserReorder = (bool?)value;
                         NativeControl.CanUserReorder = CanUserReorder ?? default;
                     }
                     break;
                 case nameof(CanUserResize):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(CanUserResize, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(CanUserResize, value))
                     {
                         CanUserResize = (bool?)value;
                         NativeControl.CanUserResize = CanUserResize ?? default;
                     }
                     break;
                 case nameof(CanUserSort):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(CanUserSort, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(CanUserSort, value))
                     {
                         CanUserSort = (bool?)value;
                         NativeControl.CanUserSort = CanUserSort ?? default;
@@ -131,7 +131,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(DisplayIndex):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(DisplayIndex, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(DisplayIndex, value))
                     {
                         DisplayIndex = (int?)value;
                         NativeControl.DisplayIndex = DisplayIndex ?? default;
@@ -145,28 +145,28 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(IsReadOnly):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsReadOnly, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsReadOnly, value))
                     {
                         IsReadOnly = (bool?)value;
                         NativeControl.IsReadOnly = IsReadOnly ?? default;
                     }
                     break;
                 case nameof(IsVisible):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsVisible, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsVisible, value))
                     {
                         IsVisible = (bool?)value;
                         NativeControl.IsVisible = IsVisible ?? (bool)AC.DataGridColumn.IsVisibleProperty.GetDefaultValue(AC.DataGridColumn.IsVisibleProperty.OwnerType);
                     }
                     break;
                 case nameof(MaxWidth):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(MaxWidth, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(MaxWidth, value))
                     {
                         MaxWidth = (double?)value;
                         NativeControl.MaxWidth = MaxWidth ?? default;
                     }
                     break;
                 case nameof(MinWidth):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(MinWidth, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(MinWidth, value))
                     {
                         MinWidth = (double?)value;
                         NativeControl.MinWidth = MinWidth ?? default;
@@ -187,7 +187,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(Width):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Width, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(Width, value))
                     {
                         Width = (AC.DataGridLength?)value;
                         NativeControl.Width = Width ?? (AC.DataGridLength)AC.DataGridColumn.WidthProperty.GetDefaultValue(AC.DataGridColumn.WidthProperty.OwnerType);

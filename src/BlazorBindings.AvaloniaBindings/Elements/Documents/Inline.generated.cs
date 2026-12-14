@@ -46,14 +46,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Documents
             switch (name)
             {
                 case nameof(BaselineAlignment):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(BaselineAlignment, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(BaselineAlignment, value))
                     {
                         BaselineAlignment = (global::Avalonia.Media.BaselineAlignment?)value;
                         NativeControl.BaselineAlignment = BaselineAlignment ?? (global::Avalonia.Media.BaselineAlignment)ACD.Inline.BaselineAlignmentProperty.GetDefaultValue(ACD.Inline.BaselineAlignmentProperty.OwnerType);
                     }
                     break;
                 case nameof(TextDecorations):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(TextDecorations, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(TextDecorations, value))
                     {
                         TextDecorations = (global::BlazorBindings.AvaloniaBindings.TextDecorationsValue?)value;
                         NativeControl.TextDecorations = TextDecorations?.ToNative();

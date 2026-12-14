@@ -70,35 +70,35 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(MinuteIncrement):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(MinuteIncrement, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(MinuteIncrement, value))
                     {
                         MinuteIncrement = (int?)value;
                         NativeControl.MinuteIncrement = MinuteIncrement ?? (int)AC.TimePicker.MinuteIncrementProperty.GetDefaultValue(AC.TimePicker.MinuteIncrementProperty.OwnerType);
                     }
                     break;
                 case nameof(SecondIncrement):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SecondIncrement, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(SecondIncrement, value))
                     {
                         SecondIncrement = (int?)value;
                         NativeControl.SecondIncrement = SecondIncrement ?? (int)AC.TimePicker.SecondIncrementProperty.GetDefaultValue(AC.TimePicker.SecondIncrementProperty.OwnerType);
                     }
                     break;
                 case nameof(SelectedTime):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectedTime, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(SelectedTime, value))
                     {
                         SelectedTime = (Nullable<TimeSpan>)value;
                         NativeControl.SelectedTime = SelectedTime;
                     }
                     break;
                 case nameof(UseSeconds):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(UseSeconds, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(UseSeconds, value))
                     {
                         UseSeconds = (bool?)value;
                         NativeControl.UseSeconds = UseSeconds ?? (bool)AC.TimePicker.UseSecondsProperty.GetDefaultValue(AC.TimePicker.UseSecondsProperty.OwnerType);
                     }
                     break;
                 case nameof(VerticalContentAlignment):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(VerticalContentAlignment, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(VerticalContentAlignment, value))
                     {
                         VerticalContentAlignment = (global::Avalonia.Layout.VerticalAlignment?)value;
                         NativeControl.VerticalContentAlignment = VerticalContentAlignment ?? (global::Avalonia.Layout.VerticalAlignment)AC.TimePicker.VerticalContentAlignmentProperty.GetDefaultValue(AC.TimePicker.VerticalContentAlignmentProperty.OwnerType);

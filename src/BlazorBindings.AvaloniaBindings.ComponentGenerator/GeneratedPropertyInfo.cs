@@ -111,7 +111,18 @@ public partial class GeneratedPropertyInfo
     {
         var propName = ComponentPropertyName;
 
-        return new ValueParameterModel(propName, ComponentType, AvaloniaPropertyName, GetConvertedProperty(PropertyInfo.Type, propName));
+        return new ValueParameterModel(propName, ComponentType, AvaloniaPropertyName, GetConvertedProperty(PropertyInfo.Type, propName),
+            GetEqualityMethod(PropertyInfo.Type));
+
+        // The typed overloads take the stored value as declared (T?), so the comparison boxes nothing.
+        string GetEqualityMethod(ITypeSymbol propertyType)
+        {
+            if (IsGeneric)
+                return "AreEqual";
+            if (ParameterValueTypes.GetUnionTypeName(propertyType) is not null)
+                return "AreEqualUnion";
+            return propertyType.IsValueType ? "AreEqualValue" : "AreEqual";
+        }
 
         string GetConvertedProperty(ITypeSymbol propertyType, string propName)
         {

@@ -82,70 +82,70 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Layout
             switch (name)
             {
                 case nameof(Height):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Height, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(Height, value))
                     {
                         Height = (double?)value;
                         NativeControl.Height = Height ?? (double)AL.Layoutable.HeightProperty.GetDefaultValue(AL.Layoutable.HeightProperty.OwnerType);
                     }
                     break;
                 case nameof(HorizontalAlignment):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HorizontalAlignment, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(HorizontalAlignment, value))
                     {
                         HorizontalAlignment = (AL.HorizontalAlignment?)value;
                         NativeControl.HorizontalAlignment = HorizontalAlignment ?? (AL.HorizontalAlignment)AL.Layoutable.HorizontalAlignmentProperty.GetDefaultValue(AL.Layoutable.HorizontalAlignmentProperty.OwnerType);
                     }
                     break;
                 case nameof(Margin):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Margin, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(Margin, value))
                     {
                         Margin = (global::BlazorBindings.AvaloniaBindings.ThicknessValue?)value;
                         NativeControl.Margin = Margin?.ToNative() ?? (global::Avalonia.Thickness)AL.Layoutable.MarginProperty.GetDefaultValue(AL.Layoutable.MarginProperty.OwnerType);
                     }
                     break;
                 case nameof(MaxHeight):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(MaxHeight, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(MaxHeight, value))
                     {
                         MaxHeight = (double?)value;
                         NativeControl.MaxHeight = MaxHeight ?? (double)AL.Layoutable.MaxHeightProperty.GetDefaultValue(AL.Layoutable.MaxHeightProperty.OwnerType);
                     }
                     break;
                 case nameof(MaxWidth):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(MaxWidth, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(MaxWidth, value))
                     {
                         MaxWidth = (double?)value;
                         NativeControl.MaxWidth = MaxWidth ?? (double)AL.Layoutable.MaxWidthProperty.GetDefaultValue(AL.Layoutable.MaxWidthProperty.OwnerType);
                     }
                     break;
                 case nameof(MinHeight):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(MinHeight, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(MinHeight, value))
                     {
                         MinHeight = (double?)value;
                         NativeControl.MinHeight = MinHeight ?? (double)AL.Layoutable.MinHeightProperty.GetDefaultValue(AL.Layoutable.MinHeightProperty.OwnerType);
                     }
                     break;
                 case nameof(MinWidth):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(MinWidth, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(MinWidth, value))
                     {
                         MinWidth = (double?)value;
                         NativeControl.MinWidth = MinWidth ?? (double)AL.Layoutable.MinWidthProperty.GetDefaultValue(AL.Layoutable.MinWidthProperty.OwnerType);
                     }
                     break;
                 case nameof(UseLayoutRounding):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(UseLayoutRounding, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(UseLayoutRounding, value))
                     {
                         UseLayoutRounding = (bool?)value;
                         NativeControl.UseLayoutRounding = UseLayoutRounding ?? (bool)AL.Layoutable.UseLayoutRoundingProperty.GetDefaultValue(AL.Layoutable.UseLayoutRoundingProperty.OwnerType);
                     }
                     break;
                 case nameof(VerticalAlignment):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(VerticalAlignment, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(VerticalAlignment, value))
                     {
                         VerticalAlignment = (AL.VerticalAlignment?)value;
                         NativeControl.VerticalAlignment = VerticalAlignment ?? (AL.VerticalAlignment)AL.Layoutable.VerticalAlignmentProperty.GetDefaultValue(AL.Layoutable.VerticalAlignmentProperty.OwnerType);
                     }
                     break;
                 case nameof(Width):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Width, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(Width, value))
                     {
                         Width = (double?)value;
                         NativeControl.Width = Width ?? (double)AL.Layoutable.WidthProperty.GetDefaultValue(AL.Layoutable.WidthProperty.OwnerType);

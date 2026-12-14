@@ -97,42 +97,42 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Input
             switch (name)
             {
                 case nameof(Cursor):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Cursor, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(Cursor, value))
                     {
                         Cursor = (global::BlazorBindings.AvaloniaBindings.CursorValue?)value;
                         NativeControl.Cursor = Cursor?.ToNative();
                     }
                     break;
                 case nameof(Focusable):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Focusable, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(Focusable, value))
                     {
                         Focusable = (bool?)value;
                         NativeControl.Focusable = Focusable ?? (bool)AI.InputElement.FocusableProperty.GetDefaultValue(AI.InputElement.FocusableProperty.OwnerType);
                     }
                     break;
                 case nameof(IsEnabled):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsEnabled, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsEnabled, value))
                     {
                         IsEnabled = (bool?)value;
                         NativeControl.IsEnabled = IsEnabled ?? (bool)AI.InputElement.IsEnabledProperty.GetDefaultValue(AI.InputElement.IsEnabledProperty.OwnerType);
                     }
                     break;
                 case nameof(IsHitTestVisible):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsHitTestVisible, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsHitTestVisible, value))
                     {
                         IsHitTestVisible = (bool?)value;
                         NativeControl.IsHitTestVisible = IsHitTestVisible ?? (bool)AI.InputElement.IsHitTestVisibleProperty.GetDefaultValue(AI.InputElement.IsHitTestVisibleProperty.OwnerType);
                     }
                     break;
                 case nameof(IsTabStop):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsTabStop, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsTabStop, value))
                     {
                         IsTabStop = (bool?)value;
                         NativeControl.IsTabStop = IsTabStop ?? (bool)AI.InputElement.IsTabStopProperty.GetDefaultValue(AI.InputElement.IsTabStopProperty.OwnerType);
                     }
                     break;
                 case nameof(TabIndex):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(TabIndex, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(TabIndex, value))
                     {
                         TabIndex = (int?)value;
                         NativeControl.TabIndex = TabIndex ?? (int)AI.InputElement.TabIndexProperty.GetDefaultValue(AI.InputElement.TabIndexProperty.OwnerType);

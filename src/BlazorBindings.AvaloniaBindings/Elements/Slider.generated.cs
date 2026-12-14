@@ -65,42 +65,42 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(IsDirectionReversed):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsDirectionReversed, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsDirectionReversed, value))
                     {
                         IsDirectionReversed = (bool?)value;
                         NativeControl.IsDirectionReversed = IsDirectionReversed ?? (bool)AC.Slider.IsDirectionReversedProperty.GetDefaultValue(AC.Slider.IsDirectionReversedProperty.OwnerType);
                     }
                     break;
                 case nameof(IsSnapToTickEnabled):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsSnapToTickEnabled, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsSnapToTickEnabled, value))
                     {
                         IsSnapToTickEnabled = (bool?)value;
                         NativeControl.IsSnapToTickEnabled = IsSnapToTickEnabled ?? (bool)AC.Slider.IsSnapToTickEnabledProperty.GetDefaultValue(AC.Slider.IsSnapToTickEnabledProperty.OwnerType);
                     }
                     break;
                 case nameof(Orientation):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Orientation, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(Orientation, value))
                     {
                         Orientation = (global::Avalonia.Layout.Orientation?)value;
                         NativeControl.Orientation = Orientation ?? (global::Avalonia.Layout.Orientation)AC.Slider.OrientationProperty.GetDefaultValue(AC.Slider.OrientationProperty.OwnerType);
                     }
                     break;
                 case nameof(TickFrequency):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(TickFrequency, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(TickFrequency, value))
                     {
                         TickFrequency = (double?)value;
                         NativeControl.TickFrequency = TickFrequency ?? (double)AC.Slider.TickFrequencyProperty.GetDefaultValue(AC.Slider.TickFrequencyProperty.OwnerType);
                     }
                     break;
                 case nameof(TickPlacement):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(TickPlacement, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(TickPlacement, value))
                     {
                         TickPlacement = (AC.TickPlacement?)value;
                         NativeControl.TickPlacement = TickPlacement ?? (AC.TickPlacement)AC.Slider.TickPlacementProperty.GetDefaultValue(AC.Slider.TickPlacementProperty.OwnerType);
                     }
                     break;
                 case nameof(Ticks):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Ticks, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(Ticks, value))
                     {
                         Ticks = (global::BlazorBindings.AvaloniaBindings.DoubleListValue?)value;
                         NativeControl.Ticks = Ticks?.ToNative();

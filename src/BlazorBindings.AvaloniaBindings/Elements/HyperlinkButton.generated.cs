@@ -46,7 +46,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(IsVisited):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsVisited, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsVisited, value))
                     {
                         IsVisited = (bool?)value;
                         NativeControl.IsVisited = IsVisited ?? (bool)AC.HyperlinkButton.IsVisitedProperty.GetDefaultValue(AC.HyperlinkButton.IsVisitedProperty.OwnerType);

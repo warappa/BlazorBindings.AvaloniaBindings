@@ -59,35 +59,35 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Primitives
             switch (name)
             {
                 case nameof(LargeChange):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(LargeChange, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(LargeChange, value))
                     {
                         LargeChange = (double?)value;
                         NativeControl.LargeChange = LargeChange ?? (double)ACP.RangeBase.LargeChangeProperty.GetDefaultValue(ACP.RangeBase.LargeChangeProperty.OwnerType);
                     }
                     break;
                 case nameof(Maximum):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Maximum, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(Maximum, value))
                     {
                         Maximum = (double?)value;
                         NativeControl.Maximum = Maximum ?? (double)ACP.RangeBase.MaximumProperty.GetDefaultValue(ACP.RangeBase.MaximumProperty.OwnerType);
                     }
                     break;
                 case nameof(Minimum):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Minimum, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(Minimum, value))
                     {
                         Minimum = (double?)value;
                         NativeControl.Minimum = Minimum ?? (double)ACP.RangeBase.MinimumProperty.GetDefaultValue(ACP.RangeBase.MinimumProperty.OwnerType);
                     }
                     break;
                 case nameof(SmallChange):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SmallChange, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(SmallChange, value))
                     {
                         SmallChange = (double?)value;
                         NativeControl.SmallChange = SmallChange ?? (double)ACP.RangeBase.SmallChangeProperty.GetDefaultValue(ACP.RangeBase.SmallChangeProperty.OwnerType);
                     }
                     break;
                 case nameof(Value):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Value, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(Value, value))
                     {
                         Value = (double?)value;
                         NativeControl.Value = Value ?? (double)ACP.RangeBase.ValueProperty.GetDefaultValue(ACP.RangeBase.ValueProperty.OwnerType);

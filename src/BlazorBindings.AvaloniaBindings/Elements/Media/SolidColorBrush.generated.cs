@@ -44,7 +44,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Media
             switch (name)
             {
                 case nameof(Color):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Color, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(Color, value))
                     {
                         Color = (global::BlazorBindings.AvaloniaBindings.ColorValue?)value;
                         NativeControl.Color = Color?.ToNative() ?? (AM.Color)AM.SolidColorBrush.ColorProperty.GetDefaultValue(AM.SolidColorBrush.ColorProperty.OwnerType);

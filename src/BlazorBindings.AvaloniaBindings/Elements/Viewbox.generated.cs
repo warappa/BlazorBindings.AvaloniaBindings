@@ -57,14 +57,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(Stretch):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Stretch, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(Stretch, value))
                     {
                         Stretch = (global::Avalonia.Media.Stretch?)value;
                         NativeControl.Stretch = Stretch ?? (global::Avalonia.Media.Stretch)AC.Viewbox.StretchProperty.GetDefaultValue(AC.Viewbox.StretchProperty.OwnerType);
                     }
                     break;
                 case nameof(StretchDirection):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(StretchDirection, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(StretchDirection, value))
                     {
                         StretchDirection = (global::Avalonia.Media.StretchDirection?)value;
                         NativeControl.StretchDirection = StretchDirection ?? (global::Avalonia.Media.StretchDirection)AC.Viewbox.StretchDirectionProperty.GetDefaultValue(AC.Viewbox.StretchDirectionProperty.OwnerType);

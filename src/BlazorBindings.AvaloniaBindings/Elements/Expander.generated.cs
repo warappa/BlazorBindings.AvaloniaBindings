@@ -62,14 +62,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(ExpandDirection):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ExpandDirection, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(ExpandDirection, value))
                     {
                         ExpandDirection = (AC.ExpandDirection?)value;
                         NativeControl.ExpandDirection = ExpandDirection ?? (AC.ExpandDirection)AC.Expander.ExpandDirectionProperty.GetDefaultValue(AC.Expander.ExpandDirectionProperty.OwnerType);
                     }
                     break;
                 case nameof(IsExpanded):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsExpanded, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsExpanded, value))
                     {
                         IsExpanded = (bool?)value;
                         NativeControl.IsExpanded = IsExpanded ?? (bool)AC.Expander.IsExpandedProperty.GetDefaultValue(AC.Expander.IsExpandedProperty.OwnerType);

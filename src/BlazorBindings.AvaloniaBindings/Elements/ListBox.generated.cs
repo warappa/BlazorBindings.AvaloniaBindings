@@ -59,7 +59,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(SelectionMode):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectionMode, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(SelectionMode, value))
                     {
                         SelectionMode = (AC.SelectionMode?)value;
                         NativeControl.SelectionMode = SelectionMode ?? (AC.SelectionMode)AC.ListBox.SelectionModeProperty.GetDefaultValue(AC.ListBox.SelectionModeProperty.OwnerType);

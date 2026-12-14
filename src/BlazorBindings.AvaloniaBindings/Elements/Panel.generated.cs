@@ -47,7 +47,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(Background):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Background, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(Background, value))
                     {
                         Background = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
                         NativeControl.Background = Background?.ToNative();

@@ -40,7 +40,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(Orientation):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Orientation, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(Orientation, value))
                     {
                         Orientation = (AC.RefreshVisualizerOrientation?)value;
                         NativeControl.Orientation = Orientation ?? (AC.RefreshVisualizerOrientation)AC.RefreshVisualizer.OrientationProperty.GetDefaultValue(AC.RefreshVisualizer.OrientationProperty.OwnerType);

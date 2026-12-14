@@ -48,14 +48,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Media
             switch (name)
             {
                 case nameof(EndPoint):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(EndPoint, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(EndPoint, value))
                     {
                         EndPoint = (global::BlazorBindings.AvaloniaBindings.RelativePointValue?)value;
                         NativeControl.EndPoint = EndPoint?.ToNative() ?? (global::Avalonia.RelativePoint)AM.LinearGradientBrush.EndPointProperty.GetDefaultValue(AM.LinearGradientBrush.EndPointProperty.OwnerType);
                     }
                     break;
                 case nameof(StartPoint):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(StartPoint, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(StartPoint, value))
                     {
                         StartPoint = (global::BlazorBindings.AvaloniaBindings.RelativePointValue?)value;
                         NativeControl.StartPoint = StartPoint?.ToNative() ?? (global::Avalonia.RelativePoint)AM.LinearGradientBrush.StartPointProperty.GetDefaultValue(AM.LinearGradientBrush.StartPointProperty.OwnerType);

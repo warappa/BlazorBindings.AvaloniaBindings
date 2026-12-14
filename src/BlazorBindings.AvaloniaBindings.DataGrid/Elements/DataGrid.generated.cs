@@ -207,42 +207,42 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(AreRowDetailsFrozen):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AreRowDetailsFrozen, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(AreRowDetailsFrozen, value))
                     {
                         AreRowDetailsFrozen = (bool?)value;
                         NativeControl.AreRowDetailsFrozen = AreRowDetailsFrozen ?? (bool)AC.DataGrid.AreRowDetailsFrozenProperty.GetDefaultValue(AC.DataGrid.AreRowDetailsFrozenProperty.OwnerType);
                     }
                     break;
                 case nameof(AreRowGroupHeadersFrozen):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AreRowGroupHeadersFrozen, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(AreRowGroupHeadersFrozen, value))
                     {
                         AreRowGroupHeadersFrozen = (bool?)value;
                         NativeControl.AreRowGroupHeadersFrozen = AreRowGroupHeadersFrozen ?? (bool)AC.DataGrid.AreRowGroupHeadersFrozenProperty.GetDefaultValue(AC.DataGrid.AreRowGroupHeadersFrozenProperty.OwnerType);
                     }
                     break;
                 case nameof(AutoGenerateColumns):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AutoGenerateColumns, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(AutoGenerateColumns, value))
                     {
                         AutoGenerateColumns = (bool?)value;
                         NativeControl.AutoGenerateColumns = AutoGenerateColumns ?? (bool)AC.DataGrid.AutoGenerateColumnsProperty.GetDefaultValue(AC.DataGrid.AutoGenerateColumnsProperty.OwnerType);
                     }
                     break;
                 case nameof(CanUserReorderColumns):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(CanUserReorderColumns, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(CanUserReorderColumns, value))
                     {
                         CanUserReorderColumns = (bool?)value;
                         NativeControl.CanUserReorderColumns = CanUserReorderColumns ?? (bool)AC.DataGrid.CanUserReorderColumnsProperty.GetDefaultValue(AC.DataGrid.CanUserReorderColumnsProperty.OwnerType);
                     }
                     break;
                 case nameof(CanUserResizeColumns):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(CanUserResizeColumns, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(CanUserResizeColumns, value))
                     {
                         CanUserResizeColumns = (bool?)value;
                         NativeControl.CanUserResizeColumns = CanUserResizeColumns ?? (bool)AC.DataGrid.CanUserResizeColumnsProperty.GetDefaultValue(AC.DataGrid.CanUserResizeColumnsProperty.OwnerType);
                     }
                     break;
                 case nameof(CanUserSortColumns):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(CanUserSortColumns, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(CanUserSortColumns, value))
                     {
                         CanUserSortColumns = (bool?)value;
                         NativeControl.CanUserSortColumns = CanUserSortColumns ?? (bool)AC.DataGrid.CanUserSortColumnsProperty.GetDefaultValue(AC.DataGrid.CanUserSortColumnsProperty.OwnerType);
@@ -256,14 +256,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(ClipboardCopyMode):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ClipboardCopyMode, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(ClipboardCopyMode, value))
                     {
                         ClipboardCopyMode = (AC.DataGridClipboardCopyMode?)value;
                         NativeControl.ClipboardCopyMode = ClipboardCopyMode ?? (AC.DataGridClipboardCopyMode)AC.DataGrid.ClipboardCopyModeProperty.GetDefaultValue(AC.DataGrid.ClipboardCopyModeProperty.OwnerType);
                     }
                     break;
                 case nameof(ColumnHeaderHeight):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ColumnHeaderHeight, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(ColumnHeaderHeight, value))
                     {
                         ColumnHeaderHeight = (double?)value;
                         NativeControl.ColumnHeaderHeight = ColumnHeaderHeight ?? (double)AC.DataGrid.ColumnHeaderHeightProperty.GetDefaultValue(AC.DataGrid.ColumnHeaderHeightProperty.OwnerType);
@@ -277,7 +277,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(ColumnWidth):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ColumnWidth, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(ColumnWidth, value))
                     {
                         ColumnWidth = (AC.DataGridLength?)value;
                         NativeControl.ColumnWidth = ColumnWidth ?? (AC.DataGridLength)AC.DataGrid.ColumnWidthProperty.GetDefaultValue(AC.DataGrid.ColumnWidthProperty.OwnerType);
@@ -291,49 +291,49 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(FrozenColumnCount):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FrozenColumnCount, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(FrozenColumnCount, value))
                     {
                         FrozenColumnCount = (int?)value;
                         NativeControl.FrozenColumnCount = FrozenColumnCount ?? (int)AC.DataGrid.FrozenColumnCountProperty.GetDefaultValue(AC.DataGrid.FrozenColumnCountProperty.OwnerType);
                     }
                     break;
                 case nameof(GridLinesVisibility):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(GridLinesVisibility, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(GridLinesVisibility, value))
                     {
                         GridLinesVisibility = (AC.DataGridGridLinesVisibility?)value;
                         NativeControl.GridLinesVisibility = GridLinesVisibility ?? (AC.DataGridGridLinesVisibility)AC.DataGrid.GridLinesVisibilityProperty.GetDefaultValue(AC.DataGrid.GridLinesVisibilityProperty.OwnerType);
                     }
                     break;
                 case nameof(HeadersVisibility):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HeadersVisibility, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(HeadersVisibility, value))
                     {
                         HeadersVisibility = (AC.DataGridHeadersVisibility?)value;
                         NativeControl.HeadersVisibility = HeadersVisibility ?? (AC.DataGridHeadersVisibility)AC.DataGrid.HeadersVisibilityProperty.GetDefaultValue(AC.DataGrid.HeadersVisibilityProperty.OwnerType);
                     }
                     break;
                 case nameof(HorizontalGridLinesBrush):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HorizontalGridLinesBrush, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(HorizontalGridLinesBrush, value))
                     {
                         HorizontalGridLinesBrush = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
                         NativeControl.HorizontalGridLinesBrush = HorizontalGridLinesBrush?.ToNative();
                     }
                     break;
                 case nameof(HorizontalScrollBarVisibility):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HorizontalScrollBarVisibility, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(HorizontalScrollBarVisibility, value))
                     {
                         HorizontalScrollBarVisibility = (AC.Primitives.ScrollBarVisibility?)value;
                         NativeControl.HorizontalScrollBarVisibility = HorizontalScrollBarVisibility ?? (AC.Primitives.ScrollBarVisibility)AC.DataGrid.HorizontalScrollBarVisibilityProperty.GetDefaultValue(AC.DataGrid.HorizontalScrollBarVisibilityProperty.OwnerType);
                     }
                     break;
                 case nameof(IsReadOnly):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsReadOnly, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsReadOnly, value))
                     {
                         IsReadOnly = (bool?)value;
                         NativeControl.IsReadOnly = IsReadOnly ?? (bool)AC.DataGrid.IsReadOnlyProperty.GetDefaultValue(AC.DataGrid.IsReadOnlyProperty.OwnerType);
                     }
                     break;
                 case nameof(IsScrollInertiaEnabled):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsScrollInertiaEnabled, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsScrollInertiaEnabled, value))
                     {
                         IsScrollInertiaEnabled = (bool?)value;
                         NativeControl.IsScrollInertiaEnabled = IsScrollInertiaEnabled ?? (bool)AC.DataGrid.IsScrollInertiaEnabledProperty.GetDefaultValue(AC.DataGrid.IsScrollInertiaEnabledProperty.OwnerType);
@@ -347,28 +347,28 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(MaxColumnWidth):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(MaxColumnWidth, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(MaxColumnWidth, value))
                     {
                         MaxColumnWidth = (double?)value;
                         NativeControl.MaxColumnWidth = MaxColumnWidth ?? (double)AC.DataGrid.MaxColumnWidthProperty.GetDefaultValue(AC.DataGrid.MaxColumnWidthProperty.OwnerType);
                     }
                     break;
                 case nameof(MinColumnWidth):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(MinColumnWidth, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(MinColumnWidth, value))
                     {
                         MinColumnWidth = (double?)value;
                         NativeControl.MinColumnWidth = MinColumnWidth ?? (double)AC.DataGrid.MinColumnWidthProperty.GetDefaultValue(AC.DataGrid.MinColumnWidthProperty.OwnerType);
                     }
                     break;
                 case nameof(RowBackground):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(RowBackground, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(RowBackground, value))
                     {
                         RowBackground = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
                         NativeControl.RowBackground = RowBackground?.ToNative();
                     }
                     break;
                 case nameof(RowDetailsVisibilityMode):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(RowDetailsVisibilityMode, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(RowDetailsVisibilityMode, value))
                     {
                         RowDetailsVisibilityMode = (AC.DataGridRowDetailsVisibilityMode?)value;
                         NativeControl.RowDetailsVisibilityMode = RowDetailsVisibilityMode ?? (AC.DataGridRowDetailsVisibilityMode)AC.DataGrid.RowDetailsVisibilityModeProperty.GetDefaultValue(AC.DataGrid.RowDetailsVisibilityModeProperty.OwnerType);
@@ -382,14 +382,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(RowHeaderWidth):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(RowHeaderWidth, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(RowHeaderWidth, value))
                     {
                         RowHeaderWidth = (double?)value;
                         NativeControl.RowHeaderWidth = RowHeaderWidth ?? (double)AC.DataGrid.RowHeaderWidthProperty.GetDefaultValue(AC.DataGrid.RowHeaderWidthProperty.OwnerType);
                     }
                     break;
                 case nameof(RowHeight):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(RowHeight, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(RowHeight, value))
                     {
                         RowHeight = (double?)value;
                         NativeControl.RowHeight = RowHeight ?? (double)AC.DataGrid.RowHeightProperty.GetDefaultValue(AC.DataGrid.RowHeightProperty.OwnerType);
@@ -403,7 +403,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(SelectedIndex):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectedIndex, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(SelectedIndex, value))
                     {
                         SelectedIndex = (int?)value;
                         NativeControl.SelectedIndex = SelectedIndex ?? (int)AC.DataGrid.SelectedIndexProperty.GetDefaultValue(AC.DataGrid.SelectedIndexProperty.OwnerType);
@@ -417,21 +417,21 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(SelectionMode):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectionMode, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(SelectionMode, value))
                     {
                         SelectionMode = (AC.DataGridSelectionMode?)value;
                         NativeControl.SelectionMode = SelectionMode ?? (AC.DataGridSelectionMode)AC.DataGrid.SelectionModeProperty.GetDefaultValue(AC.DataGrid.SelectionModeProperty.OwnerType);
                     }
                     break;
                 case nameof(VerticalGridLinesBrush):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(VerticalGridLinesBrush, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(VerticalGridLinesBrush, value))
                     {
                         VerticalGridLinesBrush = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
                         NativeControl.VerticalGridLinesBrush = VerticalGridLinesBrush?.ToNative();
                     }
                     break;
                 case nameof(VerticalScrollBarVisibility):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(VerticalScrollBarVisibility, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(VerticalScrollBarVisibility, value))
                     {
                         VerticalScrollBarVisibility = (AC.Primitives.ScrollBarVisibility?)value;
                         NativeControl.VerticalScrollBarVisibility = VerticalScrollBarVisibility ?? (AC.Primitives.ScrollBarVisibility)AC.DataGrid.VerticalScrollBarVisibilityProperty.GetDefaultValue(AC.DataGrid.VerticalScrollBarVisibilityProperty.OwnerType);

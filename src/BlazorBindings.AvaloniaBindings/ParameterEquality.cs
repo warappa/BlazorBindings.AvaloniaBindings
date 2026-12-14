@@ -32,6 +32,11 @@ namespace BlazorBindings.AvaloniaBindings;
 /// <item><see cref="TransformOperations"/>: same operations.</item>
 /// </list>
 /// <para>Other reference types (flyouts, transitions, geometries, templates, commands, ...) are compared by reference.</para>
+/// <para>
+/// Generated components call the typed overloads for value-type and union parameters (<see cref="AreEqualValue"/>,
+/// <see cref="AreEqualUnion"/>): they take the stored value as it is typed, so a comparison boxes nothing. Passing a
+/// nullable struct as <see cref="object"/> boxes it, on every parameter of every render.
+/// </para>
 /// </remarks>
 public static class ParameterEquality
 {
@@ -62,6 +67,42 @@ public static class ParameterEquality
         if (newValue is IUnion newUnion)
             newValue = newUnion.Value;
 
+        return AreEqualContents(oldValue, newValue);
+    }
+
+    /// <summary>
+    /// <see cref="AreEqual"/> for a union parameter (C# 15, e.g. <see cref="BrushValue"/>), without boxing the stored
+    /// value: compares the contained values.
+    /// </summary>
+    /// <param name="oldValue">The value the component applied last.</param>
+    /// <param name="newValue">The new parameter value: the union boxed, or <see langword="null"/>.</param>
+    public static bool AreEqualUnion<T>(T? oldValue, object? newValue)
+        where T : struct, IUnion
+    {
+        // Constrained calls on T: reading the union's Value boxes nothing (it holds its case as an object already).
+        var oldContents = oldValue.HasValue ? oldValue.GetValueOrDefault().Value : null;
+        var newContents = newValue is T newUnion ? newUnion.Value : newValue;
+        return AreEqualContents(oldContents, newContents);
+    }
+
+    /// <summary>
+    /// <see cref="AreEqual"/> for a value-type parameter (numbers, enums, Avalonia structs), without boxing the stored
+    /// value: <see cref="EqualityComparer{T}.Default"/>, as <see cref="object.Equals(object)"/> would compare it.
+    /// </summary>
+    /// <param name="oldValue">The value the component applied last.</param>
+    /// <param name="newValue">The new parameter value: the value boxed, or <see langword="null"/>.</param>
+    public static bool AreEqualValue<T>(T? oldValue, object? newValue)
+        where T : struct
+    {
+        if (newValue is T value)
+            return oldValue.HasValue && EqualityComparer<T>.Default.Equals(oldValue.GetValueOrDefault(), value);
+
+        // null, or (not expected from generated code) a value of another type.
+        return newValue is null ? !oldValue.HasValue : AreEqual(oldValue, newValue);
+    }
+
+    private static bool AreEqualContents(object? oldValue, object? newValue)
+    {
         if (ReferenceEquals(oldValue, newValue))
             return true;
         if (oldValue is null || newValue is null)

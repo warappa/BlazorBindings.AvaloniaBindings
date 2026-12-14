@@ -42,14 +42,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Media
             switch (name)
             {
                 case nameof(Color):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Color, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(Color, value))
                     {
                         Color = (global::BlazorBindings.AvaloniaBindings.ColorValue?)value;
                         NativeControl.Color = Color?.ToNative() ?? (AM.Color)AM.GradientStop.ColorProperty.GetDefaultValue(AM.GradientStop.ColorProperty.OwnerType);
                     }
                     break;
                 case nameof(Offset):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Offset, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(Offset, value))
                     {
                         Offset = (double?)value;
                         NativeControl.Offset = Offset ?? (double)AM.GradientStop.OffsetProperty.GetDefaultValue(AM.GradientStop.OffsetProperty.OwnerType);

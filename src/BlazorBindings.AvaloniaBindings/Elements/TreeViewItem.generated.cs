@@ -48,14 +48,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(IsExpanded):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsExpanded, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsExpanded, value))
                     {
                         IsExpanded = (bool?)value;
                         NativeControl.IsExpanded = IsExpanded ?? (bool)AC.TreeViewItem.IsExpandedProperty.GetDefaultValue(AC.TreeViewItem.IsExpandedProperty.OwnerType);
                     }
                     break;
                 case nameof(IsSelected):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsSelected, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsSelected, value))
                     {
                         IsSelected = (bool?)value;
                         NativeControl.IsSelected = IsSelected ?? (bool)AC.TreeViewItem.IsSelectedProperty.GetDefaultValue(AC.TreeViewItem.IsSelectedProperty.OwnerType);

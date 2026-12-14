@@ -48,14 +48,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements.Shapes
             switch (name)
             {
                 case nameof(StartAngle):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(StartAngle, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(StartAngle, value))
                     {
                         StartAngle = (double?)value;
                         NativeControl.StartAngle = StartAngle ?? (double)ACS.Arc.StartAngleProperty.GetDefaultValue(ACS.Arc.StartAngleProperty.OwnerType);
                     }
                     break;
                 case nameof(SweepAngle):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SweepAngle, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(SweepAngle, value))
                     {
                         SweepAngle = (double?)value;
                         NativeControl.SweepAngle = SweepAngle ?? (double)ACS.Arc.SweepAngleProperty.GetDefaultValue(ACS.Arc.SweepAngleProperty.OwnerType);

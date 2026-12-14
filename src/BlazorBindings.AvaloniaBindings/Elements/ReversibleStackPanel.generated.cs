@@ -42,7 +42,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(ReverseOrder):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ReverseOrder, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(ReverseOrder, value))
                     {
                         ReverseOrder = (bool?)value;
                         NativeControl.ReverseOrder = ReverseOrder ?? (bool)AC.ReversibleStackPanel.ReverseOrderProperty.GetDefaultValue(AC.ReversibleStackPanel.ReverseOrderProperty.OwnerType);

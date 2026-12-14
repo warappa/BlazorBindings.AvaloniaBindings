@@ -114,84 +114,84 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(AllowTapRangeSelection):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(AllowTapRangeSelection, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(AllowTapRangeSelection, value))
                     {
                         AllowTapRangeSelection = (bool?)value;
                         NativeControl.AllowTapRangeSelection = AllowTapRangeSelection ?? (bool)AC.Calendar.AllowTapRangeSelectionProperty.GetDefaultValue(AC.Calendar.AllowTapRangeSelectionProperty.OwnerType);
                     }
                     break;
                 case nameof(DisplayDate):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(DisplayDate, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(DisplayDate, value))
                     {
                         DisplayDate = (DateTime?)value;
                         NativeControl.DisplayDate = DisplayDate ?? (DateTime)AC.Calendar.DisplayDateProperty.GetDefaultValue(AC.Calendar.DisplayDateProperty.OwnerType);
                     }
                     break;
                 case nameof(DisplayDateEnd):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(DisplayDateEnd, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(DisplayDateEnd, value))
                     {
                         DisplayDateEnd = (Nullable<DateTime>)value;
                         NativeControl.DisplayDateEnd = DisplayDateEnd;
                     }
                     break;
                 case nameof(DisplayDateStart):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(DisplayDateStart, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(DisplayDateStart, value))
                     {
                         DisplayDateStart = (Nullable<DateTime>)value;
                         NativeControl.DisplayDateStart = DisplayDateStart;
                     }
                     break;
                 case nameof(DisplayMode):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(DisplayMode, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(DisplayMode, value))
                     {
                         DisplayMode = (AC.CalendarMode?)value;
                         NativeControl.DisplayMode = DisplayMode ?? (AC.CalendarMode)AC.Calendar.DisplayModeProperty.GetDefaultValue(AC.Calendar.DisplayModeProperty.OwnerType);
                     }
                     break;
                 case nameof(FirstDayOfWeek):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FirstDayOfWeek, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(FirstDayOfWeek, value))
                     {
                         FirstDayOfWeek = (DayOfWeek?)value;
                         NativeControl.FirstDayOfWeek = FirstDayOfWeek ?? (DayOfWeek)AC.Calendar.FirstDayOfWeekProperty.GetDefaultValue(AC.Calendar.FirstDayOfWeekProperty.OwnerType);
                     }
                     break;
                 case nameof(HeaderBackground):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(HeaderBackground, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(HeaderBackground, value))
                     {
                         HeaderBackground = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
                         NativeControl.HeaderBackground = HeaderBackground?.ToNative();
                     }
                     break;
                 case nameof(IsTodayHighlighted):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsTodayHighlighted, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsTodayHighlighted, value))
                     {
                         IsTodayHighlighted = (bool?)value;
                         NativeControl.IsTodayHighlighted = IsTodayHighlighted ?? (bool)AC.Calendar.IsTodayHighlightedProperty.GetDefaultValue(AC.Calendar.IsTodayHighlightedProperty.OwnerType);
                     }
                     break;
                 case nameof(IsWeekNumberVisible):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsWeekNumberVisible, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsWeekNumberVisible, value))
                     {
                         IsWeekNumberVisible = (bool?)value;
                         NativeControl.IsWeekNumberVisible = IsWeekNumberVisible ?? (bool)AC.Calendar.IsWeekNumberVisibleProperty.GetDefaultValue(AC.Calendar.IsWeekNumberVisibleProperty.OwnerType);
                     }
                     break;
                 case nameof(SelectedDate):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectedDate, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(SelectedDate, value))
                     {
                         SelectedDate = (Nullable<DateTime>)value;
                         NativeControl.SelectedDate = SelectedDate;
                     }
                     break;
                 case nameof(SelectionMode):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(SelectionMode, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(SelectionMode, value))
                     {
                         SelectionMode = (AC.CalendarSelectionMode?)value;
                         NativeControl.SelectionMode = SelectionMode ?? (AC.CalendarSelectionMode)AC.Calendar.SelectionModeProperty.GetDefaultValue(AC.Calendar.SelectionModeProperty.OwnerType);
                     }
                     break;
                 case nameof(WeekNumberRule):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(WeekNumberRule, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(WeekNumberRule, value))
                     {
                         WeekNumberRule = (CalendarWeekRule?)value;
                         NativeControl.WeekNumberRule = WeekNumberRule ?? (CalendarWeekRule)AC.Calendar.WeekNumberRuleProperty.GetDefaultValue(AC.Calendar.WeekNumberRuleProperty.OwnerType);

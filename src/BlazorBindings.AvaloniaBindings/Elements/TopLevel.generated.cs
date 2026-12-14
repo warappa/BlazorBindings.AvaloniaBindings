@@ -56,7 +56,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(TransparencyBackgroundFallback):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(TransparencyBackgroundFallback, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(TransparencyBackgroundFallback, value))
                     {
                         TransparencyBackgroundFallback = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
                         NativeControl.TransparencyBackgroundFallback = TransparencyBackgroundFallback?.ToNative();

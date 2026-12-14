@@ -102,7 +102,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(BackdropEffectBoundsSource):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(BackdropEffectBoundsSource, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(BackdropEffectBoundsSource, value))
                     {
                         BackdropEffectBoundsSource = (A.Media.BackdropEffectBoundsSource?)value;
                         NativeControl.BackdropEffectBoundsSource = BackdropEffectBoundsSource ?? (A.Media.BackdropEffectBoundsSource)A.Visual.BackdropEffectBoundsSourceProperty.GetDefaultValue(A.Visual.BackdropEffectBoundsSourceProperty.OwnerType);
@@ -123,14 +123,14 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(Clip):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Clip, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(Clip, value))
                     {
                         Clip = (global::BlazorBindings.AvaloniaBindings.GeometryValue?)value;
                         NativeControl.Clip = Clip?.ToNative();
                     }
                     break;
                 case nameof(ClipToBounds):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ClipToBounds, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(ClipToBounds, value))
                     {
                         ClipToBounds = (bool?)value;
                         NativeControl.ClipToBounds = ClipToBounds ?? (bool)A.Visual.ClipToBoundsProperty.GetDefaultValue(A.Visual.ClipToBoundsProperty.OwnerType);
@@ -144,49 +144,49 @@ namespace BlazorBindings.AvaloniaBindings.Elements
                     }
                     break;
                 case nameof(FlowDirection):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(FlowDirection, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(FlowDirection, value))
                     {
                         FlowDirection = (A.Media.FlowDirection?)value;
                         NativeControl.FlowDirection = FlowDirection ?? (A.Media.FlowDirection)A.Visual.FlowDirectionProperty.GetDefaultValue(A.Visual.FlowDirectionProperty.OwnerType);
                     }
                     break;
                 case nameof(IsVisible):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(IsVisible, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(IsVisible, value))
                     {
                         IsVisible = (bool?)value;
                         NativeControl.IsVisible = IsVisible ?? (bool)A.Visual.IsVisibleProperty.GetDefaultValue(A.Visual.IsVisibleProperty.OwnerType);
                     }
                     break;
                 case nameof(Opacity):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Opacity, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(Opacity, value))
                     {
                         Opacity = (double?)value;
                         NativeControl.Opacity = Opacity ?? (double)A.Visual.OpacityProperty.GetDefaultValue(A.Visual.OpacityProperty.OwnerType);
                     }
                     break;
                 case nameof(OpacityMask):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(OpacityMask, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(OpacityMask, value))
                     {
                         OpacityMask = (global::BlazorBindings.AvaloniaBindings.BrushValue?)value;
                         NativeControl.OpacityMask = OpacityMask?.ToNative();
                     }
                     break;
                 case nameof(RenderTransform):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(RenderTransform, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(RenderTransform, value))
                     {
                         RenderTransform = (global::BlazorBindings.AvaloniaBindings.TransformValue?)value;
                         NativeControl.RenderTransform = RenderTransform?.ToNative();
                     }
                     break;
                 case nameof(RenderTransformOrigin):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(RenderTransformOrigin, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(RenderTransformOrigin, value))
                     {
                         RenderTransformOrigin = (global::BlazorBindings.AvaloniaBindings.RelativePointValue?)value;
                         NativeControl.RenderTransformOrigin = RenderTransformOrigin?.ToNative() ?? (A.RelativePoint)A.Visual.RenderTransformOriginProperty.GetDefaultValue(A.Visual.RenderTransformOriginProperty.OwnerType);
                     }
                     break;
                 case nameof(ZIndex):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(ZIndex, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualValue(ZIndex, value))
                     {
                         ZIndex = (int?)value;
                         NativeControl.ZIndex = ZIndex ?? (int)A.Visual.ZIndexProperty.GetDefaultValue(A.Visual.ZIndexProperty.OwnerType);

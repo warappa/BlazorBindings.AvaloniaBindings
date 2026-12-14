@@ -77,7 +77,7 @@ namespace @Model.Namespace
     foreach (var parameter in Model.ValueParameters)
     {
 <text>                case nameof(@parameter.Name):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(@parameter.Name, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.@(parameter.EqualityMethod)(@parameter.Name, value))
                     {
                         @parameter.Name = (@parameter.Type)value;
                         NativeControl.@parameter.AvaloniaName = @parameter.ConvertedValue;

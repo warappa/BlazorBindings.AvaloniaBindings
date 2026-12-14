@@ -36,7 +36,7 @@ namespace BlazorBindings.AvaloniaBindings.Elements
             switch (name)
             {
                 case nameof(Data):
-                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqual(Data, value))
+                    if (!global::BlazorBindings.AvaloniaBindings.ParameterEquality.AreEqualUnion(Data, value))
                     {
                         Data = (global::BlazorBindings.AvaloniaBindings.GeometryValue?)value;
                         NativeControl.Data = Data?.ToNative();
