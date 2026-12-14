@@ -59,8 +59,10 @@ dotnet test src/BlazorBindings.UnitTests -c Release --no-build
   instantiation needs `[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)]` (same on generic `T`).
   Library changes touching reflection, navigation or component types: also run the trimming smoke test (skill `build-and-test`).
 - Library changes that can affect rendering, allocations or lifetimes: run `benchmarks/gate.sh` (local only, about
-  2 minutes; Release, idle machine). For a time question use `benchmarks/gate.sh --ab main`. If numbers moved on
-  purpose, update the baseline in the same change (`--update-baseline`) and say why in the commit message.
+  3 minutes; Release, idle machine). For a time question use `benchmarks/gate.sh --ab main`; while developing, one
+  round is enough for an indication (`--ab main --rounds 1 --no-leak`: allocations are reliable, single-round times
+  only indicative). If numbers moved on purpose, update the baseline in the same change (`--update-baseline`, the
+  full run) and say why in the commit message.
 
 ## Generated code (important)
 

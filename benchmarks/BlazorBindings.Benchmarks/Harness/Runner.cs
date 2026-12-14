@@ -36,6 +36,13 @@ public static class Runner
         foreach (var action in actions)
             RunAction(action, variants, options, meters, result);
 
+        // After every plain action, so their numbers keep the JIT warm-up of a fresh process.
+        if (options.Warm)
+        {
+            foreach (var action in actions.Where(a => a.Warm))
+                WarmAction(action, variants, options, meters, result);
+        }
+
         foreach (var expected in PhaseMeters.ExpectedDurations.Where(e => !meters.SeenInstruments.Contains(e)))
             result.Warnings.Add($"No data from {expected}: its phase counts as Other (a library without metrics, or no such work).");
 
@@ -75,6 +82,22 @@ public static class Runner
         foreach (var variant in supported)
             VerifyFinished(action, variant, meters, result);
 
+        var samples = TimeAlternating(action, action.Name, supported, options, meters, result);
+
+        // The probe subscribes to every Avalonia property: only while counting, never during timed samples.
+        using (var probe = new CountingProbe())
+        {
+            foreach (var variant in supported)
+                Count(action, variant, options, meters, probe, result);
+        }
+
+        Console.WriteLine($"{clock.Elapsed.TotalSeconds,6:F1} s  {Summary(action, samples)}");
+    }
+
+    /// <summary>Timed samples with alternating variants, their metrics and (for twins) the ratios, under <paramref name="name"/>.</summary>
+    private static Dictionary<string, List<Sample>> TimeAlternating(BenchmarkAction action, string name, IVariant[] supported,
+        RunOptions options, PhaseMeters meters, RunResult result)
+    {
         var samples = supported.ToDictionary(v => v.Name, _ => new List<Sample>());
         for (var i = 0; i < options.Samples; i++)
         {
@@ -93,26 +116,68 @@ public static class Runner
         }
 
         foreach (var (variant, list) in samples)
-            AddTimedMetrics(result, $"{action.Name}/{variant}", list);
+            AddTimedMetrics(result, $"{name}/{variant}", list);
 
         if (supported.Length == 2)
         {
             var razor = samples["razor"];
             var xaml = samples["xaml"];
-            result.Metrics.Add(new($"{action.Name}/ratio.time", "x", Gate.Ratio,
+            result.Metrics.Add(new($"{name}/ratio.time", "x", Gate.Ratio,
                 razor.Zip(xaml, (r, x) => r.TotalMs / x.TotalMs).ToArray()));
-            result.Metrics.Add(new($"{action.Name}/ratio.alloc", "x", Gate.None,
+            result.Metrics.Add(new($"{name}/ratio.alloc", "x", Gate.None,
                 razor.Zip(xaml, (r, x) => x.AllocatedBytes == 0 ? double.NaN : (double)r.AllocatedBytes / x.AllocatedBytes).ToArray()));
         }
 
-        // The probe subscribes to every Avalonia property: only while counting, never during timed samples.
-        using (var probe = new CountingProbe())
+        return samples;
+    }
+
+    private const int WarmMinimum = 300, WarmBatch = 100, WarmQuietMethods = 30, WarmMaximum = 1000;
+
+    /// <summary>
+    /// <c>&lt;action&gt;.warm</c>: the action repeated (both variants in turn) until the JIT is done with it, then timed
+    /// like a plain action. Done = a batch of <see cref="WarmBatch"/> repetitions compiled at most
+    /// <see cref="WarmQuietMethods"/> methods, after at least <see cref="WarmMinimum"/> (quiet alone is not enough: while
+    /// the runtime counts calls before the next tier, nothing compiles). Not zero: the large page's keystroke keeps
+    /// rebuilding a reflection invoke stub (~18 per 100, from Blazor's <c>EventCallbackWorkItem.InvokeAsync(object)</c>,
+    /// which calls the typed <c>@bind</c> setter through reflection), which is no warm-up and never stops. A large real page needed ~1,000 keystrokes
+    /// (README, "Traps"). The warm-up length is recorded: a change that slows tiering shows there even when the warm
+    /// time does not.
+    /// </summary>
+    private static void WarmAction(BenchmarkAction action, IVariant[] variants, RunOptions options, PhaseMeters meters, RunResult result)
+    {
+        var name = $"{action.Name}.warm";
+        var supported = variants.Where(action.Supports).ToArray();
+        Console.Write($"{name,-28}");
+        var clock = Stopwatch.StartNew();
+
+        foreach (var variant in supported)
         {
-            foreach (var variant in supported)
-                Count(action, variant, options, meters, probe, result);
+            action.Setup?.Invoke(variant);
+            Ui.Settle();
         }
 
-        Console.WriteLine($"{clock.Elapsed.TotalSeconds,6:F1} s  {Summary(action, samples)}");
+        var repetitions = 0;
+        long lastBatch;
+        do
+        {
+            var before = System.Runtime.JitInfo.GetCompiledMethodCount();
+            for (var i = 0; i < WarmBatch; i++)
+            {
+                foreach (var variant in supported)
+                    RunOnce(action, variant);
+            }
+
+            repetitions += WarmBatch;
+            lastBatch = System.Runtime.JitInfo.GetCompiledMethodCount() - before;
+        }
+        while ((repetitions < WarmMinimum || lastBatch > WarmQuietMethods) && repetitions < WarmMaximum);
+
+        if (lastBatch > WarmQuietMethods)
+            result.Warnings.Add($"{name}: the JIT was still busy after {repetitions} repetitions ({lastBatch} methods in the last {WarmBatch}).");
+
+        var samples = TimeAlternating(action, name, supported, options, meters, result);
+        result.Metrics.Add(new($"{name}/warmup.repetitions", "{count}", Gate.None, [repetitions]));
+        Console.WriteLine($"{clock.Elapsed.TotalSeconds,6:F1} s  {Summary(action, samples)}  (warm after {repetitions})");
     }
 
     private static void RunOnce(BenchmarkAction action, IVariant variant)

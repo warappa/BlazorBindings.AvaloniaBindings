@@ -11,7 +11,7 @@
 #                                           written after every run, A/B or not)
 #
 # Options passed through to the benchmark (before or after the mode): --samples N, --actions a,b, --trips N,
-# --no-leak, --no-drawing, --rounds N (A/B only).
+# --no-leak, --no-warm, --no-drawing, --rounds N (A/B only).
 set -euo pipefail
 
 root=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
@@ -39,7 +39,7 @@ while [[ $# -gt 0 ]]; do
       if [[ $# -gt 0 && "$1" != --* ]]; then history_filter="$1"; shift; fi ;;
     --dashboard) mode=dashboard; shift ;;
     --rounds) rounds="$2"; shift 2 ;;
-    --no-leak|--no-drawing) passthrough+=("$1"); shift ;;
+    --no-leak|--no-warm|--no-drawing) passthrough+=("$1"); shift ;;
     --samples|--actions|--trips|--warmup) passthrough+=("$1" "$2"); shift 2 ;;
     -h|--help) sed -n '2,14p' "$0"; exit 0 ;;
     *) echo "Unknown option: $1" >&2; exit 2 ;;

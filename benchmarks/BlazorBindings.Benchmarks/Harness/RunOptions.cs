@@ -8,6 +8,7 @@ public sealed record RunOptions
     public int Trips { get; init; } = 60;
     public bool Drawing { get; init; } = true;
     public bool Leak { get; init; } = true;
+    public bool Warm { get; init; } = true;
     public bool AllowDebug { get; init; }
     public IReadOnlySet<string>? Actions { get; init; }
     public string? Output { get; init; }

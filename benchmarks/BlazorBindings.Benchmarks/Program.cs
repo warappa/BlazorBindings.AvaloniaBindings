@@ -6,7 +6,7 @@ namespace BlazorBindings.Benchmarks;
 
 /// <summary>
 /// Commands (benchmarks/gate.sh wraps them, see benchmarks/README.md):
-///   run      [--samples 30] [--warmup 10] [--actions a,b] [--trips 60] [--no-leak] [--no-drawing] [--out file] [--allow-debug]
+///   run      [--samples 30] [--warmup 10] [--actions a,b] [--trips 60] [--no-leak] [--no-warm] [--no-drawing] [--out file] [--allow-debug]
 ///   compare  baseline.json current.json [--update-baseline baseline.json] [--history history.jsonl]
 ///   ab       --base a.json,b.json --head c.json,d.json
 ///   history  history.jsonl [--filter text]
@@ -32,6 +32,7 @@ public static class Program
                     Warmup = options.GetInt("warmup", 10),
                     Trips = options.GetInt("trips", 60),
                     Leak = !options.Has("no-leak"),
+                    Warm = !options.Has("no-warm"),
                     Drawing = !options.Has("no-drawing"),
                     AllowDebug = options.Has("allow-debug"),
                     Actions = options.Get("actions")?.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToHashSet(),

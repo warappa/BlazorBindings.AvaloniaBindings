@@ -16,6 +16,14 @@ public static class Actions
 {
     public static IReadOnlyList<BenchmarkAction> All { get; } =
     [
+        // The cheap actions run first: their plain numbers include the JIT warm-up of a fresh process (what a user meets
+        // first; after build-dashboard most of the page's code would already be warm). Their ".warm" twins, measured
+        // after all actions, show the steady state (Runner.WarmAction).
+        Keystroke("keystroke-dashboard", "Type or delete one character in a bound TextBox on the large page", ShellPage.Dashboard, "note",
+            v => v.Shell.Dashboard.Items[0].Scheduled[0].Note),
+        Keystroke("keystroke-form", "Type or delete one character in a bound TextBox on a small form", ShellPage.Form, "form-name",
+            v => v.Shell.Form.Name),
+        Scroll(),
         new()
         {
             Name = "build-dashboard",
@@ -24,11 +32,6 @@ public static class Actions
             Run = v => v.ShowPage(ShellPage.Dashboard),
             Check = v => Ui.Find<ScrollViewer>(v.Window, "dashboard") is null ? "the dashboard is not shown" : null,
         },
-        Keystroke("keystroke-dashboard", "Type or delete one character in a bound TextBox on the large page", ShellPage.Dashboard, "note",
-            v => v.Shell.Dashboard.Items[0].Scheduled[0].Note),
-        Keystroke("keystroke-form", "Type or delete one character in a bound TextBox on a small form", ShellPage.Form, "form-name",
-            v => v.Shell.Form.Name),
-        Scroll(),
         new()
         {
             Name = "reload-data",
@@ -82,6 +85,7 @@ public static class Actions
         {
             Name = name,
             Description = description,
+            Warm = true,
             Setup = v =>
             {
                 ShowFresh(v, page);
@@ -124,6 +128,7 @@ public static class Actions
         return new()
         {
             Name = "scroll-40px",
+            Warm = true,
             Description = "Scroll the large page by 40 px (down to 400 px, then back up)",
             Setup = v =>
             {
