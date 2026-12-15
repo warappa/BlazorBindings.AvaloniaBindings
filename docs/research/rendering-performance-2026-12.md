@@ -431,7 +431,8 @@ property changes, all on the TextBox). The gap was the JIT, plus Blazor's whole-
   42 % of the keystroke, the rest being layout, drawing and the TextBox): diffing 62 % (`ComputeDiff`), of which
   pushing parameters into child components 43 %; the library's element `SetParametersAsync` 32 %; reflection
   parameter setting for non-element components 8.6 %. The library's `HandleParameter` is 21 %:
-  - ~12 % is the **dispatch itself**: a parameter falls through one string `switch` per class level, 8–10 deep for
+  - ~12 % is the **dispatch itself** (overstated, see "One parameter lookup per element" below: the inlined case
+    bodies were counted too): a parameter falls through one string `switch` per class level, 8–10 deep for
     a `Button` (Button → ContentControl → TemplatedControl → Control → InputElement → Layoutable → Visual →
     StyledElement → Animatable → AvaloniaObject);
   - ~6 % is **`ParameterEquality.AreEqual(object, object)`**: generated code passes the typed union value as
@@ -500,6 +501,88 @@ through `MethodInfo.Invoke` (stack trace, Microsoft.AspNetCore.Components 11.0.0
 `DataContextComponent` pays it. The library could avoid it for its own receivers (`GetReceiver`/`GetDelegate` exist,
 the generated handlers know `T`); not done.
 
+## One parameter lookup per element: measured, not adopted (2026-12-15)
+
+The profile above put ~12 % of the render queue on the **dispatch** in `HandleParameter`: a name falls through one
+generated string `switch` per class level until a level knows it. Tried: resolve every parameter in one lookup.
+Maintainer decision: not adopted; the design is recorded here because it is a reusable shape.
+
+**Why not one flattened switch per element** (the obvious form): a `Button`'s chain has 112 cases (Button 8,
+ContentControl 5, TemplatedControl 17, Control 7, InputElement 39, Layoutable 12, Visual 14, StyledElement 9,
+Animatable 1). Copying every ancestor's cases into each of the 132 generated elements gives ~14,000 cases instead of
+760. And an app that wraps its own controls compiles the generated code in its own assembly, where the library's
+per-level case code is not reachable.
+
+**What was built instead: a per-type parameter handler table.**
+
+```csharp
+// Library: immutable, built once per generated type.
+public sealed class ParameterHandlerTable
+{
+    private readonly Dictionary<string, Action<AvaloniaObject, object?>> _handlers;
+    public static ParameterHandlerTable Empty { get; } = new(new());
+    // New table = this one + handlers; a handler replaces one of the same name (derived wins, like the switch order).
+    public ParameterHandlerTable Extend(params ReadOnlySpan<(string Name, Action<AvaloniaObject, object?> Handler)> handlers);
+    public bool TryGetHandler(string name, [MaybeNullWhen(false)] out Action<AvaloniaObject, object?> handler);
+}
+
+// AvaloniaObject: the chain's root, and the one lookup.
+protected static ParameterHandlerTable TypeParameterHandlers => ParameterHandlerTable.Empty;
+protected virtual ParameterHandlerTable ParameterHandlers => TypeParameterHandlers;
+protected virtual void HandleParameter(string name, object? value)
+{
+    if (ParameterHandlers.TryGetHandler(name, out var handler)) { handler(this, value); return; }
+    // then as before: Attached, HandleAdditionalParameter, ChildContent, attached-property registry, throw
+}
+
+// Generated per element (no HandleParameter override any more):
+protected static new ParameterHandlerTable TypeParameterHandlers { get; } =
+    ContentControl.TypeParameterHandlers.Extend(
+        (nameof(ClickMode), static (component, value) => ((Button)component).HandleClickModeParameter(value)),
+        (nameof(OnClick), static (component, value) => ((Button)component).HandleOnClickParameter(value)) /* … */);
+protected override ParameterHandlerTable ParameterHandlers => TypeParameterHandlers;
+private void HandleClickModeParameter(object value) { /* the former case body, unchanged */ }
+```
+
+Properties of the shape:
+
+- **Works across assemblies.** A consumer's generated wrapper extends `<Base>.TypeParameterHandlers` (one protected
+  static per type, reached through the base type's name) and never needs the base's per-parameter code: the base's
+  delegates are already in the table.
+- **Static, cast-only delegates.** `static` lambdas are cached once; the per-call cost is a type check and a direct
+  call. The case bodies became private instance methods, so the event handlers stay local functions of `this` and
+  `-=`/`+=` keep matching across renders (a lambda capturing the component would allocate a closure per call and
+  never unsubscribe).
+- **Generic elements** (`ListBox<T>`) get one table per instantiation, through the static of the closed type.
+- **Hand-written wrappers keep working unchanged:** they still override `HandleParameter` and call `base`, which
+  ends in `AvaloniaObject`'s lookup with the most derived generated type's table. One order change: a hand-written
+  override in a *middle* class is now asked before a derived generated class's parameters (matters only on a name
+  collision).
+- **Cost:** +2,000 generated lines (+9,154 / −7,159; each case became a method with a header), and new public API
+  (`ParameterHandlerTable`, two protected members on every element). Tables build on first use of each type.
+
+**Result.** 0 warnings, 378 tests, trimmed and AOT smoke pass, gate 0 worse. A private app's 944-component page, one
+quick A/B round: warm keystroke 3.62 → 3.62 ms, other actions within single-round noise (the XAML side, untouchable
+by the change, moved up to +12 %), allocations unchanged. `perf` on the steady keystroke (fully optimized, ~21,500
+samples each, one session), shares of the render queue:
+
+| build | dispatch | `HandleParameter` inclusive |
+|---|---|---|
+| switch per class level | 10.4 % | 13.1 % |
+| table, `Dictionary` | 7.6 % | 11.1 % |
+| table, `FrozenDictionary` | 8.5 % | 12.4 % |
+
+So about 3 % of the render queue, ~1 % of the keystroke. Two reasons the gain is small:
+
+- **The "12 %" was overstated.** The switches had their case bodies inlined, so their self time also held the
+  casts and property assignments, not only the string matching. Only part of it was ever dispatch.
+- **A dictionary lookup is not free.** `Dictionary<string, Action<…>>` is a shared-generic (`__Canon`) instantiation:
+  each lookup pays a runtime generic-dictionary lookup (`CreateDictionaryLookupHelper`), an interface call to the
+  comparer (`VSD_DispatchStub`) and CoreLib's precompiled hashing (`[unknown]` frames in perf). `FrozenDictionary`
+  (ordinal string keys) was no better here.
+
+The code was not merged.
+
 ## Open questions
 
 - What makes up the constant 17 MB of extra steady heap, and the 0.4–0.7 MB from fix 7?
@@ -521,6 +604,7 @@ the generated handlers know `T`); not done.
   (5) analyzer: suggest the string form, warn on inline creation of objects with identity (`Transitions`,
   flyouts).
 - Skipping leaf re-renders: tried, no gain, not adopted.
+- One parameter lookup per element (handler table): tried, ~1 % of a keystroke, not adopted (2026-12-15).
 - Fixes 6 and 7: merged as correctness fixes.
 - Rejected: value comparison for all types; app-side caching.
 
@@ -539,3 +623,4 @@ the generated handlers know `T`); not done.
 | Skip unchanged leaf renders | `experiments/skip-unchanged-leaf-renders` (not merged) | 357 tests; no time gain, see above |
 | 6. Unchanged `class` not re-applied; class diff without LINQ; lazy adapter debug name | `bugfixes/render-allocations` `ebf9f99e` | test: a class added in code stays until the attribute changes; 350 tests |
 | 7. Data template item rendered before its root is returned | `bugfixes/template-content-before-attach` `5b8e4286` | test: a template built without attaching has its content; 351 tests, trimmed + AOT smoke pass |
+| One parameter lookup per element (handler table) | not committed (design recorded above) | 378 tests, gate 0 worse; ~1 % of a keystroke, not adopted |
